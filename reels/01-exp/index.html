@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الدالة الأسية — 30s</title>
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
+:root{--navy:#0b1626;--navy2:#12233a;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Cairo,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;will-change:transform,opacity}
+/* header strip */
+#hdr{top:44px;left:40px;right:40px;height:92px;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(8,16,30,.82);border:2px solid rgba(56,214,255,.25);border-radius:22px;padding:0 26px}
+#hdr .t{font-weight:900;font-size:38px}
+#hdr .b{font-weight:900;font-size:30px;background:var(--cyan);color:#06202c;border-radius:12px;padding:2px 16px}
+#prog{top:146px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
+/* caption */
+#cap{top:200px;left:60px;right:60px;min-height:220px;text-align:center;font-weight:900;font-size:74px;line-height:1.35;
+  text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.5)}
+#cap span{display:inline-block;margin:0 9px;transform-origin:50% 70%}
+#cap span.k{color:var(--yellow)}
+#cap span.c{color:var(--cyan)}
+#cap span[dir=ltr],#x2{unicode-bidi:isolate-override;direction:ltr}
+/* pills / cards */
+.pill{font-weight:900;font-size:46px;background:rgba(8,16,30,.9);border:3px solid var(--cyan);border-radius:22px;padding:8px 26px;white-space:nowrap;direction:rtl}
+.pill small{display:block;font-size:26px;font-weight:700;opacity:.75;margin-top:-6px}
+.card{white-space:nowrap;background:rgba(8,16,30,.92);border:3px solid rgba(255,255,255,.14);border-radius:28px;padding:22px 34px;font-size:60px;direction:ltr;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card .katex{font-size:1.1em}
+.tag{font-weight:900;font-size:34px;border-radius:14px;padding:2px 16px;white-space:nowrap}
+#quiz{top:470px;left:70px;right:70px;padding:50px 40px 56px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#quiz .h{display:inline-block;font-weight:900;font-size:44px;background:var(--red);color:#fff;border-radius:16px;padding:4px 26px}
+#quiz .q{font-size:92px;margin:46px 0 40px;direction:ltr}
+#quiz .opts{display:flex;justify-content:center;gap:26px;direction:ltr}
+#quiz .opts div{font-size:56px;min-width:170px;background:#fff;color:#0b1626;border-radius:20px;padding:6px 20px;font-weight:900}
+#quiz .cta{display:inline-block;margin-top:50px;font-weight:900;font-size:46px;background:var(--red);color:#fff;border-radius:18px;padding:8px 34px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="layer" id="hdr"><span class="t">الدالة الأسية</span><span class="b">BAC 3AS</span></div>
+  <div class="layer" id="prog"><i></i></div>
+  <div class="layer" id="cap"></div>
+
+  <!-- fold counters -->
+  <div class="layer pill" id="pFold" style="top:1560px;right:70px">طوية <b id="nFold">0</b></div>
+  <div class="layer pill" id="pThick" style="top:1560px;left:70px;border-color:var(--yellow)"><b id="vThick">0.1 ملم</b><small>السُمك</small></div>
+  <div class="layer tag" id="x2" dir="ltr" style="top:1180px;left:640px;background:var(--yellow);color:#1a1200;font-size:56px">×2</div>
+
+  <!-- graph cards -->
+  <div class="layer card" id="cF" style="top:1560px;left:50%;"></div>
+  <div class="layer card" id="cD" style="top:1560px;left:50%;"></div>
+  <div class="layer card" id="cL" style="top:1560px;left:50%;"></div>
+  <div class="layer pill" id="pVal" style="top:1740px;right:80px;border-color:var(--yellow)"></div>
+  <div class="layer pill" id="pSlope" style="top:1740px;left:80px"></div>
+  <div class="layer tag" id="tPos" style="top:1760px;left:50%;background:var(--green);color:#03240f;font-size:42px">eˣ &gt; 0 دايماً</div>
+
+  <div class="layer" id="quiz">
+    <div class="h">سؤال الباك</div>
+    <div class="q" id="qQ"></div>
+    <div class="opts"><div>0</div><div>1</div><div>−∞</div><div>+∞</div></div>
+    <div class="cta">جاوب في الكومنتار 👇</div>
+  </div>
+</div>
+
+<script>
+const DUR = 30;
+const W = 1080, H = 1920;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const win = (t, a, b, f = .35) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b)); // fade in/out window
+function pop(el, t, a, b, base = '') { // show element with a pop-in during [a,b]
+  const pin = seg(t, a, a + .35), pout = seg(t, b - .3, b);
+  const o = Math.min(pin, 1 - pout);
+  el.style.opacity = o;
+  el.style.transform = `${base} scale(${o <= 0 ? .6 : lerp(.6, 1, eBack(pin)) * lerp(1, .9, pout)})`;
+  el.style.display = o > 0 ? '' : 'none';
+}
+const fmt = (x, d = 2) => x.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+
+// ---------- script: beats + captions (Darija) ----------
+// k = yellow keyword, c = cyan keyword
+const BEATS = [
+  { a: 0.0, b: 3.3, w: ['ورقة', 'عادية…', 'لو', 'تطويها', '[k]42', '[k]مرة،', 'وين', '[c]توصل؟'] },
+  { a: 3.3, b: 8.0, w: ['كل', 'طوية،', 'السُمك', '[k]يتضاعف', '[k]×2'] },
+  { a: 8.0, b: 12.3, w: ['طوية', '20', 'قد', '[c]عمارة.', 'طوية', '42', 'توصل', '[k]للقمر!'] },
+  { a: 12.3, b: 15.6, w: ['هذا', 'هو', 'النمو', '[k]الأسي…', 'وفي', 'الباك', 'اسمو', '[c]eˣ'] },
+  { a: 15.6, b: 20.6, w: ['السر', 'تاعها؟', 'المشتقة', 'تاعها', 'هي', '[k]روحها!'] },
+  { a: 20.6, b: 25.2, w: ['وكي', 'x', 'تروح', 'لـ', '[c]−∞', 'تقرب', '[k]للصفر،', 'وما', '[k]توصلوش!'] },
+  { a: 25.2, b: 30.0, w: ['سؤال', '[k]الباك:', 'شحال', 'تساوي', 'هذي', 'النهاية؟'] },
+];
+// word timings: spread over first 72% of each beat
+BEATS.forEach(B => {
+  const span = (B.b - B.a) * .72, n = B.w.length;
+  B.words = B.w.map((s, i) => {
+    const m = s.match(/^\[(k|c)\](.*)$/);
+    return { txt: m ? m[2] : s, cls: m ? m[1] : '', t: B.a + .12 + span * i / n };
+  });
+});
+
+// sound effect cue list (read by the renderer)
+window.SFX = [];
+BEATS.forEach((B, i) => window.SFX.push({ t: B.a, s: i === 0 ? 'none' : 'whoosh' }));
+
+// ---------- caption ----------
+let capBeat = -1;
+function renderCaption(t) {
+  const bi = BEATS.findIndex(B => t >= B.a && t < B.b);
+  const cap = $('cap');
+  if (bi !== capBeat) {
+    capBeat = bi;
+    cap.innerHTML = bi < 0 ? '' : BEATS[bi].words.map(w => `<span class="${w.cls}"${/[\u0600-\u06FF]/.test(w.txt) ? '' : ' dir="ltr"'}>${w.txt}</span>`).join(' ');
+  }
+  if (bi < 0) return;
+  const B = BEATS[bi];
+  [...cap.children].forEach((sp, i) => {
+    const w = B.words[i], p = seg(t, w.t, w.t + .22);
+    sp.style.opacity = p > 0 ? 1 : 0;
+    sp.style.transform = `scale(${p > 0 ? lerp(1.35, 1, eOut(p)) : 1})`;
+  });
+  const out = seg(t, B.b - .12, B.b);
+  cap.style.opacity = 1 - out;
+}
+
+// ---------- world: desk + folding paper (0 – 8.4s) ----------
+const DESK_Y = 1330;
+const FOLDS = [3.7, 4.55, 5.4, 6.25, 7.1]; // start time of each visible fold, dur .6
+FOLDS.forEach(f => window.SFX.push({ t: f + .55, s: 'pop' }));
+function foldState(t) { // returns {n, p}
+  let n = 0, p = 0;
+  for (let i = 0; i < FOLDS.length; i++) {
+    if (t >= FOLDS[i] + .6) n = i + 1; else if (t >= FOLDS[i]) { n = i; p = eIO((t - FOLDS[i]) / .6); break; } else break;
+  }
+  return { n, p };
+}
+function drawRoom(alpha) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  // wall + lamp cones (café-style lighting)
+  const g = ctx.createLinearGradient(0, 440, 0, DESK_Y);
+  g.addColorStop(0, '#13233b'); g.addColorStop(1, '#1b3150');
+  ctx.fillStyle = g; ctx.fillRect(0, 440, W, DESK_Y - 440);
+  // subtle grid paper on wall
+  ctx.strokeStyle = 'rgba(56,214,255,.06)'; ctx.lineWidth = 2;
+  for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 440); ctx.lineTo(x, DESK_Y); ctx.stroke(); }
+  for (let y = 440; y < DESK_Y; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  // lamp
+  ctx.fillStyle = '#0e1a2c'; ctx.fillRect(536, 440, 8, 60);
+  ctx.beginPath(); ctx.moveTo(480, 540); ctx.lineTo(600, 540); ctx.lineTo(570, 500); ctx.lineTo(510, 500); ctx.closePath(); ctx.fillStyle = '#2a3f5f'; ctx.fill();
+  const cone = ctx.createLinearGradient(0, 540, 0, DESK_Y);
+  cone.addColorStop(0, 'rgba(255,220,140,.28)'); cone.addColorStop(1, 'rgba(255,220,140,0)');
+  ctx.beginPath(); ctx.moveTo(490, 540); ctx.lineTo(590, 540); ctx.lineTo(900, DESK_Y); ctx.lineTo(180, DESK_Y); ctx.closePath(); ctx.fillStyle = cone; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(540, 541, 50, 8, 0, 0, 7); ctx.fillStyle = '#ffe9b0'; ctx.fill();
+  // desk (wood)
+  ctx.fillStyle = '#7a4a2a'; ctx.fillRect(0, DESK_Y, W, 26);
+  const wd = ctx.createLinearGradient(0, DESK_Y + 26, 0, 1920);
+  wd.addColorStop(0, '#5b3620'); wd.addColorStop(1, '#2c1a10');
+  ctx.fillStyle = wd; ctx.fillRect(0, DESK_Y + 26, W, 1920);
+  ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 3;
+  for (let x = 30; x < W; x += 46) { ctx.beginPath(); ctx.moveTo(x, DESK_Y + 30); ctx.lineTo(x, 1920); ctx.stroke(); }
+  ctx.restore();
+}
+function drawPaper(t, alpha) {
+  if (alpha <= 0) return;
+  const { n, p } = foldState(t);
+  // visual model: width shrinks ×0.62 per fold (readable), thickness doubles
+  const Wn = 780 * Math.pow(.68, n), Hn = 11 * Math.pow(2, n);
+  const cx = 540, x0 = cx - Wn / 2, top = DESK_Y - Hn;
+  ctx.save(); ctx.globalAlpha = alpha;
+  // shadow
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(cx, DESK_Y + 4, Wn / 2 + 30, 14, 0, 0, 7); ctx.fill();
+  const layers = Math.pow(2, n);
+  const sheet = (x, y, w, h) => {
+    ctx.fillStyle = '#f7f9ff'; ctx.fillRect(x, y, w, h);
+    // layer lines
+    if (layers > 1 && h > 8) {
+      ctx.strokeStyle = 'rgba(40,70,110,.35)'; ctx.lineWidth = 1.5;
+      const L = Math.min(layers, 40);
+      for (let i = 1; i < L; i++) { const yy = y + h * i / L; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
+    }
+    ctx.strokeStyle = '#9fb3cc'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+  };
+  if (p === 0) {
+    sheet(x0, top, Wn, Hn);
+  } else {
+    // left half stays, right half rotates over the top around hinge (cx, top)
+    sheet(x0, top, Wn / 2, Hn);
+    ctx.save(); ctx.translate(cx, top); ctx.rotate(-Math.PI * p);
+    ctx.fillStyle = `rgba(0,0,0,${.12 * Math.sin(Math.PI * p)})`;
+    sheet(0, 0, Wn / 2, Hn);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ---------- world: altitude column (8 – 12.6s) ----------
+const ALT_A = 8.0, ALT_B = 12.3;
+const MILES = [
+  { f: 10, label: '10 سم', icon: 'book' },
+  { f: 20, label: '105 م', icon: 'tower' },
+  { f: 30, label: '107 كم', icon: 'plane' },
+  { f: 42, label: '440,000 كم', icon: 'moon' },
+];
+MILES.forEach((m, i) => window.SFX.push({ t: lerp(ALT_A + .4, ALT_B - .9, (m.f - 5) / 37) + 0.0, s: i === 3 ? 'ding' : 'tick' }));
+function altFold(t) { return lerp(5, 42, eIO(seg(t, ALT_A + .4, ALT_B - .9))); }
+const GROUND = 1500, TOPY = 520;
+const foldToY = f => lerp(GROUND, TOPY + 60, (f - 5) / 37);
+function drawSky(alpha, t) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  const g = ctx.createLinearGradient(0, TOPY - 100, 0, GROUND);
+  g.addColorStop(0, '#02040b'); g.addColorStop(.45, '#0a1633'); g.addColorStop(.8, '#24508a'); g.addColorStop(1, '#5d9bd6');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // stars
+  for (let i = 0; i < 90; i++) {
+    const x = (i * 337) % W, y = 440 + (i * 151) % 520, tw = .5 + .5 * Math.sin(t * 3 + i);
+    ctx.fillStyle = `rgba(255,255,255,${.25 + .5 * tw})`; ctx.fillRect(x, y, 3, 3);
+  }
+  // ground + tiny city
+  ctx.fillStyle = '#1d2a3c'; ctx.fillRect(0, GROUND, W, H - GROUND);
+  ctx.fillStyle = '#2b3d57';
+  [[60, 80], [140, 130], [230, 60], [300, 170], [380, 100], [700, 120], [780, 190], [870, 90], [950, 150]].forEach(([x, h]) => {
+    ctx.fillRect(x, GROUND - h, 70, h);
+    ctx.fillStyle = 'rgba(255,210,63,.55)';
+    for (let yy = GROUND - h + 14; yy < GROUND - 10; yy += 26) for (let xx = x + 10; xx < x + 60; xx += 22) ctx.fillRect(xx, yy, 10, 12);
+    ctx.fillStyle = '#2b3d57';
+  });
+  ctx.restore();
+}
+function drawIcon(kind, x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (kind === 'book') {
+    ctx.fillStyle = '#f7f9ff'; ctx.fillRect(-22, -14, 44, 28); ctx.strokeStyle = '#9fb3cc'; ctx.lineWidth = 2; ctx.strokeRect(-22, -14, 44, 28);
+    ctx.fillStyle = '#38d6ff'; ctx.fillRect(-22, -14, 8, 28);
+  } else if (kind === 'tower') {
+    ctx.fillStyle = '#8fb0d8'; ctx.fillRect(-20, -40, 40, 80);
+    ctx.fillStyle = '#ffd23f'; for (let yy = -32; yy < 34; yy += 16) for (let xx = -13; xx < 13; xx += 14) ctx.fillRect(xx, yy, 8, 9);
+  } else if (kind === 'plane') {
+    ctx.fillStyle = '#eaf2ff';
+    ctx.beginPath(); ctx.ellipse(0, 0, 40, 9, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(10, -30); ctx.lineTo(18, -30); ctx.lineTo(10, 0); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(10, 30); ctx.lineTo(18, 30); ctx.lineTo(10, 0); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(-42, -16); ctx.lineTo(-36, -16); ctx.lineTo(-26, 0); ctx.fill();
+  } else if (kind === 'moon') {
+    const g = ctx.createRadialGradient(-14, -14, 6, 0, 0, 70);
+    g.addColorStop(0, '#fffbe6'); g.addColorStop(1, '#c9c2a8');
+    ctx.shadowColor = 'rgba(255,240,180,.8)'; ctx.shadowBlur = 50;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 62, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(120,110,90,.35)';
+    [[-20, -10, 12], [18, 14, 9], [8, -26, 7], [-6, 24, 6]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); });
+  }
+  ctx.restore();
+}
+function drawAltitude(t, alpha) {
+  if (alpha <= 0) return;
+  const f = altFold(t), yTop = foldToY(f);
+  ctx.save(); ctx.globalAlpha = alpha;
+  // the paper column
+  const cw = 70, cx = 540;
+  const g = ctx.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0);
+  g.addColorStop(0, '#dfe8f7'); g.addColorStop(.5, '#ffffff'); g.addColorStop(1, '#b9c8de');
+  ctx.fillStyle = g; ctx.fillRect(cx - cw / 2, yTop, cw, GROUND - yTop);
+  ctx.strokeStyle = 'rgba(40,70,110,.25)'; ctx.lineWidth = 2;
+  for (let y = GROUND - 12; y > yTop; y -= 14) { ctx.beginPath(); ctx.moveTo(cx - cw / 2, y); ctx.lineTo(cx + cw / 2, y); ctx.stroke(); }
+  // glow at the tip
+  ctx.shadowColor = '#38d6ff'; ctx.shadowBlur = 30; ctx.fillStyle = '#38d6ff'; ctx.fillRect(cx - cw / 2, yTop - 4, cw, 8); ctx.shadowBlur = 0;
+  // milestones (alternate sides)
+  MILES.forEach((m, i) => {
+    const y = foldToY(m.f), reached = f >= m.f - .01;
+    const p = clamp((f - m.f + 1.2) / 1.2);
+    if (p <= 0) return;
+    const right = i % 2 === 0, sx = right ? 760 : 320;
+    ctx.globalAlpha = alpha * p;
+    ctx.setLineDash([10, 10]); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx + (right ? cw / 2 : -cw / 2), y); ctx.lineTo(right ? sx - 70 : sx + 70, y); ctx.stroke(); ctx.setLineDash([]);
+    drawIcon(m.icon, m.icon === 'moon' ? (right ? 880 : 200) : sx, y, (m.icon === 'moon' ? 1.25 : 1.3) * lerp(.5, 1, eBack(p)));
+    // label chip
+    ctx.font = '900 40px Cairo'; ctx.textAlign = 'center'; ctx.direction = 'rtl';
+    const lx = m.icon === 'moon' ? (right ? 860 : 220) : sx, ly = y + (m.icon === 'moon' ? 120 : 82);
+    const tw = ctx.measureText(m.label).width + 36;
+    ctx.fillStyle = reached ? (m.icon === 'moon' ? '#ffd23f' : 'rgba(8,16,30,.9)') : 'rgba(8,16,30,.9)';
+    roundRect(lx - tw / 2, ly - 34, tw, 56, 14); ctx.fill();
+    ctx.fillStyle = m.icon === 'moon' && reached ? '#1a1200' : '#eaf2ff';
+    ctx.fillText(m.label, lx, ly + 8);
+    ctx.font = '700 28px Cairo'; ctx.fillStyle = 'rgba(234,242,255,.8)';
+    ctx.fillText('طوية ' + m.f, lx, ly + 50);
+  });
+  ctx.restore();
+}
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+// ---------- world: graph of e^x (12.3 – 25.2s) ----------
+const GX0 = 70, GX1 = 1010, GY0 = 520, GY1 = 1480;
+const XMIN = -5.2, XMAX = 2.4, YMIN = -1.2, YMAX = 8.6;
+const px = x => lerp(GX0, GX1, (x - XMIN) / (XMAX - XMIN));
+const py = y => lerp(GY1, GY0, (y - YMIN) / (YMAX - YMIN));
+function drawGraphBg(alpha) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
+  // grid
+  ctx.strokeStyle = 'rgba(56,214,255,.08)'; ctx.lineWidth = 2;
+  for (let x = Math.ceil(XMIN); x <= XMAX; x++) { ctx.beginPath(); ctx.moveTo(px(x), GY0 - 40); ctx.lineTo(px(x), GY1 + 40); ctx.stroke(); }
+  for (let y = Math.ceil(YMIN); y <= YMAX; y++) { ctx.beginPath(); ctx.moveTo(GX0 - 30, py(y)); ctx.lineTo(GX1 + 30, py(y)); ctx.stroke(); }
+  ctx.restore();
+}
+function drawAxes(alpha, p) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = '#eaf2ff'; ctx.fillStyle = '#eaf2ff'; ctx.lineWidth = 4;
+  const ax = lerp(px(0), GX0 - 30, p), bx = lerp(px(0), GX1 + 30, p);
+  ctx.beginPath(); ctx.moveTo(ax, py(0)); ctx.lineTo(bx, py(0)); ctx.stroke();
+  const ay = lerp(py(0), GY1 + 40, p), by = lerp(py(0), GY0 - 40, p);
+  ctx.beginPath(); ctx.moveTo(px(0), ay); ctx.lineTo(px(0), by); ctx.stroke();
+  if (p >= 1) {
+    arrow(GX1 + 30, py(0), 0); arrow(px(0), GY0 - 40, -Math.PI / 2);
+    ctx.font = '700 30px Cairo'; ctx.textAlign = 'center'; ctx.direction = 'ltr'; ctx.fillStyle = 'rgba(234,242,255,.7)';
+    for (let x = -5; x <= 2; x++) if (x) ctx.fillText(String(x).replace('-', '−'), px(x), py(0) + 44);
+    ctx.textAlign = 'right';
+    for (let y = 2; y <= 8; y += 2) ctx.fillText(y, px(0) - 14, py(y) + 10);
+    ctx.fillText('1', px(0) - 14, py(1) + 10);
+    ctx.font = 'italic 700 40px serif'; ctx.fillStyle = '#eaf2ff';
+    ctx.fillText('x', GX1 + 26, py(0) - 18); ctx.textAlign = 'left'; ctx.fillText('y', px(0) + 16, GY0 - 30);
+  }
+  ctx.restore();
+}
+function arrow(x, y, a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-22, -11); ctx.lineTo(-22, 11); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function drawCurve(alpha, upto) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.beginPath(); let first = true, last = null;
+  for (let x = XMIN; x <= upto; x += .02) {
+    const y = Math.exp(x); if (y > YMAX + 1.5) break;
+    const X = px(x), Y = py(y); first ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); first = false; last = [X, Y];
+  }
+  ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(255,210,63,.7)'; ctx.shadowBlur = 24; ctx.stroke();
+  ctx.shadowBlur = 0;
+  if (last && upto < XMAX) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(last[0], last[1], 14, 0, 7); ctx.fill(); }
+  // point (0,1) marker
+  if (upto > 0.1) { ctx.fillStyle = '#38d6ff'; ctx.beginPath(); ctx.arc(px(0), py(1), 11, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+function drawPoint(x, alpha, opts = {}) {
+  if (alpha <= 0) return;
+  const y = Math.exp(x), X = px(x), Y = py(y);
+  ctx.save(); ctx.globalAlpha = alpha;
+  if (opts.tangent) {
+    const m = y, L = 1.6;
+    const x1 = x - L, x2 = x + L;
+    ctx.strokeStyle = '#38d6ff'; ctx.lineWidth = 6; ctx.shadowColor = 'rgba(56,214,255,.7)'; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.moveTo(px(x1), py(y + m * (x1 - x))); ctx.lineTo(px(x2), py(y + m * (x2 - x))); ctx.stroke(); ctx.shadowBlur = 0;
+    // slope triangle
+    ctx.globalAlpha = alpha * .9; ctx.setLineDash([8, 8]); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(234,242,255,.7)';
+    ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(px(x + 1), Y); ctx.lineTo(px(x + 1), py(y + m)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = '900 34px Cairo'; ctx.fillStyle = '#eaf2ff'; ctx.textAlign = 'center'; ctx.direction = 'ltr';
+    ctx.fillText('1', (X + px(x + 1)) / 2, Y + 40);
+  }
+  if (opts.drop) {
+    ctx.setLineDash([10, 10]); ctx.strokeStyle = 'rgba(255,210,63,.9)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X, py(0)); ctx.stroke(); ctx.setLineDash([]);
+  }
+  ctx.fillStyle = '#fff'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 20;
+  ctx.beginPath(); ctx.arc(X, Y, 16, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(X, Y, 8, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function drawAsymptote(alpha, t) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha * (.75 + .25 * Math.sin(t * 8));
+  ctx.strokeStyle = '#38d6ff'; ctx.lineWidth = 8; ctx.shadowColor = '#38d6ff'; ctx.shadowBlur = 30; ctx.setLineDash([22, 14]);
+  ctx.beginPath(); ctx.moveTo(GX0 - 30, py(0)); ctx.lineTo(px(0), py(0)); ctx.stroke();
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = alpha; ctx.font = '900 40px Cairo'; ctx.direction = 'ltr'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#38d6ff'; ctx.fillText('y = 0', GX0, py(0) - 30);
+  ctx.restore();
+}
+
+// ---------- KaTeX cards ----------
+const K = (el, tex) => katex.render(tex, el, { displayMode: false, throwOnError: false });
+K($('cF'), 'f(x)=e^{x}\\quad e\\approx 2.718');
+K($('cD'), '\\left(e^{x}\\right)^{\\prime}=e^{x}');
+K($('cL'), '\\lim_{x\\to-\\infty} e^{x}=0');
+K($('qQ'), '\\lim_{x\\to-\\infty} x\\,e^{x}=\\,?');
+
+// ---------- master render ----------
+const T = { // timeline anchors
+  roomOut: [8.0, 8.6],   // desk fades to sky
+  altOut: [12.3, 12.9],  // sky fades to graph
+  axes: [12.4, 13.0],
+  curve: [12.9, 14.6],
+  tan: [15.6, 20.6],
+  lim: [20.6, 25.2],
+  quiz: [25.2, 30.0],
+};
+window.SFX.push({ t: 12.9, s: 'whoosh' }, { t: 14.6, s: 'pop' }, { t: 16.1, s: 'pop' }, { t: 21.2, s: 'pop' }, { t: 23.4, s: 'pop' }, { t: 25.5, s: 'ding' });
+
+function renderAt(t) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
+
+  // scene 1 – desk & paper
+  const room = 1 - seg(t, ...T.roomOut);
+  drawRoom(room); drawPaper(t, room);
+  // hook teaser: faint moon + "?" at the top in the first beat
+  if (t < 3.6) {
+    const a = win(t, .4, 3.6, .4);
+    ctx.save(); ctx.globalAlpha = a * .9; drawIcon('moon', 860, 640 + 8 * Math.sin(t * 2), 1.1);
+    ctx.setLineDash([14, 14]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(560, DESK_Y - 30); ctx.quadraticCurveTo(620, 900, 800, 700); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = '900 120px Cairo'; ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.fillText('؟', 680, 960 + 10 * Math.sin(t * 4));
+    ctx.restore();
+  }
+
+  // scene 2 – altitude
+  const alt = Math.min(seg(t, 7.9, 8.6), 1 - seg(t, ...T.altOut));
+  drawSky(alt, t); drawAltitude(t, alt);
+
+  // scene 3 – graph
+  const gr = seg(t, 12.3, 12.9) * (1 - seg(t, 25.2, 25.6) * .55);
+  drawGraphBg(gr);
+  drawAxes(gr, eOut(seg(t, ...T.axes)));
+  const upto = lerp(XMIN, XMAX, eIO(seg(t, ...T.curve)));
+  drawCurve(gr, upto);
+  // tangent beat
+  let xp = null;
+  if (t >= T.tan[0] && t < T.lim[1]) {
+    if (t < T.tan[1]) xp = lerp(-1.2, 1.55, eIO(seg(t, T.tan[0] + .3, T.tan[1] - .4)));
+    else xp = lerp(1.55, -4.9, eIO(seg(t, T.lim[0] + .2, T.lim[1] - 1.2)));
+    const tanA = win(t, T.tan[0], T.tan[1] + .2, .4);
+    drawPoint(xp, gr, { tangent: tanA > .05, drop: t >= T.lim[0] });
+  }
+  drawAsymptote(win(t, 22.6, 25.3, .4), t);
+
+  // ---- DOM layers ----
+  $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
+  renderCaption(t);
+
+  // fold counters
+  const { n } = foldState(t);
+  const fold = t < 8 ? n : Math.round(altFold(t));
+  const showCounters = t >= 3.4 && t < 12.3;
+  pop($('pFold'), t, 3.4, 12.3); pop($('pThick'), t, 3.4, 12.3);
+  if (showCounters) {
+    $('nFold').textContent = fold;
+    const mm = .1 * Math.pow(2, fold);
+    $('vThick').textContent = mm < 10 ? fmt(mm, 1) + ' ملم' : mm < 1000 ? fmt(mm / 10, 0) + ' سم' : mm < 1e6 ? fmt(mm / 1000, 0) + ' م' : fmt(mm / 1e6, 0) + ' كم';
+  }
+  // ×2 tag pops at each fold
+  const x2 = $('x2'); let x2o = 0;
+  FOLDS.forEach(f => { const p = seg(t, f + .45, f + .95); if (p > 0 && p < 1) x2o = Math.sin(Math.PI * p); });
+  x2.style.opacity = x2o; x2.style.transform = `translateY(${-40 * x2o}px) scale(${.8 + .4 * x2o})`;
+
+  // math cards
+  pop($('cF'), t, 14.3, 15.6, 'translateX(-50%)');
+  pop($('cD'), t, 16.0, 20.6, 'translateX(-50%)');
+  pop($('cL'), t, 23.2, 25.3, 'translateX(-50%)');
+  const tanOn = t >= 16.4 && t < 20.6;
+  pop($('pVal'), t, 16.4, 25.2); pop($('pSlope'), t, 16.4, 20.6);
+  if (xp !== null) {
+    const v = Math.exp(xp);
+    $('pVal').innerHTML = `<span dir="ltr">f(x) = ${v < .1 ? v.toFixed(4) : v.toFixed(2)}</span><small>القيمة</small>`;
+    $('pSlope').innerHTML = `<span dir="ltr">f′(x) = ${v.toFixed(2)}</span><small>الميل</small>`;
+  }
+  pop($('tPos'), t, 23.8, 25.3, 'translateX(-50%)');
+
+  // quiz
+  pop($('quiz'), t, 25.5, 31);
+  const opts = $('quiz').querySelectorAll('.opts div');
+  opts.forEach((o, i) => { const p = seg(t, 26.3 + i * .18, 26.6 + i * .18); o.style.opacity = p; o.style.transform = `translateY(${30 * (1 - eOut(p))}px)`; });
+  const cta = $('quiz').querySelector('.cta');
+  const cp = seg(t, 27.4, 27.8); cta.style.opacity = cp; cta.style.transform = `scale(${cp ? 1 + .06 * Math.sin(t * 9) : 1})`;
+}
+window.renderAt = renderAt;
+window.DUR = DUR;
+window.SFX.sort((a, b) => a.t - b.t);
+
+// live preview when opened in a browser
+if (!window.__RENDER__) {
+  const t0 = performance.now();
+  const loop = () => { renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>
