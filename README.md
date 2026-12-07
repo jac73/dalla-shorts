@@ -16,6 +16,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 | # | Topic | Length | Scene | Video | Script |
 |---|---|---|---|---|---|
 | 01 | الدالة الأسية: from 42 paper folds to the Moon, then eˣ, its derivative, its limit at −∞ and a quiz | 30s | [`reels/01-exp`](reels/01-exp/index.html) | [`renders/01-exp_30s.mp4`](renders/01-exp_30s.mp4) | [`script.md`](reels/01-exp/script.md) |
+| 02 | المتتالية الحسابية: 5, 8, 11, 14… the common difference r, uₙ₊₁ = uₙ + r, uₙ = u₀ + n·r, u₂₀ = 65, the sign of r, and a quiz. **With a real voiceover**, word-synced | 93.5s | [`reels/02-arith`](reels/02-arith/index.html) | [`renders/02-arith_93s.mp4`](renders/02-arith_93s.mp4) | [`script.md`](reels/02-arith/script.md) |
 
 ## Quick start
 
@@ -40,7 +41,11 @@ You need Node 18+, ffmpeg on your PATH, and a Chromium for Playwright: run `npx 
 - **`BEATS`**: the script. Each beat has a start and end time and a list of caption words. A word prefixed `[k]` is shown in yellow; `[c]` is shown in cyan. Words appear one by one, timed across each beat.
 - **`renderAt(t)`**: draws the world on a `<canvas>` (desk, paper, sky, graph, tangent, asymptote). It also moves the DOM layers: KaTeX formula cards, counters, the quiz card.
 - **`window.SFX`**: a list of sound cues (`pop`, `tick`, `whoosh`, `ding`). The renderer synthesises them with ffmpeg, so no audio assets are needed.
+- **`window.VOICE`** (optional): `{ src: 'voice.wav', t: 0, db: 0, sfxDb: -4 }`. The renderer mixes the voiceover in, plays the SFX quieter under it, and loudness-normalises the result to −14 LUFS.
 - Everything is a pure function of `t`, so rendering is deterministic and every frame is exact.
+
+### Syncing to a voiceover
+Transcribe the recording with word timestamps (faster-whisper `medium`, `language="ar"`, `word_timestamps=True`), save them next to the scene (see `reels/02-arith/voice.words.json`), then put those times into the caption list and the animation cues.
 
 ## Docs
 

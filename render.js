@@ -1,7 +1,7 @@
 // Usage: node render.js <scene.html> <out.mp4> [fps]   |   node render.js <scene.html> <out_prefix> --preview t1,t2,...
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), os = require('os');
 
 const argv = process.argv.slice(2);
 const pi = argv.indexOf('--preview');
@@ -41,7 +41,7 @@ function sfxLib(dir) {
     await browser.close(); return;
   }
 
-  const tmp = fs.mkdtempSync('/tmp/claude-0/s/625635936060/scratchpad/frames-');
+  const tmp = fs.mkdtempSync(path.join(process.env.FRAMES_TMP || os.tmpdir(), 'frames-'));
   const N = Math.round(DUR * FPS);
   for (let i = 0; i < N; i++) {
     await page.evaluate(t => renderAt(t), i / FPS);
@@ -49,14 +49,25 @@ function sfxLib(dir) {
     if (i % 150 === 0) console.log(`frame ${i}/${N}`);
   }
   const sfx = await page.evaluate(() => window.SFX.filter(s => s.s !== 'none'));
+  // optional voiceover: window.VOICE = { src: 'voice.wav' (relative to the scene), t: start time, db: gain }
+  const voice = await page.evaluate(() => window.VOICE || null);
   await browser.close();
 
-  // audio: mix sfx cues
+  // audio: voiceover (if any) + sfx cues
   sfxLib(tmp);
   const args = ['-y', '-loglevel', 'error', '-f', 'lavfi', '-t', String(DUR), '-i', 'anullsrc=r=44100:cl=stereo'];
   sfx.forEach(s => args.push('-i', path.join(tmp, s.s + '.wav')));
-  const parts = sfx.map((s, i) => `[${i + 1}]adelay=${Math.round(s.t * 1000)}|${Math.round(s.t * 1000)}[a${i}]`);
-  const mix = `[0]${sfx.map((_, i) => `[a${i}]`).join('')}amix=inputs=${sfx.length + 1}:normalize=0,volume=8dB,atrim=0:${DUR}[aout]`;
+  const sfxDb = voice ? (voice.sfxDb ?? -2) : 8;
+  const parts = sfx.map((s, i) => `[${i + 1}]adelay=${Math.round(s.t * 1000)}|${Math.round(s.t * 1000)},volume=${sfxDb}dB[a${i}]`);
+  const ins = sfx.map((_, i) => `[a${i}]`);
+  if (voice) {
+    args.push('-i', path.resolve(path.dirname(page_), voice.src));
+    const ms = Math.round((voice.t || 0) * 1000);
+    parts.push(`[${sfx.length + 1}]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=${voice.db || 0}dB[v]`);
+    ins.push('[v]');
+  }
+  const post = voice ? ',loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100' : '';
+  const mix = `[0]${ins.join('')}amix=inputs=${ins.length + 1}:normalize=0${post},atrim=0:${DUR}[aout]`;
   args.push('-filter_complex', [...parts, mix].join(';'), '-map', '[aout]', path.join(tmp, 'audio.wav'));
   execFileSync('ffmpeg', args);
 
