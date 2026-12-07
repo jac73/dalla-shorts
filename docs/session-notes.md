@@ -27,7 +27,8 @@ SFX cue list               ─┘                │
 ## Brand
 - **Name:** دالة (Dalla). **Website:** dalla.rf.gd
 - **Logo:** a blue «د» on grid paper (`assets/logo.jpg`). The brand blue is `#0945A5`.
-- **In every reel:** the logo, «دالة» and dalla.rf.gd in the header strip, and a «تابع دالة باش تفهم الباك» footer under the quiz card.
+- **Reel 01:** the logo, «دالة» and dalla.rf.gd in the header strip, and a «تابع دالة باش تفهم الباك» footer under the quiz card.
+- **From reel 02 on:** no top banner (no header strip). The quiz footer reads «تابع دالة باش تطلع الرياضيات فالباك». See `CLAUDE.md`.
 
 ## Decisions
 - **Template A ("one world that grows")** is the default for lessons. It has no hard cuts, and the plane, curve and counters evolve continuously.
