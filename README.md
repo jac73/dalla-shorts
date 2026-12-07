@@ -1,4 +1,8 @@
-# dalla-shorts
+# dalla-shorts: دالة
+
+<img src="assets/logo.jpg" width="96" alt="دالة logo">
+
+**دالة** · [dalla.rf.gd](http://dalla.rf.gd)
 
 Animated 9:16 math reels for Algerian **BAC 3AS** students:
 الدوال العددية، الاشتقاقية، الاستمرارية، الدالة الأسية واللوغاريتمية، المتتاليات…

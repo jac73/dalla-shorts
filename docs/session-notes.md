@@ -24,6 +24,11 @@ SFX cue list               ─┘                │
                      ffmpeg: frames + synthesized SFX ──► renders/NN.mp4 (1080×1920, 30fps)
 ```
 
+## Brand
+- **Name:** دالة (Dalla). **Website:** dalla.rf.gd
+- **Logo:** a blue «د» on grid paper (`assets/logo.jpg`). The brand blue is `#0945A5`.
+- **In every reel:** the logo, «دالة» and dalla.rf.gd in the header strip, and a «تابع دالة باش تفهم الباك» footer under the quiz card.
+
 ## Decisions
 - **Template A ("one world that grows")** is the default for lessons. It has no hard cuts, and the plane, curve and counters evolve continuously.
 - **Look:** navy (`#0b1626`), with cyan (`#38d6ff`) and yellow (`#ffd23f`) accents. The font is Cairo 700/900 and the math is KaTeX. A header strip shows «الدالة الأسية | BAC 3AS» and a progress bar.
@@ -46,4 +51,4 @@ SFX cue list               ─┘                │
 2. **Reusable scene kit** (`lib/`): axes, curve plotter, tangent, asymptote, limit point, counter pills, KaTeX cards, quiz card, caption engine.
 3. **More reels:** الاشتقاقية (secant → tangent), الاستمرارية (holes and jumps), المتتاليات (convergence), اللوغاريتم (the mirror of eˣ), TVI.
 4. **Claude skill:** «اعمل ريل على …» → a script in Darija → a scene → a render → the MP4, a caption and a pinned comment.
-5. **Branding:** your name or handle in the header, and a cover frame for the Instagram grid.
+5. **Branding:** done for reel 01 (header and quiz footer). Next: a cover frame for the Instagram grid, and a brand-blue "grid paper" light theme option.

@@ -10,18 +10,23 @@
 @font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
 @font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
-:root{--navy:#0b1626;--navy2:#12233a;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+:root{--brand:#0945a5;--navy:#0b1626;--navy2:#12233a;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Cairo,sans-serif;color:var(--ink)}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
 canvas{position:absolute;inset:0}
 .layer{position:absolute;will-change:transform,opacity}
 /* header strip */
-#hdr{top:44px;left:40px;right:40px;height:92px;display:flex;align-items:center;justify-content:space-between;
-  background:rgba(8,16,30,.82);border:2px solid rgba(56,214,255,.25);border-radius:22px;padding:0 26px}
+#hdr{top:40px;left:40px;right:40px;height:100px;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(8,16,30,.82);border:2px solid rgba(56,214,255,.25);border-radius:22px;padding:0 14px 0 26px}
 #hdr .t{font-weight:900;font-size:38px}
+#hdr .br{display:flex;align-items:center;gap:14px}
+#hdr .br img{width:66px;height:66px;border-radius:16px;border:3px solid #fff;object-fit:cover}
+#hdr .br .n{font-weight:900;font-size:40px;line-height:1}
+#hdr .br .u{font-weight:700;font-size:22px;opacity:.7;direction:ltr;line-height:1.2}
+#hdr .mid{display:flex;align-items:center;gap:16px}
 #hdr .b{font-weight:900;font-size:30px;background:var(--cyan);color:#06202c;border-radius:12px;padding:2px 16px}
-#prog{top:146px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+#prog{top:152px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
 /* caption */
 #cap{top:200px;left:60px;right:60px;min-height:220px;text-align:center;font-weight:900;font-size:74px;line-height:1.35;
@@ -42,13 +47,16 @@ canvas{position:absolute;inset:0}
 #quiz .q{font-size:92px;margin:46px 0 40px;direction:ltr}
 #quiz .opts{display:flex;justify-content:center;gap:26px;direction:ltr}
 #quiz .opts div{font-size:56px;min-width:170px;background:#fff;color:#0b1626;border-radius:20px;padding:6px 20px;font-weight:900}
+#quiz .ft{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:44px;padding-top:30px;border-top:2px solid rgba(255,255,255,.12);font-weight:900;font-size:36px}
+#quiz .ft img{width:72px;height:72px;border-radius:18px;border:3px solid #fff}
+#quiz .ft small{display:block;font-size:26px;font-weight:700;opacity:.7;direction:ltr}
 #quiz .cta{display:inline-block;margin-top:50px;font-weight:900;font-size:46px;background:var(--red);color:#fff;border-radius:18px;padding:8px 34px}
 </style>
 </head>
 <body>
 <div id="stage">
   <canvas id="cv" width="1080" height="1920"></canvas>
-  <div class="layer" id="hdr"><span class="t">الدالة الأسية</span><span class="b">BAC 3AS</span></div>
+  <div class="layer" id="hdr"><div class="br"><img src="../../assets/logo.jpg" alt=""><div><div class="n">دالة</div><div class="u">dalla.rf.gd</div></div></div><div class="mid"><span class="t">الدالة الأسية</span><span class="b">BAC 3AS</span></div></div>
   <div class="layer" id="prog"><i></i></div>
   <div class="layer" id="cap"></div>
 
@@ -70,6 +78,7 @@ canvas{position:absolute;inset:0}
     <div class="q" id="qQ"></div>
     <div class="opts"><div>0</div><div>1</div><div>−∞</div><div>+∞</div></div>
     <div class="cta">جاوب في الكومنتار 👇</div>
+    <div class="ft"><img src="../../assets/logo.jpg" alt=""><div style="text-align:right">تابع <span style="color:var(--cyan)">دالة</span> باش تفهم الباك<small>dalla.rf.gd</small></div></div>
   </div>
 </div>
 
@@ -485,6 +494,7 @@ function renderAt(t) {
   const opts = $('quiz').querySelectorAll('.opts div');
   opts.forEach((o, i) => { const p = seg(t, 26.3 + i * .18, 26.6 + i * .18); o.style.opacity = p; o.style.transform = `translateY(${30 * (1 - eOut(p))}px)`; });
   const cta = $('quiz').querySelector('.cta');
+  const ft = $('quiz').querySelector('.ft'), fp = seg(t, 27.9, 28.3); ft.style.opacity = fp; ft.style.transform = `translateY(${20 * (1 - eOut(fp))}px)`;
   const cp = seg(t, 27.4, 27.8); cta.style.opacity = cp; cta.style.transform = `scale(${cp ? 1 + .06 * Math.sin(t * 9) : 1})`;
 }
 window.renderAt = renderAt;
