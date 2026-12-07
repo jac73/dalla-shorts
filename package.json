@@ -5,7 +5,7 @@
   "description": "Animated math reels for Algerian BAC students (HTML scenes rendered to 9:16 MP4).",
   "scripts": {
     "render": "node render.js",
-    "render:exp": "node render.js reels/01-exp/index.html renders/01-exp_30s.mp4 30",
+    "render:exp": "node render.js reels/01-exp/index.html renders/01-exp.mp4 30",
     "preview:exp": "node render.js reels/01-exp/index.html renders/preview --preview 2,6,10.5,14.8,18,22,28.5"
   },
   "dependencies": {

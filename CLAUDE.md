@@ -17,6 +17,11 @@ Brand: **دالة** · dalla.rf.gd · logo `assets/logo.jpg` (blue `#0945A5`).
 - Check every number and every mathematical claim.
 - Each reel ships with `script.md`: a timed voiceover, a pinned-comment answer, and the post caption with hashtags.
 
+## Voiceover
+- Put the voice at `reels/NN-topic/voice.mp3` and set `window.VOICE = 'voice.mp3'` in the scene.
+- Get word times: `python3 tools/voice_timing.py reels/NN-topic/voice.mp3 > words.json`, then use them in `BEATS`.
+- Never speed up the user's voice to fit 30s. Stretch the animation instead (see `ANCH` in reel 01).
+
 ## Render
 ```bash
 node render.js reels/NN-topic/index.html renders/NN-topic.mp4 30

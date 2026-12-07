@@ -10,7 +10,7 @@ Make short, high-retention math reels for Algerian BAC students (Instagram, TikT
 3. **Analysed 5 downloaded reels** frame by frame: hooks, scene changes, captions and endings.
    - The audio couldn't be transcribed, because the Whisper model download from huggingface.co is blocked by the environment's network rules.
    - The captions are burned into the video, so the spoken text could still be read from the frames.
-4. **Built reel 01 (الدالة الأسية, 30s)** as an HTML scene, plus a deterministic renderer: 900 frames rendered in about 70 seconds.
+4. **Built reel 01 (الدالة الأسية)** as an HTML scene, plus a deterministic renderer: 900 frames rendered in about 70 seconds.
 
 ## Pipeline (what's in this repo)
 
@@ -35,7 +35,7 @@ SFX cue list               ─┘                │
 - **Look:** navy (`#0b1626`), with cyan (`#38d6ff`) and yellow (`#ffd23f`) accents. The font is Cairo 700/900 and the math is KaTeX. A header strip shows «الدالة الأسية | BAC 3AS» and a progress bar.
 - **Captions:** a phrase is revealed word by word with a pop, and keywords are coloured. This is readable even with the sound off, and it stays compatible with a voiceover later.
 - **Story beats for every reel:** a relatable hook, a doubling or problem chain, the formal math, one key property, the limit or behaviour, then a Bac quiz that asks for comments.
-- **Voice:** none yet. Reel 01 ships with captions and sound effects, plus a timed voiceover script (`reels/01-exp/script.md`), so you can record over it in CapCut.
+- **Voice:** a Darija voiceover (`reels/01-exp/voice.mp3`, 33.7s) was added to reel 01. The animation was stretched to the voice (30s → 34.5s) with a time-warp table, and the captions use the voice's real word times. Sound effects are ducked under the voice.
 
 ## Reel 01 at a glance
 - The hook: a sheet folded 42 times reaches the Moon. Checked: 0.1 mm × 2⁴² ≈ 439,805 km, more than the Earth–Moon distance of ≈ 384,400 km.
@@ -43,13 +43,19 @@ SFX cue list               ─┘                │
 - The quiz: lim x·eˣ as x→−∞ = ? (answer: 0, because exponentials beat powers).
 
 ## Known limits / environment notes
-- **Speech-to-text** (to sync the animation to a real voice) needs `huggingface.co` allowed in the environment's network settings, so faster-whisper can download its model.
+- **Speech-to-text** (`tools/voice_timing.py`) needs the Whisper model from huggingface.co. In the cloud environment this needed these hosts allowed: `huggingface.co`, `us.aws.cdn.hf.co` (and `HF_HUB_DISABLE_XET=1`). The model is then cached.
 - **AI voice:** Google AI Studio (Gemini TTS) needs an API key for `generativelanguage.googleapis.com`.
 - Sound is synthesised (pop, tick, whoosh, ding). Add trending music inside Instagram or TikTok.
 
 ## Roadmap
-1. **Voice sync:** your phone recording → Whisper word timestamps → `BEATS` timings filled in automatically.
+1. **Voice sync:** done by hand for reel 01 (`tools/voice_timing.py` gives the word times). Next: fill `BEATS` timings in automatically.
 2. **Reusable scene kit** (`lib/`): axes, curve plotter, tangent, asymptote, limit point, counter pills, KaTeX cards, quiz card, caption engine.
 3. **More reels:** الاشتقاقية (secant → tangent), الاستمرارية (holes and jumps), المتتاليات (convergence), اللوغاريتم (the mirror of eˣ), TVI.
 4. **Claude skill:** «اعمل ريل على …» → a script in Darija → a scene → a render → the MP4, a caption and a pinned comment.
 5. **Branding:** done for reel 01 (header and quiz footer). Next: a cover frame for the Instagram grid, and a brand-blue "grid paper" light theme option.
+
+## Voiceover sync for reel 01 (what was done)
+1. Transcribed `voice.mp3` with Whisper (word timestamps) and detected pauses with ffmpeg `silencedetect`.
+2. Snapped each word's start to where speech resumes after a pause, and matched the transcript to the script's caption words.
+3. Because the voice (33.7s) was longer than the 30s animation, added a time-warp table `ANCH` and moved the animation's key moments onto the voice: the building on «عمارة», the Moon on «للقمر», the tangent on «المشتقة», the limit on «وكي x تروح…», the quiz on «سؤال الباك».
+4. `render.js` mixes the voice with the (ducked) sound effects.

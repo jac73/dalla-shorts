@@ -49,6 +49,8 @@ function sfxLib(dir) {
     if (i % 150 === 0) console.log(`frame ${i}/${N}`);
   }
   const sfx = await page.evaluate(() => window.SFX.filter(s => s.s !== 'none'));
+  const voiceRel = await page.evaluate(() => window.VOICE || null);
+  const voice = voiceRel ? path.resolve(path.dirname(page_), voiceRel) : null;
   await browser.close();
 
   // audio: mix sfx cues
@@ -56,8 +58,19 @@ function sfxLib(dir) {
   const args = ['-y', '-loglevel', 'error', '-f', 'lavfi', '-t', String(DUR), '-i', 'anullsrc=r=44100:cl=stereo'];
   sfx.forEach(s => args.push('-i', path.join(tmp, s.s + '.wav')));
   const parts = sfx.map((s, i) => `[${i + 1}]adelay=${Math.round(s.t * 1000)}|${Math.round(s.t * 1000)}[a${i}]`);
-  const mix = `[0]${sfx.map((_, i) => `[a${i}]`).join('')}amix=inputs=${sfx.length + 1}:normalize=0,volume=8dB,atrim=0:${DUR}[aout]`;
-  args.push('-filter_complex', [...parts, mix].join(';'), '-map', '[aout]', path.join(tmp, 'audio.wav'));
+  let fc;
+  if (voice) {
+    // voiceover on top; sound effects ducked so the voice stays clear
+    args.push('-i', voice);
+    const vi = sfx.length + 1;
+    fc = [...parts,
+      `[0]${sfx.map((_, i) => `[a${i}]`).join('')}amix=inputs=${sfx.length + 1}:normalize=0,volume=-4dB[fx]`,
+      `[${vi}]aresample=44100,aformat=channel_layouts=stereo,volume=1.0[v]`,
+      `[v][fx]amix=inputs=2:normalize=0:duration=longest,atrim=0:${DUR},alimiter=limit=0.95[aout]`].join(';');
+  } else {
+    fc = [...parts, `[0]${sfx.map((_, i) => `[a${i}]`).join('')}amix=inputs=${sfx.length + 1}:normalize=0,volume=8dB,atrim=0:${DUR}[aout]`].join(';');
+  }
+  args.push('-filter_complex', fc, '-map', '[aout]', path.join(tmp, 'audio.wav'));
   execFileSync('ffmpeg', args);
 
   fs.mkdirSync(path.dirname(out), { recursive: true });

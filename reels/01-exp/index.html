@@ -83,7 +83,8 @@ canvas{position:absolute;inset:0}
 </div>
 
 <script>
-const DUR = 30;
+const DUR = 34.5;   // voiceover is 33.67s + short tail
+window.VOICE = 'voice.mp3';   // mixed in by render.js (path relative to this file)
 const W = 1080, H = 1920;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -105,29 +106,49 @@ function pop(el, t, a, b, base = '') { // show element with a pop-in during [a,b
 }
 const fmt = (x, d = 2) => x.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
 
+// ---------- time warp: the animation was authored on a 30s timeline ('old' time);
+// the voiceover is longer, so real time t maps to old time via these anchors [old, real]. ----------
+const ANCH = [[0, 0], [3.3, 5.4], [8.0, 9.0], [9.8, 10.7], [12.3, 15.4], [15.6, 19.5], [20.6, 23.9], [25.2, 29.0], [27.4, 32.4], [30, 34.5]];
+function warp(tr) { // real time -> old time
+  for (let i = 1; i < ANCH.length; i++) if (tr <= ANCH[i][1]) { const [o0, r0] = ANCH[i - 1], [o1, r1] = ANCH[i]; return o0 + (o1 - o0) * (tr - r0) / (r1 - r0); }
+  return 30;
+}
+function unwarp(o) { // old time -> real time (used for sound-effect cues)
+  for (let i = 1; i < ANCH.length; i++) if (o <= ANCH[i][0]) { const [o0, r0] = ANCH[i - 1], [o1, r1] = ANCH[i]; return r0 + (r1 - r0) * (o - o0) / (o1 - o0); }
+  return 34.5;
+}
+
 // ---------- script: beats + captions (Darija) ----------
+// Word times (seconds, real time) come from the voiceover (Whisper word timestamps, snapped to where speech resumes after pauses).
 // k = yellow keyword, c = cyan keyword
 const BEATS = [
-  { a: 0.0, b: 3.3, w: ['ورقة', 'عادية…', 'لو', 'تطويها', '[k]42', '[k]مرة،', 'وين', '[c]توصل؟'] },
-  { a: 3.3, b: 8.0, w: ['كل', 'طوية،', 'السُمك', '[k]يتضاعف', '[k]×2'] },
-  { a: 8.0, b: 12.3, w: ['طوية', '20', 'قد', '[c]عمارة.', 'طوية', '42', 'توصل', '[k]للقمر!'] },
-  { a: 12.3, b: 15.6, w: ['هذا', 'هو', 'النمو', '[k]الأسي…', 'وفي', 'الباك', 'اسمو', '[c]eˣ'] },
-  { a: 15.6, b: 20.6, w: ['السر', 'تاعها؟', 'المشتقة', 'تاعها', 'هي', '[k]روحها!'] },
-  { a: 20.6, b: 25.2, w: ['وكي', 'x', 'تروح', 'لـ', '[c]−∞', 'تقرب', '[k]للصفر،', 'وما', '[k]توصلوش!'] },
-  { a: 25.2, b: 30.0, w: ['سؤال', '[k]الباك:', 'شحال', 'تساوي', 'هذي', 'النهاية؟'] },
+  { w: ["ورقة", "عادية…", "لو", "تطويها", "[k]42", "[k]مرة،", "وين", "[c]توصل؟"],
+    t: [0.0, 0.6, 1.93, 2.13, 2.62, 2.96, 4.06, 4.26] },
+  { w: ["كل", "طوية،", "السُمك", "[k]يتضاعف", "[k]×2"],
+    t: [5.57, 5.77, 6.62, 7.1, 8.09] },
+  { w: ["طوية", "20", "قد", "[c]عمارة.", "طوية", "42", "توصل", "[k]للقمر!"],
+    t: [9.22, 9.46, 9.74, 10.52, 11.74, 12.1, 12.5, 14.06] },
+  { w: ["هذا", "هو", "النمو", "[k]الأسي…", "وفي", "الباك", "اسمو", "[c]eˣ"],
+    t: [15.59, 15.79, 15.99, 16.24, 17.35, 17.55, 17.78, 18.3] },
+  { w: ["السر", "تاعها؟", "المشتقة", "تاعها", "هي", "[k]روحها!"],
+    t: [19.72, 20.0, 21.29, 21.72, 22.52, 22.72] },
+  { w: ["وكي", "x", "تروح", "لـ", "[c]−∞", "تقرب", "[k]للصفر،", "وما", "[k]توصلوش!"],
+    t: [23.98, 24.26, 24.5, 24.74, 25.16, 26.44, 26.72, 27.98, 28.18] },
+  { w: ["سؤال", "[k]الباك:", "شحال", "تساوي", "هذي", "النهاية؟"],
+    t: [29.38, 29.72, 30.64, 31.02, 31.26, 31.46] },
 ];
-// word timings: spread over first 72% of each beat
-BEATS.forEach(B => {
-  const span = (B.b - B.a) * .72, n = B.w.length;
-  B.words = B.w.map((s, i) => {
+BEATS.forEach((B, i) => {
+  const next = BEATS[i + 1] ? BEATS[i + 1].t[0] : DUR;
+  B.a = B.t[0];
+  B.b = Math.min(next - .05, B.t[B.t.length - 1] + 1.6); // caption clears a moment after its last word
+  B.words = B.w.map((s, j) => {
     const m = s.match(/^\[(k|c)\](.*)$/);
-    return { txt: m ? m[2] : s, cls: m ? m[1] : '', t: B.a + .12 + span * i / n };
+    return { txt: m ? m[2] : s, cls: m ? m[1] : '', t: B.t[j] };
   });
 });
 
 // sound effect cue list (read by the renderer)
 window.SFX = [];
-BEATS.forEach((B, i) => window.SFX.push({ t: B.a, s: i === 0 ? 'none' : 'whoosh' }));
 
 // ---------- caption ----------
 let capBeat = -1;
@@ -228,8 +249,19 @@ const MILES = [
   { f: 30, label: '107 كم', icon: 'plane' },
   { f: 42, label: '440,000 كم', icon: 'moon' },
 ];
-MILES.forEach((m, i) => window.SFX.push({ t: lerp(ALT_A + .4, ALT_B - .9, (m.f - 5) / 37) + 0.0, s: i === 3 ? 'ding' : 'tick' }));
-function altFold(t) { return lerp(5, 42, eIO(seg(t, ALT_A + .4, ALT_B - .9))); }
+// column height follows the voice (real-time keyframes: [time, progress]): the building ~ «عمارة», the Moon ~ «للقمر»
+const ALT_KF = [[9.5, 0], [10.7, .405], [12.4, .676], [14.1, 1]];
+function altP(tr) {
+  if (tr <= ALT_KF[0][0]) return 0;
+  for (let i = 1; i < ALT_KF.length; i++) if (tr <= ALT_KF[i][0]) { const [t0, p0] = ALT_KF[i - 1], [t1, p1] = ALT_KF[i]; return lerp(p0, p1, eIO(seg(tr, t0, t1)) * .35 + seg(tr, t0, t1) * .65); }
+  return 1;
+}
+function altT(p) { // real time at which progress p is reached
+  for (let i = 1; i < ALT_KF.length; i++) if (p <= ALT_KF[i][1]) { const [t0, p0] = ALT_KF[i - 1], [t1, p1] = ALT_KF[i]; return lerp(t0, t1, (p - p0) / (p1 - p0)); }
+  return ALT_KF[ALT_KF.length - 1][0];
+}
+function altFold(t) { return lerp(5, 42, altP(unwarp(t))); }
+MILES.forEach((m, i) => window.SFX.push({ t: warp(altT((m.f - 5) / 37)), s: i === 3 ? 'ding' : 'tick' }));
 const GROUND = 1500, TOPY = 520;
 const foldToY = f => lerp(GROUND, TOPY + 60, (f - 5) / 37);
 function drawSky(alpha, t) {
@@ -420,7 +452,8 @@ const T = { // timeline anchors
 };
 window.SFX.push({ t: 12.9, s: 'whoosh' }, { t: 14.6, s: 'pop' }, { t: 16.1, s: 'pop' }, { t: 21.2, s: 'pop' }, { t: 23.4, s: 'pop' }, { t: 25.5, s: 'ding' });
 
-function renderAt(t) {
+function renderAt(tr) {
+  const t = warp(tr);   // animation time; captions & progress use real time tr
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
 
@@ -458,8 +491,8 @@ function renderAt(t) {
   drawAsymptote(win(t, 22.6, 25.3, .4), t);
 
   // ---- DOM layers ----
-  $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
-  renderCaption(t);
+  $('prog').firstElementChild.style.width = (100 * tr / DUR) + '%';
+  renderCaption(tr);
 
   // fold counters
   const { n } = foldState(t);
@@ -499,6 +532,9 @@ function renderAt(t) {
 }
 window.renderAt = renderAt;
 window.DUR = DUR;
+// sound cues were authored in old time -> convert to real time, then add a soft whoosh at each new caption beat
+window.SFX.forEach(x => { x.t = unwarp(x.t); });
+BEATS.forEach((B, i) => { if (i) window.SFX.push({ t: B.a - .05, s: 'whoosh' }); });
 window.SFX.sort((a, b) => a.t - b.t);
 
 // live preview when opened in a browser

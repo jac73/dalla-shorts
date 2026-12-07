@@ -15,7 +15,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 
 | # | Topic | Length | Scene | Video | Script |
 |---|---|---|---|---|---|
-| 01 | الدالة الأسية: from 42 paper folds to the Moon, then eˣ, its derivative, its limit at −∞ and a quiz | 30s | [`reels/01-exp`](reels/01-exp/index.html) | [`renders/01-exp_30s.mp4`](renders/01-exp_30s.mp4) | [`script.md`](reels/01-exp/script.md) |
+| 01 | الدالة الأسية: from 42 paper folds to the Moon, then eˣ, its derivative, its limit at −∞ and a quiz | 34s, with voiceover | [`reels/01-exp`](reels/01-exp/index.html) | [`renders/01-exp.mp4`](renders/01-exp.mp4) | [`script.md`](reels/01-exp/script.md) |
 
 ## Quick start
 
@@ -40,7 +40,20 @@ You need Node 18+, ffmpeg on your PATH, and a Chromium for Playwright: run `npx 
 - **`BEATS`**: the script. Each beat has a start and end time and a list of caption words. A word prefixed `[k]` is shown in yellow; `[c]` is shown in cyan. Words appear one by one, timed across each beat.
 - **`renderAt(t)`**: draws the world on a `<canvas>` (desk, paper, sky, graph, tangent, asymptote). It also moves the DOM layers: KaTeX formula cards, counters, the quiz card.
 - **`window.SFX`**: a list of sound cues (`pop`, `tick`, `whoosh`, `ding`). The renderer synthesises them with ffmpeg, so no audio assets are needed.
+- **`window.VOICE`**: optional voiceover file (path relative to the scene). `render.js` mixes it in and ducks the sound effects under it.
 - Everything is a pure function of `t`, so rendering is deterministic and every frame is exact.
+
+## Syncing a scene to a voiceover
+
+```bash
+pip install faster-whisper numpy
+```
+
+```bash
+python3 tools/voice_timing.py reels/NN-topic/voice.mp3 > words.json
+```
+
+This gives `[[start_seconds, word], …]`, snapped to where speech actually resumes after each pause. Put those times into the scene's `BEATS` (`t` arrays). If the voice is longer than the animation, stretch the animation with the `ANCH` table (old time → real time) instead of speeding up the voice. See `reels/01-exp/index.html`.
 
 ## Docs
 
