@@ -7,6 +7,8 @@
     "render": "node render.js",
     "render:exp": "node render.js reels/01-exp/index.html renders/01-exp_30s.mp4 30",
     "render:arith": "node render.js reels/02-arith/index.html renders/02-arith_93s.mp4 30",
+    "render:geo": "node render.js reels/03-geo/index.html renders/03-geo_98s.mp4 30",
+    "transcribe": "python3 tools/transcribe.py",
     "preview:exp": "node render.js reels/01-exp/index.html renders/preview --preview 2,6,10.5,14.8,18,22,28.5"
   },
   "dependencies": {

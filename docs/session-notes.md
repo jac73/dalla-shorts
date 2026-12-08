@@ -47,6 +47,10 @@ SFX cue list               ─┘                │
 - **AI voice:** Google AI Studio (Gemini TTS) needs an API key for `generativelanguage.googleapis.com`.
 - Sound is synthesised (pop, tick, whoosh, ding). Add trending music inside Instagram or TikTok.
 
+## Voiceover workflow (settled in reel 03)
+- In reel 02 a lot of time went into failed transcription setups. The working path is now one command: `python3 tools/transcribe.py reels/NN-x/voice.wav`, which takes about 2.5 minutes for 95 seconds of audio. See `CLAUDE.md` for the full recipe.
+- Whisper misspells Darija words (for example «زوج دينا نير» for «2 دنانير»), but its word *times* are accurate. Take the text from the script and the times from Whisper.
+
 ## Roadmap
 1. **Voice sync:** your phone recording → Whisper word timestamps → `BEATS` timings filled in automatically.
 2. **Reusable scene kit** (`lib/`): axes, curve plotter, tangent, asymptote, limit point, counter pills, KaTeX cards, quiz card, caption engine.

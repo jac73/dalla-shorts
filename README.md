@@ -17,6 +17,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 |---|---|---|---|---|---|
 | 01 | الدالة الأسية: from 42 paper folds to the Moon, then eˣ, its derivative, its limit at −∞ and a quiz | 30s | [`reels/01-exp`](reels/01-exp/index.html) | [`renders/01-exp_30s.mp4`](renders/01-exp_30s.mp4) | [`script.md`](reels/01-exp/script.md) |
 | 02 | المتتالية الحسابية: 5, 8, 11, 14… the common difference r, uₙ₊₁ = uₙ + r, uₙ = u₀ + n·r, u₂₀ = 65, the sign of r, and a quiz. **With a real voiceover**, word-synced | 93.5s | [`reels/02-arith`](reels/02-arith/index.html) | [`renders/02-arith_93s.mp4`](renders/02-arith_93s.mp4) | [`script.md`](reels/02-arith/script.md) |
+| 03 | المتتالية الهندسية: money that doubles every day, then 2, 6, 18, 54… the ratio q, uₙ₊₁ = q·uₙ, uₙ = u₀·qⁿ, u₃ = 54, arithmetic vs geometric, and a quiz. Voiceover, word-synced, new Google Play footer | 98s | [`reels/03-geo`](reels/03-geo/index.html) | [`renders/03-geo_98s.mp4`](renders/03-geo_98s.mp4) | [`script.md`](reels/03-geo/script.md) |
 
 ## Quick start
 
@@ -44,8 +45,11 @@ You need Node 18+, ffmpeg on your PATH, and a Chromium for Playwright: run `npx 
 - **`window.VOICE`** (optional): `{ src: 'voice.wav', t: 0, db: 0, sfxDb: -4 }`. The renderer mixes the voiceover in, plays the SFX quieter under it, and loudness-normalises the result to −14 LUFS.
 - Everything is a pure function of `t`, so rendering is deterministic and every frame is exact.
 
-### Syncing to a voiceover
-Transcribe the recording with word timestamps (faster-whisper `medium`, `language="ar"`, `word_timestamps=True`), save them next to the scene (see `reels/02-arith/voice.words.json`), then put those times into the caption list and the animation cues.
+### Syncing to a voiceover (the fast path, about 2.5 minutes)
+1. Copy the recording next to the scene as `voice.wav`.
+2. Run `python3 tools/transcribe.py reels/NN-x/voice.wav`. It writes `voice.words.json` (word, start, end) and prints the transcript with segment times. It already uses the settings that work in this environment, so don't try other models or download options.
+3. Copy the latest scene with a voiceover (for example `reels/03-geo/index.html`), then put the word times into `CAPS` and the animation cues. Write the caption words from the script, not Whisper's spelling. Whisper only gives the timing.
+4. Check about 18 frames as one contact sheet with `--preview`, fix what's wrong, then render once.
 
 ## Docs
 
