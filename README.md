@@ -16,6 +16,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 | # | Topic | Length | Scene | Video | Script |
 |---|---|---|---|---|---|
 | 01 | الدالة الأسية: from 42 paper folds to the Moon, then eˣ, its derivative, its limit at −∞ and a quiz | 30s | [`reels/01-exp`](reels/01-exp/index.html) | [`renders/01-exp_30s.mp4`](renders/01-exp_30s.mp4) | [`script.md`](reels/01-exp/script.md) |
+| 02 | الدالة اللوغاريتمية, **with voiceover**: ln as the key that unlocks the exponent, the eˣ/ln machines, the 3 rules on the graph, (ln x)′ = 1/x, the mirror y = x and a quiz | 75s | [`reels/02-ln`](reels/02-ln/index.html) | [`renders/02-ln_75s.mp4`](renders/02-ln_75s.mp4) | [`script.md`](reels/02-ln/script.md) |
 
 ## Quick start
 
@@ -40,6 +41,7 @@ You need Node 18+, ffmpeg on your PATH, and a Chromium for Playwright: run `npx 
 - **`BEATS`**: the script. Each beat has a start and end time and a list of caption words. A word prefixed `[k]` is shown in yellow; `[c]` is shown in cyan. Words appear one by one, timed across each beat.
 - **`renderAt(t)`**: draws the world on a `<canvas>` (desk, paper, sky, graph, tangent, asymptote). It also moves the DOM layers: KaTeX formula cards, counters, the quiz card.
 - **`window.SFX`**: a list of sound cues (`pop`, `tick`, `whoosh`, `ding`). The renderer synthesises them with ffmpeg, so no audio assets are needed.
+- **`window.VOICE`** (optional): a voiceover file next to the scene. The renderer mixes it under the SFX (`window.SFX_GAIN` sets the SFX level). To time captions to a voice, get word timestamps with `tools/transcribe.py` (see reel 02).
 - Everything is a pure function of `t`, so rendering is deterministic and every frame is exact.
 
 ## Docs

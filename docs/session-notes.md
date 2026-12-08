@@ -41,13 +41,19 @@ SFX cue list               ─┘                │
 - Then: the curve eˣ, (eˣ)′ = eˣ shown with a tangent line, lim eˣ = 0 as x→−∞ with the asymptote y = 0, and eˣ > 0.
 - The quiz: lim x·eˣ as x→−∞ = ? (answer: 0, because exponentials beat powers).
 
+## Reel 02 at a glance (voice sync)
+- First reel with a real voiceover (72.5 s Darija recording). Word timestamps came from faster-whisper `medium` (`tools/transcribe.py`); huggingface.co is now reachable, but its Xet CDN is not, so set `HF_HUB_DISABLE_XET=1`.
+- Whisper skipped the first 8 s on the full file, so that part was transcribed on its own. Its word starts drift late after pauses, so phrase starts were snapped to `silencedetect` boundaries.
+- Captions are phrases with a time per word (`PH` in the scene), instead of words spread evenly over a beat.
+- The quiz: ln(e⁵) = ? (answer: 5).
+
 ## Known limits / environment notes
 - **Speech-to-text** (to sync the animation to a real voice) needs `huggingface.co` allowed in the environment's network settings, so faster-whisper can download its model.
 - **AI voice:** Google AI Studio (Gemini TTS) needs an API key for `generativelanguage.googleapis.com`.
 - Sound is synthesised (pop, tick, whoosh, ding). Add trending music inside Instagram or TikTok.
 
 ## Roadmap
-1. **Voice sync:** your phone recording → Whisper word timestamps → `BEATS` timings filled in automatically.
+1. **Voice sync:** started in reel 02 (Whisper word timestamps → `PH`, by hand). Next: generate `PH` from `words.json` + the script text automatically.
 2. **Reusable scene kit** (`lib/`): axes, curve plotter, tangent, asymptote, limit point, counter pills, KaTeX cards, quiz card, caption engine.
 3. **More reels:** الاشتقاقية (secant → tangent), الاستمرارية (holes and jumps), المتتاليات (convergence), اللوغاريتم (the mirror of eˣ), TVI.
 4. **Claude skill:** «اعمل ريل على …» → a script in Darija → a scene → a render → the MP4, a caption and a pinned comment.

@@ -6,7 +6,9 @@
   "scripts": {
     "render": "node render.js",
     "render:exp": "node render.js reels/01-exp/index.html renders/01-exp_30s.mp4 30",
-    "preview:exp": "node render.js reels/01-exp/index.html renders/preview --preview 2,6,10.5,14.8,18,22,28.5"
+    "preview:exp": "node render.js reels/01-exp/index.html renders/preview --preview 2,6,10.5,14.8,18,22,28.5",
+    "render:ln": "node render.js reels/02-ln/index.html renders/02-ln_75s.mp4 30",
+    "preview:ln": "node render.js reels/02-ln/index.html renders/preview --preview 3,8.3,11.5,15.5,20.5,23,28,31.5,34.9,39,43.5,47.5,49.5,54,58.3,65,72.5"
   },
   "dependencies": {
     "@fontsource/cairo": "^5.3.1",
