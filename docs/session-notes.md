@@ -61,3 +61,11 @@ SFX cue list               ─┘                │
 3. **More reels:** الاشتقاقية (secant → tangent), الاستمرارية (holes and jumps), المتتاليات (convergence), اللوغاريتم (the mirror of eˣ), TVI.
 4. **Claude skill:** «اعمل ريل على …» → a script in Darija → a scene → a render → the MP4, a caption and a pinned comment.
 5. **Branding:** done for reel 01 (header and quiz footer). Next: a cover frame for the Instagram grid, and a brand-blue "grid paper" light theme option.
+
+## Reel 04 at a glance (session 3)
+- **Topic:** h(x) = f(−x). The point A(2;3) on (C_f) goes to (−2;3) on (C_h): the minus sign is inside f, so only the abscissa changes. In general (a;b) → (−a;b), so (C_h) is the reflection of (C_f) about the y-axis. The quiz: the image of B(4;−1) (answer (−4;−1)).
+- **Numbered 04**, not 03: a `reels/03-geo` already exists on another branch, and `CLAUDE.md` says 01–03 predate the no-header rule.
+- **First reel with no header strip:** only the progress bar, and the captions start at the top.
+- **One world that grows:** one plane all along. The candidates appear as dashed rings, the right one turns into A′, sample points hop across, then a copy of (C_f) flips over the y-axis onto them. At the end the plane shrinks to the top to make room for the quiz card.
+- **Caption fix:** the caption engine copied from reel 02 read each chunk's start before it was computed. So a phrase split with `|` showed its first half until the whole segment ended, and the second half never appeared. Reel 04 computes the starts in a first pass. Reel 02 still has the bug and needs a re-render to get the fix.
+

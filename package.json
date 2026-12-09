@@ -9,6 +9,8 @@
     "preview:exp": "node render.js reels/01-exp/index.html renders/preview --preview 2,6,10.5,14.8,18,22,28.5",
     "render:suites": "node render.js reels/02-suites/index.html renders/02-suites_103s.mp4 30",
     "preview:suites": "node render.js reels/02-suites/index.html renders/preview --preview 2,7.9,12,28.5,35.5,44.2,57.8,71.9,91.5,94.6,100.5",
+    "render:sym": "node render.js reels/04-sym/index.html renders/04-sym_69s.mp4 30",
+    "preview:sym": "node render.js reels/04-sym/index.html renders/preview --preview 4.8,13.8,22.5,26,33,35.5,45.5,53.5,60.5,66.5",
     "align": "python3 tools/align.py"
   },
   "dependencies": {
