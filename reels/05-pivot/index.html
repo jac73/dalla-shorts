@@ -42,12 +42,6 @@ canvas{position:absolute;inset:0}
 /* labels on the plane */
 .lbl{left:0;top:0;font-size:40px;direction:ltr;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.8)}
 .tag{font-weight:900;font-size:38px;background:rgba(8,16,30,.9);border:3px solid var(--yellow);border-radius:16px;padding:0 16px;direction:ltr}
-/* hook */
-#stamp{top:300px;left:50%;font-weight:900;font-size:54px;color:var(--red);border:7px solid var(--red);border-radius:18px;padding:4px 30px;white-space:nowrap;background:rgba(255,77,94,.08);
-  text-shadow:0 0 18px rgba(255,77,94,.45);box-shadow:0 0 40px rgba(255,77,94,.25)}
-#stamp [data-tex]{direction:ltr;display:inline-block}
-#pClock{top:440px;left:50%;font-size:50px;border-color:var(--yellow);direction:rtl}
-#pClock b{display:inline-block;min-width:90px;text-align:center;direction:ltr;color:var(--yellow)}
 #pCnt{top:1640px;left:50%;font-size:50px;direction:rtl}
 #pCnt b{display:inline-block;width:58px;text-align:center;border-radius:14px;color:#06202c;margin-right:8px}
 /* the rule: m x (cyan box) + (yellow box) */
@@ -87,9 +81,9 @@ canvas{position:absolute;inset:0}
   <div class="layer" id="prog"><i></i></div>
   <div class="layer" id="cap"></div>
 
-  <!-- hook -->
-  <div class="layer" id="stamp">ناقش بيانياً حسب قيم الوسيط <span data-tex="m"></span></div>
-  <div class="layer pill" id="pClock">⏱ <b>0.0</b> ثانية</div>
+  <!-- hook: the question, answered at the lock -->
+  <div class="layer card ctr" id="hQ" style="top:360px;direction:rtl;font-family:Cairo;font-weight:900;font-size:62px;border-color:var(--yellow);padding:14px 40px">نقطة الدوران: <span id="hQv" style="display:inline-block;direction:ltr" data-tex="(\,?\ ;\ ?\,)"></span></div>
+  <!-- live number of solutions (why it matters) -->
   <div class="layer pill" id="pCnt">عدد الحلول: <b>2</b></div>
 
   <!-- labels on the plane (positioned from plot coordinates) -->
@@ -144,15 +138,14 @@ canvas{position:absolute;inset:0}
 </div>
 
 <script>
-const DUR = 84.0;
+const DUR = 96.0;
 const W = 1080, H = 1920;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
 
-// No voice file yet: timings are estimated from the script (see script.md).
-// Once the voice is recorded: put voice.flac here, uncomment the next two lines, then re-time V and T with tools/align.py.
-// window.VOICE = { src: 'voice.flac', t: 0 };
-// window.SFX_GAIN = -3;
+// voiceover (mixed in by render.js); sound effects sit under the voice
+window.VOICE = { src: 'voice.flac', t: 0 };
+window.SFX_GAIN = -3;
 
 // ---------- helpers ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -180,35 +173,36 @@ const KX = { throwOnError: false, trust: true, strict: false };
 document.querySelectorAll('[data-tex]').forEach(el => katex.render(el.dataset.tex, el, KX));
 
 // ---------- script: voice segments -> captions ----------
-// [voice start, voice end, text]. ESTIMATED timings (no recording yet): re-time with tools/align.py.
+// [voice start, voice end, text]. Timings come from the voice track (tools/align.py + a finer silencedetect pass).
 // [k] yellow, [c] cyan, [g] green, $tex$ math, '|' splits a caption chunk, word@12.3 pins a word to a time.
 const V = [
-  [0.00, 1.50, 'علابالك تقدر تلقى [k]نقطة [k]الدوران'],
-  [1.55, 3.05, 'في [c]المناقشة [c]البيانية [k]فثواني،'],
-  [3.25, 4.75, 'بلا ما [k]ترسم حتى [k]منحنى!'],
-  [5.40, 6.80, 'شوف معايا [c]هذو [c]الدوال:'],
-  [7.20, 8.90, '[c]$f_m(x)=mx$'],
-  [9.30, 11.10, '[k]$g_m(x)=mx+2$'],
-  [11.50, 13.60, '[g]$h_m(x)=m(x-1)$'],
-  [14.20, 15.10, 'واش [k]تلاحظ؟'],
-  [15.50, 17.30, 'كامل فيهم [k]الوسيط [k]$m$'],
-  [17.70, 20.40, 'بصح واش هي [k]نقطة [k]الدوران | في [c]كل [c]حالة؟'],
-  [21.20, 22.30, 'الفكرة [k]بسيطة:'],
-  [22.70, 26.20, 'نبحثو على [c]اللي [c]مضروب في $m$ | [c]ونساويوه [c]بالصفر،'],
-  [26.60, 29.20, 'واللي يبقى [k]خارج $m$ | هو [k]الترتيبة.'],
-  [30.00, 33.40, 'مثلاً في [c]$f_m(x)=mx$@31.0 | نلقاو [c]$x=0$@32.6'],
-  [33.80, 37.20, 'والزيادة هي [k]صفر، | إذن نقطة الدوران هي [k]$(0\\,;\\,0)$@36.3'],
-  [38.00, 41.40, 'في [k]$g_m(x)=mx+2$@38.5 | نفس الشيء [c]$x=0$@40.6'],
-  [41.80, 45.40, 'بصح الزيادة هي [k]2، | إذن نقطة الدوران [k]$(0\\,;\\,2)$@44.4'],
-  [46.20, 50.20, 'أما في [g]$h_m(x)=m(x-1)$@46.8 | نساويو [c]$x-1=0$@49.0'],
-  [50.60, 54.60, 'نلقاو [c]$x=1$ والزيادة [k]صفر، | إذن نقطة الدوران [k]$(1\\,;\\,0)$@53.6'],
-  [55.40, 59.20, 'يعني كي تلقى دالة | على الشكل [k]$m(x-a)+b$@57.6'],
-  [59.60, 62.40, 'نقطة الدوران [c]مباشرة هي [k]$(a\\,;\\,b)$@61.3'],
-  [63.20, 64.90, 'وهذي النقطة [k]مهمة،'],
-  [65.30, 68.70, 'لأن الدوران مرتبط | بمعامل [k]التوجيه تاع [c]المماس'],
-  [69.00, 70.90, 'والمستقيم [c]المقارب [c]المائل.'],
-  [71.70, 75.80, 'درك [k]نختبرك: | إذا كانت الدالة [k]$f_m(x)=m(x-3)+4$@74.1'],
-  [76.20, 78.20, 'واش هي [k]نقطة [k]الدوران؟'],
+  [0.00, 0.97, 'علابالك'],
+  [1.06, 3.71, 'تقدر تلقى [k]نقطة [k]الدوران | في [c]المناقشة [c]البيانية [k]فثواني،@3.1'],
+  [4.07, 5.76, 'بلا ما [k]ترسم حتى [k]منحنى!'],
+  [6.65, 7.68, 'شوف معايا [c]هذو [c]الدوال:'],
+  [8.79, 10.57, '[c]$f_m(x)=mx$'],
+  [11.27, 13.74, '[k]$g_m(x)=mx+2$'],
+  [14.63, 17.44, '[g]$h_m(x)=m(x-1)$'],
+  [18.33, 18.79, 'واش [k]تلاحظ؟'],
+  [19.69, 20.87, 'كامل فيهم [k]الوسيط [k]$m$@20.72'],
+  [21.34, 23.95, 'بصح واش هي [k]نقطة [k]الدوران | في [c]كل [c]حالة؟'],
+  [25.07, 25.87, 'الفكرة [k]بسيطة:'],
+  [26.60, 29.79, 'نبحثو على [c]العدد اللي [c]مضروب في $m$ | [c]ونساويوه@28.75 [c]بالصفر،'],
+  [30.44, 32.69, 'والعدد اللي يبقى [k]خارج $m$ | هو@31.97 [k]الترتيبة.'],
+  [33.56, 38.88, 'مثلاً في [c]$f_m(x)=mx$@34.7 | نلقاو@37.59 [c]$x=0$@38.1'],
+  [39.19, 42.59, 'والزيادة هي [k]صفر، | إذن@40.68 نقطة الدوران هي [k]$(0\\,;\\,0)$@41.7'],
+  [43.54, 48.61, 'في [k]$g_m(x)=mx+2$@43.8 | نفس الشيء@46.92 [c]$x=0$@47.8'],
+  [48.95, 52.80, 'بصح الزيادة هي [k]2، | إذن@50.74 نقطة الدوران [k]$(0\\,;\\,2)$@51.85'],
+  [53.68, 60.04, 'أما في [g]$h_m(x)=m(x-1)$@54.6 | نساويو@57.99 [c]$x-1=0$@58.6'],
+  [60.40, 65.32, 'نلقاو [c]$x=1$ والزيادة@62.37 [k]صفر، | إذن@63.72 نقطة الدوران [k]$(1\\,;\\,0)$@64.55'],
+  [66.05, 70.60, 'يعني كي تلقى دالة | على@67.0 الشكل [k]$m(x-a)+b$@68.25'],
+  [71.18, 73.40, 'نقطة الدوران [c]مباشرة هي [k]$(a\\,;\\,b)$@72.55'],
+  [74.98, 76.13, 'وهذي النقطة [k]مهمة،'],
+  [76.25, 79.62, 'لأن الدورانية مرتبطة | بمعامل@77.9 [k]التوجيه تاع [c]المماس'],
+  [80.00, 81.50, 'والمستقيم [c]المقارب [c]المائل.'],
+  [82.43, 83.02, 'درك [k]نختبرك:'],
+  [84.55, 88.61, 'إذا كانت الدالة | [k]$f_m(x)=m(x-3)+4$@85.6'],
+  [89.20, 90.21, 'واش هي [k]نقطة [k]الدوران؟'],
 ];
 const CHUNKS = [];
 V.forEach(([a, e, text]) => {
@@ -389,11 +383,14 @@ function axisTag(txt, x, y, color, p, font = 'italic 700 44px "DejaVu Serif", se
 
 // ---------- timeline ----------
 const deg = d => d * Math.PI / 180;
+// The intro (hook + the three families, 0 – 25s) is timed directly on the voice: I = {...}.
+const I = {
+  lock: 3.6, hookOut: [6.2, 6.8],                       // the spinning line locks onto (0;2) on «فثواني»
+  fam: [8.75, 11.25, 14.6], all: 18.3, mGlow: [19.6, 21.3], qq: 22.4, out: [24.4, 24.9],
+};
+// From the rule on, the scene keeps its own clock (T, in scene seconds); WARP maps voice time -> scene time,
+// one anchor per spoken event (from tools/align.py and a finer silencedetect pass).
 const T = {
-  // hook
-  stamp: 0, stampPulse: 1.6, clock: 2.55, erase: [3.35, 4.2], lock: 4.35, hookOut: [4.85, 5.35],
-  // three families
-  famF: 7.15, famG: 9.25, famH: 11.45, mGlow: [15.9, 17.5], qq: 18.9, famOut: 20.7,
   // rule
   rule: 21.3, ruleX: 24.9, ruleY: 28.0, ruleOut: 29.7,
   // examples (lock = the pivot is named)
@@ -407,9 +404,29 @@ const T = {
 };
 const GEN = [2.5, 3];   // the generic pivot (a;b)
 
-// hook spin: angular speed decreases linearly to 0 at the lock
-const SPIN = { w0: 2 * Math.PI * 1.25, end: deg(28) };
-const hookTh = t => SPIN.end - SPIN.w0 * Math.pow(Math.max(0, T.lock - t), 2) / (2 * T.lock);
+const WARP = [ // [voice t, scene t]
+  [24.9, 21.0], [25.07, 21.3], [28.75, 24.9], [31.97, 28.0], [33.4, 29.7],
+  [33.56, 29.9], [38.1, 32.6], [39.4, 34.0], [41.7, 36.3], [43.35, 37.7],
+  [43.54, 37.9], [47.8, 40.6], [49.6, 42.6], [51.85, 44.4], [53.45, 45.9],
+  [53.68, 46.1], [58.6, 49.0], [60.6, 50.6], [62.5, 51.9], [64.55, 53.6], [65.85, 55.2],
+  [66.05, 55.4], [68.25, 57.6], [72.55, 61.3], [74.8, 62.9],
+  [74.98, 63.2], [79.3, 67.9], [80.0, 69.0], [81.3, 70.6], [82.2, 71.6],
+  [82.43, 71.9], [89.3, 76.4], [90.3, 77.3], [90.9, 77.9], [96.0, 84.0],
+];
+function interp(x, A, i, j) {
+  if (x <= A[0][i]) return A[0][j] - (A[0][i] - x);
+  for (let k = 0; k < A.length - 1; k++) if (x <= A[k + 1][i]) return lerp(A[k][j], A[k + 1][j], (x - A[k][i]) / (A[k + 1][i] - A[k][i]));
+  return A[A.length - 1][j] + (x - A[A.length - 1][i]);
+}
+const warp = t => interp(t, WARP, 0, 1), unwarp = s => interp(s, WARP, 1, 0);
+
+// hook spin: fast at frame 0, slowing down to a gentle turn at the lock, then it keeps turning slowly
+const SPIN = { th0: deg(-35), w0: 2 * Math.PI * 1.2, w1: .5 };
+const hookTh = t => { const L = I.lock, u = Math.min(t, L);
+  return SPIN.th0 + SPIN.w1 * t + (SPIN.w0 - SPIN.w1) * (L * u - u * u / 2) / L; };
+const hookSpeed = t => SPIN.w1 + (SPIN.w0 - SPIN.w1) * Math.max(0, I.lock - t) / I.lock;
+// the three families: one line each, turning around its own point
+const FAMS = [[0, 0, '#38d6ff'], [0, 2, '#ffd23f'], [1, 0, '#3ee08f']];
 
 // pivot path for "the world line" (21.3 – 72)
 const PIV = [[21.0, ...GEN], [29.8, ...GEN], [30.6, 0, 0], [37.8, 0, 0], [38.5, 0, 2], [46.0, 0, 2], [46.7, 1, 0], [55.3, 1, 0], [56.1, ...GEN], [63.1, ...GEN], [63.9, 0, 2]];
@@ -439,12 +456,10 @@ function worldTh(t) {
 
 // ---------- sound cues ----------
 window.SFX = [];
-const sfx = (t, s) => window.SFX.push({ t, s });
-sfx(0, 'whoosh'); sfx(T.stamp, 'pop'); sfx(T.stampPulse, 'tick'); sfx(T.clock, 'tick'); sfx(T.erase[0], 'whoosh'); sfx(T.lock, 'ding');
-// a tick each time the number of solutions changes while the line spins (hook)
-{ let last = nSol(hookTh(0)), lt = -1; for (let t = 0; t < T.erase[0]; t += 1 / 60) { const n = nSol(hookTh(t)); if (n !== last && t - lt > .14) { sfx(t, 'tick'); lt = t; } last = n; } }
-sfx(5.35, 'whoosh'); [T.famF, T.famG, T.famH].forEach(t => sfx(t + .05, 'pop'));
-sfx(T.mGlow[0], 'tick'); [0, .2, .4].forEach(d => sfx(T.qq + d, 'tick'));
+const sfxV = (t, s) => window.SFX.push({ t, s });          // voice time
+const sfx = (s_, kind) => sfxV(+unwarp(s_).toFixed(3), kind); // scene time
+sfxV(0, 'whoosh'); sfxV(I.lock, 'ding'); sfxV(6.6, 'whoosh');
+I.fam.forEach(t => sfxV(t, 'pop')); sfxV(I.mGlow[0] + .1, 'tick'); [0, .25, .5].forEach(d => sfxV(I.qq + d, 'tick'));
 sfx(T.rule, 'whoosh'); sfx(T.ruleX, 'pop'); sfx(T.ruleY, 'pop');
 [T.F, T.G, T.H].forEach(E => { sfx(E.in, 'whoosh'); sfx(E.s1, 'pop'); sfx(E.z, 'tick'); sfx(E.lock, 'ding'); });
 sfx(T.H.s3, 'pop');
@@ -452,60 +467,35 @@ sfx(T.Gen.in, 'whoosh'); sfx(T.Gen.eq, 'pop'); sfx(T.Gen.lock, 'ding');
 sfx(T.curve[0], 'whoosh'); sfx(T.tan, 'ding'); sfx(T.asy[0], 'tick'); sfx(T.par, 'ding');
 sfx(T.quiz, 'whoosh'); [0, .2, .4].forEach(d => sfx(T.opts + d, 'tick')); sfx(T.go, 'pop');
 
+// ---------- intro (voice time): the hook, then the three families ----------
+function drawIntro(t) {
+  // hook: one line spinning around (0;2), it locks on «فثواني»
+  if (t < I.hookOut[1]) {
+    const out = 1 - seg(t, ...I.hookOut), sp = hookSpeed(t);
+    ctx.save(); ctx.globalAlpha = out;
+    for (let k = 12; k >= 1; k--) drawLine(0, 2, hookTh(t - k * .02), '#38d6ff', 6, .35 * (1 - k / 13) * clamp((sp - .6) / 3));
+    drawLine(0, 2, hookTh(t), '#ffd23f', 10, 1, 30);
+    dot(0, 2, 20, '#ffd23f', 1, (t * 1.2) % 1);
+    reticle(0, 2, seg(t, I.lock - .28, I.lock + .3), '#ffd23f');
+    ctx.restore();
+  }
+  // the three families: one line each (only the current one, then all three together)
+  const out = 1 - seg(t, ...I.out);
+  if (t > I.fam[0] && out > 0) FAMS.forEach(([px, py, col], i) => {
+    const a = I.fam[i], nx = I.fam[i + 1];
+    const solo = seg(t, a, a + .4) * (nx ? 1 - seg(t, nx, nx + .4) : 1);
+    const al = lerp(solo, .75, seg(t, I.all, I.all + .5)) * out;
+    if (al <= 0 || t < a) return;
+    drawLine(px, py, deg([20, -50, 70][i]) + .9 * (t - a), col, 8, al, 22);
+  });
+}
+
 // ---------- world ----------
 function drawWorld(t) {
   HL = { x: {}, y: {} };
   const hg = win(t, T.G.z, T.G.out, .3); if (hg) HL.y[2] = ['#ffd23f', hg];
   const hh = win(t, T.H.s3, T.H.out, .3); if (hh) HL.x[1] = ['#38d6ff', hh];
   drawAxes();
-
-  // ===== hook (0 – 5.4): the line spins around (0;2), the curve is erased, the pivot locks =====
-  if (t < T.hookOut[1]) {
-    const out = 1 - seg(t, ...T.hookOut);
-    const ex = lerp(XR[0] - .2, XR[1] + .2, eIO(seg(t, ...T.erase)));
-    const erasing = t >= T.erase[0];
-    ctx.save(); ctx.globalAlpha = out;
-    drawCurve(1, '#38d6ff', 7, .5, erasing ? ex : -99);
-    // eraser sweep
-    if (erasing && t < T.erase[1]) {
-      const [sx] = P(ex, 0), [, y0] = P(0, YR[1]), [, y1] = P(0, YR[0]);
-      const g = ctx.createLinearGradient(sx - 60, 0, sx + 10, 0); g.addColorStop(0, 'rgba(255,77,94,0)'); g.addColorStop(1, 'rgba(255,77,94,.55)');
-      ctx.fillStyle = g; ctx.fillRect(sx - 60, y0, 70, y1 - y0);
-      ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 6; ctx.shadowColor = '#ff4d5e'; ctx.shadowBlur = 30;
-      ctx.beginPath(); ctx.moveTo(sx, y0); ctx.lineTo(sx, y1); ctx.stroke(); ctx.shadowBlur = 0;
-    }
-    // motion trail (fan) behind the spinning line
-    const th = hookTh(t), speed = SPIN.w0 * Math.max(0, T.lock - t) / T.lock;
-    for (let k = 10; k >= 1; k--) {
-      const tk = t - k * .022;
-      drawLine(0, 2, hookTh(tk), '#38d6ff', 5, out * .32 * (1 - k / 11) * clamp(speed / 3), 0);
-    }
-    drawLine(0, 2, th, '#ffd23f', 8, out, 26);
-    // intersection points with the curve (where it is still drawn)
-    if (Math.abs(Math.cos(th)) > 1e-6) roots(Math.tan(th)).forEach(x => {
-      if (x < XR[0] || x > XR[1] || (erasing && x < ex)) return;
-      const y = fC(x); if (y < YR[0] || y > YR[1]) return;
-      dot(x, y, 12, '#3ee08f', 1);
-    });
-    const ring = t < T.lock ? (t * 1.3) % 1 : 0;
-    dot(0, 2, 17, '#ffd23f', 1, ring);
-    reticle(0, 2, seg(t, T.lock - .28, T.lock + .3), '#ffd23f');
-    ctx.restore();
-  }
-
-  // ===== three families (7.1 – 21): a fan of lines for each =====
-  const FAMS = [[T.famF, [0, 0], '#38d6ff'], [T.famG, [0, 2], '#ffd23f'], [T.famH, [1, 0], '#3ee08f']];
-  const famOut = 1 - seg(t, T.famOut, T.famOut + .5);
-  if (t > T.famF && famOut > 0) FAMS.forEach(([a, [px, py], col], i) => {
-    const grow = eOut(seg(t, a, a + .9)), next = FAMS[i + 1];
-    const dim = next ? lerp(1, .38, seg(t, next[0], next[0] + .5)) : 1;
-    const all = t > 14.1 ? lerp(dim, .55, seg(t, 14.1, 14.6)) : dim;
-    [-2, -1, -.4, 0, .4, 1, 2.2].forEach((m, j) => {
-      const th = Math.atan(m) + .07 * Math.sin(t * 1.7 + j * 1.3 + i);
-      const p = seg(grow, j / 9, j / 9 + .35);
-      drawLine(px, py, th, col, 4, famOut * all * p);
-    });
-  });
 
   // ===== the world line (21 – 72): a line that turns around its pivot, which moves =====
   const wl = Math.min(seg(t, T.rule, T.rule + .5), 1 - seg(t, 71.7, 72.4));
@@ -560,47 +550,42 @@ function label(id, t, a, b, x, y, dx, dy) {
   el.style.left = (px + dx) + 'px'; el.style.top = (py + dy) + 'px';
   return pop(el, t, a, b, 'translate(-50%,-50%)');
 }
-const famCards = [['cF', T.famF], ['cG', T.famG], ['cH', T.famH]];
+const famCards = ['cF', 'cG', 'cH'];
 const EX = [['eF', 'rF', T.F], ['eG', 'rG', T.G], ['eH', 'rH', T.H]];
 const RES = ['(0\\,;\\,0)', '(0\\,;\\,2)', '(1\\,;\\,0)'];
-let resIdx = -1;
+let resIdx = -1, hookLocked = null;
 
-function renderAt(t) {
+function renderAt(tv) {
+  const t = warp(tv); // scene time for everything from the rule on; tv = voice time
   ctx.clearRect(0, 0, W, H);
   drawBg();
   drawWorld(t);
+  drawIntro(tv);
   if (t >= T.quiz - .2) { ctx.fillStyle = `rgba(5,10,20,${.6 * seg(t, T.quiz - .2, T.quiz + .4)})`; ctx.fillRect(0, 0, W, H); }
 
-  $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
-  renderCaption(t);
+  $('prog').firstElementChild.style.width = (100 * tv / DUR) + '%';
+  renderCaption(tv);
 
   // ----- hook -----
-  pop($('stamp'), t, T.stamp, T.hookOut[1], 'translateX(-50%) rotate(-5deg)');
-  if (t < T.stamp + .3) { const sp = seg(t, T.stamp, T.stamp + .25); $('stamp').style.display = ''; $('stamp').style.opacity = 1;
-    $('stamp').style.transform = `translateX(-50%) rotate(-5deg) scale(${lerp(1.15, 1, eOut(sp))})`; }
-  const sPu = win(t, T.stampPulse, T.stampPulse + 1.2, .2);
-  if (sPu > 0 && t < T.hookOut[0]) $('stamp').style.transform += ` scale(${1 + .07 * sPu * Math.abs(Math.sin((t - T.stampPulse) * 9))})`;
-  pop($('pClock'), t, T.clock, T.hookOut[1], 'translateX(-50%)');
-  const locked = t >= T.lock;
-  $('pClock').querySelector('b').textContent = (clamp(t, T.clock, T.lock) - T.clock).toFixed(1);
-  $('pClock').style.borderColor = locked ? 'var(--green)' : '';
-  $('pClock').querySelector('b').style.color = locked ? 'var(--green)' : '';
-  // live number of solutions: in the hook, and again when the curve comes back
-  const cntWin = t < 10 ? [-1, T.erase[0] + .35] : [T.curve[1], T.impOut];
-  pop($('pCnt'), t, ...cntWin, 'translateX(-50%)');
-  if (t < cntWin[1]) {
-    const n = t < 10 ? nSol(hookTh(t)) : nSol(worldTh(t)), b = $('pCnt').querySelector('b');
-    b.textContent = n; b.style.background = ['#ff4d5e', '#ffd23f', '#3ee08f'][n];
-  }
-  label('lHook', t, T.lock, T.hookOut[1], 0, 2, 100, -66);
+  label('lHook', tv, I.lock, I.hookOut[1], 0, 2, 110, -70);
+  pop($('hQ'), tv, -1, I.hookOut[1], 'translateX(-50%)');
+  const lk = tv >= I.lock;
+  if (lk !== hookLocked) { hookLocked = lk; katex.render(lk ? '(0\\,;\\,2)\\ \\checkmark' : '(\\,?\\ ;\\ ?\\,)', $('hQv'), KX); }
+  $('hQ').style.borderColor = lk ? 'var(--green)' : ''; $('hQv').style.color = lk ? 'var(--green)' : '';
+  if (lk && tv < I.lock + .4) $('hQ').style.transform = `translateX(-50%) scale(${lerp(1.25, 1, eOut(seg(tv, I.lock, I.lock + .4)))})`;
+  // live number of solutions when the curve comes back
+  pop($('pCnt'), t, T.curve[1], T.impOut, 'translateX(-50%)');
+  if (t < T.impOut) { const n = nSol(worldTh(t)), b = $('pCnt').querySelector('b'); b.textContent = n; b.style.background = ['#ff4d5e', '#ffd23f', '#3ee08f'][n]; }
 
   // ----- three families -----
-  famCards.forEach(([id, a]) => {
-    pop($(id), t, a, T.famOut + .4, 'translateX(-50%)');
-    const g = win(t, ...T.mGlow, .25);
+  famCards.forEach((id, i) => {
+    pop($(id), tv, I.fam[i], I.out[1], 'translateX(-50%)');
+    const cur = tv < I.all && tv >= I.fam[i] && (i === 2 || tv < I.fam[i + 1]);
+    if (tv < I.all) $(id).style.opacity *= cur ? 1 : .45;
+    const g = win(tv, ...I.mGlow, .25);
     $(id).querySelectorAll('.mm').forEach(e => { e.style.color = g ? 'var(--yellow)' : ''; e.style.textShadow = g ? `0 0 ${24 * g}px #ffd23f` : 'none'; });
-    const qa = T.qq + famCards.findIndex(f => f[0] === id) * .2;
-    reveal($(id), 'qq', t, qa); if (t < qa) $(id).querySelectorAll('.qq').forEach(e => { e.style.display = 'none'; });
+    const qa = I.qq + i * .25;
+    reveal($(id), 'qq', tv, qa); if (tv < qa) $(id).querySelectorAll('.qq').forEach(e => { e.style.display = 'none'; });
   });
 
   // ----- rule -----
@@ -610,7 +595,7 @@ function renderAt(t) {
   const bxC = $('cRule').querySelector('.bx.cy i'), bxY = $('cRule').querySelector('.bx.ye i');
   bxC.style.boxShadow = win(t, 22.9, 26.3, .3) ? `0 0 ${36 * win(t, 22.9, 26.3, .3)}px #38d6ff` : 'none';
   bxY.style.boxShadow = win(t, 26.9, 29.4, .3) ? `0 0 ${36 * win(t, 26.9, 29.4, .3)}px #ffd23f` : 'none';
-  label('lQ', t, ...(t < 10 ? [-1, T.lock] : t < 37.8 ? (t < 30 ? [T.rule + .3, 29.8] : [30.6, T.F.lock]) : t < 46 ? [38.5, T.G.lock] : t < 55.3 ? [46.7, T.H.lock] : [56.1, T.Gen.lock]), ...(t < 10 ? [0, 2] : pivotAt(t)), 64, -64);
+  if (tv < 10) label('lQ', tv, -1, I.lock, 0, 2, 70, -70); else label('lQ', t, ...(t < 37.8 ? (t < 30 ? [T.rule + .3, 29.8] : [30.6, T.F.lock]) : t < 46 ? [38.5, T.G.lock] : t < 55.3 ? [46.7, T.H.lock] : [56.1, T.Gen.lock]), ...pivotAt(t), 64, -64);
 
   // ----- examples -----
   EX.forEach(([e, r, E]) => {
@@ -653,11 +638,11 @@ window.renderAt = renderAt;
 window.DUR = DUR;
 window.SFX.sort((a, b) => a.t - b.t);
 
-// live preview: loops in real time (click to restart; plays voice.flac once it exists)
+// live preview: click to play with the voice
 if (!window.__RENDER__) {
-  let t0 = performance.now();
-  document.addEventListener('click', () => { t0 = performance.now(); });
-  const loop = () => { renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); };
+  const au = new Audio('voice.flac'); let t0 = performance.now();
+  document.addEventListener('click', () => { if (au.paused) { au.currentTime = 0; au.play(); } else au.pause(); });
+  const loop = () => { renderAt(au.paused ? ((performance.now() - t0) / 1000) % DUR : au.currentTime); requestAnimationFrame(loop); };
   document.fonts.ready.then(loop);
 }
 </script>

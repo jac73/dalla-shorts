@@ -1,40 +1,28 @@
-# Reel 05: نقطة الدوران في المناقشة البيانية (84s)
+# Reel 05: نقطة الدوران في المناقشة البيانية (96s)
 
-**No voice yet.** The timings below are estimates from the script, at about 2.5 words per second with the formulas read slower. Record the voice along this table.
-- Once it is recorded, put `voice.flac` in this folder and uncomment `window.VOICE` and `window.SFX_GAIN` in `index.html`.
-- Then run `python3 tools/align.py reels/05-pivot/voice.flac` and copy the segment times into `V`, and the matching anchors into `T`.
+**Voice and timing**
+- The voiceover is `voice.flac` (90.2s, Darija). You supplied it as WAV audio in a `.mp3` file, and it was converted to FLAC.
+- The scene is timed to it. Speech segments come from `tools/align.py` (ffmpeg pauses + Whisper via sherpa-onnx from GitHub, no Hugging Face), refined with a finer `silencedetect` pass (0.07s pauses) to pin the formulas and the points.
+- The intro (0 – 25s) runs on voice time (`I` in the scene).
+- From the rule on, the scene keeps its own clock (`T`), and `WARP` maps voice time to scene time, with one anchor per spoken event.
 
 No header strip: only the progress bar at the top, and the captions start near the top.
 
-## The hook (0 – 5.4s)
-
-From frame 0, a yellow line spins fast around a glowing point, with a cyan motion trail, over a curve. The red BAC stamp «ناقش بيانياً حسب قيم الوسيط m» slams in.
-
-A live counter «عدد الحلول: 0 / 2» flickers as the line crosses the curve. Green dots mark the intersections, and a tick sounds at each change.
-
-On «فثواني» a stopwatch starts. On «بلا ما ترسم حتى منحنى» a red eraser wipes the curve away, the line slows to a stop, and a reticle locks onto the point: **(0;2)** with a ding, and the stopwatch freezes green at 1.8 s. The payoff lands inside 5 seconds.
-
 | Time | Voiceover | On screen |
 |---|---|---|
-| 0.0 – 4.8 | علابالك تقدر تلقى نقطة الدوران في المناقشة البيانية فثواني، بلا ما ترسم حتى منحنى! | The hook above |
-| 5.4 – 13.6 | شوف معايا هذو الدوال: f_m(x) = mx، g_m(x) = mx + 2، h_m(x) = m(x − 1) | Three cards (cyan, yellow, green). Each family appears as a fan of lines that turn gently, meeting at (0;0), (0;2) and (1;0) |
-| 14.2 – 20.4 | واش تلاحظ؟ كامل فيهم الوسيط m، بصح واش هي نقطة الدوران في كل حالة؟ | The three fans together; every m glows yellow; each card gets «→ (?;?)» |
-| 21.2 – 29.2 | الفكرة بسيطة: نبحثو على اللي مضروب في m ونساويوه بالصفر، واللي يبقى خارج m هو الترتيبة. | The rule card y = m × (▢) + ▢, with a cyan box «مضروب في m» and a yellow box «خارج m». Pills «▢ = 0 ⇒ x» and «▢ ⇒ y». In the plane a line turns around a «؟» point, with a cyan projection to x and a yellow one to y |
-| 30.0 – 37.2 | مثلاً في f_m(x) = mx، نلقاو x = 0، والزيادة هي صفر، إذن نقطة الدوران هي (0;0). | The point slides to the origin and the line turns cyan; «x = 0», a ghost «+0» pops; lock-on (0;0) ✓ |
-| 38.0 – 45.4 | في g_m(x) = mx + 2، نفس الشيء x = 0، بصح الزيادة هي 2، إذن نقطة الدوران (0;2). | The point slides to (0;2) and the line turns yellow; the tick 2 lights up; lock-on (0;2) ✓ |
-| 46.2 – 54.6 | أما في h_m(x) = m(x − 1)، نساويو x − 1 = 0، نلقاو x = 1، والزيادة صفر، إذن نقطة الدوران (1;0). | The point slides to (1;0) and the line turns green; «x − 1 = 0 ⇒ x = 1», «+0»; lock-on (1;0) ✓ |
-| 55.4 – 62.4 | يعني كي تلقى دالة على الشكل m(x − a) + b، نقطة الدوران مباشرة هي (a;b). | The card m(x − a) + b with (x − a) cyan and + b yellow; the point goes back to the generic spot, with projections tagged a and b; ⇒ boxed (a;b) |
-| 63.2 – 70.9 | وهذي النقطة مهمة، لأن الدوران مرتبط بمعامل التوجيه تاع المماس والمستقيم المقارب المائل. | (C_f) comes back (the hook's curve). The line, around (0;2), turns from m < 0 (0 solutions) to the tangent y = 2 at (1;2), «m = 0», 1 solution. Then the asymptote y = x appears dashed and the line turns parallel to it, «m = 1», 1 solution. The solution counter is live again |
-| 71.7 – 78.2 | درك نختبرك: إذا كانت الدالة f_m(x) = m(x − 3) + 4، واش هي نقطة الدوران؟ | The plane dims. The quiz card: ① (−3;4) ② (4;3) ③ (3;4), «جاوب في الكومنتار 👇», then the app footer with the Google Play badge |
-| 78.2 – 84.0 | (end of voice) | The quiz card holds |
+| 0.0 – 5.8 | علابالك تقدر تلقى نقطة الدوران في المناقشة البيانية فثواني، بلا ما ترسم حتى منحنى! | **Hook.** From frame 0, one yellow line spins fast around a glowing point marked «؟», with a short motion trail. The card «نقطة الدوران: (? ; ?)» sits above it. On «فثواني» (3.6s) the line slows, a reticle locks on with a ding, and the card turns green: (0;2) ✓. The line keeps turning slowly around the point |
+| 6.7 – 17.4 | شوف معايا هذو الدوال: f_m(x) = mx، g_m(x) = mx + 2، h_m(x) = m(x − 1) | One function at a time: its card appears (the others dim) and **one** line in its colour turns around its own point (cyan, yellow, green) |
+| 18.3 – 24.0 | واش تلاحظ؟ كامل فيهم الوسيط m، بصح واش هي نقطة الدوران في كل حالة؟ | The three lines together; every m glows yellow; each card gets «→ (?;?)» |
+| 25.1 – 32.7 | الفكرة بسيطة: نبحثو على العدد اللي مضروب في m، ونساويوه بالصفر، والعدد اللي يبقى خارج m هو الترتيبة. | The rule card y = m × (▢) + ▢ with a cyan box «مضروب في m» and a yellow box «خارج m». The pills «▢ = 0 ⇒ x» and «▢ ⇒ y». A white line turns around a «؟» point, with projections to x (cyan) and y (yellow) |
+| 33.6 – 42.6 | مثلاً في f_m(x) = mx، نلقاو x = 0، والزيادة هي صفر، إذن نقطة الدوران هي (0;0). | The point slides to the origin and the line turns cyan; «x = 0», the «+0» pops; lock-on (0;0) ✓ |
+| 43.5 – 52.8 | في g_m(x) = mx + 2، نفس الشيء x = 0، بصح الزيادة هي 2، إذن نقطة الدوران (0;2). | The point slides to (0;2) and the line turns yellow; the tick 2 lights up; lock-on (0;2) ✓ |
+| 53.7 – 65.3 | أما في h_m(x) = m(x − 1)، نساويو x − 1 = 0، نلقاو x = 1، والزيادة صفر، إذن نقطة الدوران (1;0). | The point slides to (1;0) and the line turns green; «x − 1 = 0 ⇒ x = 1», «+0»; lock-on (1;0) ✓ |
+| 66.1 – 73.4 | يعني كي تلقى دالة على الشكل m(x − a) + b، نقطة الدوران مباشرة هي (a;b). | The card m(x − a) + b; the point goes back to the generic spot, with projections tagged a and b; ⇒ boxed (a;b) |
+| 75.0 – 81.5 | وهذي النقطة مهمة، لأن الدورانية مرتبطة بمعامل التوجيه تاع المماس والمستقيم المقارب المائل. | (C_f): y = x + 1/x appears. The line, around (0;2), turns from m < 0 (0 solutions) to the tangent y = 2 at (1;2), «m = 0». Then the asymptote y = x appears dashed and the line turns parallel to it, «m = 1». A live counter «عدد الحلول» runs throughout |
+| 82.4 – 90.2 | درك نختبرك: إذا كانت الدالة f_m(x) = m(x − 3) + 4، واش هي نقطة الدوران؟ | The plane dims. The quiz card: ① (−3;4) ② (4;3) ③ (3;4), «جاوب في الكومنتار 👇», then the app footer with the Google Play badge |
+| 90.2 – 96.0 | (end of voice) | The quiz card holds |
 
-## Wording changes from the script you sent
-
-Record with these:
-
-1. «علالالك» became **«علابالك»**, which looks like a typo.
-2. «نبحثو على **العدد** اللي مضروب في m … والعدد اللي يبقى خارج m» became **«نبحثو على اللي مضروب في m … واللي يبقى خارج m»**. What is multiplied by m is an expression (x, x − 1), not a number, so «العدد» would be wrong for h_m.
-3. «لأن **الدورانية** مرتبطة» became **«لأن الدوران مرتبط»**, because «الدورانية» isn't a term students will meet.
+The captions follow what is said in the recording, «العدد اللي مضروب في m» and «الدورانية» included. The on-screen math stays exact: the boxes say «مضروب في m», and «▢ = 0 ⇒ x» shows that it is the expression in front of m that is set to 0.
 
 ## Post texts
 
@@ -47,13 +35,13 @@ Record with these:
 ## Math check
 
 - **The rule.** For m·A(x) + B(x), the point (x₀ ; B(x₀)) with A(x₀) = 0 is on every line of the family, because there the value doesn't depend on m.
-  - f_m = mx gives x = 0, y = 0, so (0;0) ✔
-  - g_m = mx + 2 gives x = 0, y = 2, so (0;2) ✔
-  - h_m = m(x − 1) gives x = 1, y = 0, so (1;0) ✔
+  - f_m = mx gives (0;0) ✔
+  - g_m = mx + 2 gives (0;2) ✔ This is also the pivot of the hook.
+  - h_m = m(x − 1) gives (1;0) ✔
   - m(x − a) + b gives (a;b) ✔
   - The quiz, m(x − 3) + 4, gives (3;4) ✔ (option ③). Checked with sympy.
-- **The example curve** in the hook and in «why it matters» is y = x + 1/x, with the lines D_m : y = mx + 2 through (0;2).
+- **The example curve** is y = x + 1/x, with the lines D_m : y = mx + 2.
   - x·(f(x) − (mx + 2)) = (1 − m)x² − 2x + 1, for x ≠ 0, and its discriminant is 4m.
-  - m < 0: 0 solutions. m = 0: 1 solution (the double root x = 1). 0 < m < 1: 2 solutions. m = 1: 1 solution (x = 1/2). m > 1: 2 solutions (roots of opposite signs). The vertical line x = 0 is never in the domain, so 0 solutions. The counter on screen computes exactly this.
-- **The tangent through (0;2).** The tangent at t meets x = 0 at y = 2/t, so t = 1 is the only one: y = 2 at (1;2), slope m = 0 ✔
-- **The oblique asymptote.** f(x) − x = 1/x → 0, so y = x, and the parallel line D_m has m = 1 ✔
+  - m < 0: 0 solutions. m = 0: 1 solution (x = 1). 0 < m < 1: 2 solutions. m = 1: 1 solution (x = 1/2). m > 1: 2 solutions. The counter on screen computes exactly this.
+- **The tangent through (0;2).** The tangent at t meets x = 0 at y = 2/t, so t = 1 is the only one: y = 2 at (1;2), m = 0 ✔
+- **The oblique asymptote.** f(x) − x = 1/x → 0, so y = x, and the parallel line has m = 1 ✔
