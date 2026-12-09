@@ -27,12 +27,12 @@ SFX cue list               ─┘                │
 ## Brand
 - **Name:** دالة (Dalla). **Website:** dalla.rf.gd
 - **Logo:** a blue «د» on grid paper (`assets/logo.jpg`). The brand blue is `#0945A5`.
-- **Header strip:** the logo, «دالة» and dalla.rf.gd.
+- **Header strip:** only in reels 01–03. From the next reel on there is no top banner, just the progress bar (see `CLAUDE.md`).
 - **Footer on the last card (every reel except 01):** the logo, «هبط تطبيق دالة باش تتهنى من الرياضيات فالباك», and a Google Play badge, from [`templates/quiz-footer.html`](../templates/quiz-footer.html). The old «تابع دالة باش تفهم الباك» line is retired. See `CLAUDE.md`.
 
 ## Decisions
 - **Template A ("one world that grows")** is the default for lessons. It has no hard cuts, and the plane, curve and counters evolve continuously.
-- **Look:** navy (`#0b1626`), with cyan (`#38d6ff`) and yellow (`#ffd23f`) accents. The font is Cairo 700/900 and the math is KaTeX. A header strip shows «الدالة الأسية | BAC 3AS» and a progress bar.
+- **Look:** navy (`#0b1626`), with cyan (`#38d6ff`) and yellow (`#ffd23f`) accents. The font is Cairo 700/900 and the math is KaTeX. A thin progress bar runs along the top (reels 01–03 also have a header strip; new reels do not).
 - **Captions:** a phrase is revealed word by word with a pop, and keywords are coloured. This is readable even with the sound off, and it stays compatible with a voiceover later.
 - **Story beats for every reel:** a relatable hook, a doubling or problem chain, the formal math, one key property, the limit or behaviour, then a Bac quiz that asks for comments.
 - **Voice:** none yet. Reel 01 ships with captions and sound effects, plus a timed voiceover script (`reels/01-exp/script.md`), so you can record over it in CapCut.
