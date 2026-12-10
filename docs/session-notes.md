@@ -61,3 +61,8 @@ SFX cue list               ─┘                │
 3. **More reels:** الاشتقاقية (secant → tangent), الاستمرارية (holes and jumps), المتتاليات (convergence), اللوغاريتم (the mirror of eˣ), TVI.
 4. **Claude skill:** «اعمل ريل على …» → a script in Darija → a scene → a render → the MP4, a caption and a pinned comment.
 5. **Branding:** done for reel 01 (header and quiz footer). Next: a cover frame for the Instagram grid, and a brand-blue "grid paper" light theme option.
+
+## Reel 06 at a glance
+- **Topic:** the curve of |f(x)|. The voiceover (77s, Darija) came first; `tools/align.py` gave 35 segments.
+- **One world that grows:** (C_f) = 0.2(x+3)(x−1)(x−4) on one plane. The parts above the x-axis turn yellow and stay, the parts below turn red and flip up (y = f(x)·cos πp), the x-axis becomes a mirror. Then the cases formula with B(−1;4) (stays) and A(2;−2) → A′(2;2), a replay of the flip, the rule (C_f) ⟹ (C_|f|), and a quiz on an interval where f < 0.
+- No header strip, app footer on the quiz card.

@@ -17,6 +17,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 |---|---|---|---|---|---|
 | 01 | الدالة الأسية: from 42 paper folds to the Moon, then eˣ, its derivative, its limit at −∞ and a quiz | 30s | [`reels/01-exp`](reels/01-exp/index.html) | [`renders/01-exp_30s.mp4`](renders/01-exp_30s.mp4) | [`script.md`](reels/01-exp/script.md) |
 | 02 | المتتاليات: 3 indirect BAC questions (geometric sum, uₙ ∈ ℕ, the steps of induction), **with a Darija voiceover** | 103s | [`reels/02-suites`](reels/02-suites/index.html) | [`renders/02-suites_103s.mp4`](renders/02-suites_103s.mp4) | [`script.md`](reels/02-suites/script.md) |
+| 06 | القيمة المطلقة: how to draw the curve of \|f(x)\| in seconds (keep the part above the x-axis, flip the part below), the cases formula, and a quiz, **with a Darija voiceover** | 82s | [`reels/06-abs`](reels/06-abs/index.html) | [`renders/06-abs_82s.mp4`](renders/06-abs_82s.mp4) | [`script.md`](reels/06-abs/script.md) |
 
 ## Quick start
 
@@ -28,7 +29,7 @@ npm install
 npm run render:exp
 ```
 
-Reel 02: `npm run render:suites`
+Reel 02: `npm run render:suites` · Reel 06: `npm run render:abs`
 
 To render any scene: `node render.js <scene.html> <out.mp4> [fps]`
 
