@@ -17,6 +17,8 @@ function sfxLib(dir) {
     tick: 'sine=f=1500:d=0.06,volume=0.35,afade=t=out:st=0.01:d=0.05',
     ding: 'sine=f=1320:d=0.7,volume=0.4,afade=t=out:st=0.05:d=0.65',
     whoosh: 'anoisesrc=d=0.35:c=pink:a=0.5,highpass=f=600,lowpass=f=4000,afade=t=in:d=0.15,afade=t=out:st=0.15:d=0.2',
+    bell: "aevalsrc='0.3*sin(2*PI*1250*t)*(0.55+0.45*sin(2*PI*26*t))*exp(-2.8*t)':d=0.9", // school bell trill
+    notif: "aevalsrc='0.3*sin(2*PI*if(lt(t,0.07),1046,1568)*t)*exp(-6*t)':d=0.35",     // two-tone message chime
   };
   for (const [k, f] of Object.entries(defs)) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f, '-ar', '44100', '-ac', '2', path.join(dir, k + '.wav')]);

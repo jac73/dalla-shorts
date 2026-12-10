@@ -55,6 +55,11 @@ SFX cue list               ─┘                │
 - **One world that grows:** an exam sheet (the hook), then the bars 1, 2, 4, 8, 16, 2ⁿ (Q1). The bars morph into dominoes (Q2: uₙ ∈ ℕ) and the dominoes are reused for the three steps of induction (Q3), which end in a full cascade.
 - **Renderer:** `window.VOICE` and `window.SFX_GAIN` mix in the voice, with loudness normalised to −14 LUFS. The frame folder now uses the system temp directory, where it used to be a fixed session path.
 
+## Reel 07 at a glance (قناة التلغرام)
+- **A promo, not a lesson:** a 35s Darija voiceover inviting viewers to the Telegram channel. The look is new but on brand: a night sky and chalk line-art that draws itself, in place of the grid.
+- **One world that grows:** a chalk classroom (the bell gets a 🚫, «الحصة كملت!» is struck out, the clock turns into ∞). The blackboard morphs into a phone that fills with posts (درس, حل, امتحان, تحدي), then avatars and a group chat. A paper plane lands on the logo («قناة التلغرام»), then a journey curve shows one lone dot joined by the whole group, ending on the CTA card with the app footer.
+- **New SFX** in `render.js`: `bell` (a school-bell trill) and `notif` (a two-tone message chime), both synthesised.
+
 ## Roadmap
 1. **Voice sync:** ~~your phone recording → Whisper timestamps~~ done as `tools/align.py` (segment-level). Next: word-level timestamps, so that captions land on every word exactly.
 2. **Reusable scene kit** (`lib/`): axes, curve plotter, tangent, asymptote, limit point, counter pills, KaTeX cards, quiz card, caption engine.

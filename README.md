@@ -17,6 +17,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 |---|---|---|---|---|---|
 | 01 | الدالة الأسية: from 42 paper folds to the Moon, then eˣ, its derivative, its limit at −∞ and a quiz | 30s | [`reels/01-exp`](reels/01-exp/index.html) | [`renders/01-exp_30s.mp4`](renders/01-exp_30s.mp4) | [`script.md`](reels/01-exp/script.md) |
 | 02 | المتتاليات: 3 indirect BAC questions (geometric sum, uₙ ∈ ℕ, the steps of induction), **with a Darija voiceover** | 103s | [`reels/02-suites`](reels/02-suites/index.html) | [`renders/02-suites_103s.mp4`](renders/02-suites_103s.mp4) | [`script.md`](reels/02-suites/script.md) |
+| 07 | قناة التلغرام: «القسم لي ما يكملش», a promo for the Telegram channel. A chalk classroom morphs into a phone feed, a group chat, a paper plane and a journey to the BAC. **Darija voiceover** | 39s | [`reels/07-telegram`](reels/07-telegram/index.html) | [`renders/07-telegram_39s.mp4`](renders/07-telegram_39s.mp4) | [`script.md`](reels/07-telegram/script.md) |
 
 ## Quick start
 
@@ -28,7 +29,7 @@ npm install
 npm run render:exp
 ```
 
-Reel 02: `npm run render:suites`
+Reel 02: `npm run render:suites` · Reel 07: `npm run render:telegram`
 
 To render any scene: `node render.js <scene.html> <out.mp4> [fps]`
 
@@ -42,7 +43,7 @@ You need Node 18+, ffmpeg on your PATH, and a Chromium for Playwright: run `npx 
 
 - **`BEATS`**: the script. Each beat has a start and end time and a list of caption words. A word prefixed `[k]` is shown in yellow; `[c]` is shown in cyan. Words appear one by one, timed across each beat.
 - **`renderAt(t)`**: draws the world on a `<canvas>` (desk, paper, sky, graph, tangent, asymptote). It also moves the DOM layers: KaTeX formula cards, counters, the quiz card.
-- **`window.SFX`**: a list of sound cues (`pop`, `tick`, `whoosh`, `ding`). The renderer synthesises them with ffmpeg, so no audio assets are needed.
+- **`window.SFX`**: a list of sound cues (`pop`, `tick`, `whoosh`, `ding`, `bell`, `notif`). The renderer synthesises them with ffmpeg, so no audio assets are needed.
 - **`window.VOICE`** (optional): `{ src: 'voice.flac', t: 0 }`, a voiceover next to the scene. The renderer mixes it with the SFX (`window.SFX_GAIN` in dB sets the SFX level) and normalises the loudness to −14 LUFS.
 - Everything is a pure function of `t`, so rendering is deterministic and every frame is exact.
 

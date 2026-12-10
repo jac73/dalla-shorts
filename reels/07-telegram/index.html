@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>القسم لي ما يكملش: قناة التلغرام</title>
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
+:root{--brand:#0945a5;--navy:#0b1626;--navy2:#12233a;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Cairo,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;inset:0}
+#fx{z-index:5;pointer-events:none}
+.layer{position:absolute;will-change:transform,opacity}
+.cy{color:var(--cyan)}
+.ye{color:var(--yellow)}
+/* progress bar only (no header strip) */
+#prog{top:28px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;z-index:6}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
+/* caption */
+#cap{top:62px;left:50px;right:50px;min-height:180px;text-align:center;font-weight:900;font-size:64px;line-height:1.38;z-index:6;
+  text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.5)}
+#cap>span{display:inline-block;margin:0 8px;transform-origin:50% 70%}
+#cap>span.k{color:var(--yellow)}
+#cap>span.c{color:var(--cyan)}
+#cap>span.m{direction:ltr;unicode-bidi:isolate;font-size:.92em}
+.pill{font-weight:900;font-size:46px;background:rgba(8,16,30,.94);border:3px solid var(--cyan);border-radius:24px;padding:8px 30px;white-space:nowrap}
+.ctr{left:50%}
+
+/* the blackboard that becomes the phone */
+#screen{left:0;top:0;overflow:hidden;background:#10263f}
+#chalk{position:absolute;left:0;top:0;width:860px;height:520px;padding:34px 46px;color:rgba(240,246,255,.92);text-shadow:0 0 3px rgba(255,255,255,.35)}
+#chalk .l1{font-weight:900;font-size:46px;text-align:right}
+#chalk .l1 u{text-decoration:none;border-bottom:4px solid rgba(240,246,255,.5)}
+#chalk .tx{direction:ltr;text-align:left;margin-top:26px}
+#chalk .tx.a{font-size:66px}
+#chalk .tx.b{font-size:52px;color:#bfefff}
+#app{position:absolute;left:0;top:0;width:570px;height:1069px;opacity:0;transform-origin:0 0;transform:scale(1.1228)}
+#app .bar{position:absolute;left:0;right:0;top:0;height:108px;display:flex;align-items:center;gap:16px;padding:0 22px;background:rgba(255,255,255,.05);border-bottom:2px solid rgba(255,255,255,.08)}
+#app .bar img{width:66px;height:66px;border-radius:50%;border:3px solid #fff;object-fit:cover;flex:none}
+#app .bar .n{font-weight:900;font-size:34px;line-height:1.1}
+#app .bar .s{font-weight:700;font-size:23px;opacity:.75;line-height:1.2;white-space:nowrap}
+#app .bar .s.tg{color:var(--cyan);opacity:1}
+#app .bar .jn{margin-right:auto;font-weight:900;font-size:24px;background:var(--cyan);color:#06202c;border-radius:14px;padding:4px 16px;opacity:0}
+#feed{position:absolute;left:0;right:0;top:108px;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0 18px 18px}
+.w{flex:none;display:flex;flex-direction:column;align-items:flex-start}
+.w.l{align-items:flex-end}
+.w>*{transform-origin:100% 100%}
+.w.l>*{transform-origin:0 100%}
+.w.c{align-items:center}
+.w.c>*{transform-origin:50% 50%}
+/* calendar */
+.cal{width:340px;margin-top:16px;background:#f4f7ff;color:#0b1626;border-radius:26px;overflow:hidden;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.cal .top{height:58px;background:var(--brand);display:flex;align-items:center;justify-content:center;gap:120px}
+.cal .top i{width:20px;height:20px;border-radius:50%;background:#f4f7ff}
+.cal .cd{font-weight:900;font-size:76px;line-height:1.35;margin-top:6px;transform-origin:50% 0}
+.cal .cs{font-weight:900;font-size:30px;opacity:.6;margin-bottom:12px}
+.cal .nw{font-weight:900;font-size:30px;background:var(--yellow);color:#1a1200;padding:6px 0}
+/* channel posts */
+.post{width:520px;margin-top:16px;background:#17304f;border:2px solid rgba(56,214,255,.18);border-radius:28px 28px 28px 8px;padding:16px 22px 18px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.post .tag{display:inline-block;font-weight:900;font-size:26px;background:rgba(56,214,255,.15);color:var(--cyan);border-radius:12px;padding:0 14px}
+.post .tt{font-weight:900;font-size:38px;line-height:1.35;margin-top:6px}
+.post .tt [data-tex]{direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:34px}
+.post svg{display:block;margin-top:6px}
+.post .ax{stroke:rgba(234,242,255,.45);stroke-width:3;fill:none}
+.post .cv{stroke:var(--yellow);stroke-width:6;fill:none;stroke-linecap:round}
+.post .rx{display:inline-block;font-weight:900;font-size:26px;background:rgba(255,255,255,.1);border-radius:14px;padding:0 14px;margin-top:6px}
+.post .fm{direction:ltr;font-size:44px;text-align:center;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap}
+.post .qm{font-weight:900;font-size:64px;color:var(--red);line-height:1}
+.post .ans{color:var(--green)}
+.post .tim{display:inline-block;margin-right:12px;font-weight:900;font-size:26px;color:var(--yellow);direction:ltr}
+.post .ops{display:flex;gap:12px;justify-content:center;margin-top:12px;direction:ltr}
+.post .op{display:flex;align-items:center;gap:8px;font-size:30px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:4px 14px}
+.post .op i{font-style:normal;font-weight:900;font-size:22px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.post .op.ok{background:var(--green);border-color:var(--green);color:#03240f}
+.post .op.ok i{background:#03240f;color:var(--green)}
+.post .lv{display:flex;align-items:center;gap:14px;margin-top:10px;direction:ltr}
+.post .lv b{font-weight:900;font-size:30px;background:var(--yellow);color:#1a1200;border-radius:12px;padding:0 12px;flex:none;display:inline-block}
+.post .lv .bar2{flex:1;height:22px;border-radius:12px;background:rgba(255,255,255,.1);overflow:hidden}
+.post .lv .bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));border-radius:12px}
+.post .lv .st{font-size:30px;letter-spacing:2px;flex:none}
+.post .lv .st span{color:rgba(255,255,255,.2)}
+.post .lv .st span.on{color:var(--yellow)}
+/* group messages */
+.msg{display:flex;flex-direction:row-reverse;align-items:flex-end;gap:12px;margin-top:14px}
+.av{flex:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#0b1626}
+.bb{max-width:430px;background:#eaf2ff;color:#0b1626;border-radius:26px 26px 8px 26px;padding:10px 20px 12px;font-weight:900;font-size:31px;line-height:1.35}
+.bb .nm{font-size:22px;opacity:.6}
+.bb .fm{direction:ltr;font-size:36px;text-align:center;margin-top:4px;white-space:nowrap}
+.bb .rc{display:flex;gap:8px;margin-top:6px}
+.bb .rc span{font-size:24px;background:rgba(11,22,38,.08);border-radius:14px;padding:0 10px}
+.dots{display:inline-flex;gap:7px;margin-right:6px;vertical-align:middle}
+.dots i{width:12px;height:12px;border-radius:50%;background:#0b1626;display:block}
+/* CTA card */
+#quiz{top:1080px;left:60px;right:60px;padding:30px 36px 34px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6);z-index:4}
+#quiz .h{display:inline-block;font-weight:900;font-size:46px;background:var(--red);color:#fff;border-radius:16px;padding:4px 28px}
+#quiz .cm{display:flex;align-items:center;gap:18px;margin:26px auto 0;width:720px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);border-radius:26px;padding:16px 22px;text-align:right}
+#quiz .cm img{width:74px;height:74px;border-radius:50%;border:3px solid #fff;flex:none}
+#quiz .cm .cn{font-weight:900;font-size:30px;display:flex;align-items:center;gap:14px}
+#quiz .cm .pin{font-size:24px;background:var(--yellow);color:#1a1200;border-radius:10px;padding:0 12px}
+#quiz .cm .lk{font-weight:900;font-size:38px;color:var(--cyan);border-bottom:3px solid var(--cyan);display:inline-block;line-height:1.3}
+#quiz .go{display:inline-block;margin-top:26px;font-weight:900;font-size:48px;background:var(--cyan);color:#06202c;border-radius:18px;padding:6px 36px}
+/* brand footer: templates/quiz-footer.html */
+#quiz .ft{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:40px;padding-top:28px;border-top:2px solid rgba(255,255,255,.12);font-weight:900;font-size:36px}
+#quiz .ft .r{display:flex;align-items:center;justify-content:center;gap:16px;white-space:nowrap;font-size:34px}
+#quiz .ft img.lg{width:72px;height:72px;border-radius:18px;border:3px solid #fff;flex:none}
+#quiz .ft .gp{display:inline-flex;align-items:center;gap:14px;direction:ltr;background:#000;border:2px solid #a6a6a6;border-radius:14px;padding:8px 24px 8px 18px;text-align:left}
+#quiz .ft .gp img{width:44px;height:48px}
+#quiz .ft .gp span{display:block;color:#fff;font-weight:700;font-size:18px;line-height:1;letter-spacing:.06em}
+#quiz .ft .gp b{display:block;color:#fff;font-weight:700;font-size:34px;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="layer" id="prog"><i></i></div>
+  <div class="layer" id="cap"></div>
+
+  <!-- the blackboard, which morphs into the phone screen -->
+  <div class="layer" id="screen">
+    <div id="chalk">
+      <div class="l1" id="ch1">الحصة: <u>رياضيات</u></div>
+      <div class="tx a" id="ch2" data-tex="f(x)=e^{x}"></div>
+      <div class="tx b" id="ch3" data-tex="\lim_{x\to+\infty}e^{x}=+\infty"></div>
+    </div>
+    <div id="app">
+      <div class="bar"><img src="../../assets/logo.jpg" alt=""><div><div class="n">دالة</div><div class="s" id="sub">رياضيات الباك · 3AS</div></div><div class="jn" id="join">انضم ✈️</div></div>
+      <div id="feed">
+        <div class="w c" data-a="8.06"><div class="cal"><div class="top"><i></i><i></i></div><div class="cd" id="calDay">السبت</div><div class="cs">📅 كل يوم</div><div class="nw" id="calNew">🔔 حاجة جديدة</div></div></div>
+        <div class="w" data-a="11.15"><div class="post">
+          <div class="tag">📘 درس</div>
+          <div class="tt">الدالة الأسية <span data-tex="e^{x}"></span></div>
+          <svg viewBox="0 0 476 170" width="476" height="170"><path class="ax" d="M8 154H468M330 8V166"/><path class="cv" id="exp" pathLength="1" d=""/></svg>
+          <div class="rx" id="rx1">💡 فهمت!</div>
+        </div></div>
+        <div class="w" data-a="12.53"><div class="post">
+          <div class="tag">✍️ حل</div>
+          <div class="tt">الفكرة لي كانت متعباتك</div>
+          <div class="fm"><span data-tex="\lim_{x\to+\infty}\dfrac{\ln x}{x}"></span><span class="qm" id="q2">؟</span><span class="ans" id="a2" data-tex="=0\ \checkmark"></span></div>
+        </div></div>
+        <div class="w" data-a="15.01"><div class="post">
+          <div class="tag">🧪 امتحان تجريبي</div><span class="tim" id="tim">⏱ 03:00</span>
+          <div class="fm" data-tex="\left(e^{2x}\right)'=\ ?"></div>
+          <div class="ops"><div class="op" id="o1"><i>1</i><span data-tex="e^{2x}"></span></div><div class="op" id="o2"><i>2</i><span data-tex="2e^{2x}"></span></div><div class="op" id="o3"><i>3</i><span data-tex="2x\,e^{2x}"></span></div></div>
+        </div></div>
+        <div class="w" data-a="17.26"><div class="post">
+          <div class="tag">🏆 تحدي اليوم</div>
+          <div class="tt">شوف مستواك</div>
+          <div class="lv"><b id="lvT">Lv 2</b><div class="bar2"><i id="lvB"></i></div><div class="st"><span>★</span><span>★</span><span>★</span></div></div>
+        </div></div>
+        <div class="w l" data-a="23.05"><div class="msg"><div class="av" style="background:#38d6ff">س</div><div class="bb"><div class="nm">سارة</div>كيفاش نحسب هاد النهاية؟ 🤔<div class="fm" data-tex="\lim_{x\to0}\dfrac{e^{x}-1}{x}"></div></div></div></div>
+        <div class="w l" data-a="24.51"><div class="msg"><div class="av" style="background:#3ee08f">م</div><div class="bb"><div class="nm">مهدي</div>بالعدد المشتق 💡<div class="fm" data-tex="=\left(e^{x}\right)'(0)=e^{0}=1"></div></div></div></div>
+        <div class="w l" data-a="25.37"><div class="msg"><div class="av" style="background:#ffd23f">أ</div><div class="bb"><div class="nm">أمين</div>فهمتها! يعطيكم الصحة<div class="rc" id="rc"><span>👏 </span><span>🔥 </span><span>❤️ </span></div></div></div></div>
+        <div class="w l" data-a="26.1"><div class="msg"><div class="av" style="background:#b69cff">ر</div><div class="bb">يكتب<span class="dots" id="dots"><i></i><i></i><i></i></span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer pill ctr" id="goal" style="top:1612px;border-color:var(--yellow)">🎯 نفس الهدف: <span class="ye">الباك</span></div>
+  <div class="layer pill ctr" id="tg" style="top:1612px">✈️ قناة <span class="cy">التلغرام</span> تاعنا</div>
+
+  <!-- CTA -->
+  <div class="layer" id="quiz">
+    <div class="h">🔗 رابط القناة</div>
+    <div class="cm"><img src="../../assets/logo.jpg" alt=""><div><div class="cn">دالة <span class="pin">📌 أول تعليق</span></div><div class="lk">انضم لقناة التلغرام ✈️</div></div></div>
+    <div class="go">شوف أول تعليق 👇</div>
+    <div class="ft"><div class="r"><img class="lg" src="../../assets/logo.jpg" alt=""><div style="text-align:right">هبط تطبيق <span style="color:var(--cyan)">دالة</span> باش تتهنى من الرياضيات فالباك</div></div><div class="gp"><img src="../../assets/google-play-icon.svg" alt=""><div><span>GET IT ON</span><b>Google Play</b></div></div></div>
+  </div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+
+<script>
+const DUR = 39;
+const W = 1080, H = 1920;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const fx = document.getElementById('fx').getContext('2d');
+const $ = id => document.getElementById(id);
+
+// voiceover (mixed in by render.js), sound effects sit under the voice
+window.VOICE = { src: 'voice.wav', t: 0 };
+window.SFX_GAIN = -3;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const win = (t, a, b, f = .35) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+function pop(el, t, a, b, base = '') {
+  const pin = seg(t, a, a + .35), pout = seg(t, b - .3, b);
+  const o = Math.min(pin, 1 - pout);
+  el.style.opacity = o;
+  el.style.transform = `${base} scale(${o <= 0 ? .6 : lerp(.6, 1, eBack(pin)) * lerp(1, .9, pout)})`;
+  el.style.display = o > 0 ? '' : 'none';
+}
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, p, al = 1) => { const A = hex(a), B = hex(b); return `rgba(${A.map((v, i) => Math.round(lerp(v, B[i], p))).join(',')},${al})`; };
+const KX = { throwOnError: false, trust: true, strict: false };
+document.querySelectorAll('[data-tex]').forEach(el => katex.render(el.dataset.tex, el, KX));
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+
+// ---------- script: voice segments -> captions ----------
+// [voice start, voice end, text]. Timings come from the voice track (tools/align.py).
+// [k] yellow, [c] cyan, $tex$ math, '|' splits a caption chunk, word@12.3 pins a word to a time.
+const V = [
+  [0.00, 1.70, 'تخيل معايا [c]قسم،@1.22'],
+  [2.33, 4.40, 'بصح ما فيهش [k]جرس [k]يخرجك،'],
+  [4.89, 7.11, 'وما فيهش [k]أستاذ يقولك | [c]الحصة [c]كملت!'],
+  [8.06, 10.34, '[k]كل [k]يوم تلقى@9.04 فيه حاجة [c]جديدة:'],
+  [11.15, 12.00, '[k]درس [c]تفهمو،'],
+  [12.53, 14.29, '[k]حل فكرة كانت [c]متعباتك،'],
+  [15.01, 16.62, '[k]امتحان تاستي بيه [c]روحك،'],
+  [17.26, 18.97, '[k]تحديات تشوف بيها [c]مستواك،'],
+  [19.59, 22.45, 'وحتى [k]ڨسرة مع ناس | عندهم [c]نفس [c]هدف تاعك!'],
+  [23.05, 24.15, 'وين تقدر [k]تسقسي،'],
+  [24.51, 25.10, '[k]تناقش،'],
+  [25.37, 26.84, 'وتتعلم مع [c]ڨروب [c]كاملة.'],
+  [27.46, 29.51, 'هذا كامل راه في | [c]قناة [c]التلغرام [k]تاعنا!'],
+  [30.39, 32.39, 'ما تخليش [k]رحلتك [k]للباك | تكون [c]وحدك…'],
+  [33.23, 35.25, '[k]رابط [k]القناة | فاول@34.53 [c]تعليق 👇'],
+];
+const CHUNKS = [];
+V.forEach(([a, e, text]) => {
+  const words = []; let brk = false;
+  text.split(/\s+/).forEach(tok => {
+    if (tok === '|') { brk = true; return; }
+    let cls = '', at = null, m;
+    if ((m = tok.match(/^\[(k|c)\](.*)$/))) { cls = m[1]; tok = m[2]; }
+    if ((m = tok.match(/^(.*)@(\d+(?:\.\d+)?)$/))) { tok = m[1]; at = +m[2]; }
+    const math = /^\$.*\$$/.test(tok);
+    const w = math ? 3 : tok.replace(/[^؀-ۿ\w]/g, '').length + 1;
+    words.push({ txt: math ? tok.slice(1, -1) : tok, cls, math, at, w, brk }); brk = false;
+  });
+  const marks = [{ i: 0, t: a }]; words.forEach((w, i) => { if (w.at != null && i > 0) marks.push({ i, t: w.at }); });
+  marks.push({ i: words.length, t: e });
+  for (let k = 0; k < marks.length - 1; k++) {
+    const ws = words.slice(marks[k].i, marks[k + 1].i), tot = ws.reduce((s, w) => s + w.w, 0);
+    let acc = 0; ws.forEach(w => { w.t = marks[k].t - .05 + (marks[k + 1].t - marks[k].t) * acc / tot; acc += w.w; });
+  }
+  let cur = null;
+  words.forEach((w, i) => { if (i === 0 || w.brk) { cur = { words: [], e }; CHUNKS.push(cur); } cur.words.push(w); });
+});
+CHUNKS.forEach((C, i) => {
+  C.a = C.words[0].t;
+  const next = CHUNKS[i + 1];
+  C.b = next && next.a - C.e < 1.4 ? next.a : C.e + .7;
+  C.html = C.words.map(w => w.math
+    ? `<span class="m ${w.cls}">${katex.renderToString(w.txt, KX)}</span>`
+    : `<span class="${w.cls}"${/[؀-ۿ]/.test(w.txt) ? '' : ' dir="ltr"'}>${w.txt}</span>`).join(' ');
+});
+let capIdx = -2;
+function renderCaption(t) {
+  const ci = CHUNKS.findIndex(C => t >= C.a && t < C.b), cap = $('cap');
+  if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; }
+  if (ci < 0) return;
+  const C = CHUNKS[ci];
+  [...cap.children].forEach((sp, i) => {
+    const p = seg(t, C.words[i].t, C.words[i].t + .2);
+    sp.style.opacity = p > 0 ? 1 : 0;
+    sp.style.transform = `scale(${p > 0 ? lerp(1.35, 1, eOut(p)) : 1})`;
+  });
+  cap.style.opacity = 1 - seg(t, C.b - .12, C.b);
+}
+
+// ---------- sound cues ----------
+window.SFX = [];
+const sfx = (t, s) => window.SFX.push({ t, s });
+sfx(1.25, 'pop'); sfx(2.45, 'bell'); sfx(3.7, 'pop');
+sfx(5.85, 'pop'); sfx(6.65, 'tick'); sfx(6.95, 'ding');
+sfx(7.25, 'whoosh');
+for (let i = 0; i < 7; i++) sfx(8.06 + i * .3, 'tick');
+sfx(9.75, 'notif');
+[11.15, 12.53, 15.01, 17.26].forEach(t => sfx(t, 'notif'));
+sfx(13.6, 'pop'); sfx(16.25, 'ding'); sfx(18.55, 'ding');
+for (let i = 0; i < 8; i++) sfx(19.7 + i * .18, 'tick');
+sfx(21.0, 'whoosh'); sfx(21.15, 'pop');
+[23.05, 24.51, 25.37].forEach(t => sfx(t, 'notif'));
+[25.9, 26.1, 26.3].forEach(t => sfx(t, 'tick'));
+sfx(27.35, 'whoosh'); sfx(28.5, 'ding'); sfx(28.65, 'pop');
+sfx(29.75, 'whoosh'); sfx(30.5, 'tick'); sfx(31.2, 'pop'); sfx(31.85, 'tick');
+for (let i = 0; i < 6; i++) sfx(32.45 + i * .08, 'pop');
+sfx(33.25, 'pop'); sfx(34.6, 'ding');
+
+// ---------- background: night sky (the class that never closes) ----------
+const STARS = (() => { const r = rnd(7); return Array.from({ length: 110 }, () => [r() * W, r() * H, .6 + r() * 1.8, r() * 6.28, .5 + r() * 1.5]); })();
+function drawBg(t) {
+  ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
+  const g1 = ctx.createRadialGradient(300 + 80 * Math.sin(t * .2), 700, 0, 300, 700, 700);
+  g1.addColorStop(0, 'rgba(9,69,165,.38)'); g1.addColorStop(1, 'rgba(9,69,165,0)');
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+  const g2 = ctx.createRadialGradient(820, 1450 + 60 * Math.cos(t * .25), 0, 820, 1450, 620);
+  g2.addColorStop(0, 'rgba(56,214,255,.12)'); g2.addColorStop(1, 'rgba(56,214,255,0)');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+  STARS.forEach(([x, y, r, ph, sp]) => {
+    ctx.globalAlpha = .25 + .55 * (.5 + .5 * Math.sin(t * sp + ph));
+    ctx.fillStyle = '#eaf2ff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+
+// ---------- the chalk classroom (0 – 8s) ----------
+function chalk(p, path, color = 'rgba(234,242,255,.85)', lw = 4) {
+  if (p <= 0) return;
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.setLineDash([3000, 3000]); ctx.lineDashOffset = 3000 * (1 - eOut(p));
+  ctx.shadowColor = 'rgba(255,255,255,.35)'; ctx.shadowBlur = 6;
+  ctx.beginPath(); path(); ctx.stroke(); ctx.restore();
+}
+const CLK = [540, 375];
+const clockAng = t => 2 * Math.PI * (.03 * t + .05 * t * t);
+function drawClassroom(t) {
+  const out = eIO(seg(t, 7.2, 7.9));
+  if (out >= 1) return;
+  ctx.save(); ctx.globalAlpha = 1 - out;
+  const k = lerp(1, .8, out) * lerp(1, 1.025, seg(t, 0, 7));
+  ctx.translate(540, 940); ctx.scale(k, k); ctx.translate(-540, -940);
+
+  // wall clock: spins faster and faster, then becomes ∞
+  const [cx, cy] = CLK;
+  chalk(seg(t, .2, .9), () => ctx.arc(cx, cy, 62, -Math.PI / 2, Math.PI * 1.5));
+  chalk(seg(t, .6, 1.1), () => { for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; ctx.moveTo(cx + 50 * Math.cos(a), cy + 50 * Math.sin(a)); ctx.lineTo(cx + 58 * Math.cos(a), cy + 58 * Math.sin(a)); } }, 'rgba(234,242,255,.6)', 3);
+  const hands = seg(t, .8, 1.1) * (1 - seg(t, 6.75, 6.95));
+  if (hands > 0) {
+    const a = clockAng(t);
+    ctx.save(); ctx.globalAlpha *= hands; ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 44 * Math.sin(a), cy - 44 * Math.cos(a)); ctx.stroke();
+    ctx.strokeStyle = '#eaf2ff'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 28 * Math.sin(a / 12), cy - 28 * Math.cos(a / 12)); ctx.stroke();
+    if (t > 4.5) { // motion blur arcs when spinning fast
+      ctx.strokeStyle = 'rgba(255,210,63,.35)'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, cy, 36, a - Math.PI / 2 - 1.6, a - Math.PI / 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  const inf = seg(t, 6.9, 7.2);
+  if (inf > 0) {
+    ctx.save(); ctx.translate(cx, cy + 4); const s = lerp(.3, 1, eBack(inf)); ctx.scale(s, s);
+    ctx.font = '900 92px "DejaVu Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr';
+    ctx.shadowColor = '#38d6ff'; ctx.shadowBlur = 30; ctx.fillStyle = '#38d6ff'; ctx.fillText('∞', 0, 0); ctx.restore();
+  }
+
+  // the school bell: rings, then gets a 🚫
+  const [bx, by] = [175, 385];
+  const ring = win(t, 2.4, 3.75, .15);
+  ctx.save(); ctx.translate(bx, by - 62); ctx.rotate(ring * 14 * Math.sin(t * 44) * Math.PI / 180); ctx.translate(0, 62);
+  chalk(seg(t, .3, 1.0), () => {
+    ctx.moveTo(-42, 30); ctx.bezierCurveTo(-42, -30, -26, -54, 0, -54); ctx.bezierCurveTo(26, -54, 42, -30, 42, 30);
+    ctx.moveTo(-54, 30); ctx.lineTo(54, 30); ctx.moveTo(8, -62); ctx.arc(0, -62, 8, 0, 7); ctx.moveTo(9, 44); ctx.arc(0, 44, 9, 0, 7);
+  });
+  ctx.restore();
+  if (ring > 0) {
+    ctx.save(); ctx.globalAlpha *= ring; ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    [1, 2].forEach(i => { const r = 52 + i * 18 + 6 * Math.sin(t * 30 + i);
+      ctx.beginPath(); ctx.arc(bx, by, r, -.5, .5); ctx.stroke(); ctx.beginPath(); ctx.arc(bx, by, r, Math.PI - .5, Math.PI + .5); ctx.stroke(); });
+    ctx.restore();
+  }
+  chalk(seg(t, 3.65, 4.0), () => { ctx.arc(bx, by - 8, 82, -Math.PI * .75, Math.PI * 1.25); ctx.moveTo(bx - 58, by - 66); ctx.lineTo(bx + 58, by + 50); }, '#ff4d5e', 9);
+
+  // the teacher: appears, says «الحصة كملت!», and the line gets struck out
+  const tch = seg(t, 4.95, 5.6) * (1 - seg(t, 6.6, 7.1));
+  if (tch > 0) {
+    ctx.save(); ctx.globalAlpha *= tch;
+    chalk(seg(t, 4.95, 5.6), () => { ctx.moveTo(826, 1085); ctx.arc(790, 1085, 36, 0, 7); ctx.moveTo(720, 1215); ctx.quadraticCurveTo(720, 1135, 790, 1132); ctx.quadraticCurveTo(860, 1135, 860, 1215); });
+    ctx.restore();
+  }
+  chalk(seg(t, .5, 1.3), () => { ctx.rect(610, 1215, 360, 24); ctx.moveTo(640, 1239); ctx.lineTo(640, 1340); ctx.moveTo(940, 1239); ctx.lineTo(940, 1340); ctx.rect(660, 1250, 260, 50); });
+  const bub = seg(t, 5.85, 6.15) * (1 - seg(t, 7.0, 7.25));
+  if (bub > 0) {
+    ctx.save(); ctx.translate(500, 1110); const s = lerp(.5, 1, eBack(seg(t, 5.85, 6.15))) * lerp(1, .6, seg(t, 7.0, 7.25)); ctx.scale(s, s); ctx.globalAlpha *= bub;
+    ctx.fillStyle = '#f4f7ff'; rr(ctx, -210, -58, 420, 112, 30); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(170, 20); ctx.lineTo(250, 30); ctx.lineTo(150, 50); ctx.fill();
+    ctx.fillStyle = '#0b1626'; ctx.font = '900 56px Cairo'; ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.fillText('الحصة كملت!', 0, 20);
+    const st = seg(t, 6.6, 6.85);
+    if (st > 0) { ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(255,77,94,.8)'; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.moveTo(-190, 12); ctx.lineTo(-190 + 380 * st, 12 - 20 * st); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  // student desks
+  [[220, 1470], [540, 1470], [860, 1470], [220, 1690], [540, 1690], [860, 1690]].forEach(([x, y], i) => {
+    chalk(seg(t, .4 + i * .12, 1.2 + i * .12), () => {
+      ctx.moveTo(x - 75, y - 70); ctx.lineTo(x - 75, y - 150); ctx.lineTo(x + 75, y - 150); ctx.lineTo(x + 75, y - 70); // chair back
+      ctx.moveTo(x - 120, y); ctx.lineTo(x + 120, y); ctx.lineTo(x + 104, y - 34); ctx.lineTo(x - 104, y - 34); ctx.closePath();
+      ctx.moveTo(x - 100, y); ctx.lineTo(x - 100, y + 90); ctx.moveTo(x + 100, y); ctx.lineTo(x + 100, y + 90);
+    }, 'rgba(234,242,255,.5)', 4);
+  });
+  ctx.restore();
+}
+
+// ---------- board -> phone ----------
+const BRD = { x: 110, y: 470, w: 860, h: 520, r: 14 }, PH = { x: 220, y: 350, w: 640, h: 1200, r: 58 };
+function setScreen(t) {
+  const el = $('screen'), m = eIO(seg(t, 7.25, 8.5));
+  const R = k => lerp(BRD[k], PH[k], m);
+  el.style.left = R('x') + 'px'; el.style.top = R('y') + 'px'; el.style.width = R('w') + 'px'; el.style.height = R('h') + 'px';
+  el.style.borderRadius = R('r') + 'px';
+  el.style.background = mix('#10263f', '#0d1b2e', m);
+  const glow = .35 + .25 * (t > 19.5 && t < 30 ? Math.sin(t * 4) * .5 + .5 : 0);
+  el.style.boxShadow = `0 0 0 ${lerp(12, 16, m)}px ${mix('#0945a5', '#04080f', m)}, 0 0 0 ${lerp(14, 19, m)}px ${mix('#0945a5', '#38d6ff', m, lerp(1, .6, m))}, 0 30px 90px rgba(0,0,0,.6), 0 0 ${lerp(0, 80, m)}px rgba(56,214,255,${glow * m})`;
+  // in: board pops on «قسم» ; out: the phone leaves for the journey
+  const pin = seg(t, .1, .5), pout = eIO(seg(t, 29.7, 30.3));
+  const tg = t > 28.45 ? 1 + .04 * Math.sin(seg(t, 28.45, 28.95) * Math.PI) : 1;
+  el.style.opacity = Math.min(pin, 1 - pout);
+  el.style.transform = `translateY(${-120 * pout}px) scale(${lerp(.9, 1, eBack(pin)) * lerp(1, .8, pout) * tg})`;
+  el.style.display = pout >= 1 ? 'none' : '';
+  // chalk writing
+  [['ch1', .45], ['ch2', 1.15], ['ch3', 1.8]].forEach(([id, a]) => {
+    const p = seg(t, a, a + .45); $(id).style.opacity = p * (1 - seg(t, 7.2, 7.6));
+    $(id).style.clipPath = `inset(0 0 0 ${100 * (1 - p)}%)`;
+  });
+  $('app').style.opacity = seg(t, 7.6, 8.3);
+}
+
+// ---------- the feed ----------
+const exPath = (() => { let d = ''; for (let i = 0; i <= 60; i++) { const x = -5.3 + 7.3 * i / 60; d += (i ? 'L' : 'M') + (330 + 62 * x).toFixed(1) + ' ' + (154 - 19.5 * Math.exp(x)).toFixed(1); } return d; })();
+$('exp').setAttribute('d', exPath);
+const DAYS = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+const ITEMS = [...document.querySelectorAll('#feed .w')].map(w => ({ w, a: +w.dataset.a, h: 0 }));
+let measured = false;
+function measure() { ITEMS.forEach(I => { I.w.style.height = ''; I.h = I.w.offsetHeight; }); measured = true; }
+function setFeed(t) {
+  if (!measured) measure();
+  $('feed').style.paddingBottom = lerp(380, 18, eIO(seg(t, 10.8, 11.4))) + 'px';
+  ITEMS.forEach(I => {
+    const p = seg(t, I.a, I.a + .4), c = I.w.firstElementChild;
+    I.w.style.height = (I.h * eOut(p)) + 'px';
+    c.style.opacity = clamp(p * 1.6);
+    c.style.transform = `scale(${p <= 0 ? .5 : lerp(.5, 1, eBack(p))})`;
+  });
+  // calendar: the days flip by
+  const di = clamp(Math.floor((t - 8.06) / .3), 0, 6), cd = $('calDay');
+  if (cd.textContent !== DAYS[di]) cd.textContent = DAYS[di];
+  const fp = t < 10.2 ? seg((t - 8.06) % .3, 0, .12) : 1; cd.style.transform = `scaleY(${lerp(.2, 1, eOut(fp))})`;
+  const nw = seg(t, 9.75, 10.05); $('calNew').style.transform = `scale(${nw ? lerp(.3, 1, eBack(nw)) : 0})`;
+  // lesson: e^x draws itself
+  const ex = eIO(seg(t, 11.4, 12.3)); $('exp').style.strokeDasharray = 1; $('exp').style.strokeDashoffset = 1 - ex;
+  const r1 = seg(t, 12.1, 12.35); $('rx1').style.opacity = r1; $('rx1').style.transform = `scale(${lerp(.4, 1, eBack(r1))})`;
+  // solution: ? -> = 0 ✓
+  $('q2').style.display = t < 13.6 ? '' : 'none';
+  $('q2').style.transform = `rotate(${8 * Math.sin(t * 20)}deg)`;
+  const a2 = seg(t, 13.6, 13.9); $('a2').style.display = a2 > 0 ? '' : 'none'; $('a2').style.opacity = a2; $('a2').style.transform = `scale(${lerp(1.6, 1, eOut(a2))})`;
+  // mock exam: the timer runs, option 2 is right
+  const sec = Math.max(0, 180 - Math.floor(Math.max(0, t - 15.01) * 4));
+  $('tim').textContent = `⏱ 0${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  $('o2').classList.toggle('ok', t >= 16.25);
+  $('o2').style.transform = `scale(${t >= 16.25 ? lerp(1.2, 1, eOut(seg(t, 16.25, 16.55))) : 1})`;
+  // challenge: level up
+  const lb = t < 18.55 ? 92 * eIO(seg(t, 17.6, 18.5)) : 25 * eOut(seg(t, 18.6, 19.2));
+  $('lvB').style.width = lb + '%';
+  $('lvT').textContent = t < 18.55 ? 'Lv 2' : 'Lv 3';
+  $('lvT').style.transform = `scale(${t >= 18.55 ? lerp(1.6, 1, eBack(seg(t, 18.55, 18.85))) : 1})`;
+  document.querySelectorAll('.lv .st span').forEach((s, i) => s.classList.toggle('on', t >= 17.8 + i * .3));
+  // reactions and typing dots
+  $('rc').querySelectorAll('span').forEach((s, i) => { const p = seg(t, 25.9 + i * .2, 26.15 + i * .2); s.style.opacity = p; s.style.display = 'inline-block'; s.style.transform = `scale(${lerp(.3, 1, eBack(p))})`; });
+  $('dots').querySelectorAll('i').forEach((d, i) => d.style.transform = `translateY(${-6 * Math.max(0, Math.sin(t * 9 - i * .8))}px)`);
+  // channel header: it's our Telegram channel
+  const tg = t >= 28.45;
+  $('sub').textContent = tg ? 'قناة التلغرام ✈️' : 'رياضيات الباك · 3AS';
+  $('sub').classList.toggle('tg', tg);
+  const jn = seg(t, 28.6, 28.9); $('join').style.opacity = jn; $('join').style.transform = `scale(${lerp(.4, 1, eBack(jn)) * (1 + .05 * Math.sin(t * 8) * jn)})`;
+}
+
+// ---------- the group around the phone ----------
+const AV = [[118, 560, 'أ', '#ffd23f'], [962, 520, 'س', '#38d6ff'], [100, 830, 'م', '#3ee08f'], [980, 800, 'ر', '#ff8fa3'],
+            [122, 1100, 'ي', '#b69cff'], [958, 1080, 'ن', '#ffb054'], [104, 1370, 'ه', '#38d6ff'], [976, 1360, 'ك', '#ffd23f']];
+const GOAL = [540, 1648];
+const avPos = (i, t) => { const [x, y] = AV[i]; return [x + 6 * Math.sin(t * 1.7 + i), y + 10 * Math.sin(t * 2.1 + i * 1.3)]; };
+function bez(p0, c, p1, u) { return [(1 - u) * (1 - u) * p0[0] + 2 * u * (1 - u) * c[0] + u * u * p1[0], (1 - u) * (1 - u) * p0[1] + 2 * u * (1 - u) * c[1] + u * u * p1[1]]; }
+function drawGroup(t) {
+  const A = seg(t, 19.6, 19.9) * (1 - seg(t, 27.3, 27.8));
+  if (A <= 0) return;
+  ctx.save();
+  // lines to the shared goal
+  const ln = eIO(seg(t, 21.0, 21.7));
+  AV.forEach((_, i) => {
+    if (ln <= 0) return;
+    const p0 = avPos(i, t), c = [p0[0] < 540 ? 300 : 780, 1700];
+    ctx.globalAlpha = A * .75; ctx.strokeStyle = '#38d6ff'; ctx.lineWidth = 3; ctx.setLineDash([10, 10]); ctx.lineDashOffset = -t * 40;
+    ctx.beginPath(); ctx.moveTo(...p0);
+    for (let k = 1; k <= 30 * ln; k++) ctx.lineTo(...bez(p0, c, GOAL, k / 30));
+    ctx.stroke(); ctx.setLineDash([]);
+    // learning flows: dots travel along the lines
+    if (t > 25.3) for (let j = 0; j < 2; j++) {
+      const u = ((t - 25.3) * .7 + j * .5 + i * .13) % 1, [x, y] = bez(p0, c, GOAL, u);
+      ctx.globalAlpha = A * seg(t, 25.3, 25.6); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill();
+    }
+  });
+  // avatars
+  AV.forEach(([, , l, col], i) => {
+    const p = seg(t, 19.7 + i * .18, 20.0 + i * .18); if (p <= 0) return;
+    const [x, y] = avPos(i, t), pulse = t > 25.3 ? 1 + .06 * Math.sin(t * 6) : 1, s = lerp(.3, 1, eBack(p)) * pulse;
+    ctx.save(); ctx.globalAlpha = A * clamp(p * 2); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.shadowColor = col; ctx.shadowBlur = 24; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, 54, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.fillStyle = '#0b1626'; ctx.font = '900 56px Cairo'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl'; ctx.fillText(l, 0, 6);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+
+// ---------- paper plane + burst (on the top canvas) ----------
+function catmull(P, n) {
+  const out = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    for (let k = 0; k < n; k++) { const u = k / n, u2 = u * u, u3 = u2 * u;
+      out.push([0, 1].map(d => .5 * (2 * p1[d] + (-p0[d] + p2[d]) * u + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * u2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * u3))); }
+  }
+  out.push(P[P.length - 1]); return out;
+}
+const FLIGHT = catmull([[1230, 1760], [760, 1700], [170, 1420], [150, 820], [420, 560], [930, 640], [990, 1050], [700, 1180], [600, 880], [798, 411]], 40);
+const FL_A = 27.35, FL_B = 28.5;
+function plane(c, x, y, ang, s) {
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s);
+  c.shadowColor = '#38d6ff'; c.shadowBlur = 20;
+  c.fillStyle = '#f4f7ff'; c.beginPath(); c.moveTo(34, 0); c.lineTo(-26, -22); c.lineTo(-14, 0); c.lineTo(-26, 22); c.closePath(); c.fill();
+  c.shadowBlur = 0; c.fillStyle = '#9fdcf0'; c.beginPath(); c.moveTo(34, 0); c.lineTo(-14, 0); c.lineTo(-26, 22); c.closePath(); c.fill();
+  c.strokeStyle = '#38d6ff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(34, 0); c.lineTo(-14, 0); c.stroke();
+  c.restore();
+}
+const BURST = (() => { const r = rnd(42), S = ['∞', 'π', '√', '∑', 'e', '∫', 'x²', 'Δ', 'ℕ', 'lim', 'f′', '✓']; return Array.from({ length: 30 }, (_, i) => ({ s: S[i % S.length], a: r() * 6.28, v: 500 + r() * 700, rot: (r() - .5) * 6, c: ['#38d6ff', '#ffd23f', '#eaf2ff', '#3ee08f'][i % 4], z: 40 + r() * 36 })); })();
+function drawFx(t) {
+  fx.clearRect(0, 0, W, H);
+  // flight
+  const f = seg(t, FL_A, FL_B);
+  if (f > 0 && f < 1) {
+    const N = FLIGHT.length - 1, pos = eIO(f) * N, i = Math.min(N - 1, Math.floor(pos)), u = pos - i;
+    const x = lerp(FLIGHT[i][0], FLIGHT[i + 1][0], u), y = lerp(FLIGHT[i][1], FLIGHT[i + 1][1], u);
+    const ang = Math.atan2(FLIGHT[i + 1][1] - FLIGHT[i][1], FLIGHT[i + 1][0] - FLIGHT[i][0]);
+    fx.save(); fx.strokeStyle = 'rgba(234,242,255,.7)'; fx.lineWidth = 4; fx.setLineDash([14, 12]); fx.lineCap = 'round';
+    const tail = Math.max(0, i - 70);
+    fx.beginPath(); for (let k = tail; k <= i; k++) { fx.globalAlpha = 1; k === tail ? fx.moveTo(...FLIGHT[k]) : fx.lineTo(...FLIGHT[k]); } fx.lineTo(x, y); fx.stroke(); fx.restore();
+    plane(fx, x, y, ang, lerp(2.2, .9, eIO(seg(f, .7, 1))));
+  }
+  // landing ring + burst of maths
+  const b = seg(t, 28.5, 30.0);
+  if (b > 0 && b < 1) {
+    const rg = seg(t, 28.5, 28.9);
+    if (rg < 1) { fx.save(); fx.globalAlpha = 1 - rg; fx.strokeStyle = '#38d6ff'; fx.lineWidth = 6; fx.beginPath(); fx.arc(798, 411, 20 + 120 * eOut(rg), 0, 7); fx.stroke(); fx.restore(); }
+    const tt = t - 28.5;
+    BURST.forEach(B => {
+      const x = 540 + Math.cos(B.a) * B.v * tt * (1 - .35 * tt), y = 900 + Math.sin(B.a) * B.v * tt * (1 - .35 * tt) + 380 * tt * tt;
+      fx.save(); fx.globalAlpha = 1 - seg(t, 29.3, 30.0); fx.translate(x, y); fx.rotate(B.rot * tt); fx.scale(lerp(.3, 1, eOut(seg(tt, 0, .25))), lerp(.3, 1, eOut(seg(tt, 0, .25))));
+      fx.font = `900 ${B.z}px "DejaVu Serif", serif`; fx.fillStyle = B.c; fx.textAlign = 'center'; fx.textBaseline = 'middle'; fx.direction = 'ltr';
+      fx.shadowColor = B.c; fx.shadowBlur = 16; fx.fillText(B.s, 0, 0); fx.restore();
+    });
+  }
+}
+
+// ---------- the journey to the BAC (30 – 39s) ----------
+const J0 = [130, 1380], J1 = [950, 540];
+const lg = u => 1 / (1 + Math.exp(-8 * (u - .5)));
+const J = u => [lerp(J0[0], J1[0], u), J0[1] - (J0[1] - J1[1]) * (lg(u) - lg(0)) / (lg(1) - lg(0))];
+function uMe(t) {
+  if (t < 32.5) return .16 * eOut(seg(t, 30.5, 32.4));
+  if (t < 36) return lerp(.16, .62, eIO(seg(t, 32.5, 36)));
+  return lerp(.62, .66, eOut(seg(t, 36, 39)));
+}
+const CREW = (() => { const r = rnd(9); return Array.from({ length: 12 }, (_, i) => ({ du: -.11 + (i % 6) * .035 + r() * .02, off: (i < 6 ? -1 : 1) * (34 + r() * 26), from: [r() < .5 ? -80 : W + 80, 600 + r() * 1100], c: ['#38d6ff', '#3ee08f', '#ff8fa3', '#b69cff', '#ffb054', '#eaf2ff'][i % 6] })); })();
+function tag(c, x, y, txt, bg, fg, s = 1) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.font = '900 40px Cairo'; c.direction = 'rtl'; c.textAlign = 'center';
+  const w = c.measureText(txt).width + 44; c.fillStyle = bg; rr(c, -w / 2, -36, w, 64, 18); c.fill();
+  c.fillStyle = fg; c.fillText(txt, 0, 10); c.restore();
+}
+function drawJourney(t) {
+  const A = seg(t, 29.95, 30.3);
+  if (A <= 0) return;
+  ctx.save(); ctx.globalAlpha = A;
+  const sq = eIO(seg(t, 32.9, 33.6)), s = lerp(1, .64, sq);
+  ctx.translate(540, 470); ctx.scale(s, s); ctx.translate(-540, -470 + lerp(0, -40, sq));
+  // the path, drawn like a function graph
+  const dp = eIO(seg(t, 30.0, 30.9));
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(56,214,255,.18)'; ctx.lineWidth = 34;
+  ctx.beginPath(); for (let k = 0; k <= 80 * dp; k++) { const [x, y] = J(k / 80); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+  ctx.strokeStyle = '#38d6ff'; ctx.lineWidth = 6; ctx.setLineDash([16, 14]); ctx.shadowColor = '#38d6ff'; ctx.shadowBlur = 14;
+  ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
+  // start and finish
+  const s0 = seg(t, 30.3, 30.6); if (s0 > 0) tag(ctx, J0[0] + 30, J0[1] + 90, 'اليوم', 'rgba(255,255,255,.12)', '#eaf2ff', lerp(.4, 1, eBack(s0)));
+  const fl = seg(t, 31.15, 31.5);
+  if (fl > 0) {
+    const [fx_, fy] = J(1);
+    ctx.save(); ctx.translate(fx_, fy); const k = lerp(.3, 1, eBack(fl)); ctx.scale(k, k);
+    ctx.strokeStyle = '#eaf2ff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -150); ctx.stroke();
+    ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(0, -150); ctx.quadraticCurveTo(-60, -140 + 8 * Math.sin(t * 6), -110, -150); ctx.lineTo(-110, -88); ctx.quadraticCurveTo(-60, -78 + 8 * Math.sin(t * 6 + 1), 0, -88); ctx.fill();
+    ctx.font = '60px "Noto Color Emoji"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🎓', -56, -120);
+    ctx.restore();
+    tag(ctx, fx_ - 40, fy + 70, 'الباك', '#ffd23f', '#1a1200', lerp(.3, 1, eBack(fl)));
+  }
+  // the crew joins you
+  const um = uMe(t), me = J(um);
+  CREW.forEach((C, i) => {
+    const p = seg(t, 32.45 + i * .05, 32.95 + i * .05); if (p <= 0) return;
+    const u = clamp(um + C.du, .01, .99), [x, y] = J(u), [x2, y2] = J(Math.min(1, u + .01)), a = Math.atan2(y2 - y, x2 - x);
+    const tx = x - Math.sin(a) * C.off, ty = y + Math.cos(a) * C.off + 5 * Math.sin(t * 8 + i);
+    const e = eOut(p), px = lerp(C.from[0], tx, e), py = lerp(C.from[1], ty, e);
+    ctx.fillStyle = C.c; ctx.shadowColor = C.c; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(px, py, 20, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#0b1626'; ctx.lineWidth = 3; ctx.stroke();
+  });
+  // you
+  const mp = seg(t, 30.5, 30.8);
+  if (mp > 0) {
+    const shiver = win(t, 31.8, 32.5, .1) * 4 * Math.sin(t * 50);
+    ctx.save(); ctx.translate(me[0] + shiver, me[1] + 4 * Math.sin(t * 7)); const k = lerp(.3, 1, eBack(mp)); ctx.scale(k, k);
+    ctx.shadowColor = '#ffd23f'; ctx.shadowBlur = 30; ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.restore();
+    const lone = seg(t, 31.8, 32.1), crew = seg(t, 32.7, 33.0), ty = me[1] - 85;
+    if (t < 31.8) tag(ctx, me[0], ty, 'انت', '#ffd23f', '#1a1200', k);
+    else if (t < 32.7) tag(ctx, me[0] + 10, ty, 'وحدك؟', '#ff4d5e', '#fff', lerp(.4, 1, eBack(lone)));
+    else tag(ctx, me[0] + 30, ty - 10, 'مع الڨروب 🤝', '#3ee08f', '#03240f', lerp(.4, 1, eBack(crew)));
+  }
+  ctx.restore();
+}
+
+// ---------- master render ----------
+function renderAt(t) {
+  ctx.clearRect(0, 0, W, H);
+  drawBg(t);
+  drawClassroom(t);
+  drawGroup(t);
+  drawJourney(t);
+  if (t >= 33.1) { ctx.fillStyle = `rgba(5,10,20,${.35 * seg(t, 33.1, 33.6)})`; ctx.fillRect(0, 0, W, H); }
+  setScreen(t);
+  setFeed(t);
+  drawFx(t);
+
+  $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
+  renderCaption(t);
+  pop($('goal'), t, 21.15, 27.5, 'translateX(-50%)');
+  pop($('tg'), t, 28.65, 30.2, 'translateX(-50%)');
+
+  // CTA
+  pop($('quiz'), t, 33.25, DUR + 1);
+  const cm = $('quiz').querySelector('.cm'), cp = seg(t, 33.6, 34.0); cm.style.opacity = cp; cm.style.transform = `translateY(${30 * (1 - eOut(cp))}px)`;
+  const pin = $('quiz').querySelector('.pin'), pp = seg(t, 34.55, 34.85); pin.style.transform = `scale(${pp ? lerp(1.8, 1, eBack(pp)) : 0})`;
+  const go = $('quiz').querySelector('.go'), gp = seg(t, 34.6, 34.95); go.style.opacity = gp; go.style.transform = `translateY(${gp ? 8 * Math.abs(Math.sin(t * 5)) : 0}px)`;
+  const ft = $('quiz').querySelector('.ft'), fp = seg(t, 35.4, 35.8); ft.style.opacity = fp; ft.style.transform = `translateY(${20 * (1 - eOut(fp))}px)`;
+}
+window.renderAt = renderAt;
+window.DUR = DUR;
+window.SFX.sort((a, b) => a.t - b.t);
+
+// live preview: click to play with the voice
+if (!window.__RENDER__) {
+  const au = new Audio('voice.wav'); let t0 = performance.now();
+  document.addEventListener('click', () => { if (au.paused) { au.currentTime = 0; au.play(); } else au.pause(); });
+  const loop = () => { renderAt(au.paused ? ((performance.now() - t0) / 1000) % DUR : au.currentTime); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>
