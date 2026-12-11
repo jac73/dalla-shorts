@@ -61,3 +61,10 @@ SFX cue list               ─┘                │
 3. **More reels:** الاشتقاقية (secant → tangent), الاستمرارية (holes and jumps), المتتاليات (convergence), اللوغاريتم (the mirror of eˣ), TVI.
 4. **Claude skill:** «اعمل ريل على …» → a script in Darija → a scene → a render → the MP4, a caption and a pinned comment.
 5. **Branding:** done for reel 01 (header and quiz footer). Next: a cover frame for the Instagram grid, and a brand-blue "grid paper" light theme option.
+
+## Reel 08 at a glance: the app promo
+- **What it is:** a 39.5s promo for the app itself (Google Play, Google Ads, TikTok, Reels), timed to the owner's 37.9s Darija voiceover. Numbered 08 because other branches already use 03 to 07.
+- **One world that grows:** «دالة» = a function, so the world is a graph of **مستواك against الوقت**. It is a tangle (the hook), rises in class, crashes alone, then a phone carries the real app screens. The phone shrinks into a dot and the curve climbs to «نهار الباك», and the tangle comes back and straightens into an «ابدأ ←» button.
+- **Phone camera:** the app screenshots sit inside one phone. A keyframed camera (`CAM`: scale, focus point in screenshot pixels, target point on the frame) zooms onto each feature, and overlays (rings, taps, notes, masks) use screenshot coordinates. Pop-outs that leave the phone (the papers lifting out, the timer, confetti) use `camPt()` to stay glued to the screen.
+- **Caption engine fix:** in reel 02 a chunk's end was computed before the next chunk's start existed (`next.a` was undefined). The second half of a `|` split never showed, and the next phrase could be late. Reel 08 computes every start first. Reel 02 still has the bug.
+- **Screenshots:** cropped of the status bar and nav bar. The "time used 00:11" card was removed from the result screen (see `reels/08-promo/script.md`).
