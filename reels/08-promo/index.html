@@ -17,7 +17,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font
 canvas{position:absolute;left:0;top:0}
 .layer{position:absolute;will-change:transform,opacity}
 #world{position:absolute;left:0;top:0;width:1080px;height:1920px}
-#swarm .f{position:absolute;left:0;top:0;white-space:nowrap;direction:ltr;will-change:transform,opacity;text-shadow:0 0 24px rgba(0,0,0,.6)}
+#world{transform-origin:540px 1150px}
+/* the chapter pile: hook + callback */
+.chap{position:absolute;left:0;top:0;width:600px;height:118px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 26px 0 22px;
+  background:#fff;border-radius:26px;border-right:16px solid;box-shadow:0 14px 34px rgba(0,0,0,.45);will-change:transform,opacity;opacity:0}
+.chap .tx{font-weight:900;font-size:48px;color:#0b1626;white-space:nowrap}
+.chap .fm{flex:none;font-size:42px;color:#0b1626;border:3px solid;border-radius:16px;padding:0 14px;direction:ltr;white-space:nowrap}
+#face{left:0;top:0;font-size:170px;line-height:1}
+#hand{left:0;top:0;font-size:130px;line-height:1}
 
 /* the phone: one device that carries the app screens */
 #phoneCam{left:0;top:0;transform-origin:0 0}
@@ -54,7 +61,7 @@ canvas{position:absolute;left:0;top:0}
 #timer .dg{font-weight:900;font-size:120px;line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 
 /* phase E: the one-lesson button */
-#go{left:540px;top:1060px;text-align:center}
+#go{left:540px;top:1150px;text-align:center}
 #go .lb{font-weight:900;font-size:50px;margin-bottom:26px;white-space:nowrap}
 #go .lb b{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--yellow);color:#1a1200;font-size:50px;margin-left:12px;vertical-align:middle}
 #go .bt{position:relative;display:inline-block;font-weight:900;font-size:84px;line-height:1.5;background:var(--brand);color:#fff;border-radius:999px;padding:6px 120px;box-shadow:0 0 0 6px rgba(56,214,255,.35),0 30px 80px rgba(9,69,165,.6);white-space:nowrap}
@@ -68,6 +75,7 @@ canvas{position:absolute;left:0;top:0}
 #cap{top:64px;left:46px;right:46px;min-height:180px;text-align:center;font-weight:900;font-size:66px;line-height:1.36;
   text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.5)}
 #cap>span{display:inline-block;margin:0 8px;transform-origin:50% 70%}
+#cap.big{font-size:84px;line-height:1.3}
 #cap>span.k{color:var(--yellow)}
 #cap>span.c{color:var(--cyan)}
 #cap>span.m{direction:ltr;unicode-bidi:isolate;font-size:.92em}
@@ -88,7 +96,7 @@ canvas{position:absolute;left:0;top:0}
 </head>
 <body>
 <div id="stage">
-  <div id="world"><canvas id="cv" width="1080" height="1920"></canvas><div id="swarm"></div></div>
+  <div id="world"><canvas id="cv" width="1080" height="1920"></canvas><div id="pile"></div><div class="layer" id="face">😰</div><div class="layer" id="hand">👈</div></div>
 
   <!-- the phone -->
   <div class="layer" id="phoneCam"><div id="phone"><div id="screen"><div id="inner">
@@ -189,7 +197,6 @@ function noteAnim(el, t, a, b, base = '') {
   const pin = seg(t, a, a + .3), o = Math.min(pin, 1 - seg(t, b - .2, b));
   el.style.opacity = o; el.style.transform = `${base} rotate(-3deg) scale(${o <= 0 ? .5 : lerp(.5, 1, eBack(pin))})`;
 }
-const mixRGB = (a, b, p) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], p))).join(',')})`;
 function rr(x, y, w, h, r, c = ctx) { c.beginPath(); c.roundRect(x, y, w, h, r); }
 function pill(text, x, y, { bg, fg = '#fff', size = 44, a = 1, sc = 1, rot = 0, border = null }) {
   if (a <= 0) return;
@@ -258,6 +265,7 @@ let capIdx = -2;
 function renderCaption(t) {
   const ci = CHUNKS.findIndex(C => t >= C.a && t < C.b), cap = $('cap');
   if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; }
+  cap.classList.toggle('big', t < 3.3);
   if (ci < 0) return;
   const C = CHUNKS[ci];
   [...cap.children].forEach((sp, i) => {
@@ -272,7 +280,8 @@ function renderCaption(t) {
 window.SFX = [];
 const sfx = (t, s) => window.SFX.push({ t, s });
 [6.55, 17.45, 23.62, 26.25, 31.15, 35.2].forEach(t => sfx(t, 'whoosh'));
-sfx(0.05, 'pop'); [1.6, 1.8, 2.0, 2.15].forEach(t => sfx(t, 'tick'));
+sfx(0, 'thud'); for (let i = 4; i < 8; i++) sfx(-0.75 + i * .2, 'thud'); for (let k = 0; k < 9; k++) sfx(1.2 + k * .13, 'tick');
+sfx(2.0, 'pop'); sfx(2.62, 'whoosh'); [0, 2, 4, 6].forEach(i => sfx(31.2 + i * .08, 'thud')); [31.95, 32.11, 32.27, 32.43, 32.59].forEach(t => sfx(t, 'tick'));
 sfx(3.75, 'pop'); sfx(5.0, 'pop'); sfx(5.68, 'whoosh');
 sfx(7.43, 'pop'); sfx(8.4, 'tick'); for (let i = 0; i < 7; i++) sfx(9.15 + i * .07, 'tick');
 sfx(10.2, 'pop'); sfx(11.5, 'tick'); sfx(12.35, 'pop'); sfx(12.95, 'pop');
@@ -293,54 +302,95 @@ function drawBg() {
   for (let y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 }
 
-// ---------- the formula swarm (hook + callback) ----------
-const FORM = ['e^{x}', '\\ln x', "f'(x)", '\\lim_{x\\to+\\infty}', 'u_{n+1}', '\\int_0^1 f(x)\\,dx', 'P(A\\cap B)', '\\sqrt{x}',
-  'z=a+ib', '\\dfrac{1}{x}', 'S_n', '\\cos x', 'q^{\\,n}', 'C_n^{\\,p}', "f'(x)=0\\ ?", '\\Delta'];
-const SWARM = FORM.map((tex, i) => {
-  const el = document.createElement('div'); el.className = 'f'; katex.render(tex, el, KX); $('swarm').appendChild(el);
-  el.style.fontSize = (48 + 34 * rnd(i, 3)) + 'px'; el.style.color = ['#eaf2ff', '#38d6ff', '#ffd23f'][i % 3];
-  return { el, a: i / FORM.length * Math.PI * 2 + rnd(i) * .5, r: 240 + 250 * rnd(i, 1), w: (.35 + .3 * rnd(i, 2)) * (i % 2 ? 1 : -1), rot: (rnd(i, 4) - .5) * 30 };
+// ---------- the chapter pile: «حاصل… ما عرفتش وين تبدا» (hook), «ابدا بدرس واحد» (callback) ----------
+const CHAPS = [
+  ['الدوال العددية', "f'(x)", '#38d6ff'],
+  ['الدالة الأسية', 'e^{x}', '#ffd23f'],
+  ['الدالة اللوغاريتمية', '\\ln x', '#3ee08f'],
+  ['المتتاليات العددية', 'u_{n+1}', '#ff9f43'],
+  ['الحساب التكاملي', '\\int_a^b f', '#a78bfa'],
+  ['الاحتمالات', 'P(A\\cap B)', '#ff4d5e'],
+  ['الأعداد المركبة', 'i^2=-1', '#ff6bcb'],
+  ['الهندسة في الفضاء', '\\vec{AB}', '#4d8dff'],
+];
+const BASE = 1480;
+const CARDS = CHAPS.map(([name, tex, col], i) => {
+  const el = document.createElement('div'); el.className = 'chap'; el.style.borderRightColor = col;
+  el.innerHTML = `<div class="tx">${name}</div><div class="fm" style="background:${col}33;border-color:${col}"></div>`;
+  katex.render(tex, el.querySelector('.fm'), KX); $('pile').appendChild(el);
+  return { el, x: 540 + (rnd(i, 21) - .5) * 90, y: BASE - 62 - i * 122, r: (rnd(i, 22) - .5) * 11,
+    vx: (rnd(i, 23) - .5) * 1600 + (i % 2 ? 300 : -300), vy: -400 - 600 * rnd(i, 24), w: (rnd(i, 25) - .5) * 700 };
 });
-function renderSwarm(t) {
-  SWARM.forEach((it, i) => {
-    let r = it.r, o = 0, sc = 1;
-    if (t < 6.4) {
-      o = lerp(.6, .92, seg(t, 0, .4)) * (1 - .75 * seg(t, 3.2, 3.6));
-      const tau = t - 5.68; if (tau > 0) { r += 2800 * tau * tau + 600 * tau; o *= 1 - seg(tau, .15, .6); }
-    } else if (t >= 31.1 && t < 33.8) {
-      o = .8 * seg(t, 31.15, 31.45);
-      r += 900 * (1 - eOut(seg(t, 31.15, 31.75)));
-      const k = seg(t, 33.24, 33.6); r *= 1 - eIn(k); o *= 1 - k; sc = 1 - .5 * k;
+const LAND_A = i => -0.75 + i * .2, LAND_E = i => 31.2 + i * .08;   // when each card hits the pile
+// the hand that cannot choose: [time, card]
+const HOPS_A = [5, 1, 6, 3, 7, 2, 4, 0, 6].map((c, k) => [1.2 + k * .13, c]);
+const HOPS_E = [[31.95, 3], [32.11, 6], [32.27, 1], [32.43, 5], [32.59, 2], [33.24, 0]];
+function hop(t, hops) {
+  let k = -1; while (k + 1 < hops.length && hops[k + 1][0] <= t) k++;
+  if (k < 0) return null;
+  const cur = hops[k][1], prev = hops[Math.max(0, k - 1)][1], p = k === 0 ? 1 : eOut(seg(t, hops[k][0], hops[k][0] + .07));
+  return { cur, x: lerp(CARDS[prev].x, CARDS[cur].x, p) + 312, y: lerp(CARDS[prev].y, CARDS[cur].y, p) };
+}
+function cardAt(i, t) {
+  const c = CARDS[i];
+  let x = c.x, y = c.y, r = c.r, s = 1, o = 1;
+  const fall = (L, d) => { const p = seg(t, L - d, L); y = lerp(-160 - 70 * i, c.y, eIn(p)); r = c.r + 22 * (1 - p) * (i % 2 ? 1 : -1); return p > 0; };
+  const fly = a => { const tau = t - a; if (tau > 0) { x += c.vx * tau; y += c.vy * tau + 2600 * tau * tau; r += c.w * tau; o = 1 - seg(tau, .3, .55); } };
+  if (t < 3.4) {
+    if (!fall(LAND_A(i), .3)) return null;
+    // the tower wobbles, then collapses
+    const th = 4.5 * Math.sin((t - 2.05) * 17) * seg(t, 2.05, 2.55) * Math.PI / 180;
+    if (th) { const dx = x - 540, dy = y - BASE; x = 540 + dx * Math.cos(th) - dy * Math.sin(th); y = BASE + dx * Math.sin(th) + dy * Math.cos(th); r += th * 180 / Math.PI; }
+    fly(2.62);
+  } else if (t >= 31.0 && t < 35.3) {
+    if (!fall(LAND_E(i), .22)) return null;
+    if (i > 0) fly(33.3);
+    else { // the one lesson: pulled out from the bottom, to the centre
+      const m = eIO(seg(t, 33.3, 33.75)), out = seg(t, 34.95, 35.25);
+      x = lerp(x, 540, m); y = lerp(y, 880, m); r = lerp(r, 0, m); s = lerp(1, 1.18, m) * lerp(1, 1.25, out); o = 1 - out;
     }
-    if (o <= .001) { it.el.style.opacity = 0; return; }
-    const a = it.a + it.w * t, x = 540 + r * Math.cos(a), y = 1060 + 1.3 * r * Math.sin(a) + 10 * Math.sin(t * 2 + i);
-    it.el.style.opacity = o; it.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${it.rot}deg) scale(${sc})`;
+  } else return null;
+  return { x, y, r, s, o };
+}
+function renderPile(t) {
+  const hp = t < 3.4 ? hop(t, HOPS_A) : t > 31 && t < 33.7 ? hop(t, HOPS_E) : null;
+  const hand = $('hand'), ho = !hp ? 0 : t < 3.4 ? seg(t, 1.15, 1.25) * (1 - seg(t, 2.5, 2.7)) : seg(t, 31.9, 32.0) * (1 - seg(t, 33.4, 33.6));
+  hand.style.display = ho > 0 ? '' : 'none'; hand.style.opacity = ho;
+  if (hp) hand.style.transform = `translate(${hp.x + 10 * Math.sin(t * 24)}px,${hp.y}px) translate(0,-50%)`;
+  CARDS.forEach((c, i) => {
+    const st = cardAt(i, t);
+    if (!st || st.o <= 0) { c.el.style.display = 'none'; return; }
+    const on = ho > 0 && hp.cur === i, one = i === 0 && t > 33.3 && t < 35.3;
+    c.el.style.display = ''; c.el.style.opacity = st.o; c.el.style.zIndex = one ? 5 : '';
+    c.el.style.transform = `translate(${st.x}px,${st.y}px) translate(-50%,-50%) rotate(${st.r}deg) scale(${st.s * (on ? 1.06 : 1)})`;
+    c.el.style.boxShadow = on ? '0 0 0 7px #ffd23f,0 0 50px rgba(255,210,63,.85)' : one ? '0 0 0 7px #3ee08f,0 0 60px rgba(62,224,143,.7)' : '';
   });
-}
-
-// ---------- the tangle: "ما عرفتش وين تبدا" ----------
-function drawTangle(t, prog, alpha, mix, sc) {
-  if (alpha <= 0 || prog <= 0) return;
-  const N = 520, n = Math.floor(N * prog);
-  ctx.save(); ctx.globalAlpha = alpha; ctx.lineWidth = lerp(7, 10, mix); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const col = mixRGB([255, 77, 94], [56, 214, 255], mix);
-  ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 22;
-  ctx.beginPath();
-  for (let k = 0; k <= n; k++) {
-    const u = k / N, a = u * Math.PI * 2;
-    let x = 330 * Math.sin(3.1 * a) + 80 * Math.sin(17 * a) + 6 * Math.sin(t * 4 + a * 7);
-    let y = 240 * Math.sin(4.3 * a) + 70 * Math.cos(13 * a) + 6 * Math.cos(t * 3.4 + a * 5);
-    x = lerp(x * sc, -350 + 700 * u, mix); y = lerp(y * sc, 0, mix);
-    k ? ctx.lineTo(540 + x, 1060 + y) : ctx.moveTo(540 + x, 1060 + y);
+  // the student next to the pile: 😰, then 🤯 on «وين تبدا؟»
+  const face = $('face');
+  let fo = 0, fy = 1395, fr = 0, fs = 1;
+  if (t < 3.4) {
+    fo = 1 - seg(t, 2.62, 2.9); fy += 900 * eIn(seg(t, 2.62, 3.0)); face.textContent = t < 2.0 ? '😰' : '🤯';
+    if (t > 1.3 && t < 2.62) fr = 8 * Math.sin(t * 22);
+    if (t >= 2.0 && t < 2.25) fs = 1 + .3 * Math.sin(seg(t, 2.0, 2.25) * Math.PI);
+  } else if (t > 31.2 && t < 33.6) {
+    fo = seg(t, 31.3, 31.45) * (1 - seg(t, 33.24, 33.5)); face.textContent = '😰';
+    if (t > 31.9) fr = 8 * Math.sin(t * 22);
   }
-  ctx.stroke(); ctx.restore();
+  face.style.display = fo > 0 ? '' : 'none'; face.style.opacity = fo;
+  face.style.transform = `translate(128px,${fy + 6 * Math.sin(t * 6)}px) translate(-50%,-50%) rotate(${fr}deg) scale(${fs})`;
 }
-function bigQ(t, a, b) {
-  const p = seg(t, a, a + .3), o = Math.min(p, 1 - seg(t, b - .25, b));
-  if (o <= 0) return;
-  ctx.save(); ctx.globalAlpha = o; ctx.translate(540, 1060); const s = lerp(.3, 1, eBack(p)) * (1 + .07 * Math.sin(t * 10)); ctx.scale(s, s);
-  ctx.font = '900 300px Cairo'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffd23f';
-  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 40; ctx.fillText('؟', 0, 20); ctx.restore();
+function pileShake(t) { // each impact shakes the world
+  let s = 0;
+  CARDS.forEach((_, i) => [LAND_A(i), LAND_E(i)].forEach(L => { if (t >= L && t < L + .16) s = Math.max(s, 12 * (1 - (t - L) / .16)); }));
+  return s;
+}
+function drawGround(t) {
+  const a = t < 3.4 ? 1 - seg(t, 2.6, 2.9) : t > 31.1 && t < 33.8 ? seg(t, 31.1, 31.3) * (1 - seg(t, 33.3, 33.6)) : 0;
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(540, BASE + 14, 400, 34, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(234,242,255,.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(30, BASE + 4); ctx.lineTo(1050, BASE + 4); ctx.stroke();
+  ctx.restore();
 }
 
 // ---------- the level graph: «دالة» = your level as a function of time ----------
@@ -630,7 +680,7 @@ function renderPops(t) {
   tm.querySelector('.dg').textContent = [hh, mm, ss].map(v => String(v).padStart(2, '0')).join(':');
 }
 
-// phase E: the tangle straightens into one button
+// phase E: one card out of the pile, and its button
 function renderGo(t) {
   const go = $('go'), p = seg(t, 33.72, 34.05), out = seg(t, 34.95, 35.25);
   const press = t > 34.12 && t < 34.3 ? .93 : 1;
@@ -643,7 +693,7 @@ function renderGo(t) {
   const fg = $('finger'), fin = eOut(seg(t, 33.85, 34.1)), fout = eIn(seg(t, 34.35, 34.7));
   const fo = Math.min(seg(t, 33.85, 33.95), 1 - fout);
   fg.style.display = fo > 0 ? '' : 'none'; fg.style.opacity = fo;
-  fg.style.transform = `translate(${lerp(820, 600, fin) + 200 * fout}px,${lerp(1560, 1150, fin) + 400 * fout}px) scale(${t > 34.1 && t < 34.3 ? .85 : 1})`;
+  fg.style.transform = `translate(${lerp(800, 520, fin) + 200 * fout}px,${lerp(1640, 1215, fin) + 400 * fout}px) scale(${t > 34.1 && t < 34.3 ? .85 : 1})`;
 }
 
 function renderCTA(t) {
@@ -659,27 +709,17 @@ function renderCTA(t) {
 function renderAt(t) {
   ctx.clearRect(0, 0, W, H);
   drawBg();
-  // hook: chaos
-  const shake = t > 5.68 && t < 6.2 ? 16 * (1 - seg(t, 5.68, 6.2)) : 0;
-  $('world').style.transform = `translate(${shake * Math.sin(t * 90)}px,${shake * Math.cos(t * 77)}px)`;
-  drawTangle(t, lerp(.2, 1, eOut(seg(t, 0, 1.6))), 1 - seg(t, 3.1, 3.45), 0, 1 - .6 * seg(t, 3.1, 3.45));
-  [[220, 640, 1.6], [870, 760, 1.8], [250, 1480, 2.0], [850, 1430, 2.15]].forEach(([x, y, s], i) => {
-    const p = seg(t, s, s + .3), o = Math.min(p, 1 - seg(t, 3.1, 3.4)); if (o <= 0) return;
-    ctx.save(); ctx.globalAlpha = o; ctx.font = '900 130px Cairo'; ctx.fillStyle = i % 2 ? '#ffd23f' : '#ff4d5e'; ctx.textAlign = 'center';
-    ctx.translate(x, y + 12 * Math.sin(t * 5 + i)); ctx.rotate((i % 2 ? 12 : -12) * Math.PI / 180); ctx.scale(lerp(.3, 1, eBack(p)), lerp(.3, 1, eBack(p)));
-    ctx.fillText('؟', 0, 0); ctx.restore();
-  });
-  bigQ(t, 1.75, 3.35);
+  // hook: the chapter pile (zoom punch on frame 0, a shake on every impact and on «يطير كلش»)
+  const shake = Math.max(pileShake(t), t > 5.68 && t < 6.2 ? 16 * (1 - seg(t, 5.68, 6.2)) : 0);
+  $('world').style.transform = `translate(${shake * Math.sin(t * 90)}px,${shake * Math.cos(t * 77)}px) scale(${lerp(1.07, 1, eOut(seg(t, 0, .4)))})`;
+  drawGround(t);
   drawGraphA(t);
   // the climb and the BAC day
   drawGraphD(t);
   drawSheets(t);
-  // callback: the tangle again, then one straight line
-  drawTangle(t, eOut(seg(t, 31.25, 31.9)), seg(t, 31.2, 31.35) * (1 - seg(t, 33.7, 33.95)), eIO(seg(t, 33.24, 33.75)), 1);
-  bigQ(t, 31.75, 33.3);
 
   $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
-  renderSwarm(t);
+  renderPile(t);
   renderPhone(t);
   renderPops(t);
   drawConfetti(t);

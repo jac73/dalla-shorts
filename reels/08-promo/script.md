@@ -6,21 +6,24 @@ For Google Play, Google Ads, TikTok and Instagram Reels. The voiceover is `voice
 
 **«دالة» means "function".** The whole video is one graph: **مستواك as a function of الوقت**.
 
-- **The hook (0–3s):** a red tangle surrounded by swirling formulas and a big «؟». It is already moving on frame 0.
+- **The hook (0–3s):** a concrete pain every BAC student knows. The 3AS chapter cards (الدوال العددية، الأسية، اللوغاريتمية، المتتاليات، التكامل، الاحتمالات، المركبة، الفضاء) slam down into a messy tower, with a thud and a shake on each impact. A 😰 student stands next to it («حاصل»). On «وين تبدا؟» a 👈 hand hops from card to card and can't choose, the face turns 🤯, and the tower wobbles and collapses into the graph.
+  - Frame 0 is already mid-action: four cards down, one in mid-air, a zoom punch, and captions at 84px.
 - **The problem:** the curve rises in class («في القسم ✓»), then crashes when the student is alone («وحدك…»). At «يطير كلش» it shatters and the screen shakes.
 - **The app:** a phone flies in carrying the real app. Every feature the voice names is shown on its own screen, with a zoom, a highlight ring or a tap, and some pieces pop out of the phone: the daily streak, the three official papers, the timer and the confetti.
 - **The payoff:** the phone shrinks into a dot on the graph and the curve shoots up to a «نهار الباك» flag. The papers already practised fan out behind the real exam, which is stamped «ماشي أول مرة ✓».
-- **The callback:** the opening tangle comes back on «ما تقولش ما عرفتش من وين نبدا…», then straightens into one line that becomes an «ابدأ ←» button, and a finger taps it.
+- **The callback:** the same pile slams back on «ما تقولش ما عرفتش من وين نبدا…» and the hand hesitates again. On «ابدا اليوم بدرس واحد» it lands on the bottom card «الدوال العددية», which is pulled out alone while the rest fly away. An «ابدأ ←» button appears under it, and a finger taps it.
 - **The end card:** the logo, «دالة», «مجاناً», and the app footer with the Google Play badge.
 
-Retention: a new visual every 1–2.5s, captions word by word, an open loop (the crash) that pays off (the climb), and a callback to the hook at the end.
+Retention: a new visual every 1–2.5s, captions word by word, an open loop (the crash) that pays off (the climb), and a callback to the hook at the end. The hook is the problem («كل هاد الفصول… منين نبدا؟») and the ending is the answer (one card, one lesson).
 
 ## Timed voiceover and visuals
 
 | Time | Voiceover | On screen |
 |---|---|---|
-| 0.00 – 2.43 | راك حاصل مع الرياضيات وما عرفتش وين تبدا؟ | A red tangle draws itself inside a swarm of formulas (eˣ, ln x, lim, ∫, uₙ₊₁, P(A∩B)…). Question marks pop and a big yellow «؟» pulses |
-| 3.33 – 4.13 | تفهم في القسم… | The tangle collapses and the axes «مستواك / الوقت» appear. A green curve rises: «في القسم ✓» |
+| 0.00 – 1.15 | راك حاصل مع الرياضيات | Frame 0: four chapter cards already piled, a fifth in mid-air, a 😰 student beside the pile and a zoom punch. The last cards slam in (0.05, 0.25, 0.45, 0.65 s), each with a thud and a shake |
+| 1.15 – 2.43 | وما عرفتش وين تبدا؟ | A 👈 hand hops nervously across the cards, each lighting up yellow (9 hops). The face turns 🤯 and the tower starts to wobble |
+| 2.43 – 3.33 | *(pause)* | The tower collapses: the cards fly off and spin out of frame |
+| 3.33 – 4.13 | تفهم في القسم… | The axes «مستواك / الوقت» appear. A green curve rises: «في القسم ✓» |
 | 4.51 – 6.38 | بصح كي تقعد وحدك، يطير كلش. | The curve turns red and dives: «وحدك… 😶». On «يطير» it shatters, the formulas explode off screen and the frame shakes |
 | 6.55 – 7.43 | *(pause)* | A phone flies up from below, tilted, showing the دالة splash screen |
 | 7.43 – 9.48 | دالة تعطيك درس صغير كل يوم، | The splash logo pulses on «دالة». **Home screen:** zoom onto the lesson card, ring and tap on «أكمل الدرس». **Lesson screen** (البرهان بالتراجع) with a shine sweep. On «كل يوم», a pop-out «🔥 كل يوم» streak fills 7 days |
@@ -34,8 +37,8 @@ Retention: a new visual every 1–2.5s, captions word by word, an open loop (the
 | 23.86 – 26.24 | وتشوف نتيجتك ووين ضيّعت النقاط. | **Result screen:** the score ring counts 0 → **16/20**, with confetti. On «ووين», the lost part of each bar turns red: **−1.25**, **−2.25**, **−0.5**, plus a ring on التمرين الثاني |
 | 26.25 – 27.95 | هكذا نهار الباك، | The phone shrinks into a dot on the graph (the old crash stays as a dashed ghost). The curve climbs past 📘 ✍️ 🎯 📝 to the flag «نهار الباك 🎓» |
 | 28.31 – 30.21 | ما يكونش أول مرة تعيش جوّ الامتحان. | The exam sheet «امتحان البكالوريا: الرياضيات» grows from the flag. The practised papers 2024, 2022 and 2023 fan out behind it, then a green stamp lands: «ماشي أول مرة ✓» |
-| 31.29 – 32.52 | ما تقولش ما عرفتش من وين نبدا… | Callback: the red tangle, the formulas and the «؟» come back |
-| 33.24 – 34.51 | ابدا اليوم بدرس واحد. | The tangle straightens into one cyan line, which becomes the button «ابدأ ←» under «① درس واحد، اليوم». A finger taps it (ripple) |
+| 31.29 – 32.52 | ما تقولش ما عرفتش من وين نبدا… | Callback: the chapter pile slams back, the 😰 student returns, and the hand hops again |
+| 33.24 – 34.51 | ابدا اليوم بدرس واحد. | The hand lands on the bottom card «الدوال العددية». It slides out alone to the centre with a green glow while the other cards fly away. Under it come «① درس واحد، اليوم» and the button «ابدأ ←», and a finger taps it (ripple) |
 | 35.37 – 35.77 | دالة، | The end card: the logo and «دالة» pop |
 | 36.31 – 39.50 | حمّلها مجاناً من Google Play. | «مجاناً» pops, then the app footer: the logo, «هبط تطبيق **دالة** باش تتهنى من الرياضيات فالباك» and the pulsing «GET IT ON Google Play» badge. It holds 1.6s after the voice |
 
@@ -75,6 +78,7 @@ Descriptions (≤ 90 characters):
 - **Math visible on screen:**
   - The lesson proves 2ⁿ ≥ n + 1. Base case: 2⁰ = 1 ≥ 1. Inductive step: 2ᵏ⁺¹ = 2·2ᵏ ≥ 2k + 2 ≥ k + 2 ✔.
   - The quiz answer is «التهيئة ثم الانتقال» ✔.
+- **Hook cards:** the chapters of the BAC 3AS math programme (علوم تجريبية). Each formula chip is a symbol from that chapter: f′(x), eˣ, ln x, uₙ₊₁, ∫ₐᵇ f, P(A∩B), i² = −1, AB⃗.
 - **Claims** («مجاناً», «مواضيع رسمية», «على حساب شعبتك») are the app owner's, from the brief and the screenshots.
 
 ## Screenshot edits (`shots/`)
