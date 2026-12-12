@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منحنى |f(x)|: الحيلة تاع القيمة المطلقة</title>
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
+:root{--brand:#0945a5;--navy:#0b1626;--navy2:#12233a;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Cairo,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;will-change:transform,opacity}
+/* progress bar only (no header strip) */
+#prog{top:28px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
+/* caption */
+#cap{top:62px;left:50px;right:50px;min-height:180px;text-align:center;font-weight:900;font-size:64px;line-height:1.38;
+  text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.5)}
+#cap>span{display:inline-block;margin:0 8px;transform-origin:50% 70%}
+#cap>span.k{color:var(--yellow)}
+#cap>span.c{color:var(--cyan)}
+#cap>span.m{direction:ltr;unicode-bidi:isolate;font-size:.92em}
+/* cards and pills */
+.pill{font-weight:900;font-size:44px;background:rgba(8,16,30,.92);border:3px solid var(--cyan);border-radius:22px;padding:8px 26px;white-space:nowrap}
+.card{white-space:nowrap;background:rgba(8,16,30,.93);border:3px solid rgba(255,255,255,.14);border-radius:28px;padding:18px 34px;font-size:62px;direction:ltr;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ctr{left:50%}
+.pill [data-tex],.step [data-tex]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.cy{color:var(--cyan)}
+.ye{color:var(--yellow)}
+.rd{color:var(--red)}
+.card .ar{direction:rtl;font-family:Cairo;font-weight:900;font-size:40px;margin-top:4px}
+/* steps */
+.step{left:70px;right:70px;height:92px;display:flex;align-items:center;gap:22px;padding:0 24px;background:rgba(8,16,30,.92);border:3px solid rgba(255,255,255,.12);border-radius:24px}
+.step .num{flex:none;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.12);font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center}
+.step .tt{font-weight:900;font-size:42px;white-space:nowrap}
+.step.on{border-color:var(--cyan)}
+.step.on .num{background:var(--cyan);color:#06202c}
+.step.ok{border-color:var(--yellow)}
+.step.ok .num{background:var(--yellow);color:#1a1200}
+/* labels on the plane */
+.lbl{left:0;top:0;font-size:40px;direction:ltr;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.8)}
+.lbl.cf{color:var(--cyan)}
+.lbl.ch{color:var(--yellow)}
+#pScr .strike{position:absolute;left:14px;right:14px;top:50%;height:8px;background:var(--red);border-radius:6px;transform-origin:0 50%;transform:rotate(-3deg);box-shadow:0 0 16px rgba(255,77,94,.8)}
+#pScr .no{position:absolute;top:-46px;left:-26px;font-weight:900;font-size:46px;background:var(--red);color:#fff;border-radius:16px;padding:0 20px}
+/* quiz card */
+#quiz{top:830px;left:60px;right:60px;padding:32px 36px 36px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#quiz .h{display:inline-block;font-weight:900;font-size:44px;background:var(--red);color:#fff;border-radius:16px;padding:4px 26px}
+#quiz .q{font-weight:900;font-size:54px;line-height:1.45;margin:18px 0 22px}
+#quiz .q .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#quiz .opts{display:flex;flex-direction:column;align-items:center;gap:14px}
+#quiz .opts div{width:640px;font-size:44px;background:#fff;color:#0b1626;border-radius:20px;padding:6px 22px;font-weight:900;display:flex;align-items:center;gap:18px}
+#quiz .opts>div>i{font-style:normal;font-size:32px;background:#0b1626;color:#fff;border-radius:50%;width:50px;height:50px;flex:none;display:flex;align-items:center;justify-content:center}
+#quiz .opts>div>span{direction:ltr;unicode-bidi:isolate;white-space:nowrap;flex:none;min-width:250px;text-align:right}
+#quiz .opts>div>b{white-space:nowrap;font-weight:900}
+#quiz .go{display:inline-block;margin-top:28px;font-weight:900;font-size:46px;background:var(--red);color:#fff;border-radius:18px;padding:8px 34px}
+/* app footer: templates/quiz-footer.html */
+#quiz .ft{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:40px;padding-top:28px;border-top:2px solid rgba(255,255,255,.12);font-weight:900;font-size:36px}
+#quiz .ft .r{display:flex;align-items:center;justify-content:center;gap:16px;white-space:nowrap;font-size:34px}
+#quiz .ft img.lg{width:72px;height:72px;border-radius:18px;border:3px solid #fff;flex:none}
+#quiz .ft .gp{display:inline-flex;align-items:center;gap:14px;direction:ltr;background:#000;border:2px solid #a6a6a6;border-radius:14px;padding:8px 24px 8px 18px;text-align:left}
+#quiz .ft .gp img{width:44px;height:48px}
+#quiz .ft .gp span{display:block;color:#fff;font-weight:700;font-size:18px;line-height:1;letter-spacing:.06em}
+#quiz .ft .gp b{display:block;color:#fff;font-weight:700;font-size:34px;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="layer" id="prog"><i></i></div>
+  <div class="layer" id="cap"></div>
+
+  <!-- labels on the plane (positioned from plot coordinates) -->
+  <div class="layer lbl cf" id="lCf" data-tex="(C_f)"></div>
+  <div class="layer lbl ch" id="lCa" data-tex="(C_{|f|})"></div>
+  <div class="layer lbl" id="lB" style="font-size:36px" data-tex="B"></div>
+  <div class="layer lbl cf" id="lA" style="font-size:36px" data-tex="A"></div>
+  <div class="layer lbl ch" id="lA2" style="font-size:36px" data-tex="A'"></div>
+  <div class="layer lbl" id="lMir" style="font-size:34px;direction:rtl;font-family:Cairo;font-weight:900;color:var(--yellow)">🪞 مرآة: محور الفواصل</div>
+  <div class="layer lbl" id="lI" style="font-size:40px;color:var(--red)" data-tex="I"></div>
+
+  <!-- top cards -->
+  <div class="layer card ctr" id="cY" style="top:290px" data-tex="y=\htmlClass{ye}{|f(x)|}"></div>
+  <div class="layer card ctr" id="cPos" style="top:290px" data-tex="\htmlClass{p0}{|f(x)|}\htmlClass{p1}{\ \geq\ 0}"></div>
+  <div class="layer card ctr" id="cPw" style="top:280px;font-size:54px" data-tex="|f(x)|=\begin{cases}\htmlClass{w1}{f(x)} & \htmlClass{w0}{,\ \ f(x)\geq 0}\\[4pt] \htmlClass{w3}{\htmlClass{ye}{-f(x)}} & \htmlClass{w2}{,\ \ f(x)<0}\end{cases}"></div>
+  <div class="layer card ctr" id="cRule" style="top:290px;font-size:58px" data-tex="\htmlClass{q0}{\htmlClass{cy}{(C_f)}}\htmlClass{q1}{\ \Longrightarrow\ }\htmlClass{q2}{\htmlClass{ye}{(C_{|f|})}}"></div>
+
+  <!-- bottom: hook pills -->
+  <div class="layer pill ctr" id="pScr" style="top:1600px;border-color:var(--red)">نعاود نرسمو <span class="rd">من الصفر</span>؟ 😩<div class="strike"></div><div class="no">لا!</div></div>
+  <div class="layer pill ctr" id="pTrick" style="top:1600px;border-color:var(--yellow)">💡 حيلة بسيطة <span id="pSec" style="display:inline-block">· <span class="ye">⏱ في ثواني</span></span></div>
+
+  <!-- bottom: the three steps -->
+  <div class="layer step" id="s1" style="top:1560px"><div class="num">1</div><div class="tt">نرسمو <span class="cy" data-tex="(C_f)"></span></div></div>
+  <div class="layer step" id="s2" style="top:1665px"><div class="num">2</div><div class="tt">فوق المحور: <span class="ye">نخلوه كيما راه</span></div></div>
+  <div class="layer step" id="s3" style="top:1770px"><div class="num">3</div><div class="tt">تحت المحور: <span class="ye">نقلبوه للفوق</span> 🪞</div></div>
+
+  <!-- bottom: worked points, warning, question -->
+  <div class="layer pill ctr" id="pB" style="top:1620px"><span data-tex="f(-1)=4\ \Rightarrow\ |f(-1)|=4"></span> <span style="font-size:34px" class="ye">يبقى ✓</span></div>
+  <div class="layer pill ctr" id="pA" style="top:1620px;border-color:var(--yellow)"><span data-tex="f(2)=-2\ \Rightarrow\ |f(2)|=\htmlClass{ye}{2}"></span></div>
+  <div class="layer pill ctr" id="pWarn" style="top:1600px;border-color:var(--red);background:var(--red);color:#fff">⚠️ قاعدة مهمة بزاف في الباك</div>
+  <div class="layer pill ctr" id="pNeg" style="top:1600px;border-color:var(--red)"><span class="cy" data-tex="f(x)<0"></span> على <span class="rd" data-tex="I"></span></div>
+
+  <!-- quiz / CTA -->
+  <div class="layer" id="quiz">
+    <div class="h">درك سؤال ليك 🔥</div>
+    <div class="q">إذا كانت <span class="m cy" data-tex="f"></span> سالبة تماماً على <span class="m rd" data-tex="I"></span><br>كيفاش تكون <span class="m ye" data-tex="|f|"></span> على <span class="m rd" data-tex="I"></span>؟</div>
+    <div class="opts">
+      <div><i>1</i><span data-tex="|f|=f"></span><b>سالبة تماماً</b></div>
+      <div><i>2</i><span data-tex="|f|=-f"></span><b>موجبة تماماً</b></div>
+      <div><i>3</i><span data-tex="|f|=0"></span><b>معدومة</b></div>
+    </div>
+    <div class="go">جاوب في الكومنتار 👇</div>
+    <div class="ft"><div class="r"><img class="lg" src="../../assets/logo.jpg" alt=""><div style="text-align:right">هبط تطبيق <span style="color:var(--cyan)">دالة</span> باش تتهنى من الرياضيات فالباك</div></div><div class="gp"><img src="../../assets/google-play-icon.svg" alt=""><div><span>GET IT ON</span><b>Google Play</b></div></div></div>
+  </div>
+</div>
+
+<script>
+const DUR = 81.5;
+const W = 1080, H = 1920;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+
+window.VOICE = { src: 'voice.flac', t: 0 };
+window.SFX_GAIN = -3;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const win = (t, a, b, f = .35) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+// pop an element in over [a, b]; pass a list of [a, b] windows to show it several times
+function pop(el, t, a, b, base = '') {
+  const ws = Array.isArray(a) ? a : [[a, b]], wb = Array.isArray(a) ? (b || '') : base;
+  let o = 0, pin = 0, pout = 0;
+  ws.forEach(([s, e]) => { const i = seg(t, s, s + .35), u = seg(t, e - .3, e), v = Math.min(i, 1 - u); if (v > o || (o === 0 && t >= s && t < e)) { o = v; pin = i; pout = u; } });
+  el.style.opacity = o;
+  el.style.transform = `${wb} scale(${o <= 0 ? .6 : lerp(.6, 1, eBack(pin)) * lerp(1, .9, pout)})`;
+  el.style.display = o > 0 ? '' : 'none';
+  return o;
+}
+const reveal = (root, cls, t, a) => root.querySelectorAll('.' + cls).forEach(e => {
+  const p = seg(t, a, a + .3); e.style.opacity = p; e.style.display = 'inline-block';
+  e.style.transform = `translateY(${18 * (1 - eOut(p))}px) scale(${lerp(1.3, 1, eOut(p))})`;
+});
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (c1, c2, p) => { const a = hex(c1), b = hex(c2); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], clamp(p)))).join(',')})`; };
+const CY = '#38d6ff', YE = '#ffd23f', RD = '#ff4d5e', INK = '#eaf2ff';
+const KX = { throwOnError: false, trust: true, strict: false };
+document.querySelectorAll('[data-tex]').forEach(el => katex.render(el.dataset.tex, el, KX));
+
+// ---------- script: voice segments -> captions ----------
+// [voice start, voice end, text]. Timings come from the voice track (tools/align.py).
+// [k] yellow, [c] cyan, $tex$ math, '|' splits a caption chunk, word@12.3 pins a word to a time.
+const V = [
+  [0.00, 1.98, 'تخيل عندك [c]منحنى [c]دالة،'],
+  [2.45, 5.25, 'والأستاذ قالك ارسم | منحنى [k]القيمة [k]المطلقة تاعها!'],
+  [6.67, 9.12, 'هل لازم تعاود ترسم المنحنى | [k]كامل [k]من [k]الصفر؟'],
+  [10.10, 10.31, '[k]لا!'],
+  [10.89, 12.26, 'عندك [k]حيلة [k]بسيطة'],
+  [12.60, 14.06, 'تخليك ترسمه في [c]ثواني.'],
+  [15.01, 15.58, '[k]أول [k]حاجة،'],
+  [15.88, 17.50, 'نرسمو المنحنى [c]الأصلي [c]$(C_f)$'],
+  [18.15, 20.37, 'درك نركزو على [k]محور [k]الفواصل [c]$x$'],
+  [21.28, 23.68, 'أي جزء من المنحنى | راه [k]فوق محور الفواصل،'],
+  [24.02, 24.88, '[c]نخلوه [c]كيما [c]راه.'],
+  [25.69, 27.20, 'أما الجزء اللي راه [k]تحت [k]المحور،'],
+  [27.56, 28.36, '[k]نقلبوه [k]للفوق،'],
+  [28.86, 31.29, 'كيما لوكان عندك [c]مرآة | على [k]محور [k]الفواصل!'],
+  [31.95, 32.35, '[k]علاش؟'],
+  [32.71, 34.69, 'لأن [k]القيمة [k]المطلقة ديما [c]موجبة'],
+  [34.94, 35.71, 'أو [c]تساوي [c]صفر.'],
+  [36.61, 37.41, 'يعني [k]رياضياً:'],
+  [37.91, 40.08, 'إذا كان [c]$f(x)\\geq0$ ،'],
+  [40.40, 43.13, 'فإن [k]$|f(x)|=f(x)$'],
+  [43.94, 45.05, 'وإذا كان [c]$f(x)<0$ ،'],
+  [45.32, 49.82, 'فإن [k]$|f(x)|=-f(x)$'],
+  [50.37, 51.81, 'وبالتالي، باش ترسم منحنى:'],
+  [52.19, 54.47, '[k]$y=|f(x)|$'],
+  [54.82, 56.23, 'تخلي [c]الجزء [c]الموجب كما هو،'],
+  [56.53, 58.28, 'وتقلب [k]الجزء [k]السالب للأعلى.'],
+  [58.92, 59.50, 'بصح [k]انتبه!'],
+  [60.03, 61.51, 'هذي قاعدة [k]مهمة [k]بزاف في [c]الباك.'],
+  [62.20, 63.64, 'إذا عطاوك منحنى [c]$(C_f)$'],
+  [64.14, 66.54, 'تقدر [k]تستنتج منه [k]مباشرة'],
+  [66.77, 67.85, 'منحنى [k]$(C_{|f|})$'],
+  [68.72, 69.50, 'درك [k]سؤال ليك:'],
+  [70.04, 73.15, 'إذا كانت الدالة [c]$f$ | [k]سالبة [k]تماماً على مجال معين،'],
+  [73.75, 74.84, 'كيفاش تكون الدالة [k]$|f|$'],
+  [75.09, 77.25, 'على [c]نفس [c]المجال؟'],
+];
+const CHUNKS = [];
+V.forEach(([a, e, text]) => {
+  const words = []; let brk = false;
+  text.split(/\s+/).forEach(tok => {
+    if (tok === '|') { brk = true; return; }
+    let cls = '', at = null, m;
+    if ((m = tok.match(/^\[(k|c)\](.*)$/))) { cls = m[1]; tok = m[2]; }
+    if ((m = tok.match(/^(.*)@(\d+(?:\.\d+)?)$/))) { tok = m[1]; at = +m[2]; }
+    const math = /^\$.*\$$/.test(tok);
+    const w = math ? 3 : tok.replace(/[^؀-ۿ\w]/g, '').length + 1;
+    words.push({ txt: math ? tok.slice(1, -1) : tok, cls, math, at, w, brk }); brk = false;
+  });
+  const marks = [{ i: 0, t: a }]; words.forEach((w, i) => { if (w.at != null && i > 0) marks.push({ i, t: w.at }); });
+  marks.push({ i: words.length, t: e });
+  for (let k = 0; k < marks.length - 1; k++) {
+    const ws = words.slice(marks[k].i, marks[k + 1].i), tot = ws.reduce((s, w) => s + w.w, 0);
+    let acc = 0; ws.forEach(w => { w.t = marks[k].t - .05 + (marks[k + 1].t - marks[k].t) * acc / tot; acc += w.w; });
+  }
+  let cur = null;
+  words.forEach((w, i) => { if (i === 0 || w.brk) { cur = { words: [], e }; CHUNKS.push(cur); } cur.words.push(w); });
+});
+CHUNKS.forEach(C => { C.a = C.words[0].t; });
+CHUNKS.forEach((C, i) => {
+  const next = CHUNKS[i + 1];
+  C.b = next && next.a - C.e < 1.4 ? next.a : C.e + .7;
+  C.html = C.words.map(w => w.math
+    ? `<span class="m ${w.cls}">${katex.renderToString(w.txt, KX)}</span>`
+    : `<span class="${w.cls}"${/[؀-ۿ]/.test(w.txt) ? '' : ' dir="ltr"'}>${w.txt}</span>`).join(' ');
+});
+let capIdx = -2;
+function renderCaption(t) {
+  const ci = CHUNKS.findIndex(C => t >= C.a && t < C.b), cap = $('cap');
+  if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; }
+  if (ci < 0) return;
+  const C = CHUNKS[ci];
+  [...cap.children].forEach((sp, i) => {
+    const p = seg(t, C.words[i].t, C.words[i].t + .2);
+    sp.style.opacity = p > 0 ? 1 : 0;
+    sp.style.transform = `scale(${p > 0 ? lerp(1.35, 1, eOut(p)) : 1})`;
+  });
+  cap.style.opacity = 1 - seg(t, C.b - .12, C.b);
+}
+
+// ---------- the function: f(x) = 0.2 (x+3)(x-1)(x-4) ----------
+// roots -3, 1, 4; f >= 0 on [-3;1] and [4;+inf[, f < 0 on ]-inf;-3[ and ]1;4[
+// B(-1;4) and A(2;-2) are exactly on (C_f); |f(2)| = 2
+const f = x => .2 * (x + 3) * (x - 1) * (x - 4);
+const X0 = -3.55, X1 = 4.75;
+const POS = [[-3, 1], [4, X1]], NEG = [[X0, -3], [1, 4]];
+
+// ---------- the plane and the view (it shrinks for the quiz) ----------
+const XR = [-4.6, 5.6], YR = [-4.2, 5.4];
+let VIEW = { cx: 498, cy: 1130, u: 84 };
+const T = {
+  cf: [.3, 1.9], dots: i => 6.95 + i * .24, no: 10.1,
+  cfGlow: [15.88, 17.6], xGlow: [18.15, 20.6],
+  above: [21.28, 24.9], keep: 24.02, below: 25.69, flip: [27.56, 28.9], mirror: [28.86, 31.6],
+  B: 37.95, A: 43.94, A2: 45.4, ptsOut: 50.2,
+  replay: [56.7, 57.9], warn: 58.92,
+  back: [68.75, 69.5], I: 70.6, view: [73.4, 74.3], quiz: 74.1,
+};
+function setView(t) {
+  const p = eIO(seg(t, ...T.view));
+  VIEW = { cx: lerp(498, 514, p), cy: lerp(1130, 581, p), u: lerp(84, 52, p) };
+}
+const P = (x, y) => [VIEW.cx + x * VIEW.u, VIEW.cy - y * VIEW.u];
+const K = () => VIEW.u / 84;
+
+function drawBg() {
+  ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(56,214,255,.05)'; ctx.lineWidth = 2;
+  for (let x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+function clipPlane() {
+  const [x0, y0] = P(XR[0], YR[1]), [x1, y1] = P(XR[1], YR[0]);
+  ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+}
+function arrowHead(x, y, ang, s, color) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+// highlight state for the tick numbers: value -> [colour, strength]
+let HL = { x: {}, y: {} };
+function drawAxes(t, xGlow, xGlowCol) {
+  const p = eOut(seg(t, 0, .7)), k = K();
+  if (p <= 0) return;
+  ctx.save();
+  ctx.save(); clipPlane(); ctx.globalAlpha = p; ctx.strokeStyle = 'rgba(234,242,255,.07)'; ctx.lineWidth = 2;
+  for (let x = Math.ceil(XR[0]); x <= XR[1]; x++) { const [a, b] = P(x, YR[1]), [, d] = P(x, YR[0]); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(a, d); ctx.stroke(); }
+  for (let y = Math.ceil(YR[0]); y <= YR[1]; y++) { const [a, b] = P(XR[0], y), [c] = P(XR[1], y); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, b); ctx.stroke(); }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(234,242,255,.85)'; ctx.lineWidth = 4 * Math.max(k, .7);
+  const [ox, oy] = P(0, 0);
+  const [xa] = P(XR[0] + .1, 0), [xb] = P(XR[1] - .1, 0);
+  if (xGlow > 0) { ctx.save(); ctx.strokeStyle = xGlowCol; ctx.globalAlpha = xGlow; ctx.lineWidth = 12 * k; ctx.shadowColor = xGlowCol; ctx.shadowBlur = 40;
+    ctx.beginPath(); ctx.moveTo(xa, oy); ctx.lineTo(xb, oy); ctx.stroke(); ctx.restore(); }
+  ctx.beginPath(); ctx.moveTo(lerp(ox, xa, p), oy); ctx.lineTo(lerp(ox, xb, p), oy); ctx.stroke();
+  arrowHead(lerp(ox, xb, p) + 4, oy, 0, 22 * k, 'rgba(234,242,255,.85)');
+  const [, ya] = P(0, YR[0] + .1), [, yb] = P(0, YR[1] - .1);
+  ctx.beginPath(); ctx.moveTo(ox, lerp(oy, ya, p)); ctx.lineTo(ox, lerp(oy, yb, p)); ctx.stroke();
+  arrowHead(ox, lerp(oy, yb, p) - 4, -Math.PI / 2, 22 * k, 'rgba(234,242,255,.85)');
+  ctx.globalAlpha = seg(t, .4, .9); ctx.lineWidth = 3 * k; ctx.direction = 'ltr'; ctx.textAlign = 'center';
+  const num = (v, x, y, ax) => {
+    const s = v < 0 ? '−' + (-v) : String(v), hl = HL[ax][v];
+    ctx.font = `700 ${Math.round(30 * k)}px "DejaVu Sans", sans-serif`; ctx.fillStyle = 'rgba(234,242,255,.6)';
+    if (hl && hl[1] > 0) {
+      ctx.save(); ctx.font = `900 ${Math.round(lerp(30, 44, hl[1]) * k)}px "DejaVu Sans", sans-serif`; ctx.fillStyle = hl[0];
+      ctx.shadowColor = hl[0]; ctx.shadowBlur = 20 * hl[1]; ctx.fillText(s, x, y); ctx.restore();
+    } else ctx.fillText(s, x, y);
+  };
+  for (let x = -4; x <= 5; x++) { if (!x) continue; const [a, b] = P(x, 0); ctx.beginPath(); ctx.moveTo(a, b - 9 * k); ctx.lineTo(a, b + 9 * k); ctx.stroke(); num(x, a, b + 44 * k, 'x'); }
+  for (let y = -4; y <= 5; y++) { if (!y) continue; const [a, b] = P(0, y); ctx.beginPath(); ctx.moveTo(a - 9 * k, b); ctx.lineTo(a + 9 * k, b); ctx.stroke();
+    ctx.save(); ctx.textAlign = 'right'; ctx.translate(-14 * k, 10 * k); num(y, a, b, 'y'); ctx.restore(); }
+  ctx.font = `italic 700 ${Math.round(32 * k)}px "DejaVu Serif", serif`; ctx.fillStyle = 'rgba(234,242,255,.8)'; ctx.textAlign = 'right';
+  ctx.fillText('O', ox - 10 * k, oy + 34 * k);
+  ctx.restore();
+}
+// stroke y = g(x) over the intervals, up to x = xmax
+function curve(ints, g, xmax, color, width, glow = 0, dash = null) {
+  ctx.save(); clipPlane();
+  ctx.strokeStyle = color; ctx.lineWidth = width * K(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash.map(d => d * K()));
+  if (glow > 0) { ctx.shadowColor = color; ctx.shadowBlur = 40 * glow; }
+  ints.forEach(([a, b]) => {
+    const e = Math.min(b, xmax); if (e <= a) return;
+    ctx.beginPath();
+    for (let i = 0, n = Math.ceil((e - a) / .02); i <= n; i++) { const x = a + (e - a) * i / n, [px, py] = P(x, clamp(g(x), YR[0] - 3, YR[1] + 3)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+function dot(x, y, r, color, p, ring = 0) {
+  if (p <= 0) return;
+  const [a, b] = P(x, y), k = K(), s = lerp(.3, 1, eBack(clamp(p)));
+  ctx.save(); const g0 = ctx.globalAlpha;
+  if (ring > 0) for (let i = 0; i < 2; i++) {
+    const q = ((ring + i * .5) % 1); ctx.strokeStyle = color; ctx.globalAlpha = g0 * clamp(p * 2) * (1 - q) * .8; ctx.lineWidth = 5 * k;
+    ctx.beginPath(); ctx.arc(a, b, (r + 70 * q) * k, 0, 7); ctx.stroke();
+  }
+  ctx.globalAlpha = g0 * clamp(p * 2);
+  ctx.fillStyle = '#0b1626'; ctx.beginPath(); ctx.arc(a, b, (r + 6) * k * s, 0, 7); ctx.fill();
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(a, b, r * k * s, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function dashTo(x1, y1, x2, y2, p, color, width = 4, head = false, gap = 0) {
+  if (p <= 0) return;
+  const [a, b] = P(x1, y1), [c0, d0] = P(x2, y2), k = K();
+  const L = Math.hypot(c0 - a, d0 - b), ux = (c0 - a) / L, uy = (d0 - b) / L;
+  const c = a + ux * (L - gap * k) * p, d = b + uy * (L - gap * k) * p;
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width * k; ctx.setLineDash([12 * k, 10 * k]);
+  ctx.beginPath(); ctx.moveTo(a + ux * gap * k, b + uy * gap * k); ctx.lineTo(c, d); ctx.stroke(); ctx.setLineDash([]);
+  if (head && p > .1) arrowHead(c, d, Math.atan2(uy, ux), 20 * k, color);
+  ctx.restore();
+}
+
+// ---------- sound cues ----------
+window.SFX = [];
+const sfx = (t, s) => window.SFX.push({ t, s });
+[15.0, 31.95, 50.37, 68.72].forEach(t => sfx(t, 'whoosh'));
+sfx(2.5, 'pop'); for (let i = 0; i < 8; i++) sfx(T.dots(i), 'tick'); sfx(6.8, 'pop'); sfx(T.no, 'pop');
+sfx(10.95, 'pop'); sfx(12.7, 'tick');
+sfx(15.1, 'pop'); sfx(18.2, 'tick'); sfx(21.35, 'pop'); sfx(T.keep, 'ding'); sfx(25.75, 'pop');
+sfx(T.flip[0], 'whoosh'); sfx(T.flip[1], 'ding');
+sfx(32.75, 'pop'); sfx(34.95, 'tick'); sfx(36.65, 'pop');
+sfx(T.B, 'pop'); sfx(40.4, 'tick'); sfx(T.A, 'pop'); sfx(T.A2, 'whoosh'); sfx(T.A2 + .55, 'ding');
+sfx(52.2, 'pop'); sfx(54.85, 'pop'); sfx(56.55, 'pop'); sfx(T.replay[1], 'ding');
+sfx(T.warn, 'pop'); sfx(62.25, 'pop'); sfx(64.2, 'tick'); sfx(66.8, 'ding');
+sfx(70.1, 'pop'); sfx(T.I, 'tick'); sfx(T.view[0], 'whoosh'); sfx(T.quiz, 'pop');
+[75.1, 75.3, 75.5].forEach(t => sfx(t, 'tick'));
+
+function drawWorld(t) {
+  // highlights on the axis numbers
+  HL = { x: {}, y: {} };
+  const hB = win(t, T.B + .1, 43.4, .3), hA = win(t, T.A + .1, T.ptsOut, .3), hA2 = win(t, T.A2 + .4, T.ptsOut, .3), hI = seg(t, T.I, T.I + .3);
+  if (hB) { HL.x[-1] = [CY, hB]; HL.y[4] = [YE, hB]; }
+  if (hA) { HL.x[2] = [CY, hA]; HL.y[-2] = [CY, hA]; }
+  if (hA2) HL.y[2] = [YE, hA2];
+  if (hI) { HL.x[1] = [RD, hI]; HL.x[4] = [RD, hI]; }
+  const mirrorA = win(t, ...T.mirror, .3);
+  const xG = Math.max(win(t, ...T.xGlow, .3), mirrorA * (.75 + .25 * Math.sin(t * 8)));
+  drawAxes(t, xG, mirrorA > 0 ? YE : CY);
+
+  // region tints: above / below the x-axis
+  const tA = win(t, T.above[0], 25.5, .3), tB = win(t, T.below, 29.2, .3);
+  if (tA > 0 || tB > 0) {
+    ctx.save(); clipPlane(); const [x0, y0] = P(XR[0], YR[1]), [x1, y1] = P(XR[1], YR[0]), [, oy] = P(0, 0);
+    if (tA > 0) { ctx.fillStyle = `rgba(62,224,143,${.10 * tA})`; ctx.fillRect(x0, y0, x1 - x0, oy - y0); }
+    if (tB > 0) { ctx.fillStyle = `rgba(255,77,94,${.10 * tB})`; ctx.fillRect(x0, oy, x1 - x0, y1 - oy); }
+    ctx.restore();
+  }
+
+  const xmax = lerp(X0, X1, eIO(seg(t, ...T.cf)));
+  const back = eIO(seg(t, ...T.back));               // the question: back to (C_f) alone
+  const cfGlow = win(t, ...T.cfGlow, .3) + win(t, 62.2, 63.9, .3);
+
+  // ---- the (C_|f|) story, faded out for the question ----
+  if (back < 1) {
+    ctx.save(); ctx.globalAlpha = 1 - back;
+    // positive parts: cyan, glow when "above", turn yellow on "نخلوه كيما راه"
+    const kp = seg(t, T.keep, T.keep + .5);
+    const posGlow = Math.max(win(t, T.above[0], T.above[1], .3), win(t, 54.82, 56.4, .3), win(t, 52.19, 54.5, .3), win(t, 66.77, 68.4, .3));
+    curve(POS, f, xmax, mix(CY, YE, kp), 7, Math.max(posGlow, cfGlow));
+    // ghost of the original negative parts after the flip (the "mirror image" source)
+    const gh = seg(t, T.flip[0] + .3, T.flip[1]);
+    if (gh > 0) { ctx.save(); ctx.globalAlpha *= .5 * gh; curve(NEG, f, xmax, CY, 4, 0, [10, 9]); ctx.restore(); }
+    // negative parts: red when "below", then flipped up: y = f(x) cos(pi p) -> -f(x) = |f(x)|
+    const fp = eIO(seg(t, ...T.flip)), red = seg(t, T.below, T.below + .3);
+    const negCol = fp > 0 ? mix(RD, YE, fp) : mix(CY, RD, red);
+    const negGlow = Math.max(win(t, T.below, T.flip[1] + .3, .3), win(t, 56.53, 58.4, .3), win(t, 52.19, 54.5, .3), win(t, 66.77, 68.4, .3));
+    const rp = seg(t, T.replay[0] - .2, T.replay[1] + .3) > 0 && t < T.replay[1] + .4;
+    ctx.save(); if (rp) ctx.globalAlpha *= .3;
+    curve(NEG, x => f(x) * Math.cos(Math.PI * fp), xmax, negCol, 7, Math.max(negGlow, cfGlow));
+    ctx.restore();
+    if (rp) { const r = eIO(seg(t, ...T.replay)); curve(NEG, x => f(x) * Math.cos(Math.PI * r), X1, mix(RD, YE, r), 7, 1); }
+    // mirror: dashed arrows from (x, f(x)) up to (x, -f(x))
+    const ma = win(t, T.flip[1] - .1, T.mirror[1], .3);
+    if (ma > 0) [-3.35, 1.7, 2.7, 3.6].forEach((x, i) => {
+      ctx.save(); ctx.globalAlpha *= ma; dashTo(x, f(x), x, -f(x), eOut(seg(t, T.flip[1] + i * .15, T.flip[1] + .5 + i * .15)), 'rgba(255,210,63,.85)', 4, true, 14); ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  // ---- the hook: plotting |f| point by point "from scratch" ----
+  const dA = Math.min(seg(t, 6.8, 7.0), 1 - seg(t, T.no + .1, T.no + .6));
+  if (dA > 0) for (let i = 0; i < 8; i++) {
+    const x = -3 + i, p = seg(t, T.dots(i), T.dots(i) + .3);
+    ctx.save(); ctx.globalAlpha = dA; dot(x, Math.abs(f(x)), 10, t > T.no ? RD : INK, p); ctx.restore();
+  }
+
+  // ---- worked points: B stays, A flips to A' ----
+  const out = 1 - seg(t, T.ptsOut, T.ptsOut + .4);
+  if (out > 0) {
+    ctx.save(); ctx.globalAlpha = out;
+    const bp = seg(t, T.B, T.B + .35);
+    if (bp > 0) dot(-1, 4, 15, YE, bp, t < 43.4 ? ((t - T.B) * .9) % 1 : 0);
+    const ap = seg(t, T.A, T.A + .35);
+    if (ap > 0) {
+      dot(2, -2, 15, CY, ap);
+      dashTo(2, -2, 2, 2, eOut(seg(t, T.A2, T.A2 + .55)), YE, 5, true, 22);
+      dot(2, 2, 15, YE, seg(t, T.A2 + .5, T.A2 + .85), t > T.A2 + .5 && t < 49.8 ? ((t - T.A2) * .9) % 1 : 0);
+    }
+    ctx.restore();
+  }
+
+  // ---- the question: (C_f) alone, f < 0 on I = ]1;4[ ----
+  if (back > 0) {
+    ctx.save(); ctx.globalAlpha = back;
+    curve(POS, f, X1, CY, 7);
+    const ig = seg(t, T.I, T.I + .4);
+    curve([[X0, -3]], f, X1, CY, 7);
+    curve([[1, 4]], f, X1, mix(CY, RD, ig), 7, ig * (.7 + .3 * Math.sin(t * 6)));
+    if (ig > 0) {
+      // the interval on the x-axis
+      const [a, oy] = P(1, 0), [b] = P(4, 0), k = K();
+      ctx.save(); ctx.globalAlpha *= ig; ctx.strokeStyle = RD; ctx.lineWidth = 12 * k; ctx.lineCap = 'round'; ctx.shadowColor = RD; ctx.shadowBlur = 24;
+      ctx.beginPath(); ctx.moveTo(a, oy); ctx.lineTo(lerp(a, b, eOut(ig)), oy); ctx.stroke(); ctx.restore();
+      // shade between the curve and the axis
+      ctx.save(); clipPlane(); ctx.globalAlpha *= .22 * ig; ctx.fillStyle = RD; ctx.beginPath(); ctx.moveTo(a, oy);
+      for (let x = 1; x <= 4.001; x += .05) { const [px, py] = P(x, f(x)); ctx.lineTo(px, py); }
+      ctx.lineTo(b, oy); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    // "?" above I: where does |f| go?
+    const qa = seg(t, 73.75, 74.1);
+    if (qa > 0) {
+      const [qx, qy] = P(2.5, 1.7), k = K();
+      ctx.save(); ctx.globalAlpha *= qa; ctx.translate(qx, qy + 6 * Math.sin(t * 5)); ctx.scale(lerp(.3, 1, eBack(qa)) * k, lerp(.3, 1, eBack(qa)) * k);
+      ctx.font = '900 120px Cairo'; ctx.fillStyle = YE; ctx.textAlign = 'center'; ctx.shadowColor = YE; ctx.shadowBlur = 30; ctx.fillText('؟', 0, 40); ctx.restore();
+    }
+    ctx.restore();
+  }
+}
+
+// DOM label at plot point (x, y), offset in px (at full scale)
+function label(id, t, a, b, x, y, dx, dy) {
+  const el = $(id), [px, py] = P(x, y), k = K();
+  el.style.left = (px + dx * k) + 'px'; el.style.top = (py + dy * k) + 'px';
+  return pop(el, t, a, b, `translate(-50%,-50%) scale(${k})`);
+}
+function stepState(id, t, wins, on, ok) {
+  const el = $(id); pop(el, t, wins);
+  el.classList.toggle('on', t >= on && t < ok); el.classList.toggle('ok', t >= ok);
+  if (t < on) el.style.opacity = Math.min(+el.style.opacity, .45);
+}
+
+function renderAt(t) {
+  setView(t);
+  ctx.clearRect(0, 0, W, H);
+  drawBg();
+  drawWorld(t);
+  if (t >= T.view[0]) { ctx.fillStyle = `rgba(5,10,20,${.35 * seg(t, ...T.view)})`; ctx.fillRect(0, 0, W, H); }
+
+  $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
+  renderCaption(t);
+
+  // plane labels
+  label('lCf', t, 1.6, DUR + 1, -2.5, -2.9, 0, 0);
+  if (t > T.cfGlow[0] && t < T.cfGlow[1]) $('lCf').style.transform += ` scale(${1 + .15 * win(t, ...T.cfGlow, .3)})`;
+  label('lCa', t, T.flip[1], T.back[0] + .4, 3.55, 3.3, 0, 0);
+  label('lB', t, T.B + .2, T.ptsOut + .3, -1, 4, -40, -42);
+  label('lA', t, T.A + .2, T.ptsOut + .3, 2, -2, 0, 48);
+  label('lA2', t, T.A2 + .6, T.ptsOut + .3, 2, 2, -42, -40);
+  label('lMir', t, T.flip[1] + .2, T.mirror[1], .6, -3.6, 0, 0);
+  label('lI', t, T.I + .2, DUR + 1, 2.6, -3.1, 0, 0);
+
+  // top cards
+  pop($('cY'), t, [[2.45, 15.0], [52.0, 54.7]], 'translateX(-50%)');
+  pop($('cPos'), t, 32.71, 36.5, 'translateX(-50%)');
+  reveal($('cPos'), 'p0', t, 32.71); reveal($('cPos'), 'p1', t, 34.0);
+  const zg = win(t, 34.94, 36.2, .25), p1 = $('cPos').querySelector('.p1');
+  p1.style.textShadow = zg ? `0 0 ${30 * zg}px #ffd23f` : 'none'; p1.style.color = zg ? '#ffd23f' : '';
+  pop($('cPw'), t, 36.61, 50.3, 'translateX(-50%)');
+  reveal($('cPw'), 'w0', t, 37.95); reveal($('cPw'), 'w1', t, 40.6); reveal($('cPw'), 'w2', t, 43.94); reveal($('cPw'), 'w3', t, 46.2);
+  pop($('cRule'), t, 62.2, 68.7, 'translateX(-50%)');
+  reveal($('cRule'), 'q0', t, 62.6); reveal($('cRule'), 'q1', t, 64.2); reveal($('cRule'), 'q2', t, 66.8);
+
+  // hook pills
+  pop($('pScr'), t, 6.8, 10.75, 'translateX(-50%)');
+  const st = seg(t, T.no, T.no + .25); $('pScr').querySelector('.strike').style.transform = `rotate(-3deg) scaleX(${st})`;
+  const no = $('pScr').querySelector('.no'), np = seg(t, T.no, T.no + .3); no.style.opacity = np; no.style.transform = `scale(${lerp(.4, 1, eBack(np))})`;
+  pop($('pTrick'), t, 10.95, 14.9, 'translateX(-50%)');
+  const sp = seg(t, 12.7, 13.0); $('pSec').style.opacity = sp; $('pSec').style.transform = `scale(${lerp(1.4, 1, eOut(sp))})`;
+
+  // the three steps (and again for the summary)
+  stepState('s1', t, [[15.1, 31.95]], 15.1, 18.2);
+  stepState('s2', t, [[15.3, 31.95], [54.8, 58.9]], 21.3, T.keep + .3);
+  stepState('s3', t, [[15.5, 31.95], [54.95, 58.9]], 25.7, T.flip[1]);
+
+  // worked points, warning, question
+  pop($('pB'), t, 40.4, 43.8, 'translateX(-50%)');
+  pop($('pA'), t, T.A2, T.ptsOut, 'translateX(-50%)');
+  pop($('pWarn'), t, T.warn, 62.1, 'translateX(-50%)');
+  if (t > T.warn) $('pWarn').style.transform += ` scale(${1 + .04 * Math.sin(t * 9)})`;
+  pop($('pNeg'), t, 70.1, T.view[0] + .2, 'translateX(-50%)');
+
+  // quiz
+  pop($('quiz'), t, T.quiz, DUR + 1);
+  $('quiz').querySelectorAll('.opts div').forEach((o, i) => { const p = seg(t, 75.1 + i * .2, 75.4 + i * .2); o.style.opacity = p; o.style.transform = `translateY(${30 * (1 - eOut(p))}px)`; });
+  const go = $('quiz').querySelector('.go'), gp = seg(t, 76.0, 76.4); go.style.opacity = gp; go.style.transform = `scale(${gp ? 1 + .06 * Math.sin(t * 9) : 1})`;
+  const ft = $('quiz').querySelector('.ft'), fq = seg(t, 76.6, 77.0); ft.style.opacity = fq; ft.style.transform = `translateY(${20 * (1 - eOut(fq))}px)`;
+}
+window.renderAt = renderAt;
+window.DUR = DUR;
+window.SFX.sort((a, b) => a.t - b.t);
+
+// live preview: click to play with the voice
+if (!window.__RENDER__) {
+  const au = new Audio('voice.flac'); let t0 = performance.now();
+  document.addEventListener('click', () => { if (au.paused) { au.currentTime = 0; au.play(); } else au.pause(); });
+  const loop = () => { renderAt(au.paused ? ((performance.now() - t0) / 1000) % DUR : au.currentTime); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>
