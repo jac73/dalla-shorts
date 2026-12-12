@@ -1,4 +1,4 @@
-# Reel 02: المتتالية الحسابية (93.5s, with voiceover)
+# Reel 12: المتتالية الحسابية (93.5s, with voiceover)
 
 The voiceover (`voice.wav`, 91.4s) is mixed into the render. Every caption word and every animation cue is timed from Whisper word timestamps of that file (`voice.words.json`).
 

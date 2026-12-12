@@ -17,8 +17,16 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 |---|---|---|---|---|---|
 | 01 | الدالة الأسية: from 42 paper folds to the Moon, then eˣ, its derivative, its limit at −∞ and a quiz | 30s | [`reels/01-exp`](reels/01-exp/index.html) | [`renders/01-exp_30s.mp4`](renders/01-exp_30s.mp4) | [`script.md`](reels/01-exp/script.md) |
 | 02 | المتتاليات: 3 indirect BAC questions (geometric sum, uₙ ∈ ℕ, the steps of induction), **with a Darija voiceover** | 103s | [`reels/02-suites`](reels/02-suites/index.html) | [`renders/02-suites_103s.mp4`](renders/02-suites_103s.mp4) | [`script.md`](reels/02-suites/script.md) |
+| 03 | المتتالية الهندسية: money that doubles every day, then 2, 6, 18, 54… the ratio q, uₙ₊₁ = q·uₙ, uₙ = u₀·qⁿ, u₃ = 54, arithmetic vs geometric, and a quiz. Voiceover, word-synced | 98s | [`reels/03-geo`](reels/03-geo/index.html) | [`renders/03-geo_98s.mp4`](renders/03-geo_98s.mp4) | [`script.md`](reels/03-geo/script.md) |
+| 04 | h(x) = f(−x): where A(2;3) goes, why only the abscissa changes, the reflection about the y-axis, and a quiz on B(4;−1), **with a Darija voiceover** | 69s | [`reels/04-sym`](reels/04-sym/index.html) | [`renders/04-sym_69s.mp4`](renders/04-sym_69s.mp4) | [`script.md`](reels/04-sym/script.md) |
+| 05 | نقطة الدوران في المناقشة البيانية: a line spins and locks onto its pivot (0;2); f_m, g_m, h_m one line at a time; the rule m(x−a)+b ⇒ (a;b); why it matters (the tangent and the oblique asymptote); a quiz, **with a Darija voiceover** | 96s | [`reels/05-pivot`](reels/05-pivot/index.html) | [`renders/05-pivot_96s.mp4`](renders/05-pivot_96s.mp4) | [`script.md`](reels/05-pivot/script.md) |
+| 06 | القيمة المطلقة: how to draw the curve of \|f(x)\| in seconds (keep the part above the x-axis, flip the part below), the cases formula, and a quiz, **with a Darija voiceover** | 82s | [`reels/06-abs`](reels/06-abs/index.html) | [`renders/06-abs_82s.mp4`](renders/06-abs_82s.mp4) | [`script.md`](reels/06-abs/script.md) |
+| 07 | قناة التلغرام: «القسم لي ما يكملش», a promo for the Telegram channel. A chalk classroom morphs into a phone feed, a group chat, a paper plane and a journey to the BAC. **Darija voiceover** | 39s | [`reels/07-telegram`](reels/07-telegram/index.html) | [`renders/07-telegram_39s.mp4`](renders/07-telegram_39s.mp4) | [`script.md`](reels/07-telegram/script.md) |
+| 08 | **App promo** (Google Play, Google Ads, TikTok, Reels): «دالة» = a function, your level over time. It crashes alone, then climbs with the app's real screens (daily lesson, corrections, weak points, official BAC papers at the official duration, score) | 39s | [`reels/08-promo`](reels/08-promo/index.html) | [`renders/08-promo_39s.mp4`](renders/08-promo_39s.mp4) | [`script.md`](reels/08-promo/script.md) |
+| 09 | المعادلات التفاضلية: bacteria that double every minute → y′ = ay → e^{ax} → the general solution y = Ce^{ax} → a BAC condition picks C, **with a Darija voiceover** | 104s | [`reels/09-diffeq`](reels/09-diffeq/index.html) | [`renders/09-diffeq_104s.mp4`](renders/09-diffeq_104s.mp4) | [`script.md`](reels/09-diffeq/script.md) |
 | 10 | تمرين الدوال: the function changes every year, the 7 questions stay the same, all solved on one function (f(x) = x − 2 + e⁻ˣ), then the دالة app, **with a Darija voiceover** | 79s | [`reels/10-fn-scenario`](reels/10-fn-scenario/index.html) | [`renders/10-fn-scenario_79s.mp4`](renders/10-fn-scenario_79s.mp4) | [`script.md`](reels/10-fn-scenario/script.md) |
-
+| 11 | الدالة اللوغاريتمية: ln as the key that unlocks the exponent, the eˣ/ln machines, the 3 rules on the graph, (ln x)′ = 1/x, the mirror y = x and a quiz, **with a voiceover**. First made as `02-ln` | 75s | [`reels/11-ln`](reels/11-ln/index.html) | [`renders/11-ln_75s.mp4`](renders/11-ln_75s.mp4) | [`script.md`](reels/11-ln/script.md) |
+| 12 | المتتالية الحسابية: 5, 8, 11, 14… the common difference r, uₙ₊₁ = uₙ + r, uₙ = u₀ + n·r, u₂₀ = 65, the sign of r, and a quiz, **with a voiceover**, word-synced. First made as `02-arith` (reel 03 follows on from it) | 93.5s | [`reels/12-arith`](reels/12-arith/index.html) | [`renders/12-arith_93s.mp4`](renders/12-arith_93s.mp4) | [`script.md`](reels/12-arith/script.md) |
 ## Quick start
 
 ```bash
@@ -29,7 +37,7 @@ npm install
 npm run render:exp
 ```
 
-Reel 02: `npm run render:suites` · Reel 10: `npm run render:fn`
+Each reel has its own script: `npm run render:suites` (02), `render:geo` (03), `render:sym` (04), `render:pivot` (05), `render:abs` (06), `render:telegram` (07), `render:promo` (08), `render:diffeq` (09), `render:fn` (10), `render:ln` (11), `render:arith` (12). Most also have a `preview:` twin.
 
 To render any scene: `node render.js <scene.html> <out.mp4> [fps]`
 
@@ -43,7 +51,7 @@ You need Node 18+, ffmpeg on your PATH, and a Chromium for Playwright: run `npx 
 
 - **`BEATS`**: the script. Each beat has a start and end time and a list of caption words. A word prefixed `[k]` is shown in yellow; `[c]` is shown in cyan. Words appear one by one, timed across each beat.
 - **`renderAt(t)`**: draws the world on a `<canvas>` (desk, paper, sky, graph, tangent, asymptote). It also moves the DOM layers: KaTeX formula cards, counters, the quiz card.
-- **`window.SFX`**: a list of sound cues (`pop`, `tick`, `whoosh`, `ding`). The renderer synthesises them with ffmpeg, so no audio assets are needed.
+- **`window.SFX`**: a list of sound cues (`pop`, `tick`, `whoosh`, `ding`, `bell`, `notif`, `thud`). The renderer synthesises them with ffmpeg, so no audio assets are needed.
 - **`window.VOICE`** (optional): `{ src: 'voice.flac', t: 0 }`, a voiceover next to the scene. The renderer mixes it with the SFX (`window.SFX_GAIN` in dB sets the SFX level) and normalises the loudness to −14 LUFS.
 - Everything is a pure function of `t`, so rendering is deterministic and every frame is exact.
 

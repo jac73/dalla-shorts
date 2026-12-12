@@ -27,8 +27,8 @@ SFX cue list               ─┘                │
 ## Brand
 - **Name:** دالة (Dalla). **Website:** dalla.rf.gd
 - **Logo:** a blue «د» on grid paper (`assets/logo.jpg`). The brand blue is `#0945A5`.
-- **Header strip:** only in reels 01–03. From the next reel on there is no top banner, just the progress bar (see `CLAUDE.md`).
-- **Footer on the last card (every reel except 01):** the logo, «هبط تطبيق دالة باش تتهنى من الرياضيات فالباك», and a Google Play badge, from [`templates/quiz-footer.html`](../templates/quiz-footer.html). The old «تابع دالة باش تفهم الباك» line is retired. See `CLAUDE.md`.
+- **Header strip:** only in reels 01, 02, 03, 11 and 12. From the next reel on there is no top banner, just the progress bar (see `CLAUDE.md`).
+- **Footer on the last card (every reel except 01, 11 and 12, which predate it):** the logo, «هبط تطبيق دالة باش تتهنى من الرياضيات فالباك», and a Google Play badge, from [`templates/quiz-footer.html`](../templates/quiz-footer.html). The old «تابع دالة باش تفهم الباك» line is retired. See `CLAUDE.md`.
 
 ## Decisions
 - **Template A ("one world that grows")** is the default for lessons. It has no hard cuts, and the plane, curve and counters evolve continuously.
@@ -54,6 +54,59 @@ SFX cue list               ─┘                │
   - sherpa-onnx's Whisper stops at 6 tokens/s by default, which cut off the ends of phrases. The tool raises the limit to 25.
 - **One world that grows:** an exam sheet (the hook), then the bars 1, 2, 4, 8, 16, 2ⁿ (Q1). The bars morph into dominoes (Q2: uₙ ∈ ℕ) and the dominoes are reused for the three steps of induction (Q3), which end in a full cascade.
 - **Renderer:** `window.VOICE` and `window.SFX_GAIN` mix in the voice, with loudness normalised to −14 LUFS. The frame folder now uses the system temp directory, where it used to be a fixed session path.
+
+## Reels 12 and 03 at a glance (المتتالية الحسابية / الهندسية)
+- Made on their own branch before reel 02 (المتتاليات) reached `main`. Reel 12 was first numbered 02 (`02-arith`); reel 03 (`03-geo`) follows on from it.
+- First word-synced voiceovers. Word times came from faster-whisper through `tools/transcribe.py`, which downloads from Hugging Face. That tool isn't in `main`, because Hugging Face doesn't work for this project: use `tools/align.py`. The old script stays on branch `claude/nice-albattani-2b9zbx`.
+- Whisper misspells Darija words (for example «زوج دينا نير» for «2 دنانير»), but its word *times* are accurate. Take the text from the script and the times from Whisper.
+
+## Reel 11 at a glance (الدالة اللوغاريتمية, first numbered 02)
+- First reel with a real voiceover (72.5 s Darija recording). Word timestamps came from faster-whisper `medium` through `tools/transcribe.py` (Hugging Face). That tool isn't in `main`; use `tools/align.py`.
+- Whisper skipped the first 8 s on the full file, so that part was transcribed on its own. Its word starts drift late after pauses, so phrase starts were snapped to `silencedetect` boundaries.
+- Captions are phrases with a time per word (`PH` in the scene), instead of words spread evenly over a beat.
+- The quiz: ln(e⁵) = ? (answer: 5).
+
+## Reel 04 at a glance (session 3)
+- **Topic:** h(x) = f(−x). The point A(2;3) on (C_f) goes to (−2;3) on (C_h): the minus sign is inside f, so only the abscissa changes. In general (a;b) → (−a;b), so (C_h) is the reflection of (C_f) about the y-axis. The quiz: the image of B(4;−1) (answer (−4;−1)).
+- **Numbered 04**, not 03: a `reels/03-geo` already exists on another branch, and `CLAUDE.md` says 01–03 predate the no-header rule.
+- **First reel with no header strip:** only the progress bar, and the captions start at the top.
+- **One world that grows:** one plane all along. The candidates appear as dashed rings, the right one turns into A′, sample points hop across, then a copy of (C_f) flips over the y-axis onto them. At the end the plane shrinks to the top to make room for the quiz card.
+- **Caption fix:** the caption engine copied from reel 02 read each chunk's start before it was computed. So a phrase split with `|` showed its first half until the whole segment ended, and the second half never appeared. Reel 04 computes the starts in a first pass. Reel 02 still has the bug and needs a re-render to get the fix.
+
+## Reel 06 at a glance
+- **Topic:** the curve of |f(x)|. The voiceover (77s, Darija) came first; `tools/align.py` gave 35 segments.
+- **One world that grows:** (C_f) = 0.2(x+3)(x−1)(x−4) on one plane. The parts above the x-axis turn yellow and stay, the parts below turn red and flip up (y = f(x)·cos πp), the x-axis becomes a mirror. Then the cases formula with B(−1;4) (stays) and A(2;−2) → A′(2;2), a replay of the flip, the rule (C_f) ⟹ (C_|f|), and a quiz on an interval where f < 0.
+- No header strip, app footer on the quiz card.
+
+## Reel 07 at a glance (قناة التلغرام)
+- **A promo, not a lesson:** a 35s Darija voiceover inviting viewers to the Telegram channel. The look is new but on brand: a night sky and chalk line-art that draws itself, in place of the grid.
+- **One world that grows:** a chalk classroom (the bell gets a 🚫, «الحصة كملت!» is struck out, the clock turns into ∞). The blackboard morphs into a phone that fills with posts (درس, حل, امتحان, تحدي), then avatars and a group chat. A paper plane lands on the logo («قناة التلغرام»), then a journey curve shows one lone dot joined by the whole group, ending on the CTA card with the app footer.
+- **New SFX** in `render.js`: `bell` (a school-bell trill) and `notif` (a two-tone message chime), both synthesised.
+
+## Reel 08 at a glance: the app promo
+- **What it is:** a 39.5s promo for the app itself (Google Play, Google Ads, TikTok, Reels), timed to the owner's 37.9s Darija voiceover. Numbered 08 because other branches already use 03 to 07.
+- **One world that grows:** «دالة» = a function, so the world is a graph of **مستواك against الوقت**. A pile of chapter cards collapses into it (the hook). The curve rises in class and crashes alone, then a phone carries the real app screens. The phone shrinks into a dot and the curve climbs to «نهار الباك», and the pile comes back so that one card («درس واحد») can be pulled out above an «ابدأ ←» button.
+- **The hook, second version:** the first draft (an abstract red tangle and floating formulas) was too weak. Now it is concrete and relatable: the real chapter cards slamming into a tower, a 😰 student, and a hand that can't choose. Frame 0 is mid-action and the captions are bigger for the first 3s. `render.js` gained a `thud` sound (a synthesized low kick) for impacts.
+- **Phone camera:** the app screenshots sit inside one phone. A keyframed camera (`CAM`: scale, focus point in screenshot pixels, target point on the frame) zooms onto each feature, and overlays (rings, taps, notes, masks) use screenshot coordinates. Pop-outs that leave the phone (the papers lifting out, the timer, confetti) use `camPt()` to stay glued to the screen.
+- **Caption engine fix:** in reel 02 a chunk's end was computed before the next chunk's start existed (`next.a` was undefined). The second half of a `|` split never showed, and the next phrase could be late. Reel 08 computes every start first. Reel 02 still has the bug.
+- **Screenshots:** cropped of the status bar and nav bar. The "time used 00:11" card was removed from the result screen (see `reels/08-promo/script.md`).
+
+## Reel 09 at a glance (المعادلات التفاضلية)
+- **Voice first again:** a 99.6s Darija voiceover. Whisper small through `tools/align.py` gave the segments, but its Darija was too rough on the math («ي فتح» for y′, «أسعى إكس» for e^{ax}). Running the **same segments through Whisper large-v3** (also from the sherpa-onnx GitHub releases, about 1.7 GB, roughly 25 CPU-minutes on 4 cores) recovered the worked example (f′ = f, f(0) = −3) and the quiz (f′ = 2f, f(0) = 3). `silencedetect` at −30 dB / 0.08s splits the formula segments into words («a» in «aC e^{ax}» is a 0.16s blip).
+- **One world that grows:** a Petri dish where each bacterium splits every minute (1 → 128). Its counts become the points (0;1), (1;2), (2;4), (3;8), which lie exactly on Ce^{ax} with C = 1 and a = ln 2. A tangent rides the curve (slope = a × height), the curve fans out into the family Ce^{ax}, and then the plane slides up so the condition f(0) = −3 can pick one curve.
+- **No header strip:** only the progress bar, with the captions starting at the top. A caption that is only math is laid out left to right, so «y′ = ay» doesn't come out reversed.
+- **Numbering:** other branches already hold reels 03 to 08, so this one is 09.
+
+## Reel 10 at a glance (تمرين الدوال = نفس الأسئلة)
+- **An answer to a competitor reel:** they claim the same questions come back every year and show statistics we can't check. We prove it live: all 7 questions solved on one function, f(x) = x − 2 + e⁻ˣ. Every number is checked in `reels/10-fn-scenario/script.md`.
+- **Voice first:** the 75.5s recording has 7 questions (no ⑧ المناقشة البيانية) and no spoken CTA, so an on-screen CTA («واش من رقم يحبسك؟» + the ①–⑦ chips + the app footer) holds 3.5s at the end. `tools/align.py` gave 47 segments.
+- **One world that grows:** the exam sheet's formula spins like a slot machine while the questions lock 🔒. It lands on f, and the questions fold into a ①–⑦ checklist. The curve is sketched piece by piece (limits, variations), then the asymptote, the shaded position, the tangent, β and α (with a zoom lens on α), then drawn for real. It morphs into another function while the ✓ stay lit, then the real app screens (reused from reel 08).
+
+## All reels in `main` (session 10)
+- Each Claude session had worked on its own branch, and only reels 01 and 02 had been merged, so `main` showed 2 reels out of 12. All the reel branches were merged into `main`. Each reel's folder and video are exactly as they were on its branch.
+- Three reels were numbered 02. The one already in `main` (المتتاليات) kept 02, `02-ln` became **11** and `02-arith` became **12** (folders, videos and script titles).
+- `render.js` keeps every branch's additions: the `bell`, `notif` and `thud` sounds, plus the older voice settings of reels 11, 12 and 03 (`VOICE` as a plain path, `SFX_GAIN` as `'1dB'`, `VOICE.sfxDb`, `VOICE.db`), so any reel can be re-rendered.
+- Known issue from the notes of reels 04 and 08: reel 02's caption engine reads a chunk's start before computing it, so the second half of a `|` split never shows. Reel 02 needs that fix and a re-render.
 
 ## Roadmap
 1. **Voice sync:** ~~your phone recording → Whisper timestamps~~ done as `tools/align.py` (segment-level). Next: word-level timestamps, so that captions land on every word exactly.

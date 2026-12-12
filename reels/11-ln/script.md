@@ -1,4 +1,4 @@
-# Reel 02: الدالة اللوغاريتمية (75s, with voice)
+# Reel 11: الدالة اللوغاريتمية (75s, with voice)
 
 The first reel with a recorded voiceover (`voice.flac`, 72.5 s). The captions and animation are timed to it from Whisper word timestamps (`words.json`, made with `tools/transcribe.py`) corrected with silence detection. `render.js` mixes the voice under the sound effects.
 

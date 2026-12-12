@@ -17,6 +17,9 @@ function sfxLib(dir) {
     tick: 'sine=f=1500:d=0.06,volume=0.35,afade=t=out:st=0.01:d=0.05',
     ding: 'sine=f=1320:d=0.7,volume=0.4,afade=t=out:st=0.05:d=0.65',
     whoosh: 'anoisesrc=d=0.35:c=pink:a=0.5,highpass=f=600,lowpass=f=4000,afade=t=in:d=0.15,afade=t=out:st=0.15:d=0.2',
+    bell: "aevalsrc='0.3*sin(2*PI*1250*t)*(0.55+0.45*sin(2*PI*26*t))*exp(-2.8*t)':d=0.9", // school bell trill (reel 07)
+    notif: "aevalsrc='0.3*sin(2*PI*if(lt(t,0.07),1046,1568)*t)*exp(-6*t)':d=0.35",     // two-tone message chime (reel 07)
+    thud: "aevalsrc='sin(2*PI*t*(55+110*exp(-28*t)))*exp(-11*t)':d=0.32,volume=0.3,afade=t=out:st=0.2:d=0.12", // a low kick for impacts (reel 08)
   };
   for (const [k, f] of Object.entries(defs)) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f, '-ar', '44100', '-ac', '2', path.join(dir, k + '.wav')]);
@@ -49,9 +52,11 @@ function sfxLib(dir) {
     if (i % 150 === 0) console.log(`frame ${i}/${N}`);
   }
   const sfx = await page.evaluate(() => window.SFX.filter(s => s.s !== 'none'));
-  // optional voiceover: window.VOICE = { src: 'voice.flac' (relative to the scene), t: 0 }, window.SFX_GAIN = dB
-  const voice = await page.evaluate(() => window.VOICE || null);
-  const sfxGain = await page.evaluate(() => window.SFX_GAIN ?? 8);
+  // optional voiceover: window.VOICE = { src: 'voice.flac' (relative to the scene), t: 0, db: 0 }, window.SFX_GAIN = dB
+  // older scenes: VOICE as a plain path (reel 11), SFX_GAIN as '1dB' (reel 11), or VOICE.sfxDb (reels 12 and 03)
+  let voice = await page.evaluate(() => window.VOICE || null);
+  if (typeof voice === 'string') voice = { src: voice };
+  const sfxGain = parseFloat(await page.evaluate(() => window.SFX_GAIN ?? (window.VOICE && window.VOICE.sfxDb) ?? 8));
   await browser.close();
 
   // audio: mix sfx cues (+ voiceover), then normalise loudness for social platforms
@@ -64,7 +69,7 @@ function sfxLib(dir) {
   if (voice) {
     const vi = sfx.length + 1, ms = Math.round((voice.t || 0) * 1000);
     args.push('-i', path.resolve(path.dirname(page_), voice.src));
-    parts.push(`[${vi}]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[vo]`, `[vo][sfx]amix=inputs=2:normalize=0:duration=longest[mix]`);
+    parts.push(`[${vi}]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=${voice.db || 0}dB[vo]`, `[vo][sfx]amix=inputs=2:normalize=0:duration=longest[mix]`);
     bus = '[mix]';
   }
   parts.push(`${bus}apad,atrim=0:${DUR},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]`);
