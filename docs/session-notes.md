@@ -102,6 +102,11 @@ SFX cue list               ─┘                │
 - **Voice first:** the 75.5s recording has 7 questions (no ⑧ المناقشة البيانية) and no spoken CTA, so an on-screen CTA («واش من رقم يحبسك؟» + the ①–⑦ chips + the app footer) holds 3.5s at the end. `tools/align.py` gave 47 segments.
 - **One world that grows:** the exam sheet's formula spins like a slot machine while the questions lock 🔒. It lands on f, and the questions fold into a ①–⑦ checklist. The curve is sketched piece by piece (limits, variations), then the asymptote, the shaded position, the tangent, β and α (with a zoom lens on α), then drawn for real. It morphs into another function while the ✓ stay lit, then the real app screens (reused from reel 08).
 
+## Reel 13 at a glance (السينوس والكوسينوس)
+- **Voice first:** a 67.5s Darija voiceover; `tools/align.py` gave 35 segments. Whisper small heard «4.93» for the height; Whisper medium on that clip alone heard «يساوي تقريباً 4.33 متر», which is the right value (5 × sin 60° ≈ 4.330).
+- **One world that grows:** sin/cos slam in among half-remembered formulas, then a 5 m ladder stands up, leans on a wall at 60°, and its right triangle answers the two questions (yellow height = sin, cyan ground = cos). The foot becomes the centre of a wheel, the ladder its radius; the point spins and a pen traces its height over time into a sine wave (sound, AC current, signals). The world shrinks to the top for a summary card with the app footer.
+- The voice ends on «ابعثلو هاذ الفيديو خطركش…» with no quiz, so the last card is a summary + «ابعثها لصاحبك» instead; the pinned comment asks the 30° version of the question.
+
 ## All reels in `main` (session 10)
 - Each Claude session had worked on its own branch, and only reels 01 and 02 had been merged, so `main` showed 2 reels out of 12. All the reel branches were merged into `main`. Each reel's folder and video are exactly as they were on its branch.
 - Three reels were numbered 02. The one already in `main` (المتتاليات) kept 02, `02-ln` became **11** and `02-arith` became **12** (folders, videos and script titles).
