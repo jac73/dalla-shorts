@@ -55,6 +55,12 @@ SFX cue list               ─┘                │
 - **One world that grows:** an exam sheet (the hook), then the bars 1, 2, 4, 8, 16, 2ⁿ (Q1). The bars morph into dominoes (Q2: uₙ ∈ ℕ) and the dominoes are reused for the three steps of induction (Q3), which end in a full cascade.
 - **Renderer:** `window.VOICE` and `window.SFX_GAIN` mix in the voice, with loudness normalised to −14 LUFS. The frame folder now uses the system temp directory, where it used to be a fixed session path.
 
+## Reel 09 at a glance (المعادلات التفاضلية)
+- **Voice first again:** a 99.6s Darija voiceover. Whisper small through `tools/align.py` gave the segments, but its Darija was too rough on the math («ي فتح» for y′, «أسعى إكس» for e^{ax}). Running the **same segments through Whisper large-v3** (also from the sherpa-onnx GitHub releases, about 1.7 GB, roughly 25 CPU-minutes on 4 cores) recovered the worked example (f′ = f, f(0) = −3) and the quiz (f′ = 2f, f(0) = 3). `silencedetect` at −30 dB / 0.08s splits the formula segments into words («a» in «aC e^{ax}» is a 0.16s blip).
+- **One world that grows:** a Petri dish where each bacterium splits every minute (1 → 128). Its counts become the points (0;1), (1;2), (2;4), (3;8), which lie exactly on Ce^{ax} with C = 1 and a = ln 2. A tangent rides the curve (slope = a × height), the curve fans out into the family Ce^{ax}, and then the plane slides up so the condition f(0) = −3 can pick one curve.
+- **No header strip:** only the progress bar, with the captions starting at the top. A caption that is only math is laid out left to right, so «y′ = ay» doesn't come out reversed.
+- **Numbering:** other branches already hold reels 03 to 08, so this one is 09.
+
 ## Roadmap
 1. **Voice sync:** ~~your phone recording → Whisper timestamps~~ done as `tools/align.py` (segment-level). Next: word-level timestamps, so that captions land on every word exactly.
 2. **Reusable scene kit** (`lib/`): axes, curve plotter, tangent, asymptote, limit point, counter pills, KaTeX cards, quiz card, caption engine.

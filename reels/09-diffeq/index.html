@@ -46,7 +46,7 @@ canvas{position:absolute;inset:0}
 /* labels on the plane */
 .lbl{left:0;top:0;font-size:42px;direction:ltr;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.8)}
 /* quiz card */
-#quiz{top:800px;left:60px;right:60px;padding:32px 36px 36px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#quiz{top:540px;left:60px;right:60px;padding:32px 36px 36px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6)}
 #quiz .h{display:inline-block;font-weight:900;font-size:44px;background:var(--red);color:#fff;border-radius:16px;padding:4px 26px}
 #quiz .q{font-weight:900;font-size:54px;line-height:1.5;margin:18px 0 22px}
 #quiz .q .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
@@ -73,8 +73,8 @@ canvas{position:absolute;inset:0}
 
   <!-- hook: the lab -->
   <div class="layer pill ctr" id="pMin" style="top:470px;border-color:var(--yellow)">⏱ الدقيقة <span class="m ye" id="vMin">0</span></div>
-  <div class="layer pill" id="pN" style="top:1560px;right:70px;border-color:var(--green)">🦠 العدد: <span class="m gr" id="vN">1</span><span class="up" id="upN">⬆</span></div>
-  <div class="layer pill" id="pRate" style="top:1560px;left:70px">سرعة النمو: <span class="m cy" id="vRate">+1</span><span class="up" id="upR">⬆</span></div>
+  <div class="layer pill" id="pN" style="top:1560px;right:50px;font-size:40px;border-color:var(--green)">🦠 العدد: <span class="m gr" id="vN">1</span><span class="up" id="upN">⬆</span></div>
+  <div class="layer pill" id="pRate" style="top:1560px;left:50px;font-size:40px">سرعة النمو: <span class="m cy" id="vRate">1</span> في الدقيقة<span class="up" id="upR">⬆</span></div>
   <div class="layer pill" id="pHour" style="top:1560px;right:70px;border-color:var(--yellow)">⏱ بعد ساعة: <span class="ye">؟</span></div>
   <div class="layer pill" id="pDay" style="top:1560px;left:70px;border-color:var(--red)">📅 بعد يوم: <span class="rd">؟</span></div>
 
@@ -88,25 +88,27 @@ canvas{position:absolute;inset:0}
   <div class="layer" id="stamp">معادلة تفاضلية</div>
 
   <!-- labels on the plane -->
-  <div class="layer lbl cy" id="lF" data-tex="y=e^{ax}"></div>
-  <div class="layer lbl ye" id="lEx" data-tex="y=3e^{2x}"></div>
+  <div class="layer lbl cy" id="lF" data-tex="y=C\,e^{ax}"></div>
+  <div class="layer lbl ye" id="lEx" data-tex="y=-3e^{x}"></div>
   <div class="layer lbl ye" id="lC" style="font-size:40px" data-tex="C"></div>
 
   <!-- top cards -->
   <div class="layer card ctr" id="cDE" style="top:290px" data-tex="y'=a\,y"></div>
   <div class="layer card ctr" id="cF" style="top:290px" data-tex="\htmlClass{f0}{f(x)=}\htmlClass{f1}{\htmlClass{ye}{C}\,}\htmlClass{f2}{e^{ax}}"></div>
-  <div class="layer card ctr" id="cEx" style="top:290px;font-size:58px" data-tex="\htmlClass{x0}{y'=2y}\htmlClass{x1}{\quad;\quad f(0)=3}"></div>
+  <div class="layer card ctr" id="cSol" style="top:290px;border-color:var(--yellow)" data-tex="\htmlClass{o0}{f(x)=\htmlClass{ye}{C}\,}\htmlClass{o1}{e^{ax}}"></div>
+  <div class="layer card ctr" id="cEx" style="top:290px;font-size:58px" data-tex="\htmlClass{x0}{f'=f}\htmlClass{xa}{\htmlClass{cy}{\ \scriptsize(a=1)}}\htmlClass{x1}{\quad;\quad f(0)=}\htmlClass{x2}{\htmlClass{ye}{-3}}"></div>
 
   <!-- bottom cards and pills -->
   <div class="layer card ctr" id="cQ" style="top:1570px;font-size:56px"><span data-tex="f'(x)=a\cdot f(x)"></span> <span style="font-family:Cairo;font-weight:900" class="ye">؟</span></div>
-  <div class="layer card ctr" id="cD" style="top:1560px;font-size:56px" data-tex="\htmlClass{d0}{f'(x)=}\htmlClass{d1}{a\,e^{ax}}\htmlClass{d2}{\ =\ }\htmlClass{d3}{a\,f(x)}"></div>
+  <div class="layer card ctr" id="cD" style="top:1560px;font-size:56px" data-tex="\htmlClass{d0}{f'(x)=}\htmlClass{d1}{a\,C\,e^{ax}}\htmlClass{d2}{\ =\ }\htmlClass{d3}{a\,f(x)}"></div>
   <div class="layer pill ctr" id="pOk" style="top:1730px;border-color:var(--green);background:var(--green);color:#03240f">✓ تحقق المعادلة <span data-tex="y'=a\,y"></span></div>
-  <div class="layer card ctr" id="cGen" style="top:1570px;font-size:54px"><div class="ar" style="margin:0">الحل العام للمعادلة</div><div class="g1" data-tex="y'=a\,y"></div></div>
+  <div class="layer card ctr" id="cGen" style="top:1570px;font-size:54px"><div class="ar" style="margin:0">حلول المعادلة التفاضلية</div><div class="g1" data-tex="y'=a\,y"></div></div>
   <div class="layer pill" id="pC" style="top:1600px;right:90px;border-color:var(--yellow)"><span data-tex="C\in\mathbb{R}"></span> <span style="font-size:34px">ثابت</span></div>
   <div class="layer pill" id="pA" style="top:1600px;left:90px"><span data-tex="a\in\mathbb{R}^{*}"></span> <span style="font-size:34px">غير معدوم</span></div>
-  <div class="layer pill ctr" id="pBac" style="top:1600px;border-color:var(--red)">⚠️ في الباك: <span class="ye">شرط إضافي</span> يحدد <span data-tex="C"></span></div>
-  <div class="layer card ctr" id="cSub" style="top:1540px;font-size:54px"><div data-tex="\htmlClass{s0}{f(0)=C\,e^{0}}\htmlClass{s1}{=C}\htmlClass{s2}{=3}"></div><div class="s3" style="margin-top:10px" data-tex="\boxed{f(x)=3e^{2x}}"></div></div>
-  <div class="layer pill ctr" id="pBoth" style="top:1780px;border-color:var(--green);background:var(--green);color:#03240f">✓ المعادلة + الشرط</div>
+  <div class="layer pill ctr" id="pBac" style="top:1600px;border-color:var(--red)">⚠️ في الباك: ماشي غير <span class="ye">الحل العام</span></div>
+  <div class="layer pill ctr" id="pCond" style="top:1600px;border-color:var(--yellow)">شرط إضافي <span data-tex="\Rightarrow"></span> نحددو <span class="ye" data-tex="C"></span></div>
+  <div class="layer card ctr" id="cSub" style="top:1530px;font-size:54px"><div data-tex="\htmlClass{s0}{f(0)=C\,e^{0}}\htmlClass{s1}{=C}\htmlClass{s2}{=\htmlClass{ye}{-3}}"></div><div style="margin-top:10px" data-tex="\htmlClass{r0}{\boxed{f(x)=\htmlClass{r1}{-3e^{x}}}}"></div></div>
+  <div class="layer pill ctr" id="pBoth" style="top:1790px;border-color:var(--green);background:var(--green);color:#03240f">✓ يحقق المعادلة والشرط مع بعض</div>
 
   <!-- quiz / CTA -->
   <div class="layer" id="quiz">
@@ -163,7 +165,38 @@ document.querySelectorAll('[data-tex]').forEach(el => katex.render(el.dataset.te
 // [voice start, voice end, text]. Timings come from the voice track (tools/align.py).
 // [k] yellow, [c] cyan, $tex$ math, '|' splits a caption chunk, word@12.3 pins a word to a time.
 const V = [
-  /*CAPTIONS*/
+  [0.00, 2.27, 'تخيّل معايا بلي عندك [c]بكتيريا في [c]مخبر'],
+  [3.04, 4.50, 'وكل [k]دقيقة [k]يتضاعف عددها'],
+  [5.41, 8.25, 'مع العلم أن [c]سرعة [c]تكاثر البكتيريا | مرتبطة [k]بعددها [k]الحالي'],
+  [8.62, 10.78, 'يعني كلما يزيد [k]العدد | تزيد [c]سرعة [c]النمو'],
+  [12.16, 12.62, '[k]السؤال:'],
+  [13.22, 16.08, 'كيفاش نقدروا [k]نتوقعوا | شحال يولي عددها [c]بعد [c]ساعة؟'],
+  [16.79, 17.60, 'ولا حتى [k]بعد [k]يوم؟'],
+  [18.86, 21.77, 'وهنا نقدروا نمثلوا هذي العلاقة | [k]بمعادلة [k]رياضية:'],
+  [23.05, 25.21, "[c]$y'$ [k]$=a\\,y$@24.03"],
+  [25.98, 27.87, 'وهذي نسميوها [k]معادلة [k]تفاضلية'],
+  [28.95, 32.34, 'بصح واش هي الدالة اللي [c]مشتقتها | تساوي [k]نفسها مضروبة في [k]عدد [k]ثابت؟'],
+  [33.67, 35.00, 'جرّب معايا [c]الدالة [c]الأسية:'],
+  [35.94, 38.85, '[k]$f(x)$ [k]$=C\\,e^{ax}$@36.8'],
+  [39.92, 40.98, 'كي [c]نشتقوها نلقاو:'],
+  [41.78, 47.50, "[c]$f'(x)$ $=a\\,C\\,e^{ax}$@43.34 [k]$=a\\,f(x)$@45.6"],
+  [48.32, 50.22, 'يعني لقينا الدالة اللي [k]تحقق [k]المعادلة'],
+  [51.37, 53.13, 'إذن [k]حلول المعادلة [c]التفاضلية'],
+  [53.94, 55.69, "[c]$y'=a\\,y$"],
+  [56.26, 57.52, 'هي [k]الدوال من [k]الشكل:'],
+  [58.68, 61.71, '[k]$f(x)=C$ [k]$e^{ax}$@60.74'],
+  [62.44, 64.20, 'وين [k]$C$ عدد [k]حقيقي [k]ثابت'],
+  [64.47, 66.48, 'و [c]$a$ عدد حقيقي [c]غير [c]معدوم'],
+  [67.66, 70.18, 'بصح في تمارين [c]الباك | ما يطلبوش منك غير [k]الحل [k]العام'],
+  [70.95, 73.17, 'ممكن يعطيوك [k]شرط [k]إضافي | باش تحدد [c]قيمة [c]$C$'],
+  [74.34, 75.22, '[k]مثلاً إذا عطاوك:'],
+  [76.19, 79.71, "[c]$f'=f$ و [k]$f(0)=-3$@77.79"],
+  [80.78, 82.23, 'نعوضوا في [k]الحل [k]العام ونلقاو:'],
+  [83.05, 86.48, '[k]$f(x)=-3e^{x}$'],
+  [87.46, 90.46, 'وهكذا نكونوا لقينا الحل اللي يحقق | [k]المعادلة [k]والشرط [c]مع [c]بعض'],
+  [91.69, 92.68, 'درك [k]نختبر [k]فهمك'],
+  [93.40, 97.67, "إذا كانت [c]$f'=2f$ و [k]$f(0)=3$@96.07"],
+  [98.31, 99.56, 'واش هي [k]عبارة [k]الدالة؟'],
 ];
 const CHUNKS = [];
 V.forEach(([a, e, text]) => {
@@ -186,7 +219,7 @@ V.forEach(([a, e, text]) => {
   let cur = null;
   words.forEach((w, i) => { if (i === 0 || w.brk) { cur = { words: [], e }; CHUNKS.push(cur); } cur.words.push(w); });
 });
-CHUNKS.forEach(C => { C.a = C.words[0].t; });
+CHUNKS.forEach(C => { C.a = C.words[0].t; C.ltr = C.words.every(w => !/[؀-ۿ]/.test(w.txt)); });
 CHUNKS.forEach((C, i) => {
   const next = CHUNKS[i + 1];
   C.b = next && next.a - C.e < 1.4 ? next.a : C.e + .7;
@@ -197,7 +230,7 @@ CHUNKS.forEach((C, i) => {
 let capIdx = -2;
 function renderCaption(t) {
   const ci = CHUNKS.findIndex(C => t >= C.a && t < C.b), cap = $('cap');
-  if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; }
+  if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; cap.style.direction = ci >= 0 && CHUNKS[ci].ltr ? 'ltr' : 'rtl'; }
   if (ci < 0) return;
   const C = CHUNKS[ci];
   [...cap.children].forEach((sp, i) => {
@@ -212,13 +245,13 @@ function renderCaption(t) {
 const T = {
   dbl: [3.15, 4.25, 5.45, 6.55, 7.65, 8.75, 9.85],   // the colony doubles: 1 -> 2 -> ... -> 128
   rate: 5.41, upN: 8.9, upR: 9.7, quest: 12.16, hour: 14.6, day: 16.79,
-  shrink: [18.9, 19.9], eq: [23.05, 24.03, 24.55], stamp: 25.98,
+  shrink: [18.9, 19.9], eq: [23.05, 24.03, 24.5, 24.82], stamp: 25.98,
   plane: [28.95, 29.9], dots: i => 30.0 + i * .3, curve: [33.9, 35.6],
-  fx: [35.94, 37.94], tan: [41.6, 47.6], ok: 48.32,
-  gen: 51.37, fan: [56.26, 57.5], fC: 58.68, pC: 62.44, pA: 64.47,
-  bac: 67.66, cq: 70.95, ex: [74.34, 77.79], aMorph: [75.0, 76.3],
-  sub: [80.78, 81.5, 82.0], pick: [80.9, 82.3], res: 83.05, both: 87.46,
-  quiz: 91.69,
+  fx: [35.94, 36.8, 37.5], tan: [41.6, 47.6], d: [41.78, 43.34, 45.6, 46.43], ok: 48.32,
+  gen: 51.37, fan: [56.26, 57.5], sol: [58.68, 60.74], pC: 62.44, pA: 64.47,
+  bac: 67.66, cq: 70.95, view: [74.3, 75.5], ex: [74.34, 76.19, 77.0, 77.79, 78.82], aMorph: [76.3, 77.4],
+  sub: [80.78, 81.4, 81.95], pick: [80.9, 82.3], res: [83.05, 84.49], both: 87.46,
+  quiz: 91.69, opts: 97.0,
 };
 
 // ---------- the colony ----------
@@ -281,10 +314,16 @@ function drawDish(t) {
 }
 
 // ---------- the plane ----------
-const XR = [-5.6, 5.6], YR = [-3.3, 9.3];
+// the plane slides up by 3 units for the example f(0) = -3
+const XR = [-5.6, 5.6], YR0 = [-3.3, 9.3], SHIFT = 3;
+let YR = YR0.slice();
 const VIEW = { cx: 540, cy: 1248, u: 84 };
+function setView(t) {
+  const p = eIO(seg(t, ...T.view));
+  YR = [YR0[0] - SHIFT * p, YR0[1] - SHIFT * p]; VIEW.cy = 1248 - SHIFT * 84 * p;
+}
 const P = (x, y) => [VIEW.cx + x * VIEW.u, VIEW.cy - y * VIEW.u];
-const LN2 = Math.LN2, EX = { a: 2, c: 3 };
+const LN2 = Math.LN2, EX = { a: 1, c: -3 };
 function drawBg() {
   ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = 'rgba(56,214,255,.05)'; ctx.lineWidth = 2;
@@ -325,8 +364,8 @@ function drawAxes(t) {
     } else ctx.fillText(s, x, y);
   };
   for (let x = -5; x <= 5; x++) { if (!x) continue; const [a, b] = P(x, 0); ctx.beginPath(); ctx.moveTo(a, b - 9); ctx.lineTo(a, b + 9); ctx.stroke(); num(x, a, b + 42, 'x'); }
-  for (let y = -3; y <= 9; y++) { if (!y) continue; const [a, b] = P(0, y); ctx.beginPath(); ctx.moveTo(a - 9, b); ctx.lineTo(a + 9, b); ctx.stroke();
-    ctx.save(); ctx.textAlign = 'right'; ctx.translate(-16, 10); num(y, a, b, 'y'); ctx.restore(); }
+  for (let y = Math.ceil(YR[0]); y <= Math.floor(YR[1]); y++) { if (!y) continue; const [a, b] = P(0, y); ctx.beginPath(); ctx.moveTo(a - 9, b); ctx.lineTo(a + 9, b); ctx.stroke();
+    ctx.save(); ctx.globalAlpha *= clamp((Math.min(y - YR[0], YR[1] - y) - .05) / .25); ctx.textAlign = 'right'; ctx.translate(-16, 10); num(y, a, b, 'y'); ctx.restore(); }
   ctx.font = 'italic 700 30px "DejaVu Serif", serif'; ctx.fillStyle = 'rgba(234,242,255,.8)'; ctx.textAlign = 'right';
   ctx.fillText('O', ox - 10, oy + 34);
   ctx.textAlign = 'center'; ctx.fillText('x', xb - 8, oy - 22); ctx.fillText('y', ox + 30, yb + 20);
@@ -365,19 +404,19 @@ sfx(.3, 'pop'); T.dbl.forEach(d => sfx(d, 'pop')); sfx(T.upN, 'tick'); sfx(T.upR
 sfx(T.hour, 'pop'); sfx(T.day, 'pop');
 T.eq.forEach(t => sfx(t, 'pop')); sfx(T.stamp, 'ding');
 for (let i = 0; i < 4; i++) sfx(T.dots(i), 'tick'); sfx(30.0 + 1.6, 'pop');
-sfx(T.curve[0], 'whoosh'); sfx(T.fx[0], 'pop'); sfx(T.fx[1], 'pop');
-sfx(41.78, 'pop'); sfx(43.75, 'tick'); sfx(46.95, 'tick'); sfx(T.ok, 'ding');
-sfx(53.94, 'pop'); sfx(T.fan[0], 'whoosh'); sfx(T.fC, 'pop'); sfx(T.pC, 'pop'); sfx(T.pA, 'pop');
-sfx(T.cq, 'pop'); sfx(T.ex[0], 'pop'); sfx(T.aMorph[0], 'whoosh'); sfx(T.ex[1], 'pop');
-T.sub.forEach(t => sfx(t, 'tick')); sfx(T.pick[1], 'ding'); sfx(T.res, 'pop'); sfx(T.both, 'ding');
-[93.4, 93.6, 93.8].forEach(t => sfx(t, 'tick'));
+sfx(T.curve[0], 'whoosh'); T.fx.forEach(t => sfx(t, 'pop'));
+T.d.forEach((t, i) => sfx(t, i ? 'tick' : 'pop')); sfx(T.ok, 'ding');
+sfx(53.94, 'pop'); sfx(T.fan[0], 'whoosh'); T.sol.forEach(t => sfx(t, 'pop')); sfx(T.pC, 'pop'); sfx(T.pA, 'pop');
+sfx(T.cq, 'pop'); sfx(T.view[0], 'whoosh'); [1, 3, 4].forEach(i => sfx(T.ex[i], 'pop'));
+T.sub.forEach(t => sfx(t, 'tick')); sfx(T.pick[1], 'ding'); T.res.forEach(t => sfx(t, 'pop')); sfx(T.both, 'ding');
+[0, 1, 2].forEach(i => sfx(T.opts + i * .2, 'tick'));
 
 // ---------- the world ----------
 function drawWorld(t) {
   drawDish(t);
   HL = { x: {}, y: {} };
-  const exP = seg(t, T.ex[1], T.ex[1] + .3);
-  if (exP > 0 && t < T.quiz) HL.y[3] = [YE, exP];
+  const exP = seg(t, T.ex[4], T.ex[4] + .3);
+  if (exP > 0 && t < T.quiz) HL.y[EX.c] = [YE, exP];
   drawAxes(t);
   if (t < T.plane[0]) return;
 
@@ -402,13 +441,13 @@ function drawWorld(t) {
   // the family y = C e^{ax}: fans out from C = 1, fades when the condition picks one curve
   const fan = eOut(seg(t, ...T.fan));
   const famA = fan * (1 - seg(t, T.pick[1], T.pick[1] + .7)) * (1 - .6 * seg(t, T.quiz, T.quiz + .5));
-  const FAM = [3, 2, .5, -.5, -1, -2];
+  const FAM = [3, 2, .5, -.5, -1.5, -3];
   if (famA > 0) FAM.forEach(C => {
     const c = lerp(1, C, fan);
     ctx.save(); ctx.globalAlpha = famA * .75; curve(F(c), XR[0], XR[1], XR[1], c > 0 ? '#7fb8d6' : '#c98a95', 4); ctx.restore();
   });
   // C = f(0): the intercepts glow on the y-axis
-  const cG = Math.max(win(t, T.pC, 64.3, .3), win(t, T.cq + .9, T.ex[0], .3));
+  const cG = Math.max(win(t, T.pC, 64.3, .3), win(t, T.cq + 1.6, T.ex[0], .3));
   if (famA > 0) [1, ...FAM].forEach(C => {
     const c = lerp(1, C, fan);
     ctx.save(); ctx.globalAlpha = famA; dot(0, c, lerp(7, 12, cG), cG > 0 ? YE : INK, 1, cG > 0 ? (t * 1.2) % 1 : 0); ctx.restore();
@@ -417,7 +456,7 @@ function drawWorld(t) {
   // the main curve y = e^{ax}, drawn through the points
   const xmax = lerp(XR[0], XR[1], eIO(seg(t, ...T.curve)));
   const mainA = 1 - seg(t, T.pick[0], T.pick[0] + .4);
-  const fxGlow = Math.max(win(t, T.fx[0], 39.3, .3), win(t, 46.95, 48.2, .3) * .8);
+  const fxGlow = Math.max(win(t, T.fx[0], 39.3, .3), win(t, T.d[3], 48.2, .3) * .8, win(t, T.sol[0], 61.9, .3));
   if (mainA > 0) { ctx.save(); ctx.globalAlpha = mainA; curve(F(1), XR[0], XR[1], xmax, CY, 7, fxGlow); ctx.restore(); }
 
   // derivative = a * height: tangent (cyan) and height (yellow) at a moving point
@@ -437,13 +476,13 @@ function drawWorld(t) {
     ctx.restore();
   }
 
-  // the BAC example: y' = 2y, f(0) = 3 -> the curve through (0;3)
+  // the BAC example: f' = f, f(0) = -3 -> the curve through (0;-3)
   if (t >= T.pick[0]) {
     const c = lerp(1, EX.c, eIO(seg(t, ...T.pick))), done = seg(t, T.pick[1], T.pick[1] + .3);
-    curve(F(c), XR[0], XR[1], XR[1], mix(CY, YE, seg(t, T.pick[0], T.pick[0] + .5)), 8, Math.max(done * (1 - seg(t, T.pick[1] + .3, 84.0)), win(t, T.res, 86.6, .3) * .8));
+    curve(F(c), XR[0], XR[1], XR[1], mix(CY, YE, seg(t, T.pick[0], T.pick[0] + .5)), 8, Math.max(done * (1 - seg(t, T.pick[1] + .3, 84.0)), win(t, T.res[0], 86.6, .3) * .8));
   }
   if (exP > 0) {
-    const ring = t > T.ex[1] && t < 86.6 ? ((t - T.ex[1]) * .9) % 1 : 0;
+    const ring = t > T.ex[4] && t < 86.6 ? ((t - T.ex[4]) * .9) % 1 : 0;
     ctx.save(); if (t > T.quiz) ctx.globalAlpha = 1 - .6 * seg(t, T.quiz, T.quiz + .5);
     dot(0, EX.c, 15, seg(t, T.pick[1], T.pick[1] + .3) > 0 ? GR : YE, exP, ring); ctx.restore();
   }
@@ -457,10 +496,11 @@ function label(id, t, a, b, x, y, dx, dy) {
 }
 
 function renderAt(t) {
+  setView(t);
   ctx.clearRect(0, 0, W, H);
   drawBg();
   drawWorld(t);
-  if (t >= T.quiz) { ctx.fillStyle = `rgba(5,10,20,${.5 * seg(t, T.quiz, T.quiz + .6)})`; ctx.fillRect(0, 0, W, H); }
+  if (t >= T.quiz) { ctx.fillStyle = `rgba(5,10,20,${.6 * seg(t, T.quiz, T.quiz + .6)})`; ctx.fillRect(0, 0, W, H); }
 
   $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
   renderCaption(t);
@@ -473,7 +513,7 @@ function renderAt(t) {
   pop($('pN'), t, .4, T.quest);
   $('vN').textContent = n;
   pop($('pRate'), t, T.rate, T.quest);
-  $('vRate').textContent = '+' + n + ' / د';
+  $('vRate').textContent = n;
   [['upN', T.upN], ['upR', T.upR]].forEach(([id, s]) => { const p = seg(t, s, s + .3); $(id).style.opacity = p; $(id).style.transform = `translateY(${-6 * Math.sin(t * 9) * p}px) scale(${lerp(.4, 1, eBack(p))})`; });
   pop($('pHour'), t, T.hour, T.shrink[0]);
   pop($('pDay'), t, T.day, T.shrink[0]);
@@ -490,40 +530,41 @@ function renderAt(t) {
   $('stamp').style.transform = `translateX(-50%) rotate(-6deg) scale(${lerp(1.9, 1, eOut(sp))})`;
 
   // labels on the plane
-  label('lF', t, T.curve[1] - .2, T.aMorph[0], 4.25, 6.0, 0, 0);
-  label('lEx', t, T.res + .4, T.quiz + .4, -1.9, 5.2, 0, 0);
-  label('lC', t, [[T.pC, 64.3], [T.cq + .9, T.ex[0]]], 0, 0, 0, 0, 0);
+  label('lF', t, T.curve[1] - .2, T.view[0], 4.3, 3.2, 0, 0);
+  label('lEx', t, T.res[1] + .4, T.quiz + .4, -2.9, -2.4, 0, 0);
+  label('lC', t, [[T.pC, 64.3], [T.cq + 1.6, T.ex[0]]], 0, 0, 0, 0, 0);
   $('lC').style.left = (P(0, 0)[0] - 120) + 'px'; $('lC').style.top = P(0, 4.3)[1] + 'px';
 
   // top cards
   pop($('cDE'), t, T.plane[0], T.fx[0] - .1, 'translateX(-50%)');
-  pop($('cF'), t, T.fx[0], T.ex[0] - .1, 'translateX(-50%)');
-  reveal($('cF'), 'f0', t, T.fx[0]); reveal($('cF'), 'f2', t, T.fx[1]);
-  const fc = $('cF').querySelector('.f1'); fc.style.display = t >= T.fC ? 'inline-block' : 'none';
-  if (t >= T.fC) reveal($('cF'), 'f1', t, T.fC);
-  $('cF').style.borderColor = t >= T.fC ? 'var(--yellow)' : '';
-  pop($('cEx'), t, T.ex[0], T.quiz, 'translateX(-50%)');
-  reveal($('cEx'), 'x0', t, T.ex[0] + .9); reveal($('cEx'), 'x1', t, T.ex[1]);
+  pop($('cF'), t, T.fx[0], T.fan[0], 'translateX(-50%)');
+  T.fx.forEach((a, i) => reveal($('cF'), 'f' + i, t, a));
+  pop($('cSol'), t, T.fan[0] + .1, T.ex[0], 'translateX(-50%)');
+  reveal($('cSol'), 'o0', t, T.sol[0]); reveal($('cSol'), 'o1', t, T.sol[1]);
+  if (t < T.sol[0]) $('cSol').querySelectorAll('.o0,.o1').forEach(e => { e.style.opacity = .18; e.style.transform = ''; });
+  pop($('cEx'), t, T.ex[1] - .2, T.quiz, 'translateX(-50%)');
+  ['x0', 'xa', 'x1', 'x2'].forEach((c, i) => reveal($('cEx'), c, t, T.ex[i + 1]));
 
   // bottom cards
   pop($('cQ'), t, T.dots(0), T.curve[0] + .3, 'translateX(-50%)');
   pop($('cD'), t, 41.6, 50.9, 'translateX(-50%)');
-  reveal($('cD'), 'd0', t, 41.78); reveal($('cD'), 'd1', t, 43.75); reveal($('cD'), 'd2', t, 45.6); reveal($('cD'), 'd3', t, 46.95);
+  T.d.forEach((a, i) => reveal($('cD'), 'd' + i, t, a));
   pop($('pOk'), t, T.ok, 50.9, 'translateX(-50%)');
   pop($('cGen'), t, T.gen, 58.5, 'translateX(-50%)');
   reveal($('cGen'), 'g1', t, 53.94);
   pop($('pC'), t, T.pC, T.bac);
   pop($('pA'), t, T.pA, T.bac);
-  pop($('pBac'), t, T.bac + .2, T.ex[0] + 1.5, 'translateX(-50%)');
+  pop($('pBac'), t, T.bac + .2, T.cq, 'translateX(-50%)');
+  pop($('pCond'), t, T.cq, T.ex[0] + 1.6, 'translateX(-50%)');
   pop($('cSub'), t, T.sub[0], T.quiz, 'translateX(-50%)');
-  reveal($('cSub'), 's0', t, T.sub[0]); reveal($('cSub'), 's1', t, T.sub[1]); reveal($('cSub'), 's2', t, T.sub[2]); reveal($('cSub'), 's3', t, T.res);
+  T.sub.forEach((a, i) => reveal($('cSub'), 's' + i, t, a)); T.res.forEach((a, i) => reveal($('cSub'), 'r' + i, t, a));
   pop($('pBoth'), t, T.both, T.quiz, 'translateX(-50%)');
 
   // quiz
   pop($('quiz'), t, T.quiz, DUR + 1);
-  $('quiz').querySelectorAll('.opts div').forEach((o, i) => { const p = seg(t, 93.4 + i * .2, 93.7 + i * .2); o.style.opacity = p; o.style.transform = `translateY(${30 * (1 - eOut(p))}px)`; });
-  const go = $('quiz').querySelector('.go'), gp = seg(t, 99.7, 100.1); go.style.opacity = gp; go.style.transform = `scale(${gp ? 1 + .06 * Math.sin(t * 9) : 1})`;
-  const ft = $('quiz').querySelector('.ft'), fq = seg(t, 100.3, 100.7); ft.style.opacity = fq; ft.style.transform = `translateY(${20 * (1 - eOut(fq))}px)`;
+  $('quiz').querySelectorAll('.opts div').forEach((o, i) => { const p = seg(t, T.opts + i * .2, T.opts + .3 + i * .2); o.style.opacity = p; o.style.transform = `translateY(${30 * (1 - eOut(p))}px)`; });
+  const go = $('quiz').querySelector('.go'), gp = seg(t, 98.4, 98.8); go.style.opacity = gp; go.style.transform = `scale(${gp ? 1 + .06 * Math.sin(t * 9) : 1})`;
+  const ft = $('quiz').querySelector('.ft'), fq = seg(t, 99.6, 100.0); ft.style.opacity = fq; ft.style.transform = `translateY(${20 * (1 - eOut(fq))}px)`;
 }
 window.renderAt = renderAt;
 window.DUR = DUR;
