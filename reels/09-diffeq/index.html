@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المعادلات التفاضلية: y′ = ay</title>
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
+:root{--brand:#0945a5;--navy:#0b1626;--navy2:#12233a;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Cairo,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;will-change:transform,opacity}
+/* progress bar only (no header strip) */
+#prog{top:28px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
+/* caption */
+#cap{top:62px;left:50px;right:50px;min-height:180px;text-align:center;font-weight:900;font-size:64px;line-height:1.38;
+  text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.5)}
+#cap>span{display:inline-block;margin:0 8px;transform-origin:50% 70%}
+#cap>span.k{color:var(--yellow)}
+#cap>span.c{color:var(--cyan)}
+#cap>span.m{direction:ltr;unicode-bidi:isolate;font-size:.92em}
+/* cards and pills */
+.pill{font-weight:900;font-size:44px;background:rgba(8,16,30,.92);border:3px solid var(--cyan);border-radius:22px;padding:8px 26px;white-space:nowrap}
+.card{white-space:nowrap;background:rgba(8,16,30,.93);border:3px solid rgba(255,255,255,.14);border-radius:28px;padding:18px 34px;font-size:62px;direction:ltr;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ctr{left:50%}
+.pill [data-tex],.pill .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.cy{color:var(--cyan)}
+.ye{color:var(--yellow)}
+.rd{color:var(--red)}
+.gr{color:var(--green)}
+.card .ar{direction:rtl;font-family:Cairo;font-weight:900;font-size:40px;margin-top:4px}
+.up{display:inline-block;color:var(--green);margin-right:8px}
+/* the equation, piece by piece */
+#cEq{top:330px;display:flex;align-items:flex-start;gap:34px;direction:ltr;padding:26px 50px 22px;background:rgba(8,16,30,.93);border:3px solid rgba(255,255,255,.14);border-radius:34px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#cEq .col{display:flex;flex-direction:column;align-items:center}
+#cEq .mx{font-size:120px;line-height:1.1}
+#cEq .lb{font-weight:900;font-size:38px;white-space:nowrap;direction:rtl;border-top:5px solid currentColor;padding-top:6px;margin-top:6px}
+#stamp{top:760px;left:50%;font-weight:900;font-size:66px;color:var(--yellow);border:7px solid var(--yellow);border-radius:20px;padding:0 34px;background:rgba(8,16,30,.85);white-space:nowrap;box-shadow:0 0 40px rgba(255,210,63,.35)}
+/* labels on the plane */
+.lbl{left:0;top:0;font-size:42px;direction:ltr;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.8)}
+/* quiz card */
+#quiz{top:800px;left:60px;right:60px;padding:32px 36px 36px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#quiz .h{display:inline-block;font-weight:900;font-size:44px;background:var(--red);color:#fff;border-radius:16px;padding:4px 26px}
+#quiz .q{font-weight:900;font-size:54px;line-height:1.5;margin:18px 0 22px}
+#quiz .q .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#quiz .opts{display:flex;flex-direction:column;align-items:center;gap:14px}
+#quiz .opts div{width:560px;font-size:48px;background:#fff;color:#0b1626;border-radius:20px;padding:6px 22px;font-weight:900;display:flex;align-items:center;gap:26px}
+#quiz .opts>div>i{font-style:normal;font-size:32px;background:#0b1626;color:#fff;border-radius:50%;width:50px;height:50px;flex:none;display:flex;align-items:center;justify-content:center}
+#quiz .opts>div>span{direction:ltr;unicode-bidi:isolate;white-space:nowrap;flex:1;text-align:center}
+#quiz .go{display:inline-block;margin-top:28px;font-weight:900;font-size:46px;background:var(--red);color:#fff;border-radius:18px;padding:8px 34px}
+/* app footer: templates/quiz-footer.html */
+#quiz .ft{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:40px;padding-top:28px;border-top:2px solid rgba(255,255,255,.12);font-weight:900;font-size:36px}
+#quiz .ft .r{display:flex;align-items:center;justify-content:center;gap:16px;white-space:nowrap;font-size:34px}
+#quiz .ft img.lg{width:72px;height:72px;border-radius:18px;border:3px solid #fff;flex:none}
+#quiz .ft .gp{display:inline-flex;align-items:center;gap:14px;direction:ltr;background:#000;border:2px solid #a6a6a6;border-radius:14px;padding:8px 24px 8px 18px;text-align:left}
+#quiz .ft .gp img{width:44px;height:48px}
+#quiz .ft .gp span{display:block;color:#fff;font-weight:700;font-size:18px;line-height:1;letter-spacing:.06em}
+#quiz .ft .gp b{display:block;color:#fff;font-weight:700;font-size:34px;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="layer" id="prog"><i></i></div>
+  <div class="layer" id="cap"></div>
+
+  <!-- hook: the lab -->
+  <div class="layer pill ctr" id="pMin" style="top:470px;border-color:var(--yellow)">⏱ الدقيقة <span class="m ye" id="vMin">0</span></div>
+  <div class="layer pill" id="pN" style="top:1560px;right:70px;border-color:var(--green)">🦠 العدد: <span class="m gr" id="vN">1</span><span class="up" id="upN">⬆</span></div>
+  <div class="layer pill" id="pRate" style="top:1560px;left:70px">سرعة النمو: <span class="m cy" id="vRate">+1</span><span class="up" id="upR">⬆</span></div>
+  <div class="layer pill" id="pHour" style="top:1560px;right:70px;border-color:var(--yellow)">⏱ بعد ساعة: <span class="ye">؟</span></div>
+  <div class="layer pill" id="pDay" style="top:1560px;left:70px;border-color:var(--red)">📅 بعد يوم: <span class="rd">؟</span></div>
+
+  <!-- the equation y' = a y, piece by piece -->
+  <div class="layer ctr" id="cEq">
+    <div class="col" id="eq1"><div class="mx cy" data-tex="y'"></div><div class="lb cy">سرعة النمو</div></div>
+    <div class="col" id="eq2"><div class="mx" data-tex="="></div></div>
+    <div class="col" id="eq3"><div class="mx" data-tex="a"></div><div class="lb">عدد ثابت</div></div>
+    <div class="col" id="eq4"><div class="mx ye" data-tex="y"></div><div class="lb ye">العدد</div></div>
+  </div>
+  <div class="layer" id="stamp">معادلة تفاضلية</div>
+
+  <!-- labels on the plane -->
+  <div class="layer lbl cy" id="lF" data-tex="y=e^{ax}"></div>
+  <div class="layer lbl ye" id="lEx" data-tex="y=3e^{2x}"></div>
+  <div class="layer lbl ye" id="lC" style="font-size:40px" data-tex="C"></div>
+
+  <!-- top cards -->
+  <div class="layer card ctr" id="cDE" style="top:290px" data-tex="y'=a\,y"></div>
+  <div class="layer card ctr" id="cF" style="top:290px" data-tex="\htmlClass{f0}{f(x)=}\htmlClass{f1}{\htmlClass{ye}{C}\,}\htmlClass{f2}{e^{ax}}"></div>
+  <div class="layer card ctr" id="cEx" style="top:290px;font-size:58px" data-tex="\htmlClass{x0}{y'=2y}\htmlClass{x1}{\quad;\quad f(0)=3}"></div>
+
+  <!-- bottom cards and pills -->
+  <div class="layer card ctr" id="cQ" style="top:1570px;font-size:56px"><span data-tex="f'(x)=a\cdot f(x)"></span> <span style="font-family:Cairo;font-weight:900" class="ye">؟</span></div>
+  <div class="layer card ctr" id="cD" style="top:1560px;font-size:56px" data-tex="\htmlClass{d0}{f'(x)=}\htmlClass{d1}{a\,e^{ax}}\htmlClass{d2}{\ =\ }\htmlClass{d3}{a\,f(x)}"></div>
+  <div class="layer pill ctr" id="pOk" style="top:1730px;border-color:var(--green);background:var(--green);color:#03240f">✓ تحقق المعادلة <span data-tex="y'=a\,y"></span></div>
+  <div class="layer card ctr" id="cGen" style="top:1570px;font-size:54px"><div class="ar" style="margin:0">الحل العام للمعادلة</div><div class="g1" data-tex="y'=a\,y"></div></div>
+  <div class="layer pill" id="pC" style="top:1600px;right:90px;border-color:var(--yellow)"><span data-tex="C\in\mathbb{R}"></span> <span style="font-size:34px">ثابت</span></div>
+  <div class="layer pill" id="pA" style="top:1600px;left:90px"><span data-tex="a\in\mathbb{R}^{*}"></span> <span style="font-size:34px">غير معدوم</span></div>
+  <div class="layer pill ctr" id="pBac" style="top:1600px;border-color:var(--red)">⚠️ في الباك: <span class="ye">شرط إضافي</span> يحدد <span data-tex="C"></span></div>
+  <div class="layer card ctr" id="cSub" style="top:1540px;font-size:54px"><div data-tex="\htmlClass{s0}{f(0)=C\,e^{0}}\htmlClass{s1}{=C}\htmlClass{s2}{=3}"></div><div class="s3" style="margin-top:10px" data-tex="\boxed{f(x)=3e^{2x}}"></div></div>
+  <div class="layer pill ctr" id="pBoth" style="top:1780px;border-color:var(--green);background:var(--green);color:#03240f">✓ المعادلة + الشرط</div>
+
+  <!-- quiz / CTA -->
+  <div class="layer" id="quiz">
+    <div class="h">درك نختبر فهمك 🔥</div>
+    <div class="q">إذا كانت <span class="m cy" data-tex="f'=2f"></span> و <span class="m ye" data-tex="f(0)=3"></span><br>واش هي عبارة الدالة <span class="m" data-tex="f"></span>؟</div>
+    <div class="opts">
+      <div><i>1</i><span data-tex="f(x)=2e^{3x}"></span></div>
+      <div><i>2</i><span data-tex="f(x)=3e^{2x}"></span></div>
+      <div><i>3</i><span data-tex="f(x)=e^{2x}+3"></span></div>
+    </div>
+    <div class="go">جاوب في الكومنتار 👇</div>
+    <div class="ft"><div class="r"><img class="lg" src="../../assets/logo.jpg" alt=""><div style="text-align:right">هبط تطبيق <span style="color:var(--cyan)">دالة</span> باش تتهنى من الرياضيات فالباك</div></div><div class="gp"><img src="../../assets/google-play-icon.svg" alt=""><div><span>GET IT ON</span><b>Google Play</b></div></div></div>
+  </div>
+</div>
+
+<script>
+const DUR = 103.5;
+const W = 1080, H = 1920;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+
+window.VOICE = { src: 'voice.flac', t: 0 };
+window.SFX_GAIN = -3;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const win = (t, a, b, f = .35) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+// pop an element in over [a, b]; pass a list of [a, b] windows to show it several times
+function pop(el, t, a, b, base = '') {
+  const ws = Array.isArray(a) ? a : [[a, b]], wb = Array.isArray(a) ? (b || '') : base;
+  let o = 0, pin = 0, pout = 0;
+  ws.forEach(([s, e]) => { const i = seg(t, s, s + .35), u = seg(t, e - .3, e), v = Math.min(i, 1 - u); if (v > o || (o === 0 && t >= s && t < e)) { o = v; pin = i; pout = u; } });
+  el.style.opacity = o;
+  el.style.transform = `${wb} scale(${o <= 0 ? .6 : lerp(.6, 1, eBack(pin)) * lerp(1, .9, pout)})`;
+  el.style.display = o > 0 ? '' : 'none';
+  return o;
+}
+const reveal = (root, cls, t, a) => root.querySelectorAll('.' + cls).forEach(e => {
+  const p = seg(t, a, a + .3); e.style.opacity = p; e.style.display = 'inline-block';
+  e.style.transform = `translateY(${18 * (1 - eOut(p))}px) scale(${lerp(1.3, 1, eOut(p))})`;
+});
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (c1, c2, p) => { const a = hex(c1), b = hex(c2); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], clamp(p)))).join(',')})`; };
+const CY = '#38d6ff', YE = '#ffd23f', RD = '#ff4d5e', GR = '#3ee08f', INK = '#eaf2ff';
+const KX = { throwOnError: false, trust: true, strict: false };
+document.querySelectorAll('[data-tex]').forEach(el => katex.render(el.dataset.tex, el, KX));
+
+// ---------- script: voice segments -> captions ----------
+// [voice start, voice end, text]. Timings come from the voice track (tools/align.py).
+// [k] yellow, [c] cyan, $tex$ math, '|' splits a caption chunk, word@12.3 pins a word to a time.
+const V = [
+  /*CAPTIONS*/
+];
+const CHUNKS = [];
+V.forEach(([a, e, text]) => {
+  const words = []; let brk = false;
+  text.split(/\s+/).forEach(tok => {
+    if (tok === '|') { brk = true; return; }
+    let cls = '', at = null, m;
+    if ((m = tok.match(/^\[(k|c)\](.*)$/))) { cls = m[1]; tok = m[2]; }
+    if ((m = tok.match(/^(.*)@(\d+(?:\.\d+)?)$/))) { tok = m[1]; at = +m[2]; }
+    const math = /^\$.*\$$/.test(tok);
+    const w = math ? 3 : tok.replace(/[^؀-ۿ\w]/g, '').length + 1;
+    words.push({ txt: math ? tok.slice(1, -1) : tok, cls, math, at, w, brk }); brk = false;
+  });
+  const marks = [{ i: 0, t: a }]; words.forEach((w, i) => { if (w.at != null && i > 0) marks.push({ i, t: w.at }); });
+  marks.push({ i: words.length, t: e });
+  for (let k = 0; k < marks.length - 1; k++) {
+    const ws = words.slice(marks[k].i, marks[k + 1].i), tot = ws.reduce((s, w) => s + w.w, 0);
+    let acc = 0; ws.forEach(w => { w.t = marks[k].t - .05 + (marks[k + 1].t - marks[k].t) * acc / tot; acc += w.w; });
+  }
+  let cur = null;
+  words.forEach((w, i) => { if (i === 0 || w.brk) { cur = { words: [], e }; CHUNKS.push(cur); } cur.words.push(w); });
+});
+CHUNKS.forEach(C => { C.a = C.words[0].t; });
+CHUNKS.forEach((C, i) => {
+  const next = CHUNKS[i + 1];
+  C.b = next && next.a - C.e < 1.4 ? next.a : C.e + .7;
+  C.html = C.words.map(w => w.math
+    ? `<span class="m ${w.cls}">${katex.renderToString(w.txt, KX)}</span>`
+    : `<span class="${w.cls}"${/[؀-ۿ]/.test(w.txt) ? '' : ' dir="ltr"'}>${w.txt}</span>`).join(' ');
+});
+let capIdx = -2;
+function renderCaption(t) {
+  const ci = CHUNKS.findIndex(C => t >= C.a && t < C.b), cap = $('cap');
+  if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; }
+  if (ci < 0) return;
+  const C = CHUNKS[ci];
+  [...cap.children].forEach((sp, i) => {
+    const p = seg(t, C.words[i].t, C.words[i].t + .2);
+    sp.style.opacity = p > 0 ? 1 : 0;
+    sp.style.transform = `scale(${p > 0 ? lerp(1.35, 1, eOut(p)) : 1})`;
+  });
+  cap.style.opacity = 1 - seg(t, C.b - .12, C.b);
+}
+
+// ---------- timeline ----------
+const T = {
+  dbl: [3.15, 4.25, 5.45, 6.55, 7.65, 8.75, 9.85],   // the colony doubles: 1 -> 2 -> ... -> 128
+  rate: 5.41, upN: 8.9, upR: 9.7, quest: 12.16, hour: 14.6, day: 16.79,
+  shrink: [18.9, 19.9], eq: [23.05, 24.03, 24.55], stamp: 25.98,
+  plane: [28.95, 29.9], dots: i => 30.0 + i * .3, curve: [33.9, 35.6],
+  fx: [35.94, 37.94], tan: [41.6, 47.6], ok: 48.32,
+  gen: 51.37, fan: [56.26, 57.5], fC: 58.68, pC: 62.44, pA: 64.47,
+  bac: 67.66, cq: 70.95, ex: [74.34, 77.79], aMorph: [75.0, 76.3],
+  sub: [80.78, 81.5, 82.0], pick: [80.9, 82.3], res: 83.05, both: 87.46,
+  quiz: 91.69,
+};
+
+// ---------- the colony ----------
+const NB = 128;
+const bacCount = t => Math.pow(2, T.dbl.filter(d => t >= d).length);
+function dishState(t) {
+  const m = eIO(seg(t, ...T.shrink));
+  return { x: 540, y: lerp(990, 1250, m), r: lerp(370, 250, m), a: seg(t, 0, .5) * (1 - seg(t, T.plane[0], T.plane[0] + .6)) };
+}
+const home = (i, R) => { const r = R * .84 * Math.sqrt((i + .5) / NB), th = i * 2.39996 + .6; return [r * Math.cos(th), r * Math.sin(th)]; };
+function drawDish(t) {
+  const D = dishState(t); if (D.a <= 0) return;
+  const k = D.r / 370;
+  ctx.save(); ctx.globalAlpha = D.a; ctx.translate(D.x, D.y);
+  // glass + agar
+  const g = ctx.createRadialGradient(-D.r * .3, -D.r * .3, D.r * .1, 0, 0, D.r);
+  g.addColorStop(0, 'rgba(255,210,63,.16)'); g.addColorStop(1, 'rgba(255,210,63,.05)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, D.r, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(234,242,255,.55)'; ctx.lineWidth = 12 * k; ctx.beginPath(); ctx.arc(0, 0, D.r, 0, 7); ctx.stroke();
+  ctx.strokeStyle = 'rgba(56,214,255,.35)'; ctx.lineWidth = 4 * k; ctx.beginPath(); ctx.arc(0, 0, D.r - 16 * k, 0, 7); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 10 * k; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, 0, D.r - 34 * k, 3.6, 4.4); ctx.stroke();
+  // bacteria: each new one buds off its parent and slides to its own place
+  // a small colony is drawn bigger and spread out, so the first bacteria read well
+  const n = bacCount(t), last = T.dbl.filter(d => t >= d).pop();
+  const sOf = m => Math.min(2.4, Math.sqrt(NB / m)), sp = last != null ? eOut(seg(t, last, last + .5)) : 1;
+  const S = n > 1 ? lerp(sOf(n / 2), sOf(n), sp) : sOf(1), Z = lerp(1, S, .7);
+  for (let i = 0; i < n; i++) {
+    let [x, y] = home(i, D.r);
+    let a = 1;
+    if (i > 0 && i >= n / 2 && last != null) {
+      const [px, py] = home(i - n / 2, D.r);
+      x = lerp(px, x, sp); y = lerp(py, y, sp); a = clamp(sp * 4);
+    }
+    x *= S; y *= S;
+    x += 3 * k * Math.sin(t * 2.1 + i * 1.7); y += 3 * k * Math.cos(t * 1.8 + i * 2.3);
+    const L = 46 * k * Z, Wd = 20 * k * Z, ang = i * 1.31 + .2 * Math.sin(t * 1.4 + i);
+    ctx.save(); ctx.globalAlpha = D.a * a; ctx.translate(x, y); ctx.rotate(ang);
+    ctx.fillStyle = '#1f9e63'; ctx.beginPath(); ctx.roundRect(-L / 2 - 2 * k, -Wd / 2 - 2 * k, L + 4 * k, Wd + 4 * k, Wd); ctx.fill();
+    ctx.fillStyle = '#3ee08f'; ctx.beginPath(); ctx.roundRect(-L / 2, -Wd / 2, L, Wd, Wd / 2); ctx.fill();
+    ctx.fillStyle = 'rgba(3,36,15,.55)'; ctx.beginPath(); ctx.arc(-L * .18, 0, 3.2 * k * Z, 0, 7); ctx.arc(L * .16, 1 * k * Z, 2.6 * k * Z, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  // "+n" each minute: the increase equals the current number
+  T.dbl.forEach((d, j) => {
+    if (d < T.rate) return;
+    const p = seg(t, d, d + 1.0); if (p <= 0 || p >= 1) return;
+    ctx.save(); ctx.globalAlpha = D.a * Math.min(1, (1 - p) * 2.5); ctx.font = `900 ${Math.round(64 * k)}px Cairo`; ctx.textAlign = 'center'; ctx.direction = 'ltr';
+    ctx.fillStyle = CY; ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 12;
+    ctx.fillText('+' + Math.pow(2, j), D.r * .78, -D.r * .55 - 90 * k * eOut(p)); ctx.restore();
+  });
+  ctx.restore();
+  // question marks over the full dish
+  [[200, 760, 13.3], [880, 820, 13.7], [250, 1270, 16.8], [860, 1240, 17.1]].forEach(([x, y, s], i) => {
+    const p = seg(t, s, s + .3) * (1 - seg(t, T.shrink[0] - .4, T.shrink[0])); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p; ctx.font = '900 130px Cairo'; ctx.fillStyle = i % 2 ? YE : RD; ctx.textAlign = 'center';
+    ctx.translate(x, y + 12 * Math.sin(t * 5 + i)); ctx.rotate((i % 2 ? 12 : -12) * Math.PI / 180); ctx.scale(lerp(.3, 1, eBack(p)), lerp(.3, 1, eBack(p)));
+    ctx.fillText('؟', 0, 0); ctx.restore();
+  });
+}
+
+// ---------- the plane ----------
+const XR = [-5.6, 5.6], YR = [-3.3, 9.3];
+const VIEW = { cx: 540, cy: 1248, u: 84 };
+const P = (x, y) => [VIEW.cx + x * VIEW.u, VIEW.cy - y * VIEW.u];
+const LN2 = Math.LN2, EX = { a: 2, c: 3 };
+function drawBg() {
+  ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(56,214,255,.05)'; ctx.lineWidth = 2;
+  for (let x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+function clipPlane() {
+  const [x0, y0] = P(XR[0], YR[1]), [x1, y1] = P(XR[1], YR[0]);
+  ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+}
+function arrowHead(x, y, ang, s, color) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+let HL = { x: {}, y: {} };
+function drawAxes(t) {
+  const p = eOut(seg(t, ...T.plane));
+  if (p <= 0) return;
+  ctx.save();
+  ctx.save(); clipPlane(); ctx.globalAlpha = p; ctx.strokeStyle = 'rgba(234,242,255,.07)'; ctx.lineWidth = 2;
+  for (let x = Math.ceil(XR[0]); x <= XR[1]; x++) { const [a, b] = P(x, YR[1]), [, d] = P(x, YR[0]); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(a, d); ctx.stroke(); }
+  for (let y = Math.ceil(YR[0]); y <= YR[1]; y++) { const [a, b] = P(XR[0], y), [c] = P(XR[1], y); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, b); ctx.stroke(); }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(234,242,255,.85)'; ctx.lineWidth = 4;
+  const [ox, oy] = P(0, 0), [xa] = P(XR[0] + .1, 0), [xb] = P(XR[1] - .1, 0);
+  ctx.beginPath(); ctx.moveTo(lerp(ox, xa, p), oy); ctx.lineTo(lerp(ox, xb, p), oy); ctx.stroke();
+  arrowHead(lerp(ox, xb, p) + 4, oy, 0, 22, 'rgba(234,242,255,.85)');
+  const [, ya] = P(0, YR[0] + .1), [, yb] = P(0, YR[1] - .1);
+  ctx.beginPath(); ctx.moveTo(ox, lerp(oy, ya, p)); ctx.lineTo(ox, lerp(oy, yb, p)); ctx.stroke();
+  arrowHead(ox, lerp(oy, yb, p) - 4, -Math.PI / 2, 22, 'rgba(234,242,255,.85)');
+  ctx.globalAlpha = seg(t, T.plane[0] + .4, T.plane[1]); ctx.lineWidth = 3; ctx.direction = 'ltr'; ctx.textAlign = 'center';
+  const num = (v, x, y, ax) => {
+    const s = v < 0 ? '−' + (-v) : String(v), hl = HL[ax][v];
+    ctx.font = '700 28px "DejaVu Sans", sans-serif'; ctx.fillStyle = 'rgba(234,242,255,.55)';
+    if (hl && hl[1] > 0) {
+      ctx.save(); ctx.font = `900 ${Math.round(lerp(28, 44, hl[1]))}px "DejaVu Sans", sans-serif`; ctx.fillStyle = hl[0];
+      ctx.shadowColor = hl[0]; ctx.shadowBlur = 20 * hl[1]; ctx.fillText(s, x, y); ctx.restore();
+    } else ctx.fillText(s, x, y);
+  };
+  for (let x = -5; x <= 5; x++) { if (!x) continue; const [a, b] = P(x, 0); ctx.beginPath(); ctx.moveTo(a, b - 9); ctx.lineTo(a, b + 9); ctx.stroke(); num(x, a, b + 42, 'x'); }
+  for (let y = -3; y <= 9; y++) { if (!y) continue; const [a, b] = P(0, y); ctx.beginPath(); ctx.moveTo(a - 9, b); ctx.lineTo(a + 9, b); ctx.stroke();
+    ctx.save(); ctx.textAlign = 'right'; ctx.translate(-16, 10); num(y, a, b, 'y'); ctx.restore(); }
+  ctx.font = 'italic 700 30px "DejaVu Serif", serif'; ctx.fillStyle = 'rgba(234,242,255,.8)'; ctx.textAlign = 'right';
+  ctx.fillText('O', ox - 10, oy + 34);
+  ctx.textAlign = 'center'; ctx.fillText('x', xb - 8, oy - 22); ctx.fillText('y', ox + 30, yb + 20);
+  ctx.restore();
+}
+// stroke y = g(x) for x in [a, min(b, xmax)]
+function curve(g, a, b, xmax, color, width, glow = 0, dash = null) {
+  const e = Math.min(b, xmax); if (e <= a) return;
+  ctx.save(); clipPlane();
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  if (glow > 0) { ctx.shadowColor = color; ctx.shadowBlur = 40 * glow; }
+  ctx.beginPath();
+  for (let i = 0, n = Math.ceil((e - a) / .02); i <= n; i++) { const x = a + (e - a) * i / n, [px, py] = P(x, clamp(g(x), YR[0] - 3, YR[1] + 3)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.stroke(); ctx.restore();
+}
+function dot(x, y, r, color, p, ring = 0) {
+  if (p <= 0) return;
+  const [a, b] = P(x, y), s = lerp(.3, 1, eBack(clamp(p)));
+  ctx.save(); const g0 = ctx.globalAlpha;
+  if (ring > 0) for (let i = 0; i < 2; i++) {
+    const q = ((ring + i * .5) % 1); ctx.strokeStyle = color; ctx.globalAlpha = g0 * clamp(p * 2) * (1 - q) * .8; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(a, b, r + 70 * q, 0, 7); ctx.stroke();
+  }
+  ctx.globalAlpha = g0 * clamp(p * 2);
+  ctx.fillStyle = '#0b1626'; ctx.beginPath(); ctx.arc(a, b, (r + 6) * s, 0, 7); ctx.fill();
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(a, b, r * s, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+// ---------- sound cues ----------
+window.SFX = [];
+const sfx = (t, s) => window.SFX.push({ t, s });
+[T.quest, T.shrink[0], T.plane[0], T.gen, T.bac, T.quiz].forEach(t => sfx(t, 'whoosh'));
+sfx(.3, 'pop'); T.dbl.forEach(d => sfx(d, 'pop')); sfx(T.upN, 'tick'); sfx(T.upR, 'tick');
+sfx(T.hour, 'pop'); sfx(T.day, 'pop');
+T.eq.forEach(t => sfx(t, 'pop')); sfx(T.stamp, 'ding');
+for (let i = 0; i < 4; i++) sfx(T.dots(i), 'tick'); sfx(30.0 + 1.6, 'pop');
+sfx(T.curve[0], 'whoosh'); sfx(T.fx[0], 'pop'); sfx(T.fx[1], 'pop');
+sfx(41.78, 'pop'); sfx(43.75, 'tick'); sfx(46.95, 'tick'); sfx(T.ok, 'ding');
+sfx(53.94, 'pop'); sfx(T.fan[0], 'whoosh'); sfx(T.fC, 'pop'); sfx(T.pC, 'pop'); sfx(T.pA, 'pop');
+sfx(T.cq, 'pop'); sfx(T.ex[0], 'pop'); sfx(T.aMorph[0], 'whoosh'); sfx(T.ex[1], 'pop');
+T.sub.forEach(t => sfx(t, 'tick')); sfx(T.pick[1], 'ding'); sfx(T.res, 'pop'); sfx(T.both, 'ding');
+[93.4, 93.6, 93.8].forEach(t => sfx(t, 'tick'));
+
+// ---------- the world ----------
+function drawWorld(t) {
+  drawDish(t);
+  HL = { x: {}, y: {} };
+  const exP = seg(t, T.ex[1], T.ex[1] + .3);
+  if (exP > 0 && t < T.quiz) HL.y[3] = [YE, exP];
+  drawAxes(t);
+  if (t < T.plane[0]) return;
+
+  const a = lerp(LN2, EX.a, eIO(seg(t, ...T.aMorph)));
+  const F = (C) => x => C * Math.exp(a * x);
+
+  // the colony's counts as points: (minute, number) = (0;1) (1;2) (2;4) (3;8)
+  const dA = 1 - seg(t, 50.6, 51.2);
+  if (dA > 0) for (let i = 0; i < 4; i++) {
+    const p = seg(t, T.dots(i), T.dots(i) + .3);
+    const hit = seg(t, lerp(T.curve[0], T.curve[1], (i + 5.6) / 11.2) - .05, lerp(T.curve[0], T.curve[1], (i + 5.6) / 11.2) + .25);
+    ctx.save(); ctx.globalAlpha = dA; dot(i, Math.pow(2, i), 13, mix(GR, YE, hit), p); ctx.restore();
+  }
+  // "?" through the points before the curve
+  const qa = win(t, 31.6, T.curve[0] + .2, .3);
+  if (qa > 0) {
+    const [qx, qy] = P(-1.6, 5.6);
+    ctx.save(); ctx.globalAlpha = qa; ctx.translate(qx, qy + 8 * Math.sin(t * 5)); ctx.scale(lerp(.3, 1, eBack(qa)), lerp(.3, 1, eBack(qa)));
+    ctx.font = '900 150px Cairo'; ctx.fillStyle = YE; ctx.textAlign = 'center'; ctx.shadowColor = YE; ctx.shadowBlur = 30; ctx.fillText('؟', 0, 50); ctx.restore();
+  }
+
+  // the family y = C e^{ax}: fans out from C = 1, fades when the condition picks one curve
+  const fan = eOut(seg(t, ...T.fan));
+  const famA = fan * (1 - seg(t, T.pick[1], T.pick[1] + .7)) * (1 - .6 * seg(t, T.quiz, T.quiz + .5));
+  const FAM = [3, 2, .5, -.5, -1, -2];
+  if (famA > 0) FAM.forEach(C => {
+    const c = lerp(1, C, fan);
+    ctx.save(); ctx.globalAlpha = famA * .75; curve(F(c), XR[0], XR[1], XR[1], c > 0 ? '#7fb8d6' : '#c98a95', 4); ctx.restore();
+  });
+  // C = f(0): the intercepts glow on the y-axis
+  const cG = Math.max(win(t, T.pC, 64.3, .3), win(t, T.cq + .9, T.ex[0], .3));
+  if (famA > 0) [1, ...FAM].forEach(C => {
+    const c = lerp(1, C, fan);
+    ctx.save(); ctx.globalAlpha = famA; dot(0, c, lerp(7, 12, cG), cG > 0 ? YE : INK, 1, cG > 0 ? (t * 1.2) % 1 : 0); ctx.restore();
+  });
+
+  // the main curve y = e^{ax}, drawn through the points
+  const xmax = lerp(XR[0], XR[1], eIO(seg(t, ...T.curve)));
+  const mainA = 1 - seg(t, T.pick[0], T.pick[0] + .4);
+  const fxGlow = Math.max(win(t, T.fx[0], 39.3, .3), win(t, 46.95, 48.2, .3) * .8);
+  if (mainA > 0) { ctx.save(); ctx.globalAlpha = mainA; curve(F(1), XR[0], XR[1], xmax, CY, 7, fxGlow); ctx.restore(); }
+
+  // derivative = a * height: tangent (cyan) and height (yellow) at a moving point
+  const tg = win(t, T.tan[0], 50.6, .3);
+  if (tg > 0) {
+    const x0 = lerp(-2.4, 2.15, eIO(seg(t, T.tan[0] + .2, T.tan[1]))), y0 = Math.exp(a * x0), m = a * y0;
+    ctx.save(); ctx.globalAlpha = tg;
+    const [bx, by] = P(x0, 0), [px, py] = P(x0, y0);
+    ctx.strokeStyle = YE; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(px, py); ctx.stroke();
+    const d = 1.5 / Math.sqrt(1 + m * m) * 1.6;
+    ctx.save(); clipPlane(); const [ax_, ay_] = P(x0 - d, y0 - m * d), [bx_, by_] = P(x0 + d, y0 + m * d);
+    ctx.strokeStyle = CY; ctx.lineWidth = 6; ctx.shadowColor = CY; ctx.shadowBlur = 18; ctx.beginPath(); ctx.moveTo(ax_, ay_); ctx.lineTo(bx_, by_); ctx.stroke(); ctx.restore();
+    dot(x0, y0, 12, '#fff', 1);
+    ctx.font = 'italic 700 46px "DejaVu Serif", serif'; ctx.direction = 'ltr'; ctx.textAlign = 'right';
+    ctx.fillStyle = YE; ctx.fillText('f', bx - 16, (by + py) / 2 + 16);
+    ctx.fillStyle = CY; ctx.textAlign = 'left'; ctx.fillText('f′', bx_ + 14, Math.max(by_ + 40, P(0, YR[1])[1] + 40));
+    ctx.restore();
+  }
+
+  // the BAC example: y' = 2y, f(0) = 3 -> the curve through (0;3)
+  if (t >= T.pick[0]) {
+    const c = lerp(1, EX.c, eIO(seg(t, ...T.pick))), done = seg(t, T.pick[1], T.pick[1] + .3);
+    curve(F(c), XR[0], XR[1], XR[1], mix(CY, YE, seg(t, T.pick[0], T.pick[0] + .5)), 8, Math.max(done * (1 - seg(t, T.pick[1] + .3, 84.0)), win(t, T.res, 86.6, .3) * .8));
+  }
+  if (exP > 0) {
+    const ring = t > T.ex[1] && t < 86.6 ? ((t - T.ex[1]) * .9) % 1 : 0;
+    ctx.save(); if (t > T.quiz) ctx.globalAlpha = 1 - .6 * seg(t, T.quiz, T.quiz + .5);
+    dot(0, EX.c, 15, seg(t, T.pick[1], T.pick[1] + .3) > 0 ? GR : YE, exP, ring); ctx.restore();
+  }
+}
+
+// DOM label at plot point (x, y), offset in px
+function label(id, t, a, b, x, y, dx, dy) {
+  const el = $(id), [px, py] = P(x, y);
+  el.style.left = (px + dx) + 'px'; el.style.top = (py + dy) + 'px';
+  return pop(el, t, a, b, 'translate(-50%,-50%)');
+}
+
+function renderAt(t) {
+  ctx.clearRect(0, 0, W, H);
+  drawBg();
+  drawWorld(t);
+  if (t >= T.quiz) { ctx.fillStyle = `rgba(5,10,20,${.5 * seg(t, T.quiz, T.quiz + .6)})`; ctx.fillRect(0, 0, W, H); }
+
+  $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
+  renderCaption(t);
+
+  // hook: minute counter, number, growth speed
+  const n = bacCount(t), k = Math.log2(n);
+  pop($('pMin'), t, T.dbl[0] - .3, T.quest, 'translateX(-50%)');
+  $('vMin').textContent = k;
+  if (t > T.dbl[0] - .3 && t < T.quest) $('pMin').style.transform += ` scale(${1 + .12 * (1 - seg(t, T.dbl[Math.max(0, k - 1)], T.dbl[Math.max(0, k - 1)] + .25)) * (k > 0 ? 1 : 0)})`;
+  pop($('pN'), t, .4, T.quest);
+  $('vN').textContent = n;
+  pop($('pRate'), t, T.rate, T.quest);
+  $('vRate').textContent = '+' + n + ' / د';
+  [['upN', T.upN], ['upR', T.upR]].forEach(([id, s]) => { const p = seg(t, s, s + .3); $(id).style.opacity = p; $(id).style.transform = `translateY(${-6 * Math.sin(t * 9) * p}px) scale(${lerp(.4, 1, eBack(p))})`; });
+  pop($('pHour'), t, T.hour, T.shrink[0]);
+  pop($('pDay'), t, T.day, T.shrink[0]);
+
+  // the equation y' = a y, piece by piece
+  pop($('cEq'), t, T.eq[0] - .25, T.plane[0], 'translateX(-50%)');
+  [['eq1', T.eq[0]], ['eq2', T.eq[1]], ['eq3', T.eq[1] + .25], ['eq4', T.eq[2]]].forEach(([id, s]) => {
+    const p = seg(t, s, s + .3), el = $(id); el.style.opacity = p; el.style.transform = `translateY(${20 * (1 - eOut(p))}px) scale(${lerp(1.3, 1, eOut(p))})`;
+    const lb = el.querySelector('.lb'); if (lb) lb.style.opacity = seg(t, s + .35, s + .65);
+  });
+  const sp = seg(t, T.stamp, T.stamp + .3);
+  $('stamp').style.display = sp > 0 && t < T.plane[0] ? '' : 'none';
+  $('stamp').style.opacity = sp * (1 - seg(t, T.plane[0] - .3, T.plane[0]));
+  $('stamp').style.transform = `translateX(-50%) rotate(-6deg) scale(${lerp(1.9, 1, eOut(sp))})`;
+
+  // labels on the plane
+  label('lF', t, T.curve[1] - .2, T.aMorph[0], 4.25, 6.0, 0, 0);
+  label('lEx', t, T.res + .4, T.quiz + .4, -1.9, 5.2, 0, 0);
+  label('lC', t, [[T.pC, 64.3], [T.cq + .9, T.ex[0]]], 0, 0, 0, 0, 0);
+  $('lC').style.left = (P(0, 0)[0] - 120) + 'px'; $('lC').style.top = P(0, 4.3)[1] + 'px';
+
+  // top cards
+  pop($('cDE'), t, T.plane[0], T.fx[0] - .1, 'translateX(-50%)');
+  pop($('cF'), t, T.fx[0], T.ex[0] - .1, 'translateX(-50%)');
+  reveal($('cF'), 'f0', t, T.fx[0]); reveal($('cF'), 'f2', t, T.fx[1]);
+  const fc = $('cF').querySelector('.f1'); fc.style.display = t >= T.fC ? 'inline-block' : 'none';
+  if (t >= T.fC) reveal($('cF'), 'f1', t, T.fC);
+  $('cF').style.borderColor = t >= T.fC ? 'var(--yellow)' : '';
+  pop($('cEx'), t, T.ex[0], T.quiz, 'translateX(-50%)');
+  reveal($('cEx'), 'x0', t, T.ex[0] + .9); reveal($('cEx'), 'x1', t, T.ex[1]);
+
+  // bottom cards
+  pop($('cQ'), t, T.dots(0), T.curve[0] + .3, 'translateX(-50%)');
+  pop($('cD'), t, 41.6, 50.9, 'translateX(-50%)');
+  reveal($('cD'), 'd0', t, 41.78); reveal($('cD'), 'd1', t, 43.75); reveal($('cD'), 'd2', t, 45.6); reveal($('cD'), 'd3', t, 46.95);
+  pop($('pOk'), t, T.ok, 50.9, 'translateX(-50%)');
+  pop($('cGen'), t, T.gen, 58.5, 'translateX(-50%)');
+  reveal($('cGen'), 'g1', t, 53.94);
+  pop($('pC'), t, T.pC, T.bac);
+  pop($('pA'), t, T.pA, T.bac);
+  pop($('pBac'), t, T.bac + .2, T.ex[0] + 1.5, 'translateX(-50%)');
+  pop($('cSub'), t, T.sub[0], T.quiz, 'translateX(-50%)');
+  reveal($('cSub'), 's0', t, T.sub[0]); reveal($('cSub'), 's1', t, T.sub[1]); reveal($('cSub'), 's2', t, T.sub[2]); reveal($('cSub'), 's3', t, T.res);
+  pop($('pBoth'), t, T.both, T.quiz, 'translateX(-50%)');
+
+  // quiz
+  pop($('quiz'), t, T.quiz, DUR + 1);
+  $('quiz').querySelectorAll('.opts div').forEach((o, i) => { const p = seg(t, 93.4 + i * .2, 93.7 + i * .2); o.style.opacity = p; o.style.transform = `translateY(${30 * (1 - eOut(p))}px)`; });
+  const go = $('quiz').querySelector('.go'), gp = seg(t, 99.7, 100.1); go.style.opacity = gp; go.style.transform = `scale(${gp ? 1 + .06 * Math.sin(t * 9) : 1})`;
+  const ft = $('quiz').querySelector('.ft'), fq = seg(t, 100.3, 100.7); ft.style.opacity = fq; ft.style.transform = `translateY(${20 * (1 - eOut(fq))}px)`;
+}
+window.renderAt = renderAt;
+window.DUR = DUR;
+window.SFX.sort((a, b) => a.t - b.t);
+
+// live preview: click to play with the voice
+if (!window.__RENDER__) {
+  const au = new Audio('voice.flac'); let t0 = performance.now();
+  document.addEventListener('click', () => { if (au.paused) { au.currentTime = 0; au.play(); } else au.pause(); });
+  const loop = () => { renderAt(au.paused ? ((performance.now() - t0) / 1000) % DUR : au.currentTime); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>
