@@ -28,6 +28,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 | 11 | الدالة اللوغاريتمية: ln as the key that unlocks the exponent, the eˣ/ln machines, the 3 rules on the graph, (ln x)′ = 1/x, the mirror y = x and a quiz, **with a voiceover**. First made as `02-ln` | 75s | [`reels/11-ln`](reels/11-ln/index.html) | [`renders/11-ln_75s.mp4`](renders/11-ln_75s.mp4) | [`script.md`](reels/11-ln/script.md) |
 | 12 | المتتالية الحسابية: 5, 8, 11, 14… the common difference r, uₙ₊₁ = uₙ + r, uₙ = u₀ + n·r, u₂₀ = 65, the sign of r, and a quiz, **with a voiceover**, word-synced. First made as `02-arith` (reel 03 follows on from it) | 93.5s | [`reels/12-arith`](reels/12-arith/index.html) | [`renders/12-arith_93s.mp4`](renders/12-arith_93s.mp4) | [`script.md`](reels/12-arith/script.md) |
 | 13 | السينوس والكوسينوس: a 5 m ladder leaning at 60° (sin gives the height 5 × sin 60° ≈ 4.33 m, cos gives the distance 5 × cos 60° = 2.5 m), then the ladder becomes a wheel's radius and its height traces a sine wave (sound, AC current, signals), **with a Darija voiceover** | 71s | [`reels/13-trig`](reels/13-trig/index.html) | [`renders/13-trig_71s.mp4`](renders/13-trig_71s.mp4) | [`script.md`](reels/13-trig/script.md) |
+| 14 | الاشتقاق والتكامل: علاه نقراوهم؟ A car's trip on one plane: the tangent at 30 min gives the speed (90 km/h), the area under the speed gives the distance (60 × 2 = 120 km, then rectangles 120 → 143,9 → ∫ = 144 km), x′ = v ⇄ ∫v = Δx, planets, bridges, epidemics, and a «كومنتي دالة» CTA, **with a Darija voiceover**. Built on reel 10's model | 93s | [`reels/14-calc`](reels/14-calc/index.html) | [`renders/14-calc_93s.mp4`](renders/14-calc_93s.mp4) | [`script.md`](reels/14-calc/script.md) |
 ## Quick start
 
 ```bash
@@ -38,7 +39,7 @@ npm install
 npm run render:exp
 ```
 
-Each reel has its own script: `npm run render:suites` (02), `render:geo` (03), `render:sym` (04), `render:pivot` (05), `render:abs` (06), `render:telegram` (07), `render:promo` (08), `render:diffeq` (09), `render:fn` (10), `render:ln` (11), `render:arith` (12), `render:trig` (13). Most also have a `preview:` twin.
+Each reel has its own script: `npm run render:suites` (02), `render:geo` (03), `render:sym` (04), `render:pivot` (05), `render:abs` (06), `render:telegram` (07), `render:promo` (08), `render:diffeq` (09), `render:fn` (10), `render:ln` (11), `render:arith` (12), `render:trig` (13), `render:calc` (14). Most also have a `preview:` twin.
 
 To render any scene: `node render.js <scene.html> <out.mp4> [fps]`
 

@@ -107,6 +107,24 @@ SFX cue list               ─┘                │
 - **One world that grows:** sin/cos slam in among half-remembered formulas, then a 5 m ladder stands up, leans on a wall at 60°, and its right triangle answers the two questions (yellow height = sin, cyan ground = cos). The foot becomes the centre of a wheel, the ladder its radius; the point spins and a pen traces its height over time into a sine wave (sound, AC current, signals). The world shrinks to the top for a summary card with the app footer.
 - The voice ends on «ابعثلو هاذ الفيديو خطركش…» with no quiz, so the last card is a summary + «ابعثها لصاحبك» instead; the pinned comment asks the 30° version of the question.
 
+## Reel 14 at a glance (الاشتقاق والتكامل: علاه نقراوهم؟)
+- **Built on reel 10's model**, at the owner's request, because reel 10 gets the most views:
+  - a relatable BAC-sheet hook with a red stamp («علاه؟ 🤔»);
+  - checklist chips at the top that light up yellow, then turn into a green ✓ (here two: ① ⏱ السرعة في لحظة؟ → الاشتقاق, ② 📏 المسافة كاملة؟ → التكامل);
+  - one plane built piece by piece, with cards revealed in parts;
+  - a CTA card that ends on the app footer.
+- **Voice first:** a 90.1s Darija voiceover. `tools/align.py` gave 42 segments. A second silencedetect pass (−30 dB / 0.06 s), with Whisper small on each sub-phrase, gave word pins («60», «120», «كل فترة», «التكامل»…).
+- **One trip, checked numbers:** v(t) = 240t(2−t)((t−1)²+¼) km/h over 2 h.
+  - x(t) = −48t⁵+240t⁴−420t³+300t², so x(0,5) = 36 km, v(0,5) = 90 km/h, and the distance is exactly 144 km.
+  - The left Riemann sums go 120 → 137,8 → 142,4 → 143,9 for n = 4, 8, 16, 64.
+- **One world that grows:**
+  1. A top-down road is the position axis, with the car and a speedometer, and a pen traces x(t) (the trace trick of reel 13).
+  2. A secant locks into the tangent (90 km/h).
+  3. The road shrinks into the speed axis: the 60 km/h rectangle, then the real curve, the rectangles and ∫.
+  4. x on top and v below, with one time cursor, for x′ = v and ∫v = Δx.
+  5. Three panels (planets, bridges, epidemics), then the CTA: «كومنتي دالة», a typed comment, a reply, and three real app screens from reel 10's `shots/`.
+- Colour code: yellow = the rate (speed, derivative, tangent), cyan = the accumulation (distance, area, integral).
+
 ## All reels in `main` (session 10)
 - Each Claude session had worked on its own branch, and only reels 01 and 02 had been merged, so `main` showed 2 reels out of 12. All the reel branches were merged into `main`. Each reel's folder and video are exactly as they were on its branch.
 - Three reels were numbered 02. The one already in `main` (المتتاليات) kept 02, `02-ln` became **11** and `02-arith` became **12** (folders, videos and script titles).
