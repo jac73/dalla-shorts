@@ -118,4 +118,4 @@ No header strip: only the progress bar, with the captions at the top. The last c
 ```bash
 CHROMIUM_PATH=/opt/pw-browsers/chromium node render.js reels/15-discuss/index.html renders/15-discuss_117s.mp4 30
 ```
-The output is 117.0s, 1080×1920, 30 fps, voice + SFX.
+The output is 117.0s, 1080×1920, 30 fps, voice + SFX at about −14 LUFS.
