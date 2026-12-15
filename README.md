@@ -29,6 +29,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 | 12 | المتتالية الحسابية: 5, 8, 11, 14… the common difference r, uₙ₊₁ = uₙ + r, uₙ = u₀ + n·r, u₂₀ = 65, the sign of r, and a quiz, **with a voiceover**, word-synced. First made as `02-arith` (reel 03 follows on from it) | 93.5s | [`reels/12-arith`](reels/12-arith/index.html) | [`renders/12-arith_93s.mp4`](renders/12-arith_93s.mp4) | [`script.md`](reels/12-arith/script.md) |
 | 13 | السينوس والكوسينوس: a 5 m ladder leaning at 60° (sin gives the height 5 × sin 60° ≈ 4.33 m, cos gives the distance 5 × cos 60° = 2.5 m), then the ladder becomes a wheel's radius and its height traces a sine wave (sound, AC current, signals), **with a Darija voiceover** | 71s | [`reels/13-trig`](reels/13-trig/index.html) | [`renders/13-trig_71s.mp4`](renders/13-trig_71s.mp4) | [`script.md`](reels/13-trig/script.md) |
 | 14 | الاشتقاق والتكامل: علاه نقراوهم؟ A car's trip on one plane: the tangent at 30 min gives the speed (90 km/h), the area under the speed gives the distance (60 × 2 = 120 km, then rectangles 120 → 143,9 → ∫ = 144 km), x′ = v ⇄ ∫v = Δx, planets, bridges, epidemics, and a «كومنتي دالة» CTA, **with a Darija voiceover**. Built on reel 10's model | 93s | [`reels/14-calc`](reels/14-calc/index.html) | [`renders/14-calc_93s.mp4`](renders/14-calc_93s.mp4) | [`script.md`](reels/14-calc/script.md) |
+| 15 | المناقشة البيانية: ترسم المنحنى مرة وتجاوب على عدة أسئلة. f(x) = x²/(x − 1) built step by step (المجال، النهايات والمقاربات، جدول التغيرات، النقاط المهمة والمماس، الرسم), then f(x) = m read off the line y = m with a live counter, the test on x² (m < 0 / = 0 / > 0 → 0 / 1 / 2), and a quiz (minimum 3, m < 3), **with a Darija voiceover**. Built on reels 10 and 05 | 117s | [`reels/15-discuss`](reels/15-discuss/index.html) | [`renders/15-discuss_117s.mp4`](renders/15-discuss_117s.mp4) | [`script.md`](reels/15-discuss/script.md) |
 ## Quick start
 
 ```bash
@@ -39,7 +40,7 @@ npm install
 npm run render:exp
 ```
 
-Each reel has its own script: `npm run render:suites` (02), `render:geo` (03), `render:sym` (04), `render:pivot` (05), `render:abs` (06), `render:telegram` (07), `render:promo` (08), `render:diffeq` (09), `render:fn` (10), `render:ln` (11), `render:arith` (12), `render:trig` (13), `render:calc` (14). Most also have a `preview:` twin.
+Each reel has its own script: `npm run render:suites` (02), `render:geo` (03), `render:sym` (04), `render:pivot` (05), `render:abs` (06), `render:telegram` (07), `render:promo` (08), `render:diffeq` (09), `render:fn` (10), `render:ln` (11), `render:arith` (12), `render:trig` (13), `render:calc` (14), `render:discuss` (15). Most also have a `preview:` twin.
 
 To render any scene: `node render.js <scene.html> <out.mp4> [fps]`
 

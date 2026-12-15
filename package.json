@@ -31,6 +31,8 @@
     "preview:trig": "node render.js reels/13-trig/index.html renders/preview --preview 0.3,3,7.8,10,14.5,19,26.5,32.5,38,44,46.5,51,56,60.5,69",
     "render:calc": "node render.js reels/14-calc/index.html renders/14-calc_93s.mp4 30",
     "preview:calc": "node render.js reels/14-calc/index.html renders/preview --preview 0.4,2.9,7.6,10.5,14.2,16.6,18.4,19.8,28.8,35.8,43.8,49.6,53.2,55.5,63.6,69,72.5,83,89.5",
+    "render:discuss": "node render.js reels/15-discuss/index.html renders/15-discuss_117s.mp4 30",
+    "preview:discuss": "node render.js reels/15-discuss/index.html renders/preview --preview 0.4,3.5,8.9,11.8,14.5,19.5,22.5,26.5,35.5,44.8,50.5,57.4,59.2,67.2,74.4,80.5,88.7,96.8,100.8,106.5,116.8",
     "align": "python3 tools/align.py"
   },
   "dependencies": {

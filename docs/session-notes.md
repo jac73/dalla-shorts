@@ -125,6 +125,15 @@ SFX cue list               ─┘                │
   5. Three panels (planets, bridges, epidemics), then the CTA: «كومنتي دالة», a typed comment, a reply, and three real app screens from reel 10's `shots/`.
 - Colour code: yellow = the rate (speed, derivative, tangent), cyan = the accumulation (distance, area, integral).
 
+## Reel 15 at a glance (المناقشة البيانية)
+- **Built on reels 10 and 05**, at the owner's request:
+  - from 10: the BAC-sheet hook, the checklist chips (① المجال ② النهايات ③ التغيرات ④ النقاط ⑤ الرسم ⑥ المناقشة), one plane built piece by piece with dashed sketch pieces and yellow arrows, the variation table, cards revealed in parts;
+  - from 05: the glowing line y = m with its «m» tag, the green intersection dots, the live counter «عدد الحلول: N» (red 0 / yellow 1 / green 2), the quiz card with ①②③ and the footer.
+- **Voice first:** a 113.8s Darija voiceover (user's WAV → FLAC). `tools/align.py`, then a second pass (−30 dB / 0.06 s) with Whisper small on each sub-phrase for the word pins.
+- **One function, checked numbers:** f(x) = x²/(x − 1). D_f = ℝ − {1}, (Δ): y = x + 1, x = 1, f′ = x(x − 2)/(x − 1)², max f(0) = 0, min f(2) = 4, (T): y = ¾x + ¼ at A(−1 ; −½). The sweep of y = m shows 2 / 1 / 0 / 1 / 2 solutions at m = −2, 0, 2, 4, 6.
+- **The x² test:** the card morphs x²/(x − 1) → x², the view zooms, and the three cases fill a summary card. Then «لاحظ!»: the algebra x² = m ⇒ x = ±√m is struck through, «غير المنحنى ✓».
+- **Quiz:** a minimum of 3, m < 3 → answer ① (no solution). The quiz graph q(x) = 3 + ½(x − 1)²e^{(x − 1)/4} makes the minimum global.
+
 ## All reels in `main` (session 10)
 - Each Claude session had worked on its own branch, and only reels 01 and 02 had been merged, so `main` showed 2 reels out of 12. All the reel branches were merged into `main`. Each reel's folder and video are exactly as they were on its branch.
 - Three reels were numbered 02. The one already in `main` (المتتاليات) kept 02, `02-ln` became **11** and `02-arith` became **12** (folders, videos and script titles).
