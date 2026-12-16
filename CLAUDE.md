@@ -10,21 +10,21 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 ## Numbering
 - Every reel lives in `main` as `reels/NN-x` with its video in `renders/NN-x_<len>s.mp4`. A new reel takes the next free number (the next one is 17). Merge it into `main` when it's done, so reels don't stay scattered on session branches.
   - Reel 15 (`reels/15-discuss`, المناقشة البيانية, posted Dec 15) is still on branch `claude/elegant-knuth-33wrv6`. It needs merging into `main`.
-  - Reel 16 (`reels/16-suites-scenario`, a remake of 02) is in progress: its script is ready and it's waiting for the voiceover.
+  - Reel 16 (`reels/16-suites-scenario`, a remake of 02) is rendered (`renders/16-suites-scenario_95s.mp4`, with `cover.png`) and ready to post. It's on branch `claude/funny-einstein-umvpjf` and needs merging into `main`.
 
 ## Look
 - **No header strip** (no top banner with logo, دالة, dalla.rf.gd, topic or BAC 3AS). Keep only the thin progress bar at the very top, and start the captions near the top of the frame. Reels 01, 02, 03, 11 and 12 were made before this rule: leave them as they are. 11 and 12 were first numbered 02 (`02-ln`, `02-arith`) on their own branches and were renumbered when all the reels were brought into `main`.
   - Before rendering, also check that the new reel has no `id="hdr"`.
 - 1080×1920, 30 fps. Navy `#0b1626`, with cyan `#38d6ff` and yellow `#ffd23f` accents. Cairo 700/900 for text, KaTeX for math.
 - Template A, "one world that grows". Darija captions word by word, keywords `[k]` yellow / `[c]` cyan.
-- Check every number and every mathematical claim. Ship `script.md` (timed voiceover, pinned comment, caption + hashtags) with the full **post package**: when to post, caption, hashtags, cover frame, pinned «رابط» comment, reply templates, the 24 h answer reveal, the story, and the 48 h scorecard. See `reels/16-suites-scenario/script.md`.
+- Check every number and every mathematical claim. Ship `script.md` (timed voiceover, pinned comment, caption + hashtags) with the full **post package**: when to post, caption, hashtags, cover (`tools/cover.js`), pinned keyword comment, reply templates, the 24 h answer reveal, the story, and the 48 h scorecard. See `reels/16-suites-scenario/script.md`.
 
 ## What the Instagram data says (see `docs/instagram-insights-2026-12.md`)
 Write scripts with the skill in `.claude/skills/bac-math-reels-script/SKILL.md`. These rules come from it:
 - **Exam payoff over concept explainer.** The winners (10: 98.6k views, 05: 36k) promise something for the BAC: «تمرين … = نفس الأسئلة», «… فثواني». Concept-only reels stop at about 2k.
 - **By 3 s:** the BAC and the topic are on screen and in the voice, and frame 0 is mid-action. No «تخيّل معايا…» before the BAC is visible.
 - **By about 12 s:** the promise or the core trick is delivered. Average watch time is 11–15 s on every reel, whatever its length.
-- **CTA:** the pinned comment and the caption ask for «رابط». Add a small on-screen pill around 12–16 s, and say it once at the end. A CTA only spoken at the end gets no replies.
+- **CTA:** the pinned comment and the caption ask for one comment keyword: «رابط» (reel 10) or «دالة» (reel 16). Use the same keyword in the voice, the pill and the end card. Add a small on-screen pill around 12–20 s, and say it once at the end. A CTA only spoken at the end gets no replies.
 - **Quiz options use letters (أ / ب / ج),** never numbers that can be read as values. Reveal the answer in a pinned comment after 24 h.
 - **Caption:** a hook sentence with correctly spelled search words, plus 3–5 hashtags. **Posting:** at least 6 h between reels, never three on one day. Test the 17:00–20:00 Algeria-time slot.
 - **Judge a reel at 48 h** on saves / reach and shares / reach; the target is ≥ 3.5% each. Log the result in the insights doc.

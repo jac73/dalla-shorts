@@ -146,4 +146,8 @@ SFX cue list               ─┘                │
 - **Scriptwriting skill:** the user's skill, updated with these results, now lives in `.claude/skills/bac-math-reels-script/SKILL.md`. It loads in every session of this repo.
 - **Reel 16 (`reels/16-suites-scenario`):** a remake of reel 02, which had winner-level save and share rates on only 175 reach.
   - It uses reel 10's format on one sequence, u₀ = 0, uₙ₊₁ = 5uₙ + 1, with three questions: induction (uₙ ∈ ℕ), the auxiliary sequence vₙ = uₙ + ¼ (q = 5), and the sum (n + 1 terms).
-  - The script and the full post package are ready. It's waiting for the voiceover.
+  - The script and the full post package are ready.
+- **Reel 16 rendered (Dec 16):** `renders/16-suites-scenario_95s.mp4` (95.5 s; voice 92.3 s), cover `reels/16-suites-scenario/cover.png`.
+  - The user's recording changed the script slightly: «كي الدومينو», «المتتالية الهندسية» instead of «المساعدة», and a new last line «…وإذا حاب تتهنى من الرياضيات فالباكلوريا، اكتب «دالة» ونبعثلك التطبيق». So the reel's CTA keyword is «دالة», not «رابط», everywhere (pill, end card, pinned comment, caption).
+  - New tool `tools/cover.js`: one frame of a scene plus a big title inside the 3:4 profile-grid crop, saved as the reel's `cover.png`.
+  - The dominoes now rest on each other when they fall (computed resting angles), instead of all lying flat through each other.

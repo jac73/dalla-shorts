@@ -88,11 +88,11 @@ How each post was matched to its reel:
 2. **Hook:** the BAC and the topic on screen and in the voice by 3 s. Frame 0 is mid-action. No «تخيّل معايا…» or «اليوم نشوفو…» before the BAC is visible.
 3. **The 12-second rule:** the promise or the core trick is delivered by about 12 s. Everything after that is for the people who stay, and those are the ones who save.
 4. **CTA:**
-   - The pinned comment and the caption say «اكتب «رابط» ونبعثلك التطبيق مجاناً».
+   - The pinned comment and the caption say «اكتب «رابط» ونبعثلك التطبيق مجاناً». Reel 16 tests «دالة» as the keyword: keep one keyword per reel, the same in the voice, the pill and the end card.
    - A small on-screen pill shows at about 12–16 s, and the voice says it once at the end.
    - Set up comment → DM automation.
 5. **Quiz:** options use letters (أ / ب / ج), never numbers that can be confused with values. Reveal the answer after 24 h in a pinned comment.
-6. **Caption:** a hook sentence with correctly spelled search words, the «رابط» CTA, and 3–5 hashtags.
+6. **Caption:** a hook sentence with correctly spelled search words, the keyword CTA, and 3–5 hashtags.
 7. **Posting:**
    - 1–2 reels a day, at least 6 h apart.
    - Keep one slot between 17:00 and 20:00 Algeria time as a test.
@@ -104,4 +104,4 @@ How each post was matched to its reel:
 
 | Reel | Hypothesis | Result at 48 h |
 |---|---|---|
-| 16 (remake of 02) | Same content as 02, with the exam-scenario hook, one connected sequence and the «رابط» pinned CTA. Expected: reach well above 02's 175, saves and shares ≥ 3.5% | *pending* |
+| 16 (remake of 02) | Same content as 02, with the exam-scenario hook, one connected sequence and the pinned «دالة» keyword CTA. Expected: reach well above 02's 175, saves and shares ≥ 3.5% | *pending* |

@@ -187,7 +187,8 @@ that best serves the idea. A useful default is:
     as values («① 2»). Make the question answerable from the card alone:
     a viewer wrote «مافهمتش سوؤالك» on reel 12.
 -   **The app CTA** *(new, requested by the user)*: one short line at the
-    very end («اكتب «رابط» ونبعثلك التطبيق»), then the app footer. Few
+    very end («اكتب «رابط» ونبعثلك التطبيق», or «اكتب «دالة»…» as on
+    reel 16: one keyword per reel, the same everywhere), then the app footer. Few
     viewers reach the end, so the CTA's real work happens in the pinned
     comment and the caption (§12). On reel 10, the pinned comment got 44
     link requests. On reel 14, the CTA spoken only at 85 s got none.
@@ -333,7 +334,7 @@ Before delivering, check:
     cards?
 -   *(new)* Do the quiz options use letters, and can the question be
     answered from the card alone?
--   *(new)* Is the «رابط» CTA in the pinned comment and the caption, and
+-   *(new)* Is the keyword CTA («رابط» or «دالة») in the pinned comment and the caption, and
     not only at the end of the video?
 -   *(new)* Is the post package complete (§12)?
 
@@ -377,7 +378,7 @@ When the user shares performance data or audience comments:
   apart and test the 17:00–20:00 slot.
 - **Open tests:**
   - Reel 16 (the 02 remake with an exam-scenario hook and the pinned
-    «رابط» CTA).
+    «دالة» keyword CTA).
   - A curiosity hook paired with an exam payoff.
   - The 17:00–20:00 slot against morning posts.
 
@@ -394,13 +395,13 @@ Every script ships with its post, ready to paste:
 2.  **Caption:** one hook sentence that names the benefit, with search
     words spelled correctly (المتتاليات، البرهان بالتراجع، نقطة الدوران،
     الدوال العددية…), then the CTA «اكتب «رابط» ونبعثلك تطبيق دالة
-    مجاناً 📲».
+    مجاناً 📲» (or the reel's keyword, e.g. «دالة»).
 3.  **Hashtags:** 3–5, specific first (#المتتاليات), then #الباك #bac2027
     #رياضيات #دالة. Hashtags made no visible difference to reach, so
     don't spend time on more.
 4.  **Cover:** the hook frame with a short title. It stays on the
     profile grid.
-5.  **Pinned comment:** the «رابط» CTA, with one line pointing to the
+5.  **Pinned comment:** the keyword CTA («رابط» or «دالة»), with one line pointing to the
     quiz. Post and pin it right after publishing.
 6.  **DM automation:** comment keywords «رابط», «link», «lien» and «دالة»
     trigger a DM with the Google Play link. Don't paste the same link in
@@ -417,7 +418,7 @@ Every script ships with its post, ready to paste:
 9.  **Story:** within 30 minutes, share the reel with a Google Play
     link sticker and a quiz sticker asking the reel's question.
 10. **The 48 h scorecard:** reach, saves / reach, shares / reach, average
-    watch, skip rate and «رابط» comments, against the benchmarks in §11.
+    watch, skip rate and keyword comments, against the benchmarks in §11.
 
 ## 13. Default collaboration workflow
 
