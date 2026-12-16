@@ -30,6 +30,8 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 | 13 | السينوس والكوسينوس: a 5 m ladder leaning at 60° (sin gives the height 5 × sin 60° ≈ 4.33 m, cos gives the distance 5 × cos 60° = 2.5 m), then the ladder becomes a wheel's radius and its height traces a sine wave (sound, AC current, signals), **with a Darija voiceover** | 71s | [`reels/13-trig`](reels/13-trig/index.html) | [`renders/13-trig_71s.mp4`](renders/13-trig_71s.mp4) | [`script.md`](reels/13-trig/script.md) |
 | 14 | الاشتقاق والتكامل: علاه نقراوهم؟ A car's trip on one plane: the tangent at 30 min gives the speed (90 km/h), the area under the speed gives the distance (60 × 2 = 120 km, then rectangles 120 → 143,9 → ∫ = 144 km), x′ = v ⇄ ∫v = Δx, planets, bridges, epidemics, and a «كومنتي دالة» CTA, **with a Darija voiceover**. Built on reel 10's model | 93s | [`reels/14-calc`](reels/14-calc/index.html) | [`renders/14-calc_93s.mp4`](renders/14-calc_93s.mp4) | [`script.md`](reels/14-calc/script.md) |
 | 15 | المناقشة البيانية: ترسم المنحنى مرة وتجاوب على عدة أسئلة. f(x) = x²/(x − 1) built step by step (المجال، النهايات والمقاربات، جدول التغيرات، النقاط المهمة والمماس، الرسم), then f(x) = m read off the line y = m with a live counter, the test on x² (m < 0 / = 0 / > 0 → 0 / 1 / 2), and a quiz (minimum 3, m < 3), **with a Darija voiceover**. Built on reels 10 and 05 | 117s | [`reels/15-discuss`](reels/15-discuss/index.html) | [`renders/15-discuss_117s.mp4`](renders/15-discuss_117s.mp4) | [`script.md`](reels/15-discuss/script.md) |
+| 16 | تمرين المتتاليات: 3 أسئلة، نفس الطريقة. A remake of reel 02 in reel 10's format: the BAC sheet, «الأسئلة هي هي», then one sequence (u₀ = 0, uₙ₊₁ = 5uₙ + 1) through induction (uₙ ∈ ℕ, dominoes), the geometric sequence vₙ = uₙ + ¼ (q = 5, uₙ = (5ⁿ − 1)/4) and the sum (n + 1 terms), a quiz with letters and the «اكتب دالة» CTA, **with a Darija voiceover** | 95.5s | [`reels/16-suites-scenario`](reels/16-suites-scenario/index.html) | [`renders/16-suites-scenario_95s.mp4`](renders/16-suites-scenario_95s.mp4) | [`script.md`](reels/16-suites-scenario/script.md) |
+
 ## Quick start
 
 ```bash
@@ -73,6 +75,14 @@ python3 tools/align.py reels/02-suites/voice.flac
 
    This splits the audio at pauses (ffmpeg `silencedetect`) and transcribes each piece with Whisper, run through sherpa-onnx. The model is downloaded once from the **sherpa-onnx GitHub releases**, not from Hugging Face. It prints `start-end  text` for each segment.
 3. Copy those times into the scene's `V` list (`[start, end, 'caption words']`). The caption engine then times each word inside its segment. Use `|` to split a long phrase into two captions, and `word@48.6` to pin a word to an exact time.
+
+## Cover
+
+```bash
+CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js reels/16-suites-scenario/index.html 2.4 reels/16-suites-scenario/cover.png "تمرين المتتاليات" "3 أسئلة… نفس الطريقة"
+```
+
+This saves one frame of the scene with a big title (line 1 yellow, line 2 white) inside the 3:4 crop that the Instagram profile grid shows, with the caption hidden. Upload it as the reel's cover.
 
 ## Docs
 

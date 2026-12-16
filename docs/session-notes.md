@@ -146,3 +146,18 @@ SFX cue list               ─┘                │
 3. **More reels:** الاشتقاقية (secant → tangent), الاستمرارية (holes and jumps), المتتاليات (convergence), اللوغاريتم (the mirror of eˣ), TVI.
 4. **Claude skill:** «اعمل ريل على …» → a script in Darija → a scene → a render → the MP4, a caption and a pinned comment.
 5. **Branding:** done for reel 01 (header and quiz footer). Next: a cover frame for the Instagram grid, and a brand-blue "grid paper" light theme option.
+
+## Instagram data and reel 16 (Dec 15)
+- **The data:** connected Instagram through the Windsor.ai connector (Instagram Login, 30-day trial). The per-reel stats, findings and rules are in [`instagram-insights-2026-12.md`](instagram-insights-2026-12.md).
+  - Two reels took 87% of views: 10 (98.6k) and 05 (36k). Both are exam-payoff angles, with saves and shares ≥ 3.9% of reach.
+  - Average watch time is 11–15 s on every reel.
+  - The pinned «رابط» comment on reel 10 got 44 link requests.
+- **Scriptwriting skill:** the user's skill, updated with these results, now lives in `.claude/skills/bac-math-reels-script/SKILL.md`. It loads in every session of this repo.
+- **Reel 16 (`reels/16-suites-scenario`):** a remake of reel 02, which had winner-level save and share rates on only 175 reach.
+  - It uses reel 10's format on one sequence, u₀ = 0, uₙ₊₁ = 5uₙ + 1, with three questions: induction (uₙ ∈ ℕ), the auxiliary sequence vₙ = uₙ + ¼ (q = 5), and the sum (n + 1 terms).
+  - The script and the full post package are ready.
+- **Reel 16 rendered (Dec 16):** `renders/16-suites-scenario_95s.mp4` (95.5 s; voice 92.3 s), cover `reels/16-suites-scenario/cover.png`.
+  - The user's recording changed the script slightly: «كي الدومينو», «المتتالية الهندسية» instead of «المساعدة», and a new last line «…وإذا حاب تتهنى من الرياضيات فالباكلوريا، اكتب «دالة» ونبعثلك التطبيق». So the reel's CTA keyword is «دالة», not «رابط», everywhere (pill, end card, pinned comment, caption).
+  - New tool `tools/cover.js`: one frame of a scene plus a big title inside the 3:4 profile-grid crop, saved as the reel's `cover.png`.
+  - The dominoes now rest on each other when they fall (computed resting angles), instead of all lying flat through each other.
+- **Merged into `main` (Dec 16):** reels 15 (`claude/elegant-knuth-33wrv6`) and 16 (`claude/funny-einstein-umvpjf`). Every reel, 01–16, is now in `main`. The next reel is 17.
