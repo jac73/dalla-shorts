@@ -161,3 +161,12 @@ SFX cue list               ─┘                │
   - New tool `tools/cover.js`: one frame of a scene plus a big title inside the 3:4 profile-grid crop, saved as the reel's `cover.png`.
   - The dominoes now rest on each other when they fall (computed resting angles), instead of all lying flat through each other.
 - **Merged into `main` (Dec 16):** reels 15 (`claude/elegant-knuth-33wrv6`) and 16 (`claude/funny-einstein-umvpjf`). Every reel, 01–16, is now in `main`. The next reel is 17.
+
+## Reel 17 at a glance (إشارة 1 − ln x فثواني)
+- **From a script review:** the first draft found the sign by plugging in values (1 and 3) and only mentioned the domain at the end. The review moved the domain first, made the inequality with «ln متزايدة» the proof (the test values are only a check), swapped 3 (1 − ln 3 ≈ −0.099, too close to 0) for e², and added a lettered quiz and the CTA. The owner recorded that version (59 s).
+- **Voice first:** `tools/align.py` gave 29 segments; Whisper medium on the hook, the quiz and the CTA recovered the exact wording («كي يطلبو منك…», «أرواح تدّي نقطتها فثواني», «فيها قاع واش تحتاج…»).
+- **One world that grows:** the BAC sheet (f(x) = x(2 − ln x), so f′ = 1 − ln x), a 4-step checklist (التعريف, تنعدم, الإشارة, الجدول), then one plane with y = ln x and y = 1 and a sign table under it that fills step by step (0 with ‖, e, ?, then + / −).
+- **Caption gotcha:** a `$…$` caption word must not contain a space (the tokenizer splits on spaces), so write `\ln{x}`, not `\ln x`.
+- **Cover gotcha:** in `tools/cover.js` titles, wrap Latin math in U+2066…U+2069 (LRI…PDI), or the right-to-left title shows «ln x − 1».
+- The next reel is 18.
+
