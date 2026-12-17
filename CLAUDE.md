@@ -14,7 +14,7 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 ## Lesson videos (a second series, for the app and YouTube)
 - One 9:16 video per app lesson, 1–3 min (aim for about 2), made **in the app's lesson order**, starting with شعبة رياضيات (`math_tech`, the stream with every unit): `mt_func_l1`, `mt_func_l2`, … Read the lesson's live order and content (hook text, worked example, questions) from Supabase, not from the seed migrations.
 - They live in `lessons/<lesson_id>/` (`script.md`, then `index.html`), video in `renders/lessons/<lesson_id>_<len>s.mp4`. They don't use the reel numbers.
-- Same look and voice as the reels. Differences: no comment-keyword CTA and no pill (the viewer is already in the app); the closing challenge is answered in the video after a countdown; use new examples, never the lesson's own questions or worked example. The app footer is only in the last 4 s, and the app embed stops before it (`end=`).
+- Same look and voice as the reels. Differences: no comment-keyword CTA, no pill and **no closing question**: end on the summary (the takeaway), because the lesson's own questions follow the video in the app. Use new examples, never the lesson's own questions or worked example. The app footer is only on a 4 s end card after the voice, and the app embed stops before it (`end=`). See `lessons/mt_func_l1`.
 - Published as a public YouTube Short; the app embeds that video by id.
 
 ## Look

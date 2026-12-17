@@ -1,10 +1,10 @@
-# Lesson video mt_func_l1: النهايات وحالات عدم التعيين (≈ 2 min)
+# Lesson video mt_func_l1: النهايات وحالات عدم التعيين (102 s)
 
-**Status:** script, not recorded yet. Times below are estimates at about 1.9 words/s; replace them with the real ones from `tools/align.py` after recording.
+**Status:** rendered. Video: `renders/lessons/mt_func_l1_102s.mp4`. Voice: `voice.flac` (96.8 s, the owner's recording). The times below come from the recording (`tools/align.py` with Whisper small, checked with medium).
 
 **Where it plays:**
-- **In the app:** the first lesson of شعبة رياضيات (`math_tech`, unit 1 «الدوال العددية», lesson 1 `mt_func_l1`), as the «شوف الشرح» video before the worked example. The embed stops at the end of the challenge reveal (`end=` ≈ 116 s), so the app footer never shows inside the app.
-- **On YouTube:** the same file as a Short (≤ 3 min), with the app end card (`templates/quiz-footer.html`) in the last 4 s.
+- **In the app:** the first lesson of شعبة رياضيات (`math_tech`, unit 1 «الدوال العددية», lesson 1 `mt_func_l1`), as the «شوف الشرح» video before the worked example. The embed stops at **98.5 s** (`end=98`), right after the summary, so the app footer never shows inside the app.
+- **On YouTube:** the whole file as a Short, with the app end card (`templates/quiz-footer.html`) from 98.5 to 102.5 s.
 
 **What it covers (from the lesson in Supabase):** the hook text names 0/0, ∞−∞ and 0×∞ and the tools «التحليل والمرافقة والعامل المشترك». The lesson's 5 questions test: which form is indeterminate (7/0 and ∞+∞ as traps), 0/0 by factoring, ∞−∞ of a polynomial, ∞/∞ of a rational function, 0/0 with a root (conjugate). The worked example is √(x²+3x) − x → 3/2 at +∞.
 
@@ -13,41 +13,40 @@
 ## Idea brief
 
 - **Topic:** an indeterminate form is not an answer; it means "rewrite the expression". Four forms, four tools.
-- **Angle:** the mistake students make in the exam: substituting, getting 0/0 and writing «= 0», or writing «حالة عدم تعيين» and stopping.
-- **Hook (0–4 s):** frame 0 is mid-action: a BAC-style limit is already being substituted, the numerator and denominator turn into 0 and 0, a hand writes «= 0» and a red ✗ slams on it.
-- **Discovery:** x/x, x²/x and 2x/x all give 0/0 at 0, yet their limits are 1, 0 and 2. The same form, three answers: that is why it is called «غير معيّن».
-- **Core takeaway:** the map *form → tool*: 0/0 polynomial → factor and cancel; ∞/∞ and ∞−∞ polynomial → factor out the highest power; a root → the conjugate; 0×∞ → write it as one fraction.
-- **Callback:** the hook's limit comes back in tool ①, and the crossed «= 0» becomes «= 3».
+- **Angle:** the mistake students make in the exam: substituting, getting 0/0 and writing «= 0».
+- **Hook (0–5.6 s):** frame 0 is mid-action: the BAC card is already sliding up with lim₍ₓ→₁₎ (x² + x − 2)/(x − 1); the substitution gives a red 0/0, a hand writes «النهاية = 0» and a red ✗ lands on it.
+- **Discovery:** x/x, x²/x and 2x/x all give 0/0 at 0, yet their limits are 1, 0 and 2. The same form, three answers.
+- **Core takeaway:** the map *form → tool*: 0/0 polynomial → factor and cancel; ∞/∞ (and ∞−∞) polynomial → factor out the highest power; a root → the conjugate; 0×∞ → write it as one fraction.
+- **Callback:** the hook's paper comes back for case 1, and the crossed «= 0 ✗» flips to «= 3 ✓».
+- **Ending:** the summary table, then stop. Lesson videos end on the takeaway, not on a question (the owner's call: the lesson's own questions come right after the video in the app).
 
 ## Differences from the reels (this is a lesson, not an ad)
 
-- No comment-keyword CTA in the voice, no mini pill: the viewer is already in the app.
-- The challenge is answered **in the video** after a 3-second countdown: in the app nobody can read a pinned comment.
-- Still applied from the reels: BAC + topic on screen and in the voice by 3 s, the promise by about 12 s (the four chips), one world that grows, chips that turn into ✓, letters for the options, no header strip, the thin progress bar only.
+- No comment-keyword CTA in the voice, no mini pill, no closing quiz.
+- Still applied from the reels: BAC + topic on screen and in the voice by 3 s, the promise by about 11 s (the four chips «كاين أربع حالات، ولكل حالة طريقة»), one world that grows, chips that turn into ✓, no header strip, the thin progress bar only.
 
-## Timed plan (estimates)
+## Timed plan (real times from the voice)
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0.0 – 5.0 | A BAC card «الباك · النهايات» already sliding up with **lim₍ₓ→₁₎ (x² + x − 2)/(x − 1)**. The 1s drop into the x's: the numerator shows «1 + 1 − 2 = 0», the denominator «1 − 1 = 0», the fraction becomes a big **0/0** (1.6). A hand writes «= 0» (3.0), a red ✗ slams on it (4.2) | فالباك تعوّض فالنهاية وتلقى صفر على صفر. تكتب تساوي صفر؟ غالط. |
-| 5.0 – 12.5 | The 0/0 shrinks into the first of four chips that pop along the top: **0/0 · ∞/∞ · ∞ − ∞ · 0 × ∞**. Title under them: «حالات عدم التعيين» (yellow) | هذي حالة عدم تعيين: ماشي جواب، معناها بدّل الكتابة. كاين أربع حالات، ولكل حالة طريقة. |
-| 12.5 – 26.5 | Three rows, each with lim₍ₓ→₀₎: **x/x**, **x²/x**, **2x/x**. Each row first shows «0/0» in red (one after the other), then simplifies: «= 1», «= x → 0», «= 2», the three results glow cyan. A yellow bracket groups the three «0/0»: «نفس الشكل… 3 أجوبة» | علاه غير معيّنة؟ x على x، x مربع على x، زوج x على x: عند الصفر، الثلاثة صفر على صفر. بصح النهايات: واحد، صفر، زوج. نفس الشكل، ثلاث أجوبة. |
-| 26.5 – 33.0 | Two cards with a green «ماشي عدم تعيين ✓»: **7/0 → ±∞** («حسب الإشارة») and, silent, **(+∞) + (+∞) = +∞** | وردبالك: سبعة على صفر ماشي عدم تعيين، تعطي ما لا نهاية حسب الإشارة. |
-| 33.0 – 46.0 | Chip ① **0/0** lights up, tag «نحلّلو ونختزلو». The hook's card comes back: x² + x − 2 = (x − 1)(x + 2) (cyan), the two (x − 1) are struck out, «x + 2» remains, «→ 1 + 2 = 3». The old «= 0 ✗» flips to **«= 3 ✓»**. Chip ① ✓ | الحالة الأولى، صفر على صفر: نحلّلو ونختزلو. x مربع زائد x ناقص زوج، يساوي x ناقص واحد، ضرب x زائد زوج. نختزلو، ونعوّضو: النهاية ثلاثة. |
-| 46.0 – 66.0 | Chip ② **∞/∞** lights up, tag «نخرجو الحد الأعلى درجة». **lim₍ₓ→+∞₎ (3x² − x)/(x² + 4)**: x² is pulled out on top and bottom (yellow), they cancel, leaving (3 − 1/x)/(1 + 4/x²); 1/x and 4/x² fade to 0, «→ 3». Rule card: «دالة ناطقة عند ±∞: نهاية الحدين الأعلى درجة · 3x²/x² = 3». Silent line under it, with chip **∞ − ∞** glowing: **x² − 5x = x²(1 − 5/x) → +∞** «نفس الطريقة». Chip ② ✓ | الحالة الثانية، ما لا نهاية على ما لا نهاية: نخرجو الحد الأعلى درجة. ثلاثة x مربع ناقص x، على x مربع زائد أربعة: x مربع يتختزل، تبقى ثلاثة. يعني الدالة الناطقة عند ما لا نهاية، نهايتها نهاية الحدين الأعلى درجة. |
-| 66.0 – 79.0 | Chip ③ **√** (∞ − ∞ with a root) lights up, tag «نضربو فالمرافق». **lim₍ₓ→+∞₎ (√(x² + 1) − x)**, form «∞ − ∞». Multiply and divide by √(x² + 1) + x (cyan); the top becomes (x² + 1) − x² = **1**; «1 / (√(x² + 1) + x)», the denominator grows to +∞ with an arrow, «→ 0». Chip ③ ✓ | الحالة الثالثة، كاين جذر: نضربو فالمرافق. جذر x مربع زائد واحد، ناقص x: الفوق يولي واحد، والتحت يروح لما لا نهاية. النهاية صفر. |
-| 79.0 – 91.0 | Chip ④ **0 × ∞** lights up, tag «نكتبوها كسر». **lim₍ₓ→+∞₎ (1/x)(2x + 5)** = (2x + 5)/x = 2 + 5/x → **2**. Chip ④ ✓ | الحالة الرابعة، صفر ضرب ما لا نهاية: نكتبوها كسر. واحد على x، ضرب زوج x زائد خمسة، يولي زوج زائد خمسة على x: النهاية زوج. |
-| 91.0 – 94.5 | All four chips ✓ fold into one summary table: **0/0 → نحلّل ونختزل · ∞/∞ و ∞ − ∞ → الحد الأعلى درجة · √ → المرافق · 0 × ∞ → كسر** | الخلاصة: شوف الشكل، وختار الطريقة. |
-| 94.5 – 106.5 | Challenge card «جرّب 🔥 احسب lim₍ₓ→+∞₎ (x − √x)», options pop on each letter: **أ) 0 · ب) +∞ · ج) غير معيّنة**. Then a 3-2-1 ring countdown (103.5–106.5, no voice) | جرّب: نهاية x ناقص جذر x عند زائد ما لا نهاية. أ صفر، ب زائد ما لا نهاية، ج غير معيّنة. |
-| 106.5 – 116.0 | ب lights green: x − √x = x(1 − 1/√x) → (+∞) × 1 = **+∞**. ج is struck out with the tag «الشكل غير معيّن، ماشي النهاية» | الجواب ب: نخرجو x عامل مشترك، تولي ما لا نهاية ضرب واحد. وج فخ: الشكل غير معيّن، ماشي النهاية. |
-| 116.0 – 120.0 | *(YouTube only: the app embed ends at 116 s)* App footer from `templates/quiz-footer.html`: logo, «هبط تطبيق **دالة** باش تتهنى من الرياضيات فالباك», GET IT ON Google Play | |
+| 0.0 – 2.8 | The BAC card «الباك · النهايات / احسب النهاية» slides up with **lim₍ₓ→₁₎ (x² + x − 2)/(x − 1)**. The substitution line (1² + 1 − 2)/(1 − 1) at 0.55, then «= 0/0» in red with a thud (1.95) | فالباك تعوّض فالنهاية وتلقى صفر على صفر. |
+| 3.45 – 5.6 | A blue hand line «النهاية = 0» writes itself (3.7–4.4); a red ✗ slams on it and the card shakes (5.14) | تكتب تساوي صفر؟ غالط. |
+| 5.9 – 11.5 | The paper shrinks away. A big red 0/0 and «حالة عدم تعيين» (6.6), the silent subtitle «ماشي جواب ← بدّل الكتابة» (7.9), the four chips **0/0 · ∞/∞ · ∞ − ∞ · 0 × ∞** pop along the top (8.71), «4 حالات · 4 طرق» (9.9) | هذي حالة عدم تعيين. كاين أربع حالات، ولكل حالة طريقة. |
+| 11.76 – 27.0 | «علاه غير معيّنة؟». Three rows lim₍ₓ→₀₎ **x/x**, **x²/x**, **2x/x** (13.55, 14.94, 16.62); each gets a red tag «الشكل 0/0» (19.6–20.3); the tags dim, then «= 1», «= 0», «= 2» in green (22.67, 23.43, 24.17); the tags glow yellow (25.17) and «نفس الشكل ← 3 أجوبة» (26.38) | علاه غير معيّنة؟ x على x، x مربع على x، زوج x على x: عند الصفر، الثلاثة صفر على صفر. بصح النهايات: واحد، صفر، زوج. نفس الشكل، ثلاث أجوبة. |
+| 27.9 – 34.6 | «⚠️ ردبالك». Card **7/0** (29.23), green tag «ماشي عدم تعيين ✓» (30.68), «⟶ ±∞ · حسب الإشارة» (32.02). Silent second card **(+∞) + (+∞) = +∞ ✓** (32.7) | وردبالك: سبعة على صفر ماشي عدم تعيين، تعطي ما لا نهاية حسب الإشارة. |
+| 35.04 – 49.4 | Chip ① lights. The hook's paper comes back with its crossed «= 0». Tool pill «🔧 نحلّلو ونختزلو» (37.99); the numerator lights yellow (40.04); «= lim (x − 1)(x + 2)/(x − 1)» (42.95, 44.09); the two (x − 1) are struck out in red (45.93); «= lim (x + 2) = 1 + 2 = 3» (46.97–47.81); the old line flips to **«النهاية = 3 ✓»** (47.81) | الحالة الأولى، صفر على صفر: نحلّلو ونختزلو. x مربع زائد x ناقص زوج، يساوي x ناقص واحد، ضرب x زائد زوج. نختزلو، ونعوّضو: النهاية ثلاثة. |
+| 49.36 – 69.4 | Chip ①✓, ② lights. **lim₍ₓ→+∞₎ (3x² − x)/(x² + 4)** with the tag «الشكل ∞/∞» (50.62). Tool pill «🔧 نخرجو الحد الأعلى درجة» (52.79). x² pulled out on top (54.88) and bottom (57.4), struck out (59.94), «= (3 − 0)/(1 + 0) = 3» (61.68). Rule card «الدالة الناطقة عند ±∞: نهاية الحدين الأعلى درجة» (63.79) with 3x²/x² = 3 (66.1). Silent card «ونفس الطريقة لـ ∞ − ∞ (كثير حدود): x² − 5x = x²(1 − 5/x) → +∞», chip ③ glows (67.3) | الحالة الثانية، ما لا نهاية على ما لا نهاية: نخرجو الحد الأعلى درجة. ثلاثة x مربع ناقص x، على x مربع زائد أربعة: x مربع يتختزل، تبقى ثلاثة. يعني الدالة الناطقة عند ما لا نهاية، نهايتها نهاية الحدين الأعلى درجة. |
+| 69.6 – 81.35 | Chip ②✓, ③ lights. **lim₍ₓ→+∞₎ (√(x² + 1) − x)**, the root glows (70.85). Tool pill «🔧 نضربو فالمرافق» (72.12). Silent tag «الشكل ∞ − ∞» (75.72). The conjugate line (76.5), the top becomes (x² + 1) − x² (77.03), «= lim 1/(√(x² + 1) + x)» (78.0), «التحت ← +∞» (78.25), «= 0» (80.04) | الحالة الثالثة، كاين جذر: نضربو فالمرافق. جذر x مربع زائد واحد، ناقص x: الفوق يولي واحد، والتحت يروح لما لا نهاية. النهاية صفر. |
+| 81.54 – 93.6 | Chip ③✓, ④ lights. **lim₍ₓ→+∞₎ (1/x)(2x + 5)**, 1/x glows cyan (82.78), (2x + 5) yellow (83.5), tag «الشكل 0 × ∞» (83.75). Tool pill «🔧 نكتبوها كسر» (85.02). «= lim (2x + 5)/x» (86.35), «= lim (2 + 5/x)» (89.36–90.63), «= 2» (92.34) | الحالة الرابعة، صفر ضرب ما لا نهاية: نكتبوها كسر. واحد على x، ضرب زوج x زائد خمسة، يولي زوج زائد خمسة على x: النهاية زوج. |
+| 93.83 – 98.5 | All chips ✓. The summary table, one row at a time: **0/0 → نحلّلو ونختزلو · ∞/∞, ∞ − ∞ → نخرجو الحد الأعلى درجة · √ → نضربو فالمرافق · 0 × ∞ → نكتبوها كسر**. The forms column glows cyan (94.99), the tools column yellow (96.04) | الخلاصة: شوف الشكل، وختار الطريقة. |
+| 98.5 – 102.5 | *(YouTube only: the app embed ends at 98.5 s)* End card «📚 النهايات وحالات عدم التعيين / التمارين تاع هذا الدرس فالتطبيق» with the app footer from `templates/quiz-footer.html` | |
 
-Captions: word by word, `[k]` yellow for the key words (غالط, عدم تعيين, ثلاث أجوبة, نحلّلو, الحد الأعلى درجة, المرافق, كسر), `[c]` cyan for the rewritten expressions. Colour code: red = the indeterminate form / the wrong answer, cyan = the rewriting, yellow = what is pulled out or cancelled, green = the limit.
+Captions: word by word, `[k]` yellow for the key words (صفر على صفر, غالط, عدم تعيين, ثلاث أجوبة, نحلّلو, الحد الأعلى درجة, المرافق, كسر), `[c]` cyan for the expressions. Colour code: red = the indeterminate form / the wrong answer, cyan = the conjugate and the forms, yellow = what is pulled out or highlighted, green = the limit.
 
-## Voiceover (copy-ready, math read in words)
+## Voiceover (as recorded)
 
 فالباك تعوّض فالنهاية وتلقى صفر على صفر. تكتب تساوي صفر؟ غالط.
-هذي حالة عدم تعيين: ماشي جواب، معناها بدّل الكتابة. كاين أربع حالات، ولكل حالة طريقة.
+هذي حالة عدم تعيين. كاين أربع حالات، ولكل حالة طريقة.
 علاه غير معيّنة؟ x على x، x مربع على x، زوج x على x: عند الصفر، الثلاثة صفر على صفر. بصح النهايات: واحد، صفر، زوج. نفس الشكل، ثلاث أجوبة.
 وردبالك: سبعة على صفر ماشي عدم تعيين، تعطي ما لا نهاية حسب الإشارة.
 الحالة الأولى، صفر على صفر: نحلّلو ونختزلو. x مربع زائد x ناقص زوج، يساوي x ناقص واحد، ضرب x زائد زوج. نختزلو، ونعوّضو: النهاية ثلاثة.
@@ -55,13 +54,8 @@ Captions: word by word, `[k]` yellow for the key words (غالط, عدم تعي�
 الحالة الثالثة، كاين جذر: نضربو فالمرافق. جذر x مربع زائد واحد، ناقص x: الفوق يولي واحد، والتحت يروح لما لا نهاية. النهاية صفر.
 الحالة الرابعة، صفر ضرب ما لا نهاية: نكتبوها كسر. واحد على x، ضرب زوج x زائد خمسة، يولي زوج زائد خمسة على x: النهاية زوج.
 الخلاصة: شوف الشكل، وختار الطريقة.
-جرّب: نهاية x ناقص جذر x عند زائد ما لا نهاية. أ صفر، ب زائد ما لا نهاية، ج غير معيّنة.
-(pause about 3 s for the countdown)
-الجواب ب: نخرجو x عامل مشترك، تولي ما لا نهاية ضرب واحد. وج فخ: الشكل غير معيّن، ماشي النهاية.
 
-226 words: about 115–125 s at our usual 1.8–2 words/s, plus the 3 s countdown and the 4 s YouTube end card: 2:00–2:15 in all.
-
-**Recording notes:** say «زائد ما لا نهاية» where the sign matters on screen; read the letters as «أ»، «ب»، «ج» with a short pause after each option; keep «x» as «إكس» throughout. Speak at your normal pace: if the recording runs past 2:10, cut the silent ∞ + ∞ card first, not the voice.
+Two phrases of the draft were not recorded, and the screen carries them instead: «ماشي جواب، معناها بدّل الكتابة» (the subtitle at 7.9 s) and «ما لا نهاية ناقص ما لا نهاية» in case 3 (the tag at 75.72 s).
 
 ## Post package (YouTube Short)
 
@@ -73,21 +67,21 @@ Captions: word by word, `[k]` yellow for the key words (غالط, عدم تعي�
 حالات عدم التعيين في النهايات: 4 حالات و4 طرق 🔥 باك رياضيات
 
 ### Description
-النهايات وحالات عدم التعيين (0/0، ∞/∞، ∞−∞، 0×∞) لشعبة رياضيات وتقني رياضي 📚 التحليل والاختزال، العامل المشترك (الحد الأعلى درجة)، المرافق، والكتابة على شكل كسر ✅ وتمرين فالأخير.
+النهايات وحالات عدم التعيين (0/0، ∞/∞، ∞−∞، 0×∞) لشعبة رياضيات وتقني رياضي 📚 التحليل والاختزال، العامل المشترك (الحد الأعلى درجة)، المرافق، والكتابة على شكل كسر ✅
 تمارين على هذا الدرس في تطبيق دالة 📲 [Google Play link]
 #النهايات #الباك #bac2027 #رياضيات #Shorts
 
 Spell-check: «حالات عدم التعيين», «النهايات», «المرافق».
 
 ### Cover (thumbnail frame)
-The hook at about 3.5 s (the 0/0 with «= 0 ✗») with the title «0/0 = 0؟ ✗ / حالات عدم التعيين». Make it with `node tools/cover.js lessons/mt_func_l1/index.html 3.5 lessons/mt_func_l1/cover.png "⁦0/0 = 0⁩ ؟ ✗" "حالات عدم التعيين"`.
+`cover.png`: the hook at 2.6 s (the substitution and the red 0/0) with the title «0/0 = 0 ؟ / حالات عدم التعيين». Made with `CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js lessons/mt_func_l1/index.html 2.6 lessons/mt_func_l1/cover.png "⁦0/0 = 0⁩ ؟" "حالات عدم التعيين"`.
 
 ### Pinned comment
 📲 تمارين هذا الدرس (وكامل دروس الباك) في تطبيق دالة: [Google Play link]
-وانت، واش جاوبت فالتمرين اللي فالأخير قبل ما يبان الجواب؟ 👇
+وانت، واش من حالة تحبسك أكثر؟ 1، 2، 3 ولا 4؟ 👇
 
 ### Reply templates
-- **«علاه ماشي 0؟» (under ∞ − ∞ → 0 vs x² − 5x → +∞):** «بالضبط هذا هو عدم التعيين 😉 نفس الشكل ∞ − ∞ يعطي مرة 0 ومرة +∞، لهذا لازم تبدّل الكتابة».
+- **«علاه 7/0 ماشي عدم تعيين؟»:** «لأن الفوق ماشي صفر 😉 عدد على حاجة تروح لصفر يعطي ما لا نهاية، تبقى غير الإشارة: تدرسها من اليمين ومن اليسار».
 - **«والقاعدة تاع الحدين الأعلى درجة نكتبها فالباك؟»:** «إيه، للدالة الناطقة (كثير حدود على كثير حدود) عند ±∞ برك. فالجذور ولا x → عدد، ما تنفعش».
 - **Confusion:** «قولي وين حبست بالضبط: الحالة الأولى، الثانية، الثالثة ولا الرابعة؟ 👇».
 - **A topic request:** «سجّلناها ✍️ الفيديوهات ماشيين بنفس ترتيب الدروس فالتطبيق».
@@ -97,7 +91,7 @@ The hook at about 3.5 s (the 0/0 with «= 0 ✗») with the title «0/0 = 0؟ �
 
 ## Scorecards
 
-**YouTube at 48 h:** views, average view duration and % viewed (target ≥ 50% for a 2-min Short), «viewed vs swiped away» (target ≥ 60% viewed), subscribers gained, Play-link clicks from the description.
+**YouTube at 48 h:** views, average view duration and % viewed (target ≥ 50% for a 1:42 Short), «viewed vs swiped away» (target ≥ 60% viewed), subscribers gained, Play-link clicks from the description.
 
 **In the app at 2 weeks** (once the video card ships): the share of learners who open `mt_func_l1` and start the video, the share who finish it, and the lesson's first-try pass rate for watchers vs non-watchers.
 
@@ -106,8 +100,7 @@ The hook at about 3.5 s (the 0/0 with «= 0 ✗») with the title «0/0 = 0؟ �
 - **Hook:** at x = 1, x² + x − 2 = 1 + 1 − 2 = 0 and x − 1 = 0 → 0/0 ✔. (x − 1)(x + 2) = x² + 2x − x − 2 = x² + x − 2 ✔. For x ≠ 1 the quotient is x + 2 → 3 ✔.
 - **Discovery (x → 0):** x/x = 1 for x ≠ 0 → 1; x²/x = x → 0; 2x/x = 2 → 2. Each gives 0/0 by substitution ✔.
 - **Traps:** a limit of the form a/0 with a ≠ 0 is ±∞, the sign depends on the side (a sign study) ✔. (+∞) + (+∞) = +∞ ✔. The four indeterminate forms are 0/0, ∞/∞, ∞ − ∞, 0 × ∞ (the same list as the lesson's first question) ✔.
-- **Tool ②:** at +∞, (3x² − x)/(x² + 4) = x²(3 − 1/x) / [x²(1 + 4/x²)] = (3 − 1/x)/(1 + 4/x²) → 3/1 = 3 ✔. Highest-degree rule: 3x²/x² = 3 ✔ (valid for rational functions at ±∞ only; said in the voice as «الدالة الناطقة عند ما لا نهاية»). x² − 5x = x²(1 − 5/x), x² → +∞ and 1 − 5/x → 1 → +∞ ✔.
-- **Tool ③:** at +∞, √(x² + 1) → +∞ and x → +∞: ∞ − ∞ ✔. (√(x² + 1) − x)(√(x² + 1) + x) = x² + 1 − x² = 1, so the expression = 1/(√(x² + 1) + x), and the denominator → +∞ → 0 ✔. (Different from the lesson's worked example √(x² + 3x) − x → 3/2.)
-- **Tool ④:** at +∞, 1/x → 0 and 2x + 5 → +∞: 0 × ∞ ✔. (1/x)(2x + 5) = (2x + 5)/x = 2 + 5/x → 2 ✔.
-- **Challenge:** at +∞, x − √x is ∞ − ∞. For x > 0, x(1 − 1/√x) = x − x/√x = x − √x ✔; x → +∞ and 1 − 1/√x → 1, so the limit is +∞ → **ب** ✔. أ) 0 is the "∞ − ∞ = 0" mistake; ج) confuses the form with the limit.
+- **Case 2:** at +∞, (3x² − x)/(x² + 4) = x²(3 − 1/x) / [x²(1 + 4/x²)] = (3 − 1/x)/(1 + 4/x²) → (3 − 0)/(1 + 0) = 3 ✔. Highest-degree rule: 3x²/x² = 3 ✔ (valid for rational functions at ±∞ only; the voice says «الدالة الناطقة عند ما لا نهاية»). Silent card: x² − 5x = x²(1 − 5/x), x² → +∞ and 1 − 5/x → 1 → +∞ ✔.
+- **Case 3:** at +∞, √(x² + 1) → +∞ and x → +∞: ∞ − ∞ ✔. (√(x² + 1) − x)(√(x² + 1) + x) = (x² + 1) − x² = 1, so the expression = 1/(√(x² + 1) + x), and the denominator → +∞ → 0 ✔. (Different from the lesson's worked example √(x² + 3x) − x → 3/2.)
+- **Case 4:** at +∞, 1/x → 0 and 2x + 5 → +∞: 0 × ∞ ✔. (1/x)(2x + 5) = (2x + 5)/x = 2 + 5/x → 2 ✔.
 - **No overlap with the lesson's questions:** they use (x² − 9)/(x − 3) → 6, x³ − 100x² → +∞, (2x² + x)/(5x² − 3) → 2/5, (√(x + 9) − 3)/x → 1/6; the video uses none of these.

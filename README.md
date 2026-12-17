@@ -33,6 +33,14 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 | 16 | تمرين المتتاليات: 3 أسئلة، نفس الطريقة. A remake of reel 02 in reel 10's format: the BAC sheet, «الأسئلة هي هي», then one sequence (u₀ = 0, uₙ₊₁ = 5uₙ + 1) through induction (uₙ ∈ ℕ, dominoes), the geometric sequence vₙ = uₙ + ¼ (q = 5, uₙ = (5ⁿ − 1)/4) and the sum (n + 1 terms), a quiz with letters and the «اكتب دالة» CTA, **with a Darija voiceover** | 95.5s | [`reels/16-suites-scenario`](reels/16-suites-scenario/index.html) | [`renders/16-suites-scenario_95s.mp4`](renders/16-suites-scenario_95s.mp4) | [`script.md`](reels/16-suites-scenario/script.md) |
 | 17 | إشارة 1 − ln x فثواني، بلا مشتقة: the BAC sheet (f(x) = x(2 − ln x), f′ = 1 − ln x), then one plane with y = ln x and y = 1: the domain x > 0 (the table starts at 0, not −∞), 1 − ln x = 0 ⇔ x = e, 1 − ln x > 0 ⇔ ln x < 1 ⇔ x < e (ln is increasing), the checks x = 1 and x = e², the sign table, a quiz (2 − ln x = 0?) and the «اكتب دالة» CTA, **with a Darija voiceover** | 62s | [`reels/17-ln-sign`](reels/17-ln-sign/index.html) | [`renders/17-ln-sign_62s.mp4`](renders/17-ln-sign_62s.mp4) | [`script.md`](reels/17-ln-sign/script.md) |
 
+## Lesson videos
+
+A second series: one 9:16 video per lesson of the دالة app, in the app's order (شعبة رياضيات first), played inside the lesson and posted as a YouTube Short. Rules in `CLAUDE.md`.
+
+| Lesson | Topic | Length | Scene | Video | Script |
+|---|---|---|---|---|---|
+| `mt_func_l1` | النهايات وحالات عدم التعيين: why 0/0 is "indeterminate" (x/x, x²/x, 2x/x → 1, 0, 2), the 7/0 trap, then one tool per form: factor (0/0), the highest power (∞/∞), the conjugate (√, ∞ − ∞), one fraction (0 × ∞), and the summary table, **with a Darija voiceover**. The app embed stops at 98.5 s, before the end card | 102.5s | [`lessons/mt_func_l1`](lessons/mt_func_l1/index.html) | [`renders/lessons/mt_func_l1_102s.mp4`](renders/lessons/mt_func_l1_102s.mp4) | [`script.md`](lessons/mt_func_l1/script.md) |
+
 ## Quick start
 
 ```bash
