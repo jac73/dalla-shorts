@@ -33,7 +33,7 @@ Totals on the morning of Dec 17. Reel 16 was about 14 h old.
 | 07 Telegram | 39 s | Thu 10, 12:09 | 1,847 | 1,366 | 1.2% | 0.6% | 9.3 s | 54% |
 | 12 المتتالية الحسابية | 94 s | Mon 7, 19:02 | 1,838 | 1,452 | 1.4% | 1.7% | 15.5 s | 56% |
 | 01 الدالة الأسية | 30 s | Mon 7, 13:04 | 1,832 | 1,436 | 0.3% | 0.2% | 12.6 s | **48%** |
-| إشارة دالة لوغاريتمية (not in this repo) | ? | Wed 16, 12:43 | 1,683 | 1,307 | 2.8% | 1.9% | 7.6 s | 72% |
+| 17 إشارة 1 − ln x | 62 s | Wed 16, 12:43 | 1,683 | 1,307 | 2.8% | 1.9% | 7.6 s | 72% |
 | Untitled post, hashtags only (not in this repo) | ? | Wed 16, 22:06 | 1,504 | 1,324 | 2.0% | 1.0% | 9.5 s | 74% |
 | 08 app promo | 40 s | Fri 11, 20:30 | 856 | 493 | 4.7% | 2.6% | 11.0 s | 58% |
 | 02 المتتاليات (3 أسئلة) | 104 s | Tue 8, 19:46 | 420 | 258 | 3.5% | 3.1% | 13.9 s | 61% |
@@ -45,7 +45,7 @@ How each post was matched to its reel:
 - 07 was confirmed by the Telegram link in its comments.
 - 03 was matched by elimination (posted Dec 8, caption «#رياضيات #باك»).
 - 15 and 16 were matched by caption («رسم المنحنيات والمناقشة البيانية…», «المتتاليات…»).
-- Two Dec 16 posts aren't reels from this repo: «اشارة دالة لوغارتمية…» (12:43) and a hashtags-only post (22:06).
+- «اشارة دالة لوغارتمية…» (Dec 16, 12:43) is reel 17 (`reels/17-ln-sign`). The hashtags-only post (Dec 16, 22:06) isn't a reel from this repo.
 
 ## Findings
 
@@ -93,7 +93,7 @@ How each post was matched to its reel:
    - Reach went from 258 to 11,249 in about 14 h, with saves at 4.2% and shares at 3.6%: both above the 3.5% target.
    - It isn't a clean A/B test: the account had about 2,000 followers and momentum on Dec 16, against almost none on Dec 8. The 48 h read is on Dec 18 around 19:00.
 3. **Morning works too.** Reel 15 went out at 10:29 and reached 17,670. The time slot still doesn't decide much; the angle does.
-4. **Three posts on Dec 16.** Reel 16 did well. The two others (the sign of a log function and the hashtags-only post) reached about 1,300 each, with the highest skip rates the account has had (72% and 74%) and the lowest average watch (7.6 s and 9.5 s). Keep the limit at 2 posts a day, at least 6 h apart.
+4. **Three posts on Dec 16.** Reel 16 did well. The two others (reel 17, the sign of 1 − ln x, and the hashtags-only post) reached about 1,300 each, with the highest skip rates the account has had (72% and 74%) and the lowest average watch (7.6 s and 9.5 s). Keep the limit at 2 posts a day, at least 6 h apart.
 5. **The exam-sheet hook trades skips for saves.** Reels 10 (64%), 15 (59%) and 16 (68%) lose many scrollers in the first 3 s, but the viewers who stay save at 4.2–4.6%. Reel 16's first frame is the same design as reel 10's. Its higher skip rate is shared by both other Dec 16 posts, so it looks like a day-level effect, not the hook.
 6. **The comment keyword, so far:**
    - Reel 10 («رابط» in the pinned comment): 53 link requests on 88k reach, about 6 per 10k reach. They're still coming in: 10 since Dec 15. Five people wrote «دالة» unprompted.
