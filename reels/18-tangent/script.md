@@ -32,10 +32,10 @@
 | Time | On screen | Voice-over |
 |---|---|---|
 | 0.0 – 4.5 | The BAC sheet «التمرين: الدوال العددية» slides up. The line «اكتب معادلة المماس (T) عند النقطة ذات الفاصلة 3» glows yellow. 😰 at 1.0 | سؤال المماس في الباك؟ يجي تقريباً في كل تمرين دوال، وتجاوبو بثلاث أرقام برك. |
-| 4.5 – 9.5 | The sheet folds away. Three empty boxes pop, one per word: **a** (white), **f(a)** (cyan), **f′(a)** (yellow). They slide into the formula card y = f′(a)(x − a) + f(a), each box landing in its slot | a، f تاع a، و f بريم تاع a. والقانون: y يساوي f بريم تاع a، ضرب x ناقص a، زائد f تاع a. |
+| 4.5 – 9.5 | The sheet folds away. Three empty boxes pop, one per word: **a** (white), **f(a)** (cyan), **f′(a)** (yellow). They slide into the formula card y = f′(a)(x − a) + f(a), each box landing in its slot | a، f تاع a، و f فتحة a. والقانون: y يساوي f فتحة a، ضرب x ناقص a، زائد f تاع a. |
 | 9.5 – 14.5 | The plane draws in with the curve of f(x) = x² − 2x. Card «f(x) = x² − 2x · a = 3». The «a» box fills with 3, and x = 3 lights up on the axis | مثال: f تاع x يساوي x مربع ناقص زوج x، و a يساوي ثلاثة. |
 | 14.5 – 21.0 | f(3) = 9 − 6 = **3**. A dot climbs from x = 3 up to the curve and lands at (3 ; 3); a cyan dashed line shows the height. The «f(a)» box fills with 3. Pill: «f(a) = النقطة 📍». **Mini CTA pill, 14–20 s** | f تاع ثلاثة: تسعة ناقص ستة، يساوي ثلاثة. هذي هي النقطة. |
-| 21.0 – 29.0 | f′(x) = 2x − 2, then f′(3) = **4**. A yellow slope triangle at the dot: «1 →» then «4 ↑». The «f′(a)» box fills with 4. Pill: «f′(a) = الميل 📐» | المشتقة: زوج x ناقص زوج، و f بريم تاع ثلاثة يساوي ربعة. هذا هو الميل. |
+| 21.0 – 29.0 | f′(x) = 2x − 2, then f′(3) = **4**. A yellow slope triangle at the dot: «1 →» then «4 ↑». The «f′(a)» box fills with 4. Pill: «f′(a) = الميل 📐» | المشتقة: زوج x ناقص زوج، و f فتحة ثلاثة يساوي ربعة. هذا هو الميل. |
 | 29.0 – 37.0 | The three filled boxes fly into the formula: y = 4(x − 3) + 3, then y = 4x − 12 + 3, then **(T): y = 4x − 9** (boxed, green). A line through the dot rotates until its slope is 4 and snaps onto the curve, touching only there ✨ | نعوّضو: y يساوي ربعة، x ناقص ثلاثة، زائد ثلاثة… يعني y يساوي ربعة x ناقص تسعة. |
 | 37.0 – 40.5 | Callback: the BAC sheet comes back, its tangent line now answered with (T): y = 4x − 9 and a green ✓. Pill: «3 أرقام · سطر واحد ✓» | شفت؟ ثلاث أرقام، وسطر واحد. |
 | 40.5 – 52.0 | The quiz card «جرّب 🔥»: «f(x) = x² · a = −1. واش هي معادلة المماس (T)؟» أ) y = −2x − 1 · ب) y = −2x + 3 · ج) y = x − 1, then «جاوب فالكومنتار 👇». The app footer appears. On «اكتب «رابط»» a comment box types «رابط», and a reply from the logo says «نبعثلك التطبيق 📲» | درك جرّب: المماس تاع x مربع عند ناقص واحد. أ، ب ولا ج؟ وإذا حاب تتهنى من الرياضيات فالباك، اكتب «رابط» ونبعثلك التطبيق. |
@@ -48,10 +48,10 @@ Colour code: cyan = f(a) and the point, yellow = f′(a) and the slope, green = 
 About 120 words, ≈ 60 s.
 
 سؤال المماس في الباك؟ يجي تقريباً في كل تمرين دوال، وتجاوبو بثلاث أرقام برك.
-a، f تاع a، و f بريم تاع a. والقانون: y يساوي f بريم تاع a، ضرب x ناقص a، زائد f تاع a.
+a، f تاع a، و f فتحة a. والقانون: y يساوي f فتحة a، ضرب x ناقص a، زائد f تاع a.
 مثال: f تاع x يساوي x مربع ناقص زوج x، و a يساوي ثلاثة.
 f تاع ثلاثة: تسعة ناقص ستة، يساوي ثلاثة. هذي هي النقطة.
-المشتقة: زوج x ناقص زوج، و f بريم تاع ثلاثة يساوي ربعة. هذا هو الميل.
+المشتقة: زوج x ناقص زوج، و f فتحة ثلاثة يساوي ربعة. هذا هو الميل.
 نعوّضو: y يساوي ربعة، x ناقص ثلاثة، زائد ثلاثة… يعني y يساوي ربعة x ناقص تسعة.
 شفت؟ ثلاث أرقام، وسطر واحد.
 درك جرّب: المماس تاع x مربع عند ناقص واحد. أ، ب ولا ج؟ وإذا حاب تتهنى من الرياضيات فالباك، اكتب «رابط» ونبعثلك التطبيق.
