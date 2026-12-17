@@ -11,6 +11,12 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 - Every reel lives in `main` as `reels/NN-x` with its video in `renders/NN-x_<len>s.mp4`. A new reel takes the next free number (the next one is 18). Merge it into `main` when it's done, so reels don't stay scattered on session branches.
   - Reels 01–16 are all in `main` (15 and 16 were merged on Dec 16). Reel 16 (`reels/16-suites-scenario`, a remake of 02) is rendered with its `cover.png` and ready to post.
 
+## Lesson videos (a second series, for the app and YouTube)
+- One 9:16 video per app lesson, 1–3 min (aim for about 2), made **in the app's lesson order**, starting with شعبة رياضيات (`math_tech`, the stream with every unit): `mt_func_l1`, `mt_func_l2`, … Read the lesson's live order and content (hook text, worked example, questions) from Supabase, not from the seed migrations.
+- They live in `lessons/<lesson_id>/` (`script.md`, then `index.html`), video in `renders/lessons/<lesson_id>_<len>s.mp4`. They don't use the reel numbers.
+- Same look and voice as the reels. Differences: no comment-keyword CTA and no pill (the viewer is already in the app); the closing challenge is answered in the video after a countdown; use new examples, never the lesson's own questions or worked example. The app footer is only in the last 4 s, and the app embed stops before it (`end=`).
+- Published as a public YouTube Short; the app embeds that video by id.
+
 ## Look
 - **No header strip** (no top banner with logo, دالة, dalla.rf.gd, topic or BAC 3AS). Keep only the thin progress bar at the very top, and start the captions near the top of the frame. Reels 01, 02, 03, 11 and 12 were made before this rule: leave them as they are. 11 and 12 were first numbered 02 (`02-ln`, `02-arith`) on their own branches and were renumbered when all the reels were brought into `main`.
   - Before rendering, also check that the new reel has no `id="hdr"`.
