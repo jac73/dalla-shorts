@@ -1,6 +1,6 @@
-# Instagram insights: what worked, what didn't (Dec 7–15, 2026)
+# Instagram insights: what worked, what didn't (Dec 7–17, 2026)
 
-Source: @dalla.rf.gd, pulled through the Windsor.ai connector on Dec 15, 2026.
+Source: @dalla.rf.gd, pulled through the Windsor.ai connector on Dec 15, 2026, and again on the morning of Dec 17 (the per-reel table has the Dec 17 totals).
 - The account is connected with Instagram Login, so likes and comment counts aren't available. Saves, shares, reach, watch time and skip rate are.
 - The Windsor trial reads only the last 30 days.
 
@@ -8,7 +8,7 @@ Source: @dalla.rf.gd, pulled through the Windsor.ai connector on Dec 15, 2026.
 
 ## The account
 
-- **1,463 followers**, about 1,000 of them gained in one week. Daily views went from about 3,000 (Dec 7) to 47,000 (Dec 13).
+- **1,463 followers** on Dec 15, **2,008** on Dec 17. Daily views went from about 3,000 (Dec 7) to a peak of 47,000 (Dec 13), then eased to 25,500 on Dec 16 as reel 10 slowed down.
 - **98% of views come from non-followers.** Distribution depends on how strangers react: saves, shares and watch time.
 - **Audience:**
   - Countries: 96% Algeria, then Morocco and Syria.
@@ -17,29 +17,35 @@ Source: @dalla.rf.gd, pulled through the Windsor.ai connector on Dec 15, 2026.
 
 ## Per reel
 
+Totals on the morning of Dec 17. Reel 16 was about 14 h old.
+
 | Reel | Length | Posted (Algeria time) | Views | Reach | Saves / reach | Shares / reach | Avg watch | Skipped in 0–3 s |
 |---|---|---|---|---|---|---|---|---|
-| **10 تمرين الدوال** | 79 s | Sat 12, 16:41 | **98,618** | 79,899 | **4.5%** | **3.9%** | 11.0 s | 64% |
-| **05 نقطة الدوران** | 96 s | Wed 9, 19:38 | **36,053** | 30,547 | **3.9%** | **5.3%** | 15.1 s | 51% |
-| 13 sin/cos | 71 s | Sat 12, 23:39 | 4,055 | 3,247 | 2.1% | 3.1% | **22.9 s** | 64% |
-| 06 \|f(x)\| | 82 s | Thu 10, 09:44 | 3,265 | 2,276 | 2.2% | 1.2% | 15.1 s | 58% |
-| 14 الاشتقاق والتكامل | 93 s | Mon 14, 12:44 | 2,867 | 2,279 | 3.1% | 1.7% | 11.9 s | 55% |
-| 09 المعادلات التفاضلية | 104 s | Sat 12, 09:00 | 2,265 | 1,857 | 1.1% | 0.7% | 11.8 s | 59% |
-| 04 f(−x) | 69 s | Wed 9, 10:19 | 1,823 | 1,446 | 1.5% | 2.0% | 14.0 s | 51% |
-| 07 Telegram | 39 s | Thu 10, 12:09 | 1,793 | 1,333 | 1.3% | 0.6% | 9.5 s | 54% |
-| 12 المتتالية الحسابية | 94 s | Mon 7, 19:02 | 1,762 | 1,408 | 1.4% | 1.7% | 15.4 s | 56% |
-| 01 الدالة الأسية | 30 s | Mon 7, 13:04 | 1,752 | 1,381 | 0.4% | 0.2% | 12.7 s | **47%** |
-| 08 app promo | 40 s | Fri 11, 20:30 | 548 | 298 | 3.0% | 3.7% | 13.2 s | 55% |
-| 11 الدالة اللوغاريتمية | 75 s | Tue 8, 14:36 | 342 | 258 | 1.6% | 2.7% | 11.2 s | 63% |
-| 02 المتتاليات (3 أسئلة) | 104 s | Tue 8, 19:46 | 282 | 175 | **3.4%** | **3.4%** | 13.5 s | 60% |
-| 03 المتتالية الهندسية | 98 s | Tue 8, 11:15 | 157 | 102 | 1.0% | 0% | 8.6 s | 63% |
-| 15 المناقشة البيانية | 117 s | Tue 15, 10:29 | (too new) | | | | | |
+| **10 تمرين الدوال** | 79 s | Sat 12, 16:41 | **108,014** | 88,111 | **4.5%** | **4.1%** | 11.2 s | 64% |
+| **05 نقطة الدوران** | 96 s | Wed 9, 19:38 | **46,655** | 39,496 | **4.1%** | **5.2%** | 15.4 s | 51% |
+| **15 المناقشة البيانية** | 117 s | Tue 15, 10:29 | **21,474** | 17,670 | **4.6%** | 2.0% | 12.3 s | 59% |
+| **16 تمرين المتتاليات** (remake of 02) | 95.5 s | Wed 16, 18:57 | **13,416** | 11,249 | **4.2%** | **3.6%** | 9.1 s | 68% |
+| 13 sin/cos | 71 s | Sat 12, 23:39 | 4,483 | 3,602 | 2.1% | 2.9% | **21.9 s** | 64% |
+| 06 \|f(x)\| | 82 s | Thu 10, 09:44 | 3,384 | 2,379 | 2.1% | 1.2% | 15.1 s | 59% |
+| 14 الاشتقاق والتكامل | 93 s | Mon 14, 12:44 | 3,190 | 2,535 | 3.2% | 1.7% | 12.0 s | 56% |
+| 09 المعادلات التفاضلية | 104 s | Sat 12, 09:00 | 2,352 | 1,912 | 1.2% | 0.7% | 11.7 s | 60% |
+| 04 f(−x) | 69 s | Wed 9, 10:19 | 1,951 | 1,539 | 1.5% | 1.9% | 13.9 s | 52% |
+| 07 Telegram | 39 s | Thu 10, 12:09 | 1,847 | 1,366 | 1.2% | 0.6% | 9.3 s | 54% |
+| 12 المتتالية الحسابية | 94 s | Mon 7, 19:02 | 1,838 | 1,452 | 1.4% | 1.7% | 15.5 s | 56% |
+| 01 الدالة الأسية | 30 s | Mon 7, 13:04 | 1,832 | 1,436 | 0.3% | 0.2% | 12.6 s | **48%** |
+| إشارة دالة لوغاريتمية (not in this repo) | ? | Wed 16, 12:43 | 1,683 | 1,307 | 2.8% | 1.9% | 7.6 s | 72% |
+| Untitled post, hashtags only (not in this repo) | ? | Wed 16, 22:06 | 1,504 | 1,324 | 2.0% | 1.0% | 9.5 s | 74% |
+| 08 app promo | 40 s | Fri 11, 20:30 | 856 | 493 | 4.7% | 2.6% | 11.0 s | 58% |
+| 02 المتتاليات (3 أسئلة) | 104 s | Tue 8, 19:46 | 420 | 258 | 3.5% | 3.1% | 13.9 s | 61% |
+| 11 الدالة اللوغاريتمية | 75 s | Tue 8, 14:36 | 406 | 302 | 1.3% | 2.3% | 10.4 s | 64% |
+| 03 المتتالية الهندسية | 98 s | Tue 8, 11:15 | 200 | 134 | 0.7% | 0% | 8.1 s | 67% |
 
 How each post was matched to its reel:
 - Most posts were matched by caption.
 - 07 was confirmed by the Telegram link in its comments.
 - 03 was matched by elimination (posted Dec 8, caption «#رياضيات #باك»).
-- 15 is on branch `claude/elegant-knuth-33wrv6`.
+- 15 and 16 were matched by caption («رسم المنحنيات والمناقشة البيانية…», «المتتاليات…»).
+- Two Dec 16 posts aren't reels from this repo: «اشارة دالة لوغارتمية…» (12:43) and a hashtags-only post (22:06).
 
 ## Findings
 
@@ -80,6 +86,27 @@ How each post was matched to its reel:
    - 13: a request for «المناقشة البيانية ورسم منحنى», which reel 15 answers.
    - About 90 link replies were typed by hand. Automate this with comment → DM.
 
+## Update, Dec 17 (two days and four posts later)
+
+1. **Exam payoff is now 4 for 4.** Reels 10, 05, 15 and 16 are the top four by reach (11k–88k), and the only ones with saves ≥ 4.1% at real reach. Every concept reel is still under 4,500 views.
+2. **The remake test (02 → 16) passes on its first day.**
+   - Reach went from 258 to 11,249 in about 14 h, with saves at 4.2% and shares at 3.6%: both above the 3.5% target.
+   - It isn't a clean A/B test: the account had about 2,000 followers and momentum on Dec 16, against almost none on Dec 8. The 48 h read is on Dec 18 around 19:00.
+3. **Morning works too.** Reel 15 went out at 10:29 and reached 17,670. The time slot still doesn't decide much; the angle does.
+4. **Three posts on Dec 16.** Reel 16 did well. The two others (the sign of a log function and the hashtags-only post) reached about 1,300 each, with the highest skip rates the account has had (72% and 74%) and the lowest average watch (7.6 s and 9.5 s). Keep the limit at 2 posts a day, at least 6 h apart.
+5. **The exam-sheet hook trades skips for saves.** Reels 10 (64%), 15 (59%) and 16 (68%) lose many scrollers in the first 3 s, but the viewers who stay save at 4.2–4.6%. Reel 16's first frame is the same design as reel 10's. Its higher skip rate is shared by both other Dec 16 posts, so it looks like a day-level effect, not the hook.
+6. **The comment keyword, so far:**
+   - Reel 10 («رابط» in the pinned comment): 53 link requests on 88k reach, about 6 per 10k reach. They're still coming in: 10 since Dec 15. Five people wrote «دالة» unprompted.
+   - Reel 15 (pinned «كومنتي "دالة"…»): 6 requests on 17.7k reach, about 3.4 per 10k.
+   - Reel 16 (pinned «اكتب دالة…»): none in its first 14 h on 11.2k reach.
+   - The captions posted for 15 and 16 were hashtags only, without the prepared caption and its CTA.
+   - Too early to blame the keyword. If reel 16 is still under 2 requests per 10k reach at 48 h, go back to «رابط».
+7. **Comments:**
+   - Reel 16: two «مافهمت والو / مفهمت حتا حاجة». The pace is fast for some viewers. One correct answer to the quiz («اساسها هو 3»).
+   - Reel 15: two correct answers («لاتوجد حلول»), and a 1AS student asking for 1AS content and a YouTube channel.
+   - Reel 10: a viewer in Algiers couldn't download the app on a home router but could on mobile data, even after the app was opened to all countries. Worth checking, since every failed download is a lost install.
+   - Some DMs can't be delivered («لم نستطع ارساله فالخاص»), so keep the link in the bio and the story highlight.
+
 ## Rules for the next reels
 
 1. **Angle:** exam payoff first. Two series:
@@ -104,4 +131,4 @@ How each post was matched to its reel:
 
 | Reel | Hypothesis | Result at 48 h |
 |---|---|---|
-| 16 (remake of 02) | Same content as 02, with the exam-scenario hook, one connected sequence and the pinned «دالة» keyword CTA. Expected: reach well above 02's 175, saves and shares ≥ 3.5% | *pending* |
+| 16 (remake of 02) | Same content as 02, with the exam-scenario hook, one connected sequence and the pinned «دالة» keyword CTA. Expected: reach well above 02's 175, saves and shares ≥ 3.5% | **First read at about 14 h:** reach 11,249 (02: 258), saves 4.2%, shares 3.6% ✔. Avg watch 9.1 s and skip 68% miss their targets (≥ 14 s, ≤ 55%). «دالة» requests: 0 ✘. Final read at 48 h (Dec 18). |
