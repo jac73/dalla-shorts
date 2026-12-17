@@ -39,7 +39,7 @@ A second series: one 9:16 video per lesson of the دالة app, in the app's ord
 
 | Lesson | Topic | Length | Scene | Video | Script |
 |---|---|---|---|---|---|
-| `mt_func_l1` | النهايات وحالات عدم التعيين: why 0/0 is "indeterminate" (x/x, x²/x, 2x/x → 1, 0, 2), the 7/0 trap, then one tool per form: factor (0/0), the highest power (∞/∞), the conjugate (√, ∞ − ∞), one fraction (0 × ∞), and the summary table, **with a Darija voiceover**. The app embed stops at 98.5 s, before the end card | 102.5s | [`lessons/mt_func_l1`](lessons/mt_func_l1/index.html) | [`renders/lessons/mt_func_l1_102s.mp4`](renders/lessons/mt_func_l1_102s.mp4) | [`script.md`](lessons/mt_func_l1/script.md) |
+| `mt_func_l1` | النهايات وحالات عدم التعيين: why 0/0 is "indeterminate" (x/x, x²/x, 2x/x → 1, 0, 2), the 7/0 trap (lim 7/(x − 1) at 1: +∞ on the right, −∞ on the left), then one tool per form: factor (0/0), the highest power (∞/∞), the conjugate (√, ∞ − ∞), one fraction (0 × ∞), and the summary table, **with a Darija voiceover**. The app embed stops at 98.5 s, before the end card | 102.5s | [`lessons/mt_func_l1`](lessons/mt_func_l1/index.html) | [`renders/lessons/mt_func_l1_102s.mp4`](renders/lessons/mt_func_l1_102s.mp4) | [`script.md`](lessons/mt_func_l1/script.md) |
 
 ## Quick start
 

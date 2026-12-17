@@ -123,14 +123,12 @@ canvas{position:absolute;inset:0}
 
   <!-- traps -->
   <div class="layer pill ctr" id="pWarn" style="top:420px;border-color:var(--red)">⚠️ ردبالك</div>
-  <div class="layer card ctr" id="cT1" style="top:560px">
-    <div class="ln" data-tex="\dfrac{7}{0}\htmlClass{t3}{\ \longrightarrow\ \htmlClass{ye}{\pm\infty}}"></div>
-    <div class="ar t2"><span class="ok">ماشي عدم تعيين ✓</span></div>
-    <div class="ar t3 cy">حسب الإشارة</div>
-  </div>
-  <div class="layer card ctr" id="cT2" style="top:1130px">
-    <div class="ln" data-tex="(+\infty)+(+\infty)=\htmlClass{ye}{+\infty}"></div>
-    <div class="ar"><span class="ok">ماشي عدم تعيين ✓</span></div>
+  <div class="layer card ctr" id="cT1" style="top:540px;padding:26px 44px">
+    <div class="ln"><span data-tex="\lim_{x\to1}\dfrac{7}{x-1}"></span>&nbsp;&nbsp;<span class="frm">الشكل <span data-tex="\dfrac{7}{0}"></span></span></div>
+    <div class="ar t2"><span class="ok">ماشي عدم تعيين ✓</span>&nbsp; الفوق <span class="ye" data-tex="7\neq0"></span></div>
+    <div class="ln t3" style="margin-top:34px;font-size:58px" data-tex="\lim_{x\to1^{+}}\dfrac{7}{x-1}=\dfrac{7}{\htmlClass{gr}{0^{+}}}=\htmlClass{gr}{+\infty}"></div>
+    <div class="ln t4" style="font-size:58px" data-tex="\lim_{x\to1^{-}}\dfrac{7}{x-1}=\dfrac{7}{\htmlClass{rd}{0^{-}}}=\htmlClass{rd}{-\infty}"></div>
+    <div class="ar t5 cy">النتيجة <span data-tex="\infty"></span>، والإشارة حسب إشارة المقام</div>
   </div>
 
   <!-- case 2: infinity over infinity -->
@@ -340,7 +338,7 @@ const T = {
   // discovery
   why: 11.76, r: [13.55, 14.94, 16.62], f: [19.6, 19.95, 20.3], dim: 21.39, res: [22.67, 23.43, 24.17], same: 25.17, same2: 26.38, discOut: 27.6,
   // traps
-  warn: 27.91, t1: 29.23, t2: 30.68, t3: 32.02, t4: 32.7, trapOut: 34.6,
+  warn: 27.91, t1: 29.23, t2: 30.68, t3: 32.02, t4: 32.6, t5: 32.85, trapOut: 34.7,
   // case 1 (the paper comes back)
   back: [34.8, 35.5], tool1: 37.99, num: 40.04, w1: 42.95, f2: 44.09, cancel: 45.93, w2: 46.97, f3: 47.3, f4: 47.81, flip: 47.81, out1: [48.9, 49.4],
   // case 2
@@ -368,7 +366,7 @@ const sfx = (t, s) => window.SFX.push({ t, s });
 sfx(.05, 'whoosh'); sfx(T.sub, 'pop'); sfx(T.s2, 'thud'); sfx(T.write[0], 'tick'); sfx(T.write[0] + .3, 'tick'); sfx(T.wrong, 'thud'); sfx(T.sheetOut[0], 'whoosh');
 sfx(T.big, 'pop'); sfx(T.bigS1, 'pop'); [0, 1, 2, 3].forEach(i => sfx(T.chips(i), 'pop')); sfx(T.bigS2, 'pop');
 sfx(T.why, 'whoosh'); T.r.forEach(x => sfx(x, 'pop')); T.f.forEach(x => sfx(x, 'tick')); T.res.forEach(x => sfx(x, 'ding')); sfx(T.same2, 'pop');
-sfx(T.warn, 'whoosh'); sfx(T.t1, 'pop'); sfx(T.t2, 'ding'); sfx(T.t3, 'pop'); sfx(T.t4, 'pop');
+sfx(T.warn, 'whoosh'); sfx(T.t1, 'pop'); sfx(T.t2, 'ding'); sfx(T.t3, 'pop'); sfx(T.t4, 'pop'); sfx(T.t5, 'tick');
 Q.forEach(q => sfx(q, 'whoosh'));
 sfx(T.tool1, 'pop'); sfx(T.num, 'tick'); sfx(T.w1, 'pop'); sfx(T.f2, 'pop'); sfx(T.cancel, 'thud'); sfx(T.w2, 'pop'); sfx(T.f4, 'ding');
 sfx(T.f2b, 'tick'); sfx(T.tool2, 'pop'); sfx(T.a2, 'pop'); sfx(T.dn, 'pop'); sfx(T.cut, 'thud'); sfx(T.a3, 'ding'); sfx(T.rule, 'pop'); sfx(T.r2, 'pop'); sfx(T.same3, 'pop');
@@ -479,8 +477,8 @@ function renderAt(t) {
   // ---- traps ----
   pop($('pWarn'), t, T.warn, T.trapOut, 'translateX(-50%)');
   pop($('cT1'), t, T.t1, T.trapOut, 'translateX(-50%)');
-  reveal($('cT1'), 't2', t, T.t2); reveal($('cT1'), 't3', t, T.t3);
-  pop($('cT2'), t, T.t4, T.trapOut, 'translateX(-50%)');
+  reveal($('cT1'), 't2', t, T.t2); reveal($('cT1'), 't3', t, T.t3); reveal($('cT1'), 't4', t, T.t4); reveal($('cT1'), 't5', t, T.t5);
+  const tf = $('cT1').querySelector('.frm'); tf.style.opacity = t >= T.t2 ? .45 : 1;
 
   // ---- case 2 ----
   pop($('tool2'), t, T.tool2, T.out2, 'translateX(-50%)');
