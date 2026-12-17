@@ -167,6 +167,6 @@ Send me «check reel 18» about 48 h after posting and I'll pull these numbers w
 
 ## Checks before rendering (to do)
 
-- `grep -rnE "تابع|id=\"hdr\"" reels/18-complex-scenario/` must find nothing.
+- The footer and header grep from `CLAUDE.md` on `reels/18-complex-scenario/` must find nothing.
 - The end card uses the app footer from `templates/quiz-footer.html`.
 - Preview frames with `--preview` before the full render.
