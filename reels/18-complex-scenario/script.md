@@ -1,6 +1,6 @@
-# Reel 18: تمرين الأعداد المركبة: 4 أسئلة… والسر واحد (≈ 85 s)
+# Reel 18: تمرين الأعداد المركبة: 4 أسئلة… والسر واحد (≈ 95 s)
 
-**Status:** script draft, waiting for the owner's approval and voiceover. The times below are estimates at about 1.9 words/s. The recording replaces them (`tools/align.py`).
+**Status:** script draft, waiting for the owner's approval and voiceover. The times below are rough estimates (they run a little short: the take should land near 95 s, like reel 16). The recording replaces them.
 
 **Series:** «تمرين … مفكوك» (one BAC exercise type, one example, the questions as a checklist). This is the format of reels 10, 15 and 16, the account's top 4 by reach (11k–108k), all with saves ≥ 4.1%.
 
@@ -50,11 +50,11 @@ One plane all along. A checklist of four chips runs along the top: ① المع�
 | 3.5 – 7.0 | The equation line spins like a slot machine, tagged «📅 كل موضوع». The 4 questions get a 🔒 and pop out as the chips ① ② ③ ④, one per word | المعادلة، الشكل الأسي، طبيعة المثلث، ومجموعة النقط. |
 | 7.0 – 10.0 | 🔑. The slot lands on «2 + 2i», which lifts off the sheet and drops as a glowing cyan dot. The sheet unfolds into the complex plane under it (axes, grid). Stamp: «عدد مركب = نقطة 📍» | والسر؟ كل عدد مركب… هو نقطة. |
 | 10.0 – 14.5 | The dot waits. The card «z² − 4z + 8 = 0» drops in (green, «👇 مثال») | شوف على مثال: z مربّع، ناقص أربعة z، زائد ثمانية، يساوي صفر. |
-| 14.5 – 24.0 | ① lights up. Card: Δ = 16 − 32 = **−16 < 0** (red), then «زوج حلول مركّبين مترافقين». z_A = 2 + 2i and z_B = 2 − 2i pop. A lands at (2 ; 2), B at (2 ; −2); a dashed mirror line on the x-axis flips A onto B («مرافق = مرآة»). **Mini CTA pill, 14–20 s** | واحد: المعادلة. دلتا يساوي ناقص سطاش، سالب، يعني زوج حلول مركّبين: زوج زائد زوج i، وزوج ناقص زوج i. هوما النقطتين A و B. |
+| 14.5 – 24.0 | ① lights up. Card: Δ = 16 − 32 = **−16 < 0** (red, shown but not read out), then «زوج حلول مركّبين مترافقين». z_A = 2 + 2i and z_B = 2 − 2i pop. A lands at (2 ; 2), B at (2 ; −2); a dashed mirror line on the x-axis flips A onto B («مرافق = مرآة»). **Mini CTA pill, 14–20 s** | واحد: المعادلة. دلتا سالب، يعني زوج حلول مركّبين: زوج زائد زوج i، وزوج ناقص زوج i. هوما النقطتين A و B. |
 | 24.0 – 33.5 | ① ✓, ② lights up. The segment OA draws in cyan, labelled «\|z_A\| = OA = 2√2». The dashed diagonal y = x lights up («المنصّف الأول»), A sits on it, and a yellow arc from the x-axis to OA shows «arg z_A = π/4». Card: z_A = 2√2 e^{iπ/4} (boxed) | زوج: الشكل الأسي. الطويلة هي المسافة OA: زوج جذر زوج. والعمدة هي الزاوية: A راهي على المنصّف الأول، يعني π على ربعة. |
-| 33.5 – 41.5 | **The curiosity moment.** A yellow ray from O at π/4 jumps four times, π/4 → π/2 → 3π/4 → π, ticking «×1 ×2 ×3 ×4», and lands on the negative real axis. Card: (z_A)⁴ = (2√2)⁴ e^{iπ} = **−64** (boxed) 😮, then the pill «z_Aⁿ حقيقي ⇔ n مضاعف لـ 4» | وعلاش يهمّك؟ z A أس ربعة: ربعة ضرب π على ربعة، يعطي π. يعني z A أس ربعة عدد حقيقي: ناقص أربعة وستين! |
+| 33.5 – 41.5 | **The curiosity moment.** A yellow ray from O at π/4 jumps four times, π/4 → π/2 → 3π/4 → π, ticking «×1 ×2 ×3 ×4», and lands on the negative real axis. Card: (z_A)⁴ = (2√2)⁴ e^{iπ} = **−64** (boxed) 😮, then the pill «z_Aⁿ حقيقي ⇔ n مضاعف لـ 4» | وعلاش يهمّك؟ z A أس ربعة: ربعة ضرب π على ربعة يعطي π، يعني عدد حقيقي: ناقص أربعة وستين! |
 | 41.5 – 56.0 | ② ✓, ③ lights up. Triangle OAB shades in. Card: z_B / z_A = **−i**. Then two lines, each with its picture: «\|−i\| = 1 ⇐ OB = OA» (the two cyan sides get equal tick marks) and «arg(−i) = −π/2 ⇐ (OA, OB) = −π/2» (a yellow right-angle mark at O). Pill: «قائم ومتساوي الساقين في O ✓». A small extra pill: «يعني B صورة A بالدوران (O ; −π/2)» | ثلاثة: طبيعة المثلث OAB. تحسب z B على z A، تلقى ناقص i. الطويلة واحد: OA يساوي OB. والعمدة ناقص π على زوج: زاوية قائمة. إذن قائم ومتساوي الساقين في O. |
-| 56.0 – 67.5 | ③ ✓, ④ lights up. Card: \|z − z_A\| = \|z − z_B\| ⇔ **MA = MB**. A point M slides across the plane with two lines to A and B and their live lengths. Where they match it leaves a green trail, and the trail becomes the x-axis. Card: «محور [AB] = محور الفواصل» (boxed) | ربعة: مجموعة النقط M، اللي طويلة z ناقص z A، تساوي طويلة z ناقص z B. يعني MA يساوي MB: محور القطعة AB… وهنا هو محور الفواصل. |
+| 56.0 – 67.5 | ③ ✓, ④ lights up. Card: \|z − z_A\| = \|z − z_B\| ⇔ **MA = MB**. A point M slides across the plane with two lines to A and B and their live lengths. Where they match it leaves a green trail, and the trail becomes the x-axis. Card: «محور [AB] = محور الفواصل» (boxed) | ربعة: مجموعة النقط: طويلة z ناقص z A تساوي طويلة z ناقص z B؟ يعني MA يساوي MB: محور القطعة AB، وهنا هو محور الفواصل. |
 | 67.5 – 73.0 | ④ ✓. Callback: the BAC sheet comes back with its 4 questions, each one now stamped with its drawing (the mirror, the arc, the right angle, the axis). Pill: «الطويلة = مسافة 📏 · العمدة = زاوية 📐» | شفت؟ أربع أسئلة، والسر واحد: الطويلة مسافة، والعمدة زاوية. |
 | 73.0 – 82.0 | The quiz card «جرّب 🔥»: «z_B / z_A = 2i. واش هي طبيعة المثلث OAB؟» with the options popping: أ) قائم ومتساوي الساقين في O · ب) قائم في O برك · ج) متقايس الأضلاع, then «جاوب فالكومنتار 👇». The app footer appears. On «اكتب «رابط»» a comment box types «رابط», and a reply from the logo says «نبعثلك التطبيق 📲» | درك جرّب: إذا z B على z A يساوي زوج i، واش هي طبيعة المثلث OAB؟ وإذا حاب تتهنى من الرياضيات فالباك، اكتب «رابط» ونبعثلك التطبيق. |
 | 82.0 – 85.0 | *(end of voice)* The end card holds | |
@@ -63,17 +63,17 @@ Captions: word by word, `[k]` yellow for the question names and the key results 
 
 ## Voiceover (copy-ready, for recording)
 
-Math is read out in words. Commas mark the pauses. About 165 words, ≈ 82 s.
+Math is read out in words. Commas mark the pauses. About 190 words, ≈ 95 s (reel 16: 184 words, 92 s; reel 10: 151 words, 75 s).
 
 تمرين الأعداد المركبة في الباك؟ المعادلة تتبدّل، بصح الأسئلة تقريباً هي هي:
 المعادلة، الشكل الأسي، طبيعة المثلث، ومجموعة النقط.
 والسر؟ كل عدد مركب… هو نقطة.
 شوف على مثال: z مربّع، ناقص أربعة z، زائد ثمانية، يساوي صفر.
-واحد: المعادلة. دلتا يساوي ناقص سطاش، سالب، يعني زوج حلول مركّبين: زوج زائد زوج i، وزوج ناقص زوج i. هوما النقطتين A و B.
+واحد: المعادلة. دلتا سالب، يعني زوج حلول مركّبين: زوج زائد زوج i، وزوج ناقص زوج i. هوما النقطتين A و B.
 زوج: الشكل الأسي. الطويلة هي المسافة OA: زوج جذر زوج. والعمدة هي الزاوية: A راهي على المنصّف الأول، يعني π على ربعة.
-وعلاش يهمّك؟ z A أس ربعة: ربعة ضرب π على ربعة، يعطي π. يعني z A أس ربعة عدد حقيقي: ناقص أربعة وستين!
+وعلاش يهمّك؟ z A أس ربعة: ربعة ضرب π على ربعة يعطي π، يعني عدد حقيقي: ناقص أربعة وستين!
 ثلاثة: طبيعة المثلث OAB. تحسب z B على z A، تلقى ناقص i. الطويلة واحد: OA يساوي OB. والعمدة ناقص π على زوج: زاوية قائمة. إذن قائم ومتساوي الساقين في O.
-ربعة: مجموعة النقط M، اللي طويلة z ناقص z A، تساوي طويلة z ناقص z B. يعني MA يساوي MB: محور القطعة AB… وهنا هو محور الفواصل.
+ربعة: مجموعة النقط: طويلة z ناقص z A تساوي طويلة z ناقص z B؟ يعني MA يساوي MB: محور القطعة AB، وهنا هو محور الفواصل.
 شفت؟ أربع أسئلة، والسر واحد: الطويلة مسافة، والعمدة زاوية.
 درك جرّب: إذا z B على z A يساوي زوج i، واش هي طبيعة المثلث OAB؟ وإذا حاب تتهنى من الرياضيات فالباك، اكتب «رابط» ونبعثلك التطبيق.
 
