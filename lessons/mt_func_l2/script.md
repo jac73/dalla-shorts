@@ -1,10 +1,10 @@
-# Lesson video mt_func_l2: مبرهنة الحصر والنهاية الشهيرة sin(x)/x (≈ 109 s)
+# Lesson video mt_func_l2: مبرهنة الحصر والنهاية الشهيرة sin(x)/x (91.6 s)
 
-**Status:** script, waiting for the owner's review and recording. The times below are **estimates** (about 1.95 words a second, as in `mt_func_l1`). Once the voice is recorded, `tools/align.py` gives the real ones.
+**Status:** rendered. Video: `renders/lessons/mt_func_l2_91s.mp4`. Voice: `voice.flac` (85.2 s, the owner's recording). The times below come from the recording (`tools/align.py` with Whisper small, word pins from silencedetect at −30 dB / 0.06 s).
 
 **Where it plays:**
-- **In the app:** the second lesson of شعبة رياضيات (`math_tech`, unit 1 «الدوال العددية», lesson 2 `mt_func_l2`), as the «شوف الشرح» video before the worked example. The embed stops right after the summary (≈ 105 s, set `end=` from the recording), so the app footer never shows inside the app.
-- **On YouTube:** the whole file as a Short, with the app end card (`templates/quiz-footer.html`) for the last 4 s.
+- **In the app:** the second lesson of شعبة رياضيات (`math_tech`, unit 1 «الدوال العددية», lesson 2 `mt_func_l2`), as the «شوف الشرح» video before the worked example. The embed stops at **87.6 s** (`end=87`), right after the summary, so the app footer never shows inside the app.
+- **On YouTube:** the whole file as a Short, with the app end card (`templates/quiz-footer.html`) from 87.6 to 91.6 s.
 
 **What it covers (from the lesson in Supabase, read Dec 19):**
 - **Hook text:** when a limit is hard to compute directly, squeeze the function between two functions with the same limit; the most important application is lim₍ₓ→₀₎ sin x / x = 1.
@@ -46,22 +46,23 @@
   - One world that grows, chips that turn into ✓.
   - No header strip, the thin progress bar only.
 
-## Timed plan (estimated times)
+## Timed plan (real times from the voice)
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0.0 – 4.0 | The BAC card «الباك · النهايات / احسب» slides up with **lim₍ₓ→+∞₎ sin x / x**. The substitution line **sin(+∞) = ؟** with a red «؟» and a thud (≈ 2.8) | فالباك: نهاية sin x على x، عند زائد ما لا نهاية. |
-| 4.3 – 9.5 | The card moves up. A pen draws **y = sin x** left to right, bouncing between two dashed cyan rails **y = 1** and **y = −1**; tag «ما تستقرش» on the wave. Silent: the four l1 tool pills (نحلّلو · الحد الأعلى درجة · المرافق · كسر) pop greyed with ✗ | بصح sin ما عندهاش نهاية: تبقى تتقلّب بين ناقص واحد و واحد. |
-| 9.8 – 16.5 | Tool pill «🔒 نحصروها» (yellow). Two gendarme icons appear on the two rails, the wave between them. The four chips pop along the top: **① x → +∞ · ② مبرهنة الحصر · ③ x → 0 · ④ sin 3x / x** (at «أشهر نهاية») | الحل: نحصروها بين زوج دوال عندهم نفس النهاية. وبنفس الفكرة، نلقاو أشهر نهاية فالباك. |
-| 17 – 31 | Chip ① lights. Card **−1 ≤ sin x ≤ 1**, then «÷ x (x > 0)»: **−1/x ≤ sin x / x ≤ 1/x**. The rails bend into **y = 1/x** and **y = −1/x** (cyan) while the wave shrinks into **y = sin x / x** (yellow): one continuous morph. The camera pans right: the band narrows, the gendarmes ride the rails, «→ 0» under each bound (green), then «= 0» (green). The hook card's «؟» flips to **«= 0 ✓»** | نقسمو على x، وهو موجب: sin x على x، محصورة بين ناقص واحد على x، و واحد على x. والزوج يروحو لصفر… إذن هي تاني: النهاية صفر. |
-| 31.5 – 40.5 | Chip ①✓, ② lights. The theorem card, revealed in parts: **إذا g(x) ≤ f(x) ≤ h(x) بجوار a** · **و lim g = lim h = ℓ** · **فإن lim f = ℓ** (g and h cyan, f yellow, ℓ green). Beside it the two gendarmes (g, h) walk to the same point ℓ with f between them; title «مبرهنة الحصر (الدركين)» | هذي مبرهنة الحصر، كيما زوج دركيين شادين واحد بيناتهم: إذا الزوج وصلو لنفس البلاصة، هو تاني يوصل معاهم. |
-| 41 – 51.5 | «⚠️ ردبالك». Back to the rails **y = −1** and **y = 1** around sin x: they run parallel and never meet. Red «−1 ≠ 1», then «ما نستنتجو والو ✗». The line «لازم نفس النهاية» stays | بصح ردبالك: لازم نفس النهاية. sin x بين ناقص واحد و واحد، بصح ناقص واحد ماشي واحد: ما نقدرو نقولو والو. |
-| 52 – 57 | Chip ②✓, ③ lights. The camera slides left along the same curve to x = 0, where the graph has a hole (open circle, no value yet). Substitution **sin 0 / 0 = 0/0** in red; the l1 pill «🔧 نحلّلو؟» pops and is greyed with ✗ | ودرك، نفس الدالة عند الصفر: صفر على صفر، وما تتحللش. |
-| 57.5 – 72 | A lens pops out: the trigonometric circle with an angle x (silent «0 < x < π/2»): the vertical segment **sin x** (cyan), the arc **x** (yellow), the tangent segment **tan x** (green), each labelled as it is said. Card **sin x ≤ x ≤ tan x**, then «÷ sin x»: **1 ≤ x / sin x ≤ 1 / cos x**, then «نقلبو»: **cos x ≤ sin x / x ≤ 1**. Back on the plane, near 0, the curves **y = cos x** (below) and **y = 1** (above) slide in around the hump; the gendarmes jump onto them | نحصروها: فالدائرة المثلثية، sin x أقصر من القوس x، والقوس أقصر من tan x. نقسمو على sin x ونقلبو: sin x على x، بين cos x و واحد. |
-| 72.5 – 80.5 | cos x rises to 1 (arrow «→ 1»), the two bounds meet at (0 ; 1), the hole lights green. The big card **lim₍ₓ→₀₎ sin x / x = 1** with ⭐ «النهاية الشهيرة». Silent note «x < 0: نفس الشي (الدالة زوجية)» | و cos x تروح لواحد… إذن النهاية الشهيرة: sin x على x عند الصفر، تساوي واحد. |
-| 81 – 95.5 | Chip ③✓, ④ lights. BAC-style card **lim₍ₓ→₀₎ sin 3x / x**. Tool pill «🔧 تحت الكسر = داخل sin». **= lim 3 · sin 3x / (3x)**, with both 3x boxed in yellow. Silent «3x → 0». **sin 3x / (3x) → 1** in green, then **= 3 × 1 = 3** | وفالباك تجيك هكذا: sin ثلاثة x على x. نديرو تحت الكسر نفس اللي داخل sin: ثلاثة، ضرب sin ثلاثة x على ثلاثة x. هذي تروح لواحد: النهاية ثلاثة. |
-| 96 – 105 | All chips ✓. The summary table, one row at a time: **ما تقدرش تحسب؟ → احصر: g ≤ f ≤ h، نفس النهاية** · **sin x / x عند ±∞ → 0** · **sin x / x عند 0 → 1** · **sin ax / x فالباك: نديرو ax تحت**. At «وردبالك» the two sin x / x rows glow yellow side by side (1 vs 0) | الخلاصة: كي ما تقدرش تحسب، احصر. وردبالك: sin x على x، عند الصفر واحد، وعند ما لا نهاية صفر. |
-| 105 – 109 | *(YouTube only: the app embed ends before this)* End card «📚 مبرهنة الحصر والنهاية الشهيرة / التمارين تاع هذا الدرس فالتطبيق» with the app footer from `templates/quiz-footer.html` | |
+| 0.0 – 4.8 | The BAC card «الباك · النهايات / احسب النهاية» slides up with **lim₍ₓ→+∞₎ sin x / x** (already moving at frame 0). The substitution **sin(+∞)** (3.79), then **= ؟** in red with a thud and a shake (4.45) | فالباك، يطلبو منك نهاية sin x على x، عند زائد ما لا نهاية. |
+| 5.0 – 9.9 | The card docks at the bottom as the question tag «lim sin x / x = ؟» (5.0–5.7). The plane appears; a pen draws **y = sin x** (5.9–7.6); red tag «تتقلّب، ما تستقرش» (7.42); the dashed cyan rails **y = −1** (8.0) and **y = 1** (8.85). Silent: «طرق الدرس اللي فات؟» with the four l1 tools (نحلّلو · الحد الأعلى درجة · المرافق · كسر), each ✗ (6.0–9.9) | بصح sin ما عندهاش نهاية: تبقى تتقلّب بين ناقص واحد و واحد. |
+| 10.05 – 17.25 | Pill «🔒 نحصروها بين زوج دوال» (10.77). Two gendarmes take the rails, one standing on y = 1, one hanging under y = −1, the yellow dot on the wave between them (11.4). The four chips pop: **① x → +∞ · ② مبرهنة الحصر · ③ x → 0 · ④ sin 3x / x** (14.55–15.1); chip ③ glows at «أشهر نهاية» (16.1) | الحل: نحصروها بين زوج دوال عندهم نفس النهاية. وبنفس الفكرة، نلقاو أشهر نهاية فالباك. |
+| 17.83 – 28.5 | Chip ① lights. Card **−1 ≤ sin x ≤ 1**, «نقسمو على x (x > 0)» (18.92), **sin x / x** (20.16) while the wave shrinks into y = sin x / x, **−1/x ≤** (21.6) while the lower rail bends into y = −1/x, **≤ 1/x** (23.55) for the upper rail. «والزوج يروحو لصفر»: the view zooms out to x = 40 and the gendarmes walk right as the band closes, «→ 0» (24.78–26.6). The question tag flips to **«= 0 ✓»** and a green dot lights the end of the axis (27.57) | نقسمو على x، وهو موجب: sin x على x، محصورة بين ناقص واحد على x، و واحد على x. والزوج يروحو لصفر… إذن هي تاني: النهاية صفر. |
+| 28.73 – 36.5 | Chip ①✓, ② lights. The theorem card «🚓 مبرهنة الحصر (الدركين)»: **إذا g(x) ≤ f(x) ≤ h(x) بجوار a** (29.32). The gendarmes are labelled **h** and **g**, the dot **f** (30.86). **و lim g = lim h = ℓ** with a green ℓ on the axis, and the three walk to it (33.35). **فإن lim f = ℓ** (35.25) | هذي مبرهنة الحصر، كيما زوج دركيين شادين واحد بيناتهم: إذا الزوج وصلو لنفس البلاصة، هو تاني يوصل معاهم. |
+| 36.65 – 45.0 | Pill «⚠️ ردبالك». The plane goes back to sin x between y = −1 and y = 1 (36.7–37.8). Card **لازم نفس النهاية: lim g = lim h** (38.16), **−1 ≤ sin x ≤ 1** (39.91); the gendarmes walk side by side and never meet. The rails turn red with «1», «−1», «≠» (42.0), then **«−1 ≠ 1 ← ما نستنتجو والو ✗»** (43.68) | بصح ردبالك: لازم نفس النهاية. sin x بين ناقص واحد و واحد، بصح ناقص واحد ماشي واحد: ما نقدرو نقولو والو. |
+| 45.19 – 50.2 | Chip ②✓, ③ lights. The wave becomes sin x / x again and the view moves to x ∈ [−8 ; 8] around 0; the left half draws in and the graph has a hole at (0 ; 1) (46.4). Card **lim₍ₓ→₀₎ sin x / x**, **sin 0 / 0 = 0/0** in red (47.39); pill «🔧 نحلّلو؟ ✗ ماشي كثير حدود» (48.37). Pill «🔒 نحصروها» (49.68) | ودرك، نفس الدالة عند الصفر: صفر على صفر، وما تتحللش. نحصروها: |
+| 50.88 – 59.9 | A lens over the plane: the trigonometric circle, the angle x, «0 < x < π/2» (51.5). **sin x** (cyan vertical segment, 52.51), the arc **x** (yellow, 54.12), **tan x** (green tangent segment, 55.81), each added to the card **sin x ≤ x ≤ tan x**. «÷ sin x»: **1 ≤ x / sin x ≤ 1 / cos x** (57.48) | فالدائرة المثلثية، sin x أقصر من القوس x، والقوس أقصر من tan x. نقسمو على sin x ونقلبو: |
+| 59.66 – 64.5 | «نقلبو»: **cos x ≤ sin x / x ≤ 1** (59.66). The lens closes; near 0 the dashed curves **y = cos x** (61.66) and **y = 1** (62.10) slide in around the hump, with the gendarmes on them. «cos x → 1»: they slide to x = 0 and meet at (0 ; 1) (63.1–64.5) | sin x على x، بين cos x و واحد. و cos x تروح لواحد… |
+| 64.97 – 69.5 | The hole lights green (65.4). Card «⭐ النهاية الشهيرة» **lim₍ₓ→₀₎ sin x / x**, silent «و x < 0: نفس الشي (الدالة زوجية)» (66.8), **= 1** (68.47) | إذن النهاية الشهيرة: sin x على x عند الصفر، تساوي واحد. |
+| 69.80 – 82.2 | Chip ③✓, ④ lights. The plane fades. Card «الباك · احسب» **lim₍ₓ→₀₎ sin 3x / x**. Pill «🔧 تحت الكسر = داخل sin» (73.51); the x below turns red (73.85) and the 3x inside sin yellow (74.58). **= lim 3** (76.0) **×** (76.84) **sin 3x / 3x** with both 3x boxed (77.54); silent «x → 0 ← 3x → 0» (78.3); **sin 3x / 3x → 1** (79.80); **= 3 × 1 = 3** (81.03) | وفالباك تجيك هكذا: sin ثلاثة x على x. نديرو تحت الكسر نفس اللي داخل sin: ثلاثة، ضرب sin ثلاثة x على ثلاثة x. هذي تروح لواحد: النهاية ثلاثة. |
+| 82.42 – 87.6 | All chips ✓. The summary table, one row at a time (82.5–83.4): **g ≤ f ≤ h · ما تقدرش تحسب؟ احصر** · **lim₍ₓ→±∞₎ sin x / x = 0 · بين −1/x و 1/x** · **lim₍ₓ→₀₎ sin x / x = 1 · بين cos x و 1** · **lim₍ₓ→₀₎ sin 3x / x = 3 · نديرو 3x تحت**. «احصر» glows (84.93). Silent, after the voice: the two sin x / x rows glow and the pill **«⚠️ ما تخلطش: عند 0 ← 1 · عند ∞ ← 0»** (85.7) | الخلاصة: كي ما تقدرش تحسب، احصر. |
+| 87.6 – 91.6 | *(YouTube only: the app embed ends at 87.6 s)* End card «📚 مبرهنة الحصر والنهاية الشهيرة / التمارين تاع هذا الدرس فالتطبيق» with the app footer from `templates/quiz-footer.html` | |
 
 Captions: word by word, `[k]` yellow for the key words (ما عندهاش نهاية, نحصروها, نفس النهاية, مبرهنة الحصر, دركيين, ردبالك, صفر على صفر, النهاية الشهيرة, احصر), `[c]` cyan for the expressions.
 
@@ -71,9 +72,9 @@ Colour code:
 - green = the limit;
 - red = the dead ends (sin(+∞), 0/0, −1 ≠ 1).
 
-## Voiceover (copy-ready, 204 words)
+## Voiceover (as recorded)
 
-فالباك: نهاية sin x على x، عند زائد ما لا نهاية.
+فالباك، يطلبو منك نهاية sin x على x، عند زائد ما لا نهاية.
 بصح sin ما عندهاش نهاية: تبقى تتقلّب بين ناقص واحد و واحد.
 الحل: نحصروها بين زوج دوال عندهم نفس النهاية. وبنفس الفكرة، نلقاو أشهر نهاية فالباك.
 نقسمو على x، وهو موجب: sin x على x، محصورة بين ناقص واحد على x، و واحد على x. والزوج يروحو لصفر… إذن هي تاني: النهاية صفر.
@@ -83,12 +84,11 @@ Colour code:
 نحصروها: فالدائرة المثلثية، sin x أقصر من القوس x، والقوس أقصر من tan x. نقسمو على sin x ونقلبو: sin x على x، بين cos x و واحد.
 و cos x تروح لواحد… إذن النهاية الشهيرة: sin x على x عند الصفر، تساوي واحد.
 وفالباك تجيك هكذا: sin ثلاثة x على x. نديرو تحت الكسر نفس اللي داخل sin: ثلاثة، ضرب sin ثلاثة x على ثلاثة x. هذي تروح لواحد: النهاية ثلاثة.
-الخلاصة: كي ما تقدرش تحسب، احصر. وردبالك: sin x على x، عند الصفر واحد، وعند ما لا نهاية صفر.
+الخلاصة: كي ما تقدرش تحسب، احصر.
 
-**Reading notes:**
-- «sin» is read «سين», «cos» «كوس», «tan x» «طون x» (as students say it).
-- Pause on the commas: «ناقص واحد على x، و واحد على x» are two separate bounds.
-- «…» marks a short beat before the result.
+**Differences from the draft:**
+- The recording adds «يطلبو منك» in the first sentence.
+- The draft's last sentence («وردبالك: sin x على x، عند الصفر واحد، وعند ما لا نهاية صفر») is not in the recording, which stops right after «احصر» (85.24 s). The screen carries it instead: the two sin x / x rows of the summary glow and the pill «⚠️ ما تخلطش: عند 0 ← 1 · عند ∞ ← 0» appears at 85.7 s, held 1.9 s before the end card. If the owner records the line later, put it after «احصر», then move `APP_END` and `T.g23` and re-render.
 
 ## Post package (YouTube Short)
 
@@ -107,8 +107,8 @@ Colour code:
 Spell-check: «مبرهنة الحصر», «النهاية الشهيرة», «النهايات».
 
 ### Cover (thumbnail frame)
-`cover.png`: the squeeze at +∞ (≈ 28 s: the wave between ±1/x, the two gendarmes on the rails) with the title «⁦sin x / x⁩ = ؟» and «مبرهنة الحصر». The Latin part is wrapped in LRI…PDI so the right-to-left title doesn't flip it. Command, once the scene exists (adjust the time to the recording):
-`CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js lessons/mt_func_l2/index.html 28 lessons/mt_func_l2/cover.png "⁦sin x / x⁩ = ؟" "مبرهنة الحصر"`
+`cover.png`: the squeeze at +∞ (26.4 s: the wave between ±1/x, the two gendarmes near x = 30) with the title «⁦sin x / x⁩ = ؟» and «مبرهنة الحصر», placed under the plane. The Latin part is wrapped in LRI…PDI so the right-to-left title doesn't flip it. Made with:
+`CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js lessons/mt_func_l2/index.html 26.4 lessons/mt_func_l2/cover.png "⁦sin x / x⁩ = ؟" "مبرهنة الحصر" --top 1250`
 
 ### Pinned comment
 📲 تمارين هذا الدرس (وكامل دروس الباك) في تطبيق دالة: [Google Play link]
@@ -129,7 +129,7 @@ Spell-check: «مبرهنة الحصر», «النهاية الشهيرة», «�
 
 **YouTube at 48 h:**
 - views;
-- average view duration and % viewed (target ≥ 50% for a 1:49 Short);
+- average view duration and % viewed (target ≥ 50% for a 1:32 Short);
 - «viewed vs swiped away» (target ≥ 60% viewed);
 - subscribers gained;
 - Play-link clicks from the description.
@@ -161,7 +161,7 @@ Spell-check: «مبرهنة الحصر», «النهاية الشهيرة», «�
   - For x ≠ 0, sin 3x / x = 3 · sin 3x / (3x) ✔.
   - As x → 0, X = 3x → 0 and sin X / X → 1, so the limit is 3 × 1 = 3 ✔.
   - Numbers: x = 0.001 gives 2.999995 ✔.
-- **The summary:** the general step «نديرو ax تحت» gives lim₍ₓ→₀₎ sin ax / x = a for a ≠ 0. Only the method is on screen, not the formula, so lesson question 2 (sin 5x / x) stays practice ✔.
+- **The summary:** its rows repeat the video's three limits (0, 1, 3) and the step «نديرو 3x تحت». The general rule lim₍ₓ→₀₎ sin ax / x = a (a ≠ 0) is not on screen, so lesson question 2 (sin 5x / x) stays practice ✔. The silent pill «عند 0 ← 1 · عند ∞ ← 0» matches the two limits proved above ✔.
 - **No overlap with the lesson's questions or worked example:**
   - The lesson uses sin 5x / x → 5, (1 − cos x)/x² → ½, (cos x − 3)/x → 0 at −∞, and (2 + sin x)/x → 0 at +∞.
   - The video uses sin x / x at +∞ and at 0, and sin 3x / x.

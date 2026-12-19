@@ -40,6 +40,7 @@ A second series: one 9:16 video per lesson of the دالة app, in the app's ord
 | Lesson | Topic | Length | Scene | Video | Script |
 |---|---|---|---|---|---|
 | `mt_func_l1` | النهايات وحالات عدم التعيين: why 0/0 is "indeterminate" (x/x, x²/x, 2x/x → 1, 0, 2), the 7/0 trap (lim 7/(x − 1) at 1: +∞ on the right, −∞ on the left), then one tool per form: factor (0/0), the highest power (∞/∞), the conjugate (√, ∞ − ∞), one fraction (0 × ∞), and the summary table, **with a Darija voiceover**. The app embed stops at 98.5 s, before the end card | 102.5s | [`lessons/mt_func_l1`](lessons/mt_func_l1/index.html) | [`renders/lessons/mt_func_l1_102s.mp4`](renders/lessons/mt_func_l1_102s.mp4) | [`script.md`](lessons/mt_func_l1/script.md) |
+| `mt_func_l2` | مبرهنة الحصر والنهاية الشهيرة sin(x)/x: one curve, y = sin x / x, squeezed twice. At +∞ the rails y = ±1 bend into ±1/x and close in (→ 0), with two gendarmes riding them; the theorem (g ≤ f ≤ h, same limit ℓ); the trap (−1 ≤ sin x ≤ 1 proves nothing, −1 ≠ 1); at 0 the trigonometric circle gives sin x ≤ x ≤ tan x, so cos x ≤ sin x / x ≤ 1 (→ 1); then sin 3x / x = 3 and the summary table, **with a Darija voiceover**. The app embed stops at 87.6 s, before the end card | 91.6s | [`lessons/mt_func_l2`](lessons/mt_func_l2/index.html) | [`renders/lessons/mt_func_l2_91s.mp4`](renders/lessons/mt_func_l2_91s.mp4) | [`script.md`](lessons/mt_func_l2/script.md) |
 
 ## Quick start
 
