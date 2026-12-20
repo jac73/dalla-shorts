@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>معادلة المماس بثلاث أرقام</title>
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
+:root{--brand:#0945a5;--navy:#0b1626;--navy2:#12233a;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Cairo,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;will-change:transform,opacity}
+/* progress bar only (no header strip) */
+#prog{top:28px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;z-index:20}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
+/* caption */
+#cap{top:58px;left:40px;right:40px;min-height:180px;text-align:center;font-weight:900;font-size:64px;line-height:1.38;z-index:20;
+  text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.5)}
+#cap>span{display:inline-block;margin:0 8px;transform-origin:50% 70%}
+#cap>span.k{color:var(--yellow)}
+#cap>span.c{color:var(--cyan)}
+#cap>span.m{direction:ltr;unicode-bidi:isolate;font-size:.92em}
+#cap .mi{display:inline-block;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+/* cards and pills */
+.pill{font-weight:900;font-size:42px;background:rgba(8,16,30,.94);border:3px solid var(--cyan);border-radius:22px;padding:8px 26px;white-space:nowrap}
+.pill [data-tex]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.card{white-space:nowrap;background:rgba(8,16,30,.94);border:3px solid rgba(255,255,255,.14);border-radius:28px;padding:16px 34px;font-size:54px;direction:ltr;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ctr{left:50%}
+.cy{color:var(--cyan)}
+.ye{color:var(--yellow)}
+.rd{color:var(--red)}
+.gr{color:var(--green)}
+.card .ln{margin:4px 0}
+.hi{border-radius:12px;padding:0 4px}
+/* the exam sheet (hook) */
+#sheet{top:0;left:60px;width:960px;background:#f6f1e4;color:#1b2433;border-radius:18px;padding:34px 44px 40px;font-size:38px;font-weight:700;line-height:1.6;
+  box-shadow:0 30px 90px rgba(0,0,0,.6);transform-origin:50% 0}
+#sheet .sh-h{font-weight:900;font-size:40px;color:#0945a5;border-bottom:3px solid rgba(9,69,165,.25);padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between}
+#sheet .sh-h span{color:#5a6474;font-size:32px}
+#sheet [data-tex]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#sheet .fx{text-align:center;font-size:46px;margin:8px 0 12px;background:rgba(9,69,165,.07);border:3px solid rgba(9,69,165,.25);border-radius:16px;height:84px;overflow:hidden;position:relative}
+#sheet .fx .reel{position:absolute;left:0;right:0;top:0}
+#sheet .fx .reel div{height:84px;line-height:84px;direction:ltr}
+#sheet ol{list-style:none;margin-top:8px}
+#sheet li{position:relative;padding:6px 64px 6px 10px;margin:8px 0;border-radius:14px;border:3px solid transparent}
+#sheet li .n{position:absolute;right:8px;top:12px;width:46px;height:46px;border-radius:50%;background:#0945a5;color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+#sheet .slotA{display:inline-block;vertical-align:bottom;height:60px;width:64px;overflow:hidden;position:relative;background:rgba(255,210,63,.35);border-radius:10px}
+#sheet .slotA .reel{position:absolute;left:0;right:0;top:0}
+#sheet .slotA .reel div{height:60px;line-height:60px;text-align:center;direction:ltr}
+#fear{left:820px;top:1230px;font-size:150px;line-height:1}
+#stamp{top:1420px;left:50%;font-weight:900;font-size:62px;color:#e0262f;border:7px solid #e0262f;border-radius:20px;padding:0 34px;background:rgba(246,241,228,.94);white-space:nowrap}
+/* the three numbers */
+#boxes{top:262px;left:40px;width:1000px;display:flex;gap:30px;justify-content:center;direction:rtl}
+.bx{width:300px;height:190px;padding-bottom:22px;flex:none;background:rgba(8,16,30,.94);border:4px solid rgba(255,255,255,.18);border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;position:relative}
+.bx .lb{font-size:44px;direction:ltr;line-height:1.2}
+.bx .vl{font-size:70px;font-weight:900;line-height:1.1;direction:ltr;min-height:78px}
+.bx .rl{position:absolute;bottom:-38px;line-height:1.35;left:50%;transform:translateX(-50%);font-size:30px;font-weight:900;white-space:nowrap;background:#0b1626;border-radius:14px;padding:0 14px;border:3px solid currentColor}
+#bA{color:var(--ink)}
+#bF{color:var(--cyan)}
+#bD{color:var(--yellow)}
+/* the formula */
+#cLaw{top:530px}
+#cSub{top:530px}
+.fly{left:0;top:0;font-size:64px;font-weight:900;direction:ltr;z-index:15;text-shadow:0 0 20px currentColor}
+/* labels on the plane */
+.lab{left:0;top:0;font-size:40px;direction:ltr;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.7),0 0 14px rgba(11,22,38,.9)}
+/* CTA */
+#quiz{top:300px;left:40px;right:40px;padding:28px 24px 34px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#quiz .h{display:inline-block;font-weight:900;font-size:44px;background:var(--red);color:#fff;border-radius:16px;padding:4px 26px}
+#quiz .q{font-weight:900;font-size:56px;line-height:1.4;margin:16px 0 18px}
+#quiz .q [data-tex]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#quiz .opts{display:flex;justify-content:center;gap:12px}
+#quiz .op{font-weight:900;font-size:40px;background:rgba(8,16,30,.94);border:3px solid rgba(255,255,255,.22);border-radius:20px;padding:6px 16px;white-space:nowrap}
+#quiz .op b{color:var(--yellow);margin-left:8px}
+#quiz .op [data-tex]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#quiz .go{display:inline-block;margin-top:20px;font-weight:900;font-size:40px;background:var(--red);color:#fff;border-radius:18px;padding:6px 30px}
+#quiz .cbox{display:flex;align-items:center;gap:16px;background:#fff;border-radius:44px;padding:10px 12px 10px 20px;margin:24px 34px 0;color:#0b1626;direction:rtl}
+#quiz .cbox .av{width:60px;height:60px;flex:none;border-radius:50%;background:#d5dde9;font-size:36px;display:flex;align-items:center;justify-content:center}
+#quiz .cbox .in{flex:1;text-align:right;font-weight:900;font-size:44px;height:62px;line-height:62px;white-space:nowrap}
+#quiz .cbox .in i{display:inline-block;width:4px;height:44px;background:#0945a5;vertical-align:middle;margin-right:4px}
+#quiz .cbox .send{width:60px;height:60px;flex:none;border-radius:50%;background:var(--cyan);color:#06202c;font-size:32px;display:flex;align-items:center;justify-content:center;transform:scaleX(-1)}
+#quiz .rep{display:flex;align-items:center;gap:14px;margin:14px 70px 0 34px;direction:rtl}
+#quiz .rep img{width:58px;height:58px;border-radius:16px;border:3px solid #fff;flex:none}
+#quiz .rep .bub{font-weight:900;font-size:38px;background:rgba(56,214,255,.14);border:3px solid var(--cyan);border-radius:26px;padding:4px 24px;white-space:nowrap}
+/* app footer: templates/quiz-footer.html */
+#quiz .ft{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:30px;padding-top:26px;border-top:2px solid rgba(255,255,255,.12);font-weight:900;font-size:36px}
+#quiz .ft .r{display:flex;align-items:center;justify-content:center;gap:16px;white-space:nowrap;font-size:34px}
+#quiz .ft img.lg{width:72px;height:72px;border-radius:18px;border:3px solid #fff;flex:none}
+#quiz .ft .gp{display:inline-flex;align-items:center;gap:14px;direction:ltr;background:#000;border:2px solid #a6a6a6;border-radius:14px;padding:8px 24px 8px 18px;text-align:left}
+#quiz .ft .gp img{width:44px;height:48px}
+#quiz .ft .gp span{display:block;color:#fff;font-weight:700;font-size:18px;line-height:1;letter-spacing:.06em}
+#quiz .ft .gp b{display:block;color:#fff;font-weight:700;font-size:34px;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+
+  <!-- the three numbers -->
+  <div class="layer" id="boxes">
+    <div class="bx" id="bA"><div class="lb" data-tex="a"></div><div class="vl">?</div><div class="rl">معطاة</div></div>
+    <div class="bx" id="bF"><div class="lb" data-tex="f(a)"></div><div class="vl">?</div><div class="rl">النقطة 📍</div></div>
+    <div class="bx" id="bD"><div class="lb" data-tex="f'(a)"></div><div class="vl">?</div><div class="rl">الميل 📐</div></div>
+  </div>
+
+  <!-- the formula, then the same formula with the numbers -->
+  <div class="layer card ctr" id="cLaw" data-tex="y=\htmlClass{p1}{\htmlClass{ye}{f'(a)}}\,\htmlClass{p2}{(x-a)}\htmlClass{p3}{\ +\ \htmlClass{cy}{f(a)}}"></div>
+  <div class="layer card ctr" id="cSub">
+    <div class="ln" data-tex="y=\htmlClass{s1}{\htmlClass{ye}{4}}\,\htmlClass{s2}{(x-3)}\htmlClass{s3}{\ +\ \htmlClass{cy}{3}}"></div>
+    <div class="ln s4" data-tex="\boxed{\htmlClass{gr}{(T):\ y=4x-9}}"></div>
+  </div>
+  <div class="layer fly ye" id="fly1">4</div>
+  <div class="layer fly" id="fly2">3</div>
+  <div class="layer fly cy" id="fly3">3</div>
+
+  <!-- labels on the plane -->
+  <div class="layer lab" id="lA" data-tex="a=3"></div>
+  <div class="layer lab cy" id="lP" data-tex="(3\,;\,3)"></div>
+  <div class="layer lab ye" id="l1" data-tex="1"></div>
+  <div class="layer lab ye" id="l4" data-tex="4"></div>
+  <div class="layer lab gr" id="lT" data-tex="(T)"></div>
+  <div class="layer lab cy" id="lC" data-tex="(C_f)"></div>
+
+  <!-- step cards -->
+  <div class="layer card ctr" id="cF" style="top:1530px" data-tex="f(x)=x^2-2x\htmlClass{f2}{\quad\cdot\quad a=3}"></div>
+  <div class="layer card ctr" id="cFa" style="top:1530px" data-tex="\htmlClass{cy}{f(3)}=\htmlClass{g2}{9-6}\htmlClass{g3}{=\boxed{\htmlClass{cy}{3}}}"></div>
+  <div class="layer card ctr" id="cD" style="top:1530px">
+    <div class="ln" data-tex="f'(x)=\htmlClass{d1}{2x-2}"></div>
+    <div class="ln d2" data-tex="\htmlClass{ye}{f'(3)}=6-2\htmlClass{d3}{=\boxed{\htmlClass{ye}{4}}}"></div>
+  </div>
+  <div class="layer pill ctr" id="pSum" style="top:1540px;font-size:48px;border-color:var(--green)">3 أرقام · <span class="gr">سطر واحد ✓</span></div>
+
+  <!-- mini CTA -->
+  <div class="layer pill ctr" id="miniCta" style="top:1770px;font-size:38px;border-color:var(--yellow)">📲 حاب التطبيق؟ اكتب «<span class="ye">رابط</span>» 👇</div>
+
+  <!-- hook: the BAC function exercise -->
+  <div class="layer" id="sheet">
+    <div class="sh-h">التمرين الثاني: الدوال العددية <span>(07 نقاط)</span></div>
+    <div><span data-tex="f"></span> الدالة المعرفة على <span data-tex="\mathbb{R}"></span> بـ:</div>
+    <div class="fx"><div class="reel" id="reelF"></div></div>
+    <ol>
+      <li><span class="n">1</span>احسب نهايات <span data-tex="f"></span> عند أطراف مجال التعريف.</li>
+      <li><span class="n">2</span>ادرس اتجاه تغير <span data-tex="f"></span> ثم شكّل جدول تغيراتها.</li>
+      <li id="q3"><span class="n">3</span>اكتب <span class="hi" id="hl">معادلة المماس <span data-tex="(T)"></span></span> لـ <span data-tex="(C_f)"></span> عند النقطة ذات الفاصلة <span class="slotA"><span class="reel" id="reelA"></span></span></li>
+      <li><span class="n">4</span>ارسم <span data-tex="(T)"></span> و <span data-tex="(C_f)"></span>.</li>
+    </ol>
+  </div>
+  <div class="layer" id="fear">😰</div>
+  <div class="layer" id="stamp">📅 تقريباً فكل تمرين دوال</div>
+
+  <!-- CTA: the challenge, comment «رابط», the footer -->
+  <div class="layer" id="quiz" style="z-index:18">
+    <div class="h">جرّب 🔥</div>
+    <div class="q"><span data-tex="f(x)=x^2"></span> و <span data-tex="a=-1"></span><br>واش هي <span class="ye">معادلة المماس</span> <span data-tex="(T)"></span>؟</div>
+    <div class="opts">
+      <div class="op"><b>أ)</b><span data-tex="y=-2x-1"></span></div>
+      <div class="op"><b>ب)</b><span data-tex="y=-2x+3"></span></div>
+      <div class="op"><b>ج)</b><span data-tex="y=x-1"></span></div>
+    </div>
+    <div class="go">جاوب فالكومنتار 👇</div>
+    <div class="cbox"><div class="av">👤</div><div class="in"><span id="typed"></span><i id="caret"></i></div><div class="send">➤</div></div>
+    <div class="rep"><img src="../../assets/logo.jpg" alt=""><div class="bub">نبعثلك <span class="cy">التطبيق</span> 📲</div></div>
+    <div class="ft"><div class="r"><img class="lg" src="../../assets/logo.jpg" alt=""><div style="text-align:right">هبط تطبيق <span style="color:var(--cyan)">دالة</span> باش تتهنى من الرياضيات فالباك</div></div><div class="gp"><img src="../../assets/google-play-icon.svg" alt=""><div><span>GET IT ON</span><b>Google Play</b></div></div></div>
+  </div>
+
+  <div class="layer" id="prog"><i></i></div>
+  <div class="layer" id="cap"></div>
+</div>
+
+<script>
+const DUR = 64.0;
+const W = 1080, H = 1920;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+
+window.VOICE = { src: 'voice.flac', t: 0 };
+window.SFX_GAIN = -3;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const win = (t, a, b, f = .35) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+function pop(el, t, a, b, base = '') {
+  const i = seg(t, a, a + .35), u = seg(t, b - .3, b), o = Math.min(i, 1 - u);
+  el.style.opacity = o;
+  el.style.transform = `${base} scale(${o <= 0 ? .6 : lerp(.6, 1, eBack(i)) * lerp(1, .9, u)})`;
+  el.style.display = o > 0 ? '' : 'none';
+  return o;
+}
+const show = (el, p, dy = 18) => { el.style.opacity = p; el.style.transform = `translateY(${dy * (1 - eOut(p))}px) scale(${lerp(1.25, 1, eOut(p))})`; };
+const reveal = (root, cls, t, a) => root.querySelectorAll('.' + cls).forEach(e => { const p = seg(t, a, a + .3); show(e, p); e.style.display = e.tagName === 'DIV' ? (p > 0 ? '' : 'none') : 'inline-block'; });
+const CY = '#38d6ff', YE = '#ffd23f', RD = '#ff4d5e', GR = '#3ee08f', INK = '#eaf2ff';
+const KX = { throwOnError: false, trust: true, strict: false };
+document.querySelectorAll('[data-tex]').forEach(el => katex.render(el.dataset.tex, el, KX));
+
+// the slot machines on the sheet: the function and the abscissa change, the question stays
+const FNS = ['f(x)=(x+1)e^{-x}', 'f(x)=x-\\ln x', 'f(x)=\\dfrac{x^2}{x-1}', 'f(x)=x-2+e^{-x}', 'f(x)=x\\,(2-\\ln x)', 'f(x)=x^3-3x+1'];
+const ABS = ['0', '1', '2', '-1', 'e', '3'];
+const fillReel = (id, list, rep) => { const r = $(id); for (let k = 0; k < rep; k++) list.forEach(s => { const d = document.createElement('div'); katex.render(s, d, KX); r.appendChild(d); }); };
+fillReel('reelF', FNS, 3); fillReel('reelA', ABS, 3);
+
+// ---------- script: voice segments -> captions ----------
+// [voice start, voice end, text]. Timings come from the voice track (tools/align.py + a finer silencedetect pass).
+// [k] yellow, [c] cyan, $tex$ math, '|' splits a caption chunk, word@12.3 pins a word to a time.
+const V = [
+  [0.00, 1.11, '[k]سؤال [k]المماس@0.35 في [c]الباك؟@0.75'],
+  [1.86, 3.92, 'يجي [k]تقريباً@2.24 في كل@2.42 [c]تمرين@3.0 [c]دوال@3.3'],
+  [4.75, 6.12, 'وتجاوبو [k]بثلاث@5.2 [k]أرقام@5.45 برك@5.71'],
+  [6.69, 9.71, "$a$، [c]$f(a)$@7.64 و [k]$f'(a)$@9.08"],
+  [10.36, 10.94, '[k]والقانون:'],
+  [11.41, 17.23, "$y=$ [k]$f'(a)$@12.61 $(x-a)$@14.42 [c]$+f(a)$@16.21"],
+  [17.78, 18.07, '[k]مثال:'],
+  [18.96, 22.46, '[c]$f(x)=x^2-2x$'],
+  [22.86, 24.17, 'و [k]$a=3$@23.6'],
+  [24.76, 28.00, '[c]$f(3)=$ $9-6$@25.88 [c]$=3$@27.33'],
+  [28.55, 29.21, 'هذي هي [c]النقطة@28.85'],
+  [29.84, 32.64, '[k]المشتقة:@29.84 $2x-2$@30.92'],
+  [32.96, 34.99, "[k]$f'(3)$ $=$@34.08 [k]$4$@34.70"],
+  [35.72, 36.42, 'هذا هو [k]الميل@36.0'],
+  [37.11, 37.51, '[k]نعوّضو:'],
+  [38.16, 42.69, '$y=$ [k]$4$@39.31 $(x-3)$@40.34 [c]$+3$@41.89'],
+  [43.15, 46.54, 'يعني@43.15 | [k]$y=4x-9$@44.03'],
+  [46.93, 49.07, 'شفت؟ [k]ثلاث@47.59 [k]أرقام@47.85 | وسطر@48.51 [c]واحد@48.79'],
+  [49.69, 50.27, 'درك [k]جرّب:'],
+  [50.87, 53.46, '[k]المماس تاع@51.3 [c]$x^2$@51.6 عند@52.31 [k]$-1$@52.82'],
+  [54.11, 55.96, '[k]أ،@54.11 [k]ب@54.75 ولا@55.61 [k]ج؟@55.75'],
+  [56.75, 58.56, 'وإذا حاب [k]تتهنى@57.3 | من [c]الرياضيات@57.7 [k]فالباك@58.1'],
+  [58.98, 60.84, 'اكتب [k]«رابط»@59.2 | ونبعثلك@59.94 [c]التطبيق@60.45'],
+];
+const CHUNKS = [];
+V.forEach(([a, e, text]) => {
+  const words = []; let brk = false;
+  text.split(/\s+/).forEach(tok => {
+    if (tok === '|') { brk = true; return; }
+    let cls = '', at = null, m;
+    if ((m = tok.match(/^\[(k|c)\](.*)$/))) { cls = m[1]; tok = m[2]; }
+    if ((m = tok.match(/^(.*)@(\d+(?:\.\d+)?)$/))) { tok = m[1]; at = +m[2]; }
+    let suf = ''; if ((m = tok.match(/^(\$.*\$)([؟?!.,،:]+)$/))) { tok = m[1]; suf = m[2]; }
+    const math = /^\$.*\$$/.test(tok);
+    const w = math ? 3 : tok.replace(/[^؀-ۿ\w]/g, '').length + 1;
+    words.push({ txt: math ? tok.slice(1, -1) : tok, cls, math, suf, at, w, brk }); brk = false;
+  });
+  const marks = [{ i: 0, t: a }]; words.forEach((w, i) => { if (w.at != null && i > 0) marks.push({ i, t: w.at }); });
+  marks.push({ i: words.length, t: e });
+  for (let k = 0; k < marks.length - 1; k++) {
+    const ws = words.slice(marks[k].i, marks[k + 1].i), tot = ws.reduce((s, w) => s + w.w, 0);
+    let acc = 0; ws.forEach(w => { w.t = marks[k].t - .05 + (marks[k + 1].t - marks[k].t) * acc / tot; acc += w.w; });
+  }
+  let cur = null;
+  words.forEach((w, i) => { if (i === 0 || w.brk) { cur = { words: [], e }; CHUNKS.push(cur); } cur.words.push(w); });
+});
+CHUNKS.forEach(C => { C.a = Math.max(0, C.words[0].t); C.ltr = C.words.every(w => !/[؀-ۿ]/.test(w.txt)); });
+CHUNKS.forEach((C, i) => {
+  const next = CHUNKS[i + 1];
+  C.b = next && next.a - C.e < 1.4 ? next.a : C.e + .7;
+  C.html = C.words.map(w => w.math
+    ? (w.suf ? `<span class="${w.cls}"><span class="mi">${katex.renderToString(w.txt, KX)}</span>${w.suf}</span>` : `<span class="m ${w.cls}">${katex.renderToString(w.txt, KX)}</span>`)
+    : `<span class="${w.cls}"${/[؀-ۿ]/.test(w.txt) ? '' : ' dir="ltr"'}>${w.txt}</span>`).join(' ');
+});
+let capIdx = -2;
+function renderCaption(t) {
+  const ci = CHUNKS.findIndex(C => t >= C.a && t < C.b), cap = $('cap');
+  if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; cap.style.direction = ci >= 0 && CHUNKS[ci].ltr ? 'ltr' : 'rtl'; }
+  if (ci < 0) return;
+  const C = CHUNKS[ci];
+  [...cap.children].forEach((sp, i) => {
+    const p = seg(t, C.words[i].t, C.words[i].t + .2);
+    sp.style.opacity = p > 0 || t < .05 && i === 0 ? 1 : 0;
+    sp.style.transform = `scale(${p > 0 ? lerp(1.35, 1, eOut(p)) : 1})`;
+  });
+  cap.style.opacity = 1 - seg(t, C.b - .12, C.b);
+}
+
+// ---------- timeline (voice times) ----------
+const T = {
+  scroll: [0, 1.1], fear: 0.35, hl: 0.35, spin: [1.86, 3.85], stamp: 3.0, sheetOut: [4.75, 5.25],
+  box: i => 5.2 + i * .22, aOn: 6.69, fOn: 7.64, dOn: 9.08,
+  law: 10.36, p1: 12.61, p2: 14.42, p3: 16.21, lawOut: 37.11,
+  mini: [14.0, 20.0],
+  plane: [17.78, 18.6], cF: 18.96, curve: [20.29, 22.4], a3: 23.6, aFill: 23.9,
+  fa: 24.76, g2: 25.88, climb: [25.88, 27.6], g3: 27.33, fFill: 27.75, pt: 28.55,
+  der: 29.84, d1: 30.92, d2: 32.96, run: 33.3, rise: [33.9, 34.7], d3: 34.70, dFill: 34.70, slope: 35.72,
+  sub: 37.11, s1: 39.31, s2: 40.34, s3: 41.89, rot: [39.31, 42.69], s4: 44.03, snap: 45.85,
+  sum: [47.59, 47.85, 48.1], pSum: 48.51,
+  cta: 49.69, q: 50.87, opts: [54.11, 54.75, 55.75], go: 56.3, ft: 57.3, type: [59.1, 59.6], send: 59.75, rep: 60.0,
+};
+
+// ---------- the plane ----------
+const X0 = -1.6, X1 = 5.2, Y0 = -2.2, Y1 = 8.8;
+const PX0 = 80, PX1 = 1000, PY0 = 1490, PY1 = 780;   // pixel box of the plane
+const SX = (PX1 - PX0) / (X1 - X0), SY = (PY0 - PY1) / (Y1 - Y0);
+const px = x => PX0 + (x - X0) * SX, py = y => PY0 - (y - Y0) * SY;
+const f = x => x * x - 2 * x;
+
+function drawBg() {
+  ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(56,214,255,.05)'; ctx.lineWidth = 2;
+  for (let x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+function arrowHead(g, x, y, ang, s, color) {
+  g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = color;
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(-s, -s * .55); g.lineTo(-s, s * .55); g.closePath(); g.fill(); g.restore();
+}
+// x range where the curve stays in the box
+const CX0 = 1 - Math.sqrt(1 + Y1), CX1 = Math.min(X1, 1 + Math.sqrt(1 + Y1));
+function curvePath(xa, xb) {
+  ctx.beginPath();
+  const n = 200;
+  for (let k = 0; k <= n; k++) { const x = xa + (xb - xa) * k / n; k ? ctx.lineTo(px(x), py(f(x))) : ctx.moveTo(px(x), py(f(x))); }
+}
+// a line through (3 ; 3) with slope m, clipped to the box
+function linePath(m) {
+  const pts = [];
+  [X0, X1].forEach(x => { const y = 3 + m * (x - 3); if (y >= Y0 && y <= Y1) pts.push([x, y]); });
+  if (Math.abs(m) > 1e-6) [Y0, Y1].forEach(y => { const x = 3 + (y - 3) / m; if (x >= X0 && x <= X1) pts.push([x, y]); });
+  pts.sort((p, q) => p[0] - q[0]);
+  ctx.beginPath(); ctx.moveTo(px(pts[0][0]), py(pts[0][1])); ctx.lineTo(px(pts[pts.length - 1][0]), py(pts[pts.length - 1][1]));
+}
+function drawPlane(t) {
+  const a = seg(t, ...T.plane) * (1 - seg(t, T.cta - .1, T.cta + .5));
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.direction = 'ltr';
+  const ax = eOut(seg(t, T.plane[0], T.plane[0] + .6));
+  // axes
+  ctx.strokeStyle = 'rgba(234,242,255,.75)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(PX0, py(0)); ctx.lineTo(lerp(PX0, PX1, ax), py(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(px(0), PY0); ctx.lineTo(px(0), lerp(PY0, PY1, ax)); ctx.stroke();
+  if (ax > .95) { arrowHead(ctx, PX1 + 6, py(0), 0, 20, 'rgba(234,242,255,.75)'); arrowHead(ctx, px(0), PY1 - 6, -Math.PI / 2, 20, 'rgba(234,242,255,.75)'); }
+  ctx.fillStyle = 'rgba(234,242,255,.6)'; ctx.font = '700 30px "DejaVu Sans", sans-serif'; ctx.textAlign = 'center';
+  [-1, 1, 2, 3, 4, 5].forEach(k => { if (k === 5 && px(5) > PX1 - 30) return; ctx.fillRect(px(k) - 1.5, py(0) - 8, 3, 16); ctx.fillText(String(k).replace('-', '−'), px(k), py(0) + 40); });
+  ctx.textAlign = 'right';
+  [-2, 2, 4, 6, 8].forEach(k => { ctx.fillRect(px(0) - 8, py(k) - 1.5, 16, 3); ctx.fillText(String(k).replace('-', '−'), px(0) - 16, py(k) + 10); });
+  ctx.fillText('O', px(0) - 12, py(0) + 38);
+
+  // the curve
+  const cp = eIO(seg(t, ...T.curve));
+  if (cp > 0) {
+    ctx.save(); ctx.strokeStyle = CY; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.shadowColor = CY; ctx.shadowBlur = 12;
+    curvePath(CX0, lerp(CX0, CX1, cp)); ctx.stroke(); ctx.restore();
+  }
+  // a = 3 on the axis
+  const ap = seg(t, T.a3, T.a3 + .4);
+  if (ap > 0) {
+    ctx.save(); ctx.fillStyle = INK; ctx.shadowColor = INK; ctx.shadowBlur = 20;
+    const pulse = 1 + .25 * Math.sin(Math.PI * seg(t, T.a3, T.a3 + .6));
+    ctx.beginPath(); ctx.arc(px(3), py(0), 12 * eBack(ap) * pulse, 0, 7); ctx.fill(); ctx.restore();
+  }
+  // f(3) = 3: the dot climbs from the axis to the curve
+  const cl = eIO(seg(t, ...T.climb));
+  if (cl > 0) {
+    const y = lerp(0, 3, cl);
+    ctx.save(); ctx.strokeStyle = CY; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+    ctx.beginPath(); ctx.moveTo(px(3), py(0)); ctx.lineTo(px(3), py(y)); ctx.stroke();
+    // the height, read on the y-axis
+    const hy = seg(t, T.fFill, T.fFill + .5);
+    if (hy > 0) { ctx.globalAlpha *= hy; ctx.beginPath(); ctx.moveTo(px(3), py(3)); ctx.lineTo(lerp(px(3), px(0), eOut(hy)), py(3)); ctx.stroke(); }
+    ctx.restore();
+    ctx.save(); ctx.fillStyle = CY; ctx.shadowColor = CY; ctx.shadowBlur = 26;
+    const glow = 1 + .35 * Math.sin(Math.PI * seg(t, T.fFill, T.fFill + .5));
+    ctx.beginPath(); ctx.arc(px(3), py(y), 15 * glow, 0, 7); ctx.fill(); ctx.restore();
+  }
+  // f'(3) = 4: the slope triangle, 1 across then 4 up
+  const r1 = seg(t, T.run, T.run + .45), r2 = eOut(seg(t, ...T.rise));
+  const trA = 1 - seg(t, T.sum[0] - .4, T.sum[0]);
+  if (r1 > 0 && trA > 0) {
+    ctx.save(); ctx.globalAlpha *= trA; ctx.strokeStyle = YE; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.shadowColor = YE; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.moveTo(px(3), py(3)); ctx.lineTo(px(3 + eOut(r1)), py(3)); ctx.stroke();
+    if (r2 > 0) { ctx.beginPath(); ctx.moveTo(px(4), py(3)); ctx.lineTo(px(4), py(3 + 4 * r2)); ctx.stroke(); }
+    if (r2 >= 1) arrowHead(ctx, px(4), py(7) - 4, -Math.PI / 2, 22, YE);
+    ctx.restore();
+  }
+  // the tangent: a line through the point turns until its slope is 4, then snaps on
+  const rp = eIO(seg(t, ...T.rot)), ra = seg(t, T.rot[0], T.rot[0] + .3);
+  if (ra > 0) {
+    const m = Math.tan(lerp(0, Math.atan(4), rp));
+    const done = t >= T.rot[1];
+    ctx.save(); ctx.globalAlpha *= ra;
+    ctx.strokeStyle = done ? GR : INK; ctx.lineWidth = done ? 7 : 5; ctx.lineCap = 'round';
+    ctx.shadowColor = done ? GR : INK; ctx.shadowBlur = done ? 18 + 30 * Math.sin(Math.PI * seg(t, T.snap, T.snap + .6)) : 6;
+    linePath(m); ctx.stroke(); ctx.restore();
+    // redraw the point on top
+    ctx.save(); ctx.fillStyle = CY; ctx.shadowColor = CY; ctx.shadowBlur = 26;
+    ctx.beginPath(); ctx.arc(px(3), py(3), 15, 0, 7); ctx.fill(); ctx.restore();
+    // the touch: a ring that pulses at the point
+    const sn = seg(t, T.snap, T.snap + .8);
+    if (sn > 0 && sn < 1) { ctx.save(); ctx.strokeStyle = GR; ctx.lineWidth = 5; ctx.globalAlpha *= 1 - sn; ctx.beginPath(); ctx.arc(px(3), py(3), 18 + 60 * sn, 0, 7); ctx.stroke(); ctx.restore(); }
+  }
+  ctx.restore();
+}
+
+// ---------- sound cues ----------
+window.SFX = [];
+const sfx = (t, s) => window.SFX.push({ t, s });
+sfx(.05, 'whoosh'); sfx(T.fear, 'pop'); sfx(T.spin[0], 'whoosh'); [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => sfx(T.spin[0] + .2 + i * .2, 'tick')); sfx(T.stamp, 'thud');
+sfx(T.sheetOut[0], 'whoosh'); [0, 1, 2].forEach(i => sfx(T.box(i), 'pop'));
+sfx(T.aOn, 'tick'); sfx(T.fOn, 'tick'); sfx(T.dOn, 'tick');
+sfx(T.law, 'whoosh'); sfx(T.p1, 'tick'); sfx(T.p2, 'tick'); sfx(T.p3, 'tick'); sfx(T.mini[0], 'pop');
+sfx(T.plane[0] + .1, 'whoosh'); sfx(T.cF, 'pop'); sfx(T.a3, 'pop'); sfx(T.aFill, 'ding');
+sfx(T.fa, 'pop'); sfx(T.climb[0], 'whoosh'); sfx(T.fFill, 'ding');
+sfx(T.der, 'pop'); sfx(T.d1, 'pop'); sfx(T.run, 'tick'); sfx(T.rise[0], 'tick'); sfx(T.dFill, 'ding');
+sfx(T.sub, 'whoosh'); sfx(T.s1, 'pop'); sfx(T.s2, 'pop'); sfx(T.s3, 'pop'); sfx(T.s4, 'pop'); sfx(T.snap, 'ding');
+T.sum.forEach(s => sfx(s, 'tick')); sfx(T.pSum, 'ding');
+sfx(T.cta, 'whoosh'); sfx(T.q, 'pop'); T.opts.forEach(o => sfx(o, 'tick')); sfx(T.go, 'pop');
+[0, 1, 2, 3].forEach(i => sfx(T.type[0] + i * .12, 'tick')); sfx(T.send, 'pop'); sfx(T.rep, 'notif'); sfx(T.ft, 'ding');
+
+function place(el, x, y) { el.style.left = x + 'px'; el.style.top = y + 'px'; }
+function lab(id, t, a, b, x, y, anchor = 'translate(-50%,-50%)') {
+  const el = $(id), p = seg(t, a, a + .35) * (1 - seg(t, b - .3, b));
+  el.style.display = p > 0 ? '' : 'none'; el.style.opacity = p; place(el, x, y);
+  el.style.transform = `${anchor} scale(${lerp(.6, 1, eBack(seg(t, a, a + .35)))})`;
+}
+// one of the three boxes: empty, active (glowing), filled with its number
+const BOX = [
+  { el: $('bA'), col: INK, on: T.aOn, fill: T.aFill, val: '3', role: T.aOn },
+  { el: $('bF'), col: CY, on: T.fOn, fill: T.fFill, val: '3', role: T.pt },
+  { el: $('bD'), col: YE, on: T.dOn, fill: T.dFill, val: '4', role: T.slope },
+];
+function boxes(t) {
+  const ba = seg(t, T.box(0) - .1, T.box(0) + .2) * (1 - seg(t, T.cta - .3, T.cta + .1));
+  $('boxes').style.display = ba > 0 ? '' : 'none'; $('boxes').style.opacity = ba;
+  BOX.forEach((B, i) => {
+    const ip = seg(t, T.box(i), T.box(i) + .3), el = B.el;
+    const lit = t >= B.on, full = t >= B.fill;
+    let sc = ip > 0 ? lerp(.4, 1, eBack(ip)) : .01;
+    sc *= 1 + .12 * Math.sin(Math.PI * seg(t, B.on, B.on + .4)) + .15 * Math.sin(Math.PI * seg(t, B.fill, B.fill + .4));
+    sc *= 1 + .12 * Math.sin(Math.PI * seg(t, T.sum[i], T.sum[i] + .35));
+    el.style.transform = `scale(${sc})`;
+    el.style.borderColor = lit ? B.col : 'rgba(255,255,255,.18)';
+    el.style.boxShadow = lit ? `0 0 ${full ? 22 : 34}px ${B.col}77` : 'none';
+    el.querySelector('.lb').style.opacity = lit ? 1 : .55;
+    const v = el.querySelector('.vl');
+    const txt = full ? B.val : '?';
+    if (v.textContent !== txt) v.textContent = txt;
+    v.style.opacity = full ? 1 : .35;
+    v.style.transform = `scale(${full ? lerp(1.8, 1, eOut(seg(t, B.fill, B.fill + .35))) : 1})`;
+    const r = el.querySelector('.rl'), rp = seg(t, B.role, B.role + .35);
+    r.style.opacity = rp; r.style.transform = `translateX(-50%) scale(${lerp(.6, 1, eBack(rp))})`;
+  });
+}
+// a number flies from its box into the formula
+function flyer(id, t, a, from, to) {
+  const el = $(id), p = seg(t, a - .45, a);
+  if (p <= 0 || p >= 1) { el.style.display = 'none'; return; }
+  const r1 = from.getBoundingClientRect(), r2 = to.getBoundingClientRect();
+  const x = lerp(r1.left + r1.width / 2, r2.left + r2.width / 2, eIO(p)), y = lerp(r1.top + r1.height / 2, r2.top + r2.height / 2, eIO(p)) - 120 * Math.sin(Math.PI * p);
+  el.style.display = ''; el.style.opacity = 1; place(el, x, y);
+  el.style.transform = `translate(-50%,-50%) scale(${lerp(1.2, .9, p)})`;
+}
+
+function renderAt(t) {
+  ctx.clearRect(0, 0, W, H);
+  drawBg();
+  drawPlane(t);
+  $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
+  renderCaption(t);
+
+  // ---- hook: the exam sheet ----
+  const sh = $('sheet'), sa = 1 - seg(t, ...T.sheetOut);
+  sh.style.display = sa > 0 ? '' : 'none';
+  if (sa > 0) {
+    const sc = eOut(seg(t, ...T.scroll)), fo = eIO(seg(t, ...T.sheetOut));
+    const shk = seg(t, T.stamp, T.stamp + .1) * (1 - seg(t, T.stamp + .3, T.stamp + .45));
+    const dx = shk > 0 ? 12 * Math.sin(t * 70) : 0;
+    sh.style.opacity = sa;
+    sh.style.transform = `translate(${dx}px, ${lerp(lerp(1000, 330, sc), 700, fo)}px) scale(${lerp(1.04, .3, fo)}) rotate(${lerp(-1.5, 0, sc)}deg)`;
+    const g = seg(t, T.hl - .1, T.hl + .25);
+    $('hl').style.background = `rgba(255,210,63,${.6 * g})`;
+    $('q3').style.borderColor = `rgba(224,166,0,${g})`;
+    $('q3').style.background = `rgba(255,210,63,${.18 * g})`;
+    $('q3').style.transform = `scale(${1 + .03 * Math.sin(Math.PI * seg(t, T.hl, T.hl + .4))})`;
+    // the slot machines: 2 full turns, landing back on the first item
+    const sp = eOut(seg(t, ...T.spin));
+    $('reelF').style.transform = `translateY(${-84 * sp * FNS.length * 2}px)`;
+    $('reelA').style.transform = `translateY(${-60 * sp * ABS.length * 2}px)`;
+  }
+  pop($('fear'), t, T.fear, T.sheetOut[1]);
+  $('fear').style.transform += ` rotate(${6 * Math.sin(t * 30) * seg(t, 1.0, 1.4)}deg)`;
+  const sp = seg(t, T.stamp, T.stamp + .3);
+  $('stamp').style.display = sp > 0 && t < T.sheetOut[1] ? '' : 'none';
+  $('stamp').style.opacity = sp * (1 - seg(t, T.sheetOut[0], T.sheetOut[1]));
+  $('stamp').style.transform = `translateX(-50%) rotate(-5deg) scale(${lerp(1.9, 1, eOut(sp))})`;
+
+  // ---- the three numbers ----
+  boxes(t);
+
+  // ---- the formula ----
+  const law = $('cLaw');
+  pop(law, t, T.law, T.lawOut + .3, 'translateX(-50%)');
+  [['p1', T.p1, YE], ['p2', T.p2, INK], ['p3', T.p3, CY]].forEach(([c, a, col]) => {
+    const g = win(t, a, a + 1.5, .25);
+    law.querySelectorAll('.' + c).forEach(e => { e.style.display = 'inline-block'; e.style.borderRadius = '10px'; e.style.background = `rgba(255,255,255,${.12 * g})`; e.style.boxShadow = `0 0 ${24 * g}px ${col}88`; e.style.transform = `scale(${1 + .12 * g})`; });
+  });
+  const sub = $('cSub');
+  pop(sub, t, T.sub + .2, T.cta + .2, 'translateX(-50%)');
+  const s1 = sub.querySelector('.s1'), s2 = sub.querySelector('.s2'), s3 = sub.querySelector('.s3');
+  if (t > T.sub + .2) {
+    reveal(sub, 's1', t, T.s1); reveal(sub, 's2', t, T.s2); reveal(sub, 's3', t, T.s3); reveal(sub, 's4', t, T.s4);
+    sub.style.boxShadow = `0 0 ${40 * win(t, T.snap, T.cta, .3)}px rgba(62,224,143,.45)`;
+    flyer('fly1', t, T.s1, $('bD').querySelector('.vl'), s1);
+    flyer('fly2', t, T.s2, $('bA').querySelector('.vl'), s2);
+    flyer('fly3', t, T.s3, $('bF').querySelector('.vl'), s3);
+  } else ['fly1', 'fly2', 'fly3'].forEach(id => $(id).style.display = 'none');
+
+  // ---- labels on the plane ----
+  const end = T.cta + .3;
+  lab('lC', t, T.curve[1] - .2, end, px(-0.95), py(f(-0.95)) - 10, 'translate(-100%,-50%)');
+  lab('lA', t, T.a3, T.rot[0], px(3) + 18, py(0) + 70, 'translate(-50%,-50%)');
+  lab('lP', t, T.pt, end, px(3) - 26, py(3) - 44, 'translate(-100%,-50%)');
+  lab('l1', t, T.run + .2, T.sum[0], px(3.5), py(3) + 36);
+  lab('l4', t, T.rise[1], T.sum[0], px(4) + 40, py(5));
+  lab('lT', t, T.snap, end, px(4.25) + 26, py(8), 'translate(0,-50%)');
+
+  // ---- step cards ----
+  pop($('cF'), t, T.cF, T.fa, 'translateX(-50%)');
+  reveal($('cF'), 'f2', t, T.a3);
+  pop($('cFa'), t, T.fa, T.der, 'translateX(-50%)');
+  reveal($('cFa'), 'g2', t, T.g2); reveal($('cFa'), 'g3', t, T.g3);
+  $('cFa').style.boxShadow = `0 0 ${40 * win(t, T.fFill, T.der, .3)}px rgba(56,214,255,.45)`;
+  pop($('cD'), t, T.der, T.sub, 'translateX(-50%)');
+  reveal($('cD'), 'd1', t, T.d1); reveal($('cD'), 'd2', t, T.d2); reveal($('cD'), 'd3', t, T.d3);
+  $('cD').style.boxShadow = `0 0 ${40 * win(t, T.dFill, T.sub, .3)}px rgba(255,210,63,.45)`;
+  pop($('pSum'), t, T.pSum, T.cta + .2, 'translateX(-50%)');
+  pop($('miniCta'), t, T.mini[0], T.mini[1], 'translateX(-50%)');
+
+  // ---- CTA ----
+  const qz = $('quiz');
+  pop(qz, t, T.cta, DUR + 1);
+  const qq = seg(t, T.q, T.q + .3); qz.querySelector('.q').style.opacity = qq;
+  qz.querySelectorAll('.op').forEach((o, i) => { const p = seg(t, T.opts[i], T.opts[i] + .3); o.style.opacity = p; o.style.transform = `translateY(${30 * (1 - eOut(p))}px) scale(${1 + .05 * Math.max(0, Math.sin(t * 4 - i * .8)) * seg(t, T.go, T.go + .3)})`; });
+  const go = qz.querySelector('.go'), gp = seg(t, T.go, T.go + .3); go.style.opacity = gp; go.style.transform = `scale(${gp ? 1 + .04 * Math.sin(t * 8) : 1})`;
+  const cb = qz.querySelector('.cbox'), cbp = seg(t, T.type[0] - .4, T.type[0] - .1); cb.style.opacity = cbp; cb.style.transform = `translateY(${20 * (1 - eOut(cbp))}px)`;
+  const ty = seg(t, ...T.type), word = 'رابط';
+  $('typed').textContent = word.slice(0, Math.round(ty * word.length));
+  $('caret').style.opacity = t < T.send && Math.floor(t * 3) % 2 === 0 ? 1 : 0;
+  const snd = qz.querySelector('.send'), sn = seg(t, T.send, T.send + .3);
+  snd.style.transform = `scaleX(-1) scale(${1 - .25 * Math.sin(sn * Math.PI)})`;
+  const rep = qz.querySelector('.rep'), rp = seg(t, T.rep, T.rep + .35);
+  rep.style.opacity = rp; rep.style.transform = `translateY(${24 * (1 - eOut(rp))}px) scale(${lerp(.8, 1, eBack(rp))})`;
+  const ft = qz.querySelector('.ft'), fq = seg(t, T.ft, T.ft + .4); ft.style.opacity = fq; ft.style.transform = `translateY(${20 * (1 - eOut(fq))}px)`;
+}
+window.renderAt = renderAt;
+window.DUR = DUR;
+window.SFX.sort((a, b) => a.t - b.t);
+
+// live preview: click to play with the voice
+if (!window.__RENDER__) {
+  const au = new Audio('voice.flac'); let t0 = performance.now();
+  document.addEventListener('click', () => { if (au.paused) { au.currentTime = 0; au.play(); } else au.pause(); });
+  const loop = () => { renderAt(au.paused ? ((performance.now() - t0) / 1000) % DUR : au.currentTime); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>

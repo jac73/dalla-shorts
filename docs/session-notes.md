@@ -171,6 +171,17 @@ SFX cue list               ─┘                │
 - The next reel is 18.
 
 
+## Reel 18 at a glance (معادلة المماس بثلاث أرقام)
+- **Topic choice, from the owner's feedback:** a first draft on the complex numbers exercise (4 questions) was dropped. In mid-December 3AS students are at the end of the first term or the start of the second, so complex numbers come too early, and one reel can't carry four questions. The reel became one idea on something everyone has studied: the tangent is three numbers, a, f(a) and f′(a), in y = f′(a)(x − a) + f(a).
+- **Voice rule from the owner:** f′ is read «f فتحة» (or «مشتقة f»), never «f بريم». Added to the scriptwriting skill.
+- **Voice first:** the owner's 61.1 s recording follows the script word for word. `tools/align.py` gave 44 segments; a silencedetect pass at −30 dB / 0.06 s gave the word pins.
+- **One world that grows:** the BAC sheet (its function and abscissa spin like slot machines while the tangent question stays lit), then three boxes a / f(a) / f′(a) that fill with 3, 3 and 4 and act as the checklist. On one plane with f(x) = x² − 2x: a dot climbs to (3 ; 3), a slope triangle shows 1 → 4, the numbers fly from the boxes into y = 4(x − 3) + 3, and a line turns onto the curve as (T): y = 4x − 9.
+- **Quiz:** f(x) = x², a = −1. Answer أ) y = −2x − 1; ب) is the sign trap (x − 1), ج) swaps f(a) and f′(a).
+- **CTA keyword: «رابط»**, back to reel 10's keyword while reel 16's «دالة» test is being read.
+- **Canvas gotcha:** the page is right-to-left, so canvas text drew «−1» as «1−». Set `ctx.direction = 'ltr'` before drawing axis numbers.
+- **Container gotcha:** `node_modules` may be missing in a fresh container. Install `katex` and `@fontsource/cairo` outside the repo and link them; don't install another Playwright.
+- The next reel is 19.
+
 ## Lesson video mt_func_l2 at a glance (مبرهنة الحصر والنهاية الشهيرة)
 - **Second lesson video**, in the app's order (`math_tech` unit 1, lesson 2). Content read from Supabase on Dec 19: hook text, formula card `fc_mt_func_sinx`, worked example (2 + sin x)/x at +∞, five questions. The video uses other examples: sin x / x at +∞ and at 0, sin 3x / x.
 - **Voice first:** the owner's 85.2 s recording (WAV → FLAC). `tools/align.py` gave 48 segments; silencedetect at −30 dB / 0.06 s gave the word pins. The recording adds «يطلبو منك» and stops right after «احصر»: the draft's last sentence (1 at 0, 0 at ∞) is carried by a silent pill on the summary.

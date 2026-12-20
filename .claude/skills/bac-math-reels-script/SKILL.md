@@ -229,6 +229,8 @@ that best serves the idea. A useful default is:
     words** for recording, for example «u تاع n زائد واحد» for uₙ₊₁ and
     «خمسة أس n ناقص واحد، على أربعة». Use commas where brackets need a
     pause, and keep the symbol version for the screen.
+-   **The derivative is read «f فتحة»** (f′(a) → «f فتحة a») or
+    «مشتقة f». Students don't say «f بريم» (owner's correction, reel 18).
 -   *(new)* **Keep notation consistent:** the same letter in the voice,
     the captions and the cards. «m» said as «a» confused viewers on
     reel 05.
