@@ -1,10 +1,10 @@
-# Lesson video mt_func_l4: الاشتقاقية، إشارة المشتقة، والقيم الحدّية (≈ 98 s)
+# Lesson video mt_func_l4: الاشتقاقية، إشارة المشتقة، والقيم الحدّية (106 s)
 
-**Status:** script, waiting for the owner's review and recording. The times below are **estimates** (about 1.95 words a second, as in `mt_func_l1` to `mt_func_l3`). The real recordings run a little faster: l3 was estimated at 98 s and recorded in 89.8 s. Once the voice is recorded, `tools/align.py` gives the real times.
+**Status:** rendered. Video: `renders/lessons/mt_func_l4_106s.mp4`. Voice: `voice.flac` (100.1 s, the owner's recording, WAV → FLAC). The times below come from the recording: `tools/align.py` (57 segments, Whisper small, the unclear ones checked with medium) plus silencedetect at −30 dB / 0.06 s for the word pins.
 
 **Where it plays:**
-- **In the app:** the fourth lesson of شعبة رياضيات (`math_tech`, unit 1 «الدوال العددية», lesson 4 `mt_func_l4`), as the «شوف الشرح» video before the worked example. The embed stops right after the summary (set `end=` from the recording, about 2 s after the voice), so the app footer never shows inside the app.
-- **On YouTube:** the whole file as a Short, with the app end card (`templates/quiz-footer.html`) for the last 4 s.
+- **In the app:** the fourth lesson of شعبة رياضيات (`math_tech`, unit 1 «الدوال العددية», lesson 4 `mt_func_l4`), as the «شوف الشرح» video before the worked example. The embed stops at **102.0 s** (`end=102`), 2.1 s after the voice, while the summary is still on screen, so the app footer never shows inside the app.
+- **On YouTube:** the whole file as a Short, with the app end card (`templates/quiz-footer.html`) from 102 to 106 s.
 
 **What it covers (from the lesson in Supabase, read Dec 20):**
 - **Hook text:** the derivative measures the instantaneous rate of change. The sign of f′ gives the variation table and the local extrema.
@@ -44,26 +44,26 @@
 
 - No comment-keyword CTA in the voice, no mini pill, no closing quiz.
 - Still applied from the reels:
-  - BAC + topic on screen and in the voice by 3 s («فالباك ديما: ادرس اتجاه تغيّر الدالة…»).
-  - The promise by about 12 s («السر كامل فحاجة وحدة: إشارة المشتقة. أربع خطوات…»).
+  - BAC + topic on screen and in the voice by 3 s («فالباك ديما يقولك: ادرس اتجاه تغيّر الدالة…»).
+  - The promise by about 12 s («والحل كامل فحاجة وحدة: إشارة المشتقة. أربع خطوات…»).
   - One world that grows, chips that turn into ✓.
   - No header strip, the thin progress bar only.
 
-## Timed plan (estimated times)
+## Timed plan (real times from the voice)
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0.0 – 8.2 | The BAC card «الباك · الدوال / ادرس اتجاه تغيّر الدالة f حيث **f(x) = x³ − 3x² + 2**، ثم شكّل جدول تغيّراتها» slides up (already moving at frame 0). Under it, the empty variation table (rows x · f′(x) · f(x)), every cell a red **«؟»**, shakes with a thud (at «جدول تغيّراتها»). At «إشارة المشتقة» the f′ row glows yellow | فالباك ديما: ادرس اتجاه تغيّر الدالة f وشكّل جدول تغيّراتها. والسر كامل فحاجة وحدة: إشارة المشتقة. |
-| 8.8 – 14.4 | The card docks at the top as the tag «f(x) = x³ − 3x² + 2»; the table docks at the bottom. The four chips pop: **① f′ · ② إشارة f′ · ③ الأسهم · ④ القيم الحدّية**, one per word | أربع خطوات: نحسبو f′، ندرسو إشارتها، نعمّرو الجدول، ونلقاو القيم الحدّية. |
-| 15.0 – 26.8 | Chip ① lights. The plane with the curve of f drawn in yellow (x from −1.1 to 3.1). Point **A(1 ; 0)**. A secant from A to (1 + h ; f(1 + h)) closes in: h = 1 → **ميل = −2**, h = 0,5 → **−2,75**, h = 0,1 → **−2,99**, and locks into the tangent (cyan) at «ناقص ثلاثة»: **f′(1) = −3**. Card **f′(x₀) = lim₍ₕ→₀₎ (f(x₀ + h) − f(x₀)) / h** (at «العدد المشتق»), then «= ميل المماس» | بصح f′ واش هي؟ عند x يساوي واحد، نرسمو وتر ونقرّبو h للصفر: الميل يقرّب لناقص ثلاثة. هذا هو العدد المشتق: ميل المماس. |
-| 27.4 – 39.7 | The tangent rides the curve from left to right. Rising part: tangent tilted up, a green **f′ > 0 ↗** tag rides with it. At the top (0 ; 2): the tangent goes flat, yellow **f′ = 0**. Falling part: red **f′ < 0 ↘**. At the bottom (2 ; −2): flat again, **f′ = 0**. Card `fc_mt_func_var`: **f′ > 0 ⇒ f ↗ · f′ < 0 ⇒ f ↘** | ودوّر المماس على المنحنى: كي يميل لفوق، f′ موجبة والدالة تطلع. كي يميل لتحت، f′ سالبة وتهبط. وفالقمة والقاع، المماس أفقي: f′ تساوي صفر. |
-| 40.3 – 50.1 | Chip ①✓, ② lights. Card **f′(x) = 3x² − 6x** (at «ستة x»), **= 3x(x − 2)** (at «ناقص اثنين»). Two dots on the x-axis at **0** and **2**, they drop into the table's x row between −∞ and +∞, and two **0** fill the f′ row under them | نحسبو: f′(x) يساوي ثلاثة x مربع ناقص ستة x، يعني ثلاثة x ضرب x ناقص اثنين. تنعدم فالصفر وفالاثنين. |
-| 50.7 – 56.8 | Small card «ثلاثي حدود: a = 3 > 0». The f′ row fills: **+** (green, outside) · **−** (red, between) · **+** (green, outside), one per word «زائد، ناقص، زائد». Chip ②✓ | ثلاثي حدود: نفس إشارة a برّا الجذور، وعكسها بيناتهم: زائد، ناقص، زائد. |
-| 57.4 – 67.7 | Chip ③ lights. Each sign turns into an arrow in the f row: **↗ ↘ ↗**, and the curve's three parts light green / red / green with them. The values fill: **f(0) = 2** at the top of the first arrow, **f(2) = −2** at the bottom of the second. Silent: the ends of the f row show **−∞** and **+∞** in grey (the limits, lesson 1). Chip ③✓ | والإشارة تولي أسهم: تطلع، تهبط، تطلع. ونكمّلو بالصور: f تاع صفر يساوي اثنين، و f تاع اثنين يساوي ناقص اثنين. |
-| 68.3 – 79.1 | Chip ④ lights. In the table, the «+ → −» around 0 glows; on the curve, a crown 👑 on (0 ; 2): **قيمة حدّية عظمى: f(0) = 2**. Then «− → +» around 2 glows; on the curve, a dot in the dip (2 ; −2): **قيمة حدّية دنيا: f(2) = −2** | وين الإشارة تتبدّل من زائد لناقص، عندك قمة: قيمة حدّية عظمى، اثنين. ومن ناقص لزائد، قاع: قيمة حدّية دنيا، ناقص اثنين. |
-| 79.7 – 88.9 | Pill «⚠️ ردبالك». The curve morphs into a curve that rises, flattens at one point (a flat tangent, **f′ = 0**) and keeps rising. Its mini sign row: **+ 0 +**. A red ✗ on «قيمة حدّية» and «f′ = 0 ✗ ما تكفيش · لازم الإشارة تتبدّل ✓». The curve morphs back to f. Chip ④✓ | ردبالك: f′ تنعدم برك ما تكفيش. لو تنعدم وما تتبدّلش إشارتها، المنحنى يرتاح شوية ويكمّل يطلع: ماكانش قمة. |
-| 89.5 – 96.2 | All chips ✓, the table is full. The summary «الخلاصة · هكذا تكتبها فالورقة», one line per phrase: **① f′(x) = 3x(x − 2)** · **② إشارة f′: + 0 − 0 +** · **③ f متزايدة تماما على ]−∞ ; 0] و [2 ; +∞[، متناقصة تماما على [0 ; 2]** · **④ عظمى f(0) = 2 · دنيا f(2) = −2**. Held about 2 s after the voice | الخلاصة: احسب f′، ادرس إشارتها، الإشارة تعطيك الأسهم، ووين تتبدّل عندك قيمة حدّية. |
-| ≈ 98 – 102 | *(YouTube only: the app embed ends here)* End card «📚 الاشتقاقية وجدول التغيّرات / التمارين تاع هذا الدرس فالتطبيق» with the app footer from `templates/quiz-footer.html` | |
+| 0.0 – 9.5 | The BAC card «الباك · الدوال / **ادرس اتجاه تغيّر** الدالة f حيث **f(x) = x³ − 3x² + 2**، ثم **شكّل جدول تغيّراتها**» slides up (already moving at frame 0); «ادرس اتجاه تغيّر» is highlighted (2.2). The empty variation table (x · f′(x) · f(x)) pops under it (4.26), every cell a red **«؟»**, and shakes with a thud (4.85). At «إشارة المشتقة» (8.37) the f′(x) label glows yellow | فالباك ديما يقولك: ادرس اتجاه تغيّر الدالة f وشكّل جدول تغيّراتها. والحل كامل فحاجة وحدة: إشارة المشتقة. |
+| 9.6 – 17.1 | The card flies off, the table docks at the bottom (9.7–10.5). The four chips pop, one per step: **① نحسبو f′** (11.77) · **② إشارة f′** (13.15) · **③ الأسهم ↗↘** (14.62) · **④ القيم الحدّية** (15.75). The plane's axes draw (16.4) | أربع خطوات: نحسبو f′، ندرسو إشارتها، نعمّرو الجدول، ونلقاو القيم الحدّية. |
+| 18.1 – 30.3 | Chip ① lights. A pen draws **y = x³ − 3x² + 2** (18.1–19.9). Point **A(1 ; 0)** (20.06). A dashed cyan secant AB, card «ميل الوتر بين A و B» with live values: **h = 1,00 → الميل = −2,00**, h = 0,50 → **−2,75** (22.83), h = 0,10 → **−2,99** (23.29), then h → 0; at «لناقص ثلاثة» (25.25) it locks into the tangent «المماس» with a flash. Card **f′(x₀) = lim₍ₕ→₀₎ (f(x₀ + h) − f(x₀)) / h** (26.72), **f′(1) = −3** (27.6), «= ميل المماس ✓» (28.62) | بصح f′ واش هي؟ عند x يساوي واحد، نرسمو وتر ونقرّبو h للصفر: الميل يقرّب لناقص ثلاثة. هذا هو العدد المشتق: ميل المماس. |
+| 30.5 – 44.4 | The tangent rides the curve from x = −1, a tag in the corner: green **f′ > 0 ↗** on the rising part, yellow **f′ = 0** as it passes the top, red **f′ < 0 ↘** on the falling part. Card: **f′ > 0 ⇐ تطلع ↗** (33.57), **f′ < 0 ⇐ تهبط ↘** (37.47). A flat yellow tangent at the top (0 ; 2) (39.79), the riding tangent stops flat at the bottom (2 ; −2) (40.54), both tagged **f′ = 0**; card **f′ = 0 ⇐ المماس أفقي —** (41.23) | ودوّر المماس على المنحنى: كي يميل لفوق، f′ موجبة والدالة تطلع. كي يميل لتحت، f′ سالبة وتهبط. وفالقمة والقاع، المماس أفقي: f′ تساوي صفر. |
+| 45.4 – 55.4 | Card **f′(x) =** (45.49) **3x²** (47.39) **− 6x** (48.70) **= 3x(x − 2)** (50.33), then **f′(x) = 0 ⇔ x = 0 أو x = 2** (53.56). Yellow dots on the x-axis at 0 (53.95) and 2 (54.58), with dashed lines to the flat tangents; at the same moments 0 and 2 fill the table's x row and two **0** fill the f′ row. Chip ①✓ | نحسبو: f′(x) يساوي ثلاثة x مربع ناقص ستة x، يعني ثلاثة x ضرب x ناقص اثنين. تنعدم فالصفر وفالاثنين. |
+| 55.5 – 62.2 | Chip ② lights. Card «ثلاثي حدود: a = 3 > 0», «برّا الجذور: نفس إشارة a ← +» (56.69), «بين الجذور: العكس ← −» (58.70). The f′ row fills **+** (60.24) · **−** (60.85) · **+** (61.08), and the x-axis lights green / red / green with the same signs | ثلاثي حدود: نفس إشارة a برّا الجذور، وعكسها بيناتهم: زائد، ناقص، زائد. |
+| 62.4 – 72.6 | Chip ②✓, ③ lights. Pill «الإشارة ← أسهم ↗↘↗». The arrows draw themselves in the f row: **↗** (64.08), **↘** (64.80), **↗** (65.43), and the curve's three parts turn green / red / green with them. Card **f(0) = 2** (67.92), **f(2) = 8 − 12 + 2 = −2** (69.81); the values fill the table (2 at 69.03, −2 at 70.40) and the points (0 ; 2), (2 ; −2) light on the curve. Silent: −∞ and +∞ at the ends of the f row in grey (71.0). Chip ③✓ | والإشارة تولي أسهم: تطلع، تهبط، تطلع. ونكمّلو بالصور: f تاع صفر يساوي اثنين، و f تاع اثنين يساوي ناقص اثنين. |
+| 72.8 – 83.2 | Chip ④ lights. «+ 0 −» glows yellow in the table (73.9), a crown 👑 lands on (0 ; 2) with «عظمى» (75.59); card «+ → − ⇐ 👑 قيمة حدّية **عظمى** f(0) = 2» (76.31). «− 0 +» glows cyan (78.59), a ring on (2 ; −2) with «دنيا» (80.16); card line «− → + ⇐ قيمة حدّية **دنيا** f(2) = −2» (80.93) | وين الإشارة تتبدّل من زائد لناقص، عندك قمة: قيمة حدّية عظمى، اثنين. ومن ناقص لزائد، قاع: قيمة حدّية دنيا، ناقص اثنين. |
+| 83.4 – 92.3 | Pill «⚠️ ردبالك: f′ = 0 وحدها؟». The curve morphs into one that flattens at x = 1 and keeps rising (84.27–85.2), a flat tangent **f′ = 0** (84.49). Card «f′ = 0 برك ← **ما تكفيش ✗**» (85.29), «إشارة f′ + 0 + ← ما تتبدّلش» with a + on each side of the curve (86.38). A green arrow rides it up through the flat point (88.81–90.9). «✗ ماكانش قمة» on the plane and «ماكانش قيمة حدّية · لازم تتبدّل ✓» on the card (91.15). Chip ④✓ (92.3) | ردبالك: f′ تنعدم برك ما تكفيش. لو تنعدم وما تتبدّلش إشارتها، المنحنى يرتاح شوية ويكمّل يطلع: ماكانش قمة. |
+| 92.2 – 102.0 | The plane fades; the summary «الخلاصة · هكذا تكتبها فالورقة» takes its place above the full table, one line per phrase: **① f′(x) = 3x² − 6x = 3x(x − 2)** (93.71) · **② إشارة f′: + 0 − 0 +** (94.94) · **③ متزايدة تماما على ]−∞ ; 0] و [2 ; +∞[ / متناقصة تماما على [0 ; 2]** (96.38) · **④ عظمى f(0) = 2** (98.05) **· دنيا f(2) = −2** (99.08). Held 2.1 s after the voice | الخلاصة: احسب f′، ادرس إشارتها، الإشارة تعطيك الأسهم، ووين تتبدّل عندك قيمة حدّية. |
+| 102.0 – 106.0 | *(YouTube only: the app embed ends at 102.0 s)* End card «📚 الاشتقاقية وجدول التغيّرات / التمارين تاع هذا الدرس فالتطبيق» with the app footer from `templates/quiz-footer.html` | |
 
 Captions: word by word, `[k]` yellow for the key words (جدول تغيّراتها, إشارة المشتقة, أربع خطوات, العدد المشتق, ميل المماس, تطلع, تهبط, أفقي, زائد، ناقص، زائد, قمة, عظمى, قاع, دنيا, ما تكفيش, تتبدّل), `[c]` cyan for the expressions.
 
@@ -73,9 +73,9 @@ Colour code:
 - green = f′ > 0, rising parts, what is proved;
 - red = f′ < 0, falling parts, the «؟» cells and the trap.
 
-## Voiceover (copy-ready, 177 words)
+## Voiceover (as recorded)
 
-فالباك ديما: ادرس اتجاه تغيّر الدالة f وشكّل جدول تغيّراتها. والسر كامل فحاجة وحدة: إشارة المشتقة.
+فالباك ديما يقولك: ادرس اتجاه تغيّر الدالة f وشكّل جدول تغيّراتها. والحل كامل فحاجة وحدة: إشارة المشتقة.
 أربع خطوات: نحسبو f′، ندرسو إشارتها، نعمّرو الجدول، ونلقاو القيم الحدّية.
 بصح f′ واش هي؟ عند x يساوي واحد، نرسمو وتر ونقرّبو h للصفر: الميل يقرّب لناقص ثلاثة. هذا هو العدد المشتق: ميل المماس.
 ودوّر المماس على المنحنى: كي يميل لفوق، f′ موجبة والدالة تطلع. كي يميل لتحت، f′ سالبة وتهبط. وفالقمة والقاع، المماس أفقي: f′ تساوي صفر.
@@ -86,9 +86,7 @@ Colour code:
 ردبالك: f′ تنعدم برك ما تكفيش. لو تنعدم وما تتبدّلش إشارتها، المنحنى يرتاح شوية ويكمّل يطلع: ماكانش قمة.
 الخلاصة: احسب f′، ادرس إشارتها، الإشارة تعطيك الأسهم، ووين تتبدّل عندك قيمة حدّية.
 
-Reading notes for the recording:
-- Read «f′» as «f بريم» (or «المشتقة») the same way every time, so Whisper and the captions stay in step.
-- Pause briefly after each «زائد، ناقص، زائد» and «تطلع، تهبط، تطلع»: each word fills one cell of the table.
+The recording follows the script, with «يقولك» added in the first sentence and «والحل كامل» in place of «والسر كامل» (Whisper small and medium both hear «والحل»); the captions follow the recording.
 
 ## Post package (YouTube Short)
 
@@ -107,8 +105,8 @@ Reading notes for the recording:
 Spell-check: «اتجاه تغير», «جدول التغيرات», «المشتقة», «القيم الحدية».
 
 ### Cover (thumbnail frame)
-`cover.png`: the frame where the table is full and the crown sits on the maximum (about 77 s, set from the recording), with the title «جدول التغيرات» and «فـ 4 خطوات», placed under the plane:
-`CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js lessons/mt_func_l4/index.html <t> lessons/mt_func_l4/cover.png "جدول التغيرات" "فـ 4 خطوات" --top 1250`
+`cover.png`: the frame where the crown lands on the maximum (76.1 s: the curve in green / red / green, the full variation table with «+ 0 −» glowing), with the title «جدول التغيّرات» and «فـ 4 خطوات» between the plane and the table. Made with:
+`CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js lessons/mt_func_l4/index.html 76.1 lessons/mt_func_l4/cover.png "جدول التغيّرات" "فـ 4 خطوات" --top 1150`
 
 ### Pinned comment
 📲 تمارين هذا الدرس (وكامل دروس الباك) في تطبيق دالة: [Google Play link]
@@ -153,7 +151,7 @@ Spell-check: «اتجاه تغير», «جدول التغيرات», «المش�
 - **The values:** f(0) = 2 and f(2) = 8 − 12 + 2 = −2 ✔. The limits: lim₍ₓ→−∞₎ f = −∞, lim₍ₓ→+∞₎ f = +∞ (the leading term x³) ✔.
 - **The extrema:** f′ changes from + to − at 0: local maximum f(0) = 2 ✔; from − to + at 2: local minimum f(2) = −2 ✔. They are local, not global (f takes every real value) ✔, which is why the lesson says «القيم الحدّية المحلية».
 - **The plane:** x from −1.1 to 3.1 gives y from f(−1.1) = −2.961 to f(3.1) = 2.961; the curve is symmetric about (1 ; 0) (f(1 + t) = t³ − 3t), so the window is balanced ✔.
-- **The trap curve:** drawn as g(x) = (x − 1)³ (shifted to fit the plane), no formula shown. g′(x) = 3(x − 1)² ≥ 0, zero at x = 1 only, sign + 0 +: g is strictly increasing and has no extremum at 1 although g′(1) = 0 ✔ (this is question 3's point, with the lesson's own counterexample x³ left to the question).
+- **The trap curve:** drawn as g(x) = 0,35(x − 1)³ (scaled to fit the plane), no formula shown. g′(x) = 1,05(x − 1)² ≥ 0, zero at x = 1 only, sign + 0 +: g is strictly increasing and has no extremum at 1 although g′(1) = 0 ✔ (this is question 3's point, with the lesson's own counterexample x³ left to the question).
 - **No overlap with the lesson's questions or worked example:**
   - The lesson uses ⅓x³ − 2x² + 3x + 1 (roots 1 and 3, max 7/3, min 1) and question 2 uses x³ − 4x² + 3x.
   - The video uses x³ − 3x² + 2 (roots 0 and 2, max 2, min −2).

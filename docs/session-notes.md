@@ -196,3 +196,12 @@ SFX cue list               ─┘                │
 - **Chips out of order:** the story goes sign → continuity → monotony → bracket, but the chips read like the BAC answer (مستمرة first). The scene sets each chip's [lights, done] times in `CH` instead of one sequential `Q` list.
 - **Timeline gotcha, again:** two `T` keys named `s2` (the hook's «؟» and a summary line) made the «؟» invisible. The scene now uses `u1…u5` for the summary. Check `T` for duplicate keys before the first preview.
 
+## Lesson video mt_func_l4 at a glance (الاشتقاقية، إشارة المشتقة، والقيم الحدّية)
+- **Fourth lesson video**, in the app's order (`math_tech` unit 1, lesson 4). Content read from Supabase on Dec 20: hook text, formula card `fc_mt_func_var`, worked example ⅓x³ − 2x² + 3x + 1, five questions. The video uses f(x) = x³ − 3x² + 2 (f′ = 3x(x − 2), max f(0) = 2, min f(2) = −2) and leaves f″ / the inflection point (question 5) to the app.
+- **Voice first:** the owner's 100.1 s recording (WAV → FLAC). `tools/align.py` gave 57 segments; silencedetect at −30 dB / 0.06 s gave the word pins; the unclear phrases were cut out and run through Whisper medium (a small script that imports `model_files` from `tools/align.py`). The recording says «والحل كامل» where the script had «والسر كامل»; the captions follow the recording.
+- **One world that grows, plus a table:** the hook's empty variation table (every cell a red «؟») docks at the bottom and fills as the voice goes: 0 and 2, the zeros of f′, the signs, the arrows (SVG lines drawn with `stroke-dashoffset`), the values, then a yellow / cyan frame around «+ 0 −» and «− 0 +» for the extrema. The table is built in JS (`fillCell` / `qCell`), so each cell has its own time.
+- **The definition on the curve:** a secant from A(1 ; 0) with h going 1 → 0,5 → 0,1 → 0 (slope h² − 3, shown live on a card) locks into the tangent; the same tangent then rides the curve (keyframes in `RIDE`) and its tag (f′ > 0 / < 0 / = 0) stays in the plane's corner so it never sits on the axis.
+- **The trap:** the curve morphs into 0,35(x − 1)³ (flat at 1, + 0 +), no formula on screen.
+- **Caption gotcha:** two math tokens next to each other in an Arabic phrase («و $f(2)$ $=-2$») come out in the wrong order; write them as one token («و $f(2)=-2$»).
+- **CSS gotcha:** `.qc span{opacity:.8}` also hit KaTeX's nested spans in the chips, so f′ was almost invisible; use `.qc>span`.
+

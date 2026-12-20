@@ -42,6 +42,8 @@
     "preview:l2": "node render.js lessons/mt_func_l2/index.html renders/preview --preview 4.6,9.2,12.5,22.6,26.4,32.5,35.6,42.6,48.6,56.5,62.6,68.9,77.8,81.8,86.2,90",
     "render:l3": "node render.js lessons/mt_func_l3/index.html renders/lessons/mt_func_l3_96s.mp4 30",
     "preview:l3": "node render.js lessons/mt_func_l3/index.html renders/preview --preview 2,10.2,14,21,24,26,30,32,36.8,38.5,45,48.8,52.5,54.2,58.9,61,64,67.5,70,71.6,77,80.5,82.2,86,89.9,93",
+    "render:l4": "node render.js lessons/mt_func_l4/index.html renders/lessons/mt_func_l4_106s.mp4 30",
+    "preview:l4": "node render.js lessons/mt_func_l4/index.html renders/preview --preview 0.5,5,8.8,12.5,19.5,23,29,33,41.5,52,57.5,64.5,69.5,74.5,77,81.5,85.6,89.8,91.5,97,100.5,104",
     "align": "python3 tools/align.py"
   },
   "dependencies": {
