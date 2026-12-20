@@ -181,3 +181,10 @@ SFX cue list               ─┘                │
 - **Canvas gotcha:** the page is right-to-left, so canvas text drew «−1» as «1−». Set `ctx.direction = 'ltr'` before drawing axis numbers.
 - **Container gotcha:** `node_modules` may be missing in a fresh container. Install `katex` and `@fontsource/cairo` outside the repo and link them; don't install another Playwright.
 - The next reel is 19.
+
+## Lesson video mt_func_l2 at a glance (مبرهنة الحصر والنهاية الشهيرة)
+- **Second lesson video**, in the app's order (`math_tech` unit 1, lesson 2). Content read from Supabase on Dec 19: hook text, formula card `fc_mt_func_sinx`, worked example (2 + sin x)/x at +∞, five questions. The video uses other examples: sin x / x at +∞ and at 0, sin 3x / x.
+- **Voice first:** the owner's 85.2 s recording (WAV → FLAC). `tools/align.py` gave 48 segments; silencedetect at −30 dB / 0.06 s gave the word pins. The recording adds «يطلبو منك» and stops right after «احصر»: the draft's last sentence (1 at 0, 0 at ∞) is carried by a silent pill on the summary.
+- **One world that grows:** one plane, one curve. A pen draws sin x between the rails y = ±1; the rails bend into ±1/x (a morph r(x) = 1/(1 + m(x − 1)), m: 0 → 1) while the wave becomes sin x / x; the view zooms out to x = 40 and the band closes. Two 👮 ride the bounds (one standing on the upper curve, one hanging under the lower), labelled g and h for the theorem. Back to ±1 for the trap, then the view moves to [−8 ; 8] around the hole at (0 ; 1); a trigonometric-circle lens gives sin x ≤ x ≤ tan x, and cos x and y = 1 close on the hump.
+- **Timeline gotcha:** two keys of the `T` object had the same name (`k2`, `k3` for the trap and for step 4), so the later one won and the trap card stayed empty. Keep `T` keys unique.
+- **Container note:** `fonts-noto-color-emoji` was already installed (the 👮 and 🔧 render); `node_modules` was missing, so `katex` and `@fontsource/cairo` were installed outside the repo and linked.
