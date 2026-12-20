@@ -40,6 +40,8 @@
     "preview:tangent": "node render.js reels/18-tangent/index.html renders/preview --preview 0.5,2.8,5.8,9.5,13,16.5,21,24.2,27.9,29.1,32,35.9,39.8,42.6,46.2,48.8,53,56,60.6",
     "render:l2": "node render.js lessons/mt_func_l2/index.html renders/lessons/mt_func_l2_91s.mp4 30",
     "preview:l2": "node render.js lessons/mt_func_l2/index.html renders/preview --preview 4.6,9.2,12.5,22.6,26.4,32.5,35.6,42.6,48.6,56.5,62.6,68.9,77.8,81.8,86.2,90",
+    "render:l3": "node render.js lessons/mt_func_l3/index.html renders/lessons/mt_func_l3_96s.mp4 30",
+    "preview:l3": "node render.js lessons/mt_func_l3/index.html renders/preview --preview 2,10.2,14,21,24,26,30,32,36.8,38.5,45,48.8,52.5,54.2,58.9,61,64,67.5,70,71.6,77,80.5,82.2,86,89.9,93",
     "align": "python3 tools/align.py"
   },
   "dependencies": {
