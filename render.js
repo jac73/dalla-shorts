@@ -1,4 +1,4 @@
-// Usage: node render.js <scene.html> <out.mp4> [fps]   |   node render.js <scene.html> <out_prefix> --preview t1,t2,...
+// Usage: node render.js <scene.html[?query]> <out.mp4> [fps]   |   node render.js <scene.html> <out_prefix> --preview t1,t2,...
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -34,6 +34,9 @@ function sfxLib(dir) {
   await page.goto('file://' + path.resolve(page_));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
+  // optional frame size: window.SIZE = { w: 1920, h: 1080 } (unit compilations); default 1080×1920
+  const size = await page.evaluate(() => window.SIZE || null);
+  if (size) await page.setViewportSize({ width: size.w, height: size.h });
   const DUR = await page.evaluate(() => window.DUR);
 
   if (flag === '--preview') {
@@ -57,6 +60,8 @@ function sfxLib(dir) {
   let voice = await page.evaluate(() => window.VOICE || null);
   if (typeof voice === 'string') voice = { src: voice };
   const sfxGain = parseFloat(await page.evaluate(() => window.SFX_GAIN ?? (window.VOICE && window.VOICE.sfxDb) ?? 8));
+  // window.LOUDNORM = false keeps the sfx at SFX_GAIN (title cards spliced between voiced videos)
+  const norm = await page.evaluate(() => window.LOUDNORM !== false);
   await browser.close();
 
   // audio: mix sfx cues (+ voiceover), then normalise loudness for social platforms
@@ -72,7 +77,7 @@ function sfxLib(dir) {
     parts.push(`[${vi}]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=${voice.db || 0}dB[vo]`, `[vo][sfx]amix=inputs=2:normalize=0:duration=longest[mix]`);
     bus = '[mix]';
   }
-  parts.push(`${bus}apad,atrim=0:${DUR},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]`);
+  parts.push(`${bus}apad,atrim=0:${DUR}${norm ? ',loudnorm=I=-14:TP=-1.5:LRA=11' : ''},aresample=44100[aout]`);
   args.push('-filter_complex', parts.join(';'), '-map', '[aout]', path.join(tmp, 'audio.wav'));
   execFileSync('ffmpeg', args);
 

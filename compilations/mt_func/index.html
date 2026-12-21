@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الدوال العددية · الوحدة كاملة</title>
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
+:root{--navy:#0b1626;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Cairo,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;will-change:transform,opacity}
+[data-tex],.m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ye{color:var(--yellow)}.cy{color:var(--cyan)}.gr{color:var(--green)}
+/* the unit roadmap (right, read first) */
+#road{left:1296px;top:34px;width:590px;direction:rtl}
+#road .br{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+#road .br img{width:64px;height:64px;border-radius:16px;border:3px solid #fff}
+#road .br b{font-size:40px;font-weight:900;color:var(--cyan)}
+#road .br span{font-size:28px;font-weight:700;opacity:.7}
+#road .u{font-size:30px;font-weight:900;color:var(--cyan);margin-top:14px}
+#road .ut{font-size:66px;font-weight:900;color:var(--yellow);line-height:1.15;margin-bottom:22px;text-shadow:0 6px 0 rgba(0,0,0,.4)}
+.row{position:relative;display:flex;align-items:center;gap:20px;height:118px;padding:0 20px;border-radius:24px;border:3px solid transparent}
+.row .n{position:relative;z-index:2;width:62px;height:62px;flex:none;border-radius:50%;background:#1b2b44;border:3px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff}
+.row .tt{flex:1;font-size:35px;font-weight:900;white-space:nowrap;line-height:1.2}
+.row .tt small{display:block;font-size:24px;font-weight:700;opacity:.65;margin-top:2px}
+.row .d{font-size:26px;font-weight:700;opacity:.6;direction:ltr}
+.row .now{position:absolute;left:18px;top:-16px;background:var(--yellow);color:#0b1626;font-size:22px;font-weight:900;border-radius:12px;padding:0 12px;line-height:34px}
+#rail{left:1296px;width:590px;top:0;height:1080px;pointer-events:none}
+/* the left panel: what the lesson covers + the app */
+#learn{left:40px;top:60px;width:580px;direction:rtl}
+#learn .k{display:inline-block;font-size:28px;font-weight:900;color:#0b1626;background:var(--yellow);border-radius:14px;padding:2px 18px}
+#learn .h{font-size:50px;font-weight:900;line-height:1.25;margin:16px 0 26px}
+#learn .s{font-size:30px;font-weight:900;color:var(--cyan);margin-bottom:12px}
+.bl{display:flex;gap:14px;align-items:flex-start;font-size:33px;font-weight:700;line-height:1.45;margin:0 0 18px}
+.bl i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);margin-top:20px;box-shadow:0 0 14px var(--cyan)}
+.bl .katex{font-size:1.05em}
+#cta{left:40px;top:790px;width:580px;height:250px;direction:rtl;background:linear-gradient(180deg,#14284a,#0e1d33);border:3px solid rgba(56,214,255,.35);border-radius:30px;padding:24px 26px;display:flex;flex-direction:column;align-items:center;gap:18px}
+#cta .r{display:flex;align-items:center;gap:16px;font-size:31px;font-weight:900;line-height:1.35}
+#cta img.lg{width:72px;height:72px;border-radius:18px;border:3px solid #fff;flex:none}
+.gp{display:inline-flex;align-items:center;gap:14px;direction:ltr;background:#000;border:2px solid #a6a6a6;border-radius:14px;padding:8px 24px 8px 18px;text-align:left}
+.gp img{width:44px;height:48px}
+.gp span{display:block;color:#fff;font-weight:700;font-size:18px;line-height:1;letter-spacing:.06em}
+.gp b{display:block;color:#fff;font-weight:700;font-size:34px;line-height:1.1}
+/* the hero (intro, lesson cards, outro): over the left and centre */
+#hero{left:0;top:0;width:1250px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl}
+#hero>*{will-change:transform,opacity}
+.pl{font-size:38px;font-weight:900;border:3px solid var(--cyan);background:rgba(8,16,30,.94);border-radius:22px;padding:6px 30px;margin-bottom:26px}
+.big{font-size:168px;font-weight:900;color:var(--yellow);line-height:1.15;text-shadow:0 10px 0 rgba(0,0,0,.45)}
+.sub{font-size:64px;font-weight:900;line-height:1.3}
+.sub2{font-size:44px;font-weight:700;opacity:.85;margin-top:14px}
+.ct{font-size:96px;font-weight:900;line-height:1.2;max-width:1150px;text-shadow:0 8px 0 rgba(0,0,0,.4)}
+.cb{display:flex;flex-direction:column;align-items:flex-start;margin-top:40px;background:rgba(8,16,30,.9);border:3px solid rgba(56,214,255,.3);border-radius:28px;padding:26px 40px 8px}
+.cb .bl{font-size:40px}
+.cb .bl i{margin-top:24px}
+#ft{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:44px;padding:30px 50px 34px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:36px;font-weight:900}
+#ft .r{display:flex;align-items:center;gap:18px;font-size:40px;white-space:nowrap}
+#ft img.lg{width:86px;height:86px;border-radius:20px;border:3px solid #fff}
+/* thumbnail */
+#thumb{inset:0;direction:rtl}
+#thumb .tl{position:absolute;right:70px;top:120px;width:960px;text-align:right}
+#thumb .tl .a{font-size:180px;font-weight:900;color:var(--yellow);line-height:1.1;text-shadow:0 12px 0 rgba(0,0,0,.5)}
+#thumb .tl .b{font-size:120px;font-weight:900;line-height:1.15;text-shadow:0 10px 0 rgba(0,0,0,.5)}
+#thumb .tl .c{display:inline-block;margin-top:34px;font-size:62px;font-weight:900;color:#0b1626;background:var(--cyan);border-radius:26px;padding:4px 34px}
+#thumb .ph{position:absolute;width:300px;height:533px;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#thumb .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+#thumb .ph b{position:absolute;top:14px;right:14px;width:64px;height:64px;border-radius:50%;background:var(--yellow);color:#0b1626;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;direction:ltr}
+#thumb .lgo{position:absolute;right:70px;bottom:60px;display:flex;align-items:center;gap:20px;font-size:56px;font-weight:900}
+#thumb .lgo img{width:96px;height:96px;border-radius:22px;border:4px solid #fff}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1920" height="1080"></canvas>
+  <canvas id="rail" class="layer" width="590" height="1080"></canvas>
+  <div class="layer" id="road"></div>
+  <div class="layer" id="learn"></div>
+  <div class="layer" id="cta"><div class="r"><img class="lg" src="../../assets/logo.jpg" alt=""><div>التمارين تاع كل درس<br>فتطبيق <span class="cy">دالة</span> 📲</div></div><div class="gp"><img src="../../assets/google-play-icon.svg" alt=""><div><span>GET IT ON</span><b>Google Play</b></div></div></div>
+  <div class="layer" id="hero"></div>
+  <div class="layer" id="thumb" style="display:none"></div>
+</div>
+
+<script>
+// ---------- the unit: one source for the scene and for tools/compile_unit.js ----------
+// cut = the lesson video's APP_END (its own end card is left out); bullets: $tex$ inline.
+window.UNIT = {
+  id: 'mt_func', out: 'renders/compilations/mt_func_unit1', xfade: .5,
+  unit: 'الوحدة 1', title: 'الدوال العددية', stream: 'شعبة رياضيات · تقني رياضي', next: 'الوحدة 2 · المتتاليات',
+  intro: 5.5, card: 3.0, outro: 7.0,
+  lessons: [
+    { id: 'mt_func_l1', cut: 98.5, thumb: 2.6, t: 'النهايات وعدم التعيين', full: 'النهايات وحالات عدم التعيين',
+      b: ['الأشكال: $\\tfrac{0}{0}$ · $\\tfrac{\\infty}{\\infty}$ · $\\infty-\\infty$ · $0\\times\\infty$', 'لكل شكل طريقة: التحليل، الحد الأعلى درجة، المرافق', 'الفخ: $\\tfrac{7}{0}$ ماشي عدم تعيين'] },
+    { id: 'mt_func_l2', cut: 87.6, thumb: 26.4, t: 'مبرهنة الحصر', sub: 'والنهاية $\\sin x/x$', full: 'مبرهنة الحصر والنهاية الشهيرة',
+      b: ['مبرهنة الحصر: $g\\le f\\le h$', '$\\lim\\limits_{x\\to+\\infty}\\tfrac{\\sin x}{x}=0$', '$\\lim\\limits_{x\\to0}\\tfrac{\\sin x}{x}=1$'] },
+    { id: 'mt_func_l3', cut: 92.0, thumb: 38.5, t: 'الاستمرارية', sub: 'مبرهنة القيم المتوسطة', full: 'الاستمرارية ومبرهنة القيم المتوسطة',
+      b: ['الاستمرارية: نرسمو بلا ما نرفعو القلم', 'القيم المتوسطة: الإشارة تتبدّل', 'حل وحيد $\\alpha$ وتأطيره'] },
+    { id: 'mt_func_l4', cut: 102.0, thumb: 76.1, t: 'الاشتقاقية', sub: 'جدول التغيّرات', full: 'الاشتقاقية وجدول التغيّرات',
+      b: ['العدد المشتق = ميل المماس', "إشارة $f'$ ⇐ اتجاه التغيّر", 'القيمة الحدّية: وين تتبدّل الإشارة'] },
+    { id: 'mt_func_l5', cut: 109.2, thumb: 67.8, t: 'المقاربات والمماس', sub: 'الوضع النسبي', full: 'المماس والمقاربات والوضع النسبي',
+      b: ['مقارب عمودي، أفقي ومائل', 'الوضع النسبي: إشارة الفرق', "المماس: $y=f'(x_0)(x-x_0)+f(x_0)$"] },
+  ],
+};
+window.SIZE = { w: 1920, h: 1080 };
+window.LOUDNORM = false;
+window.SFX_GAIN = -6;
+
+// the video window (the lesson's 1080×1920 at 0.55)
+const HOLE = { x: 663, y: 12, w: 594, h: 1056, r: 28 };
+window.HOLE = HOLE;
+
+const Q = new URLSearchParams(location.search), PART = Q.get('part') || 'intro', I = +(Q.get('i') || 1);
+const U = window.UNIT, L = U.lessons, NL = L.length;
+const KX = { throwOnError: false, trust: true, strict: false };
+const $ = id => document.getElementById(id);
+// math in an Arabic line must sit in an LTR isolate, or the bidi algorithm mirrors it (g ≤ f ≤ h → h ≥ f ≥ g)
+const tx = s => s.split(/(\$[^$]+\$)/).map(p => p.startsWith('$') ? `<span class="m">${katex.renderToString(p.slice(1, -1), KX)}</span>` : p).join('');
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const CY = '#38d6ff', YE = '#ffd23f', GR = '#3ee08f';
+function inn(el, t, a, dy = 30) { const p = seg(t, a, a + .4); el.style.opacity = p; el.style.transform = `translateY(${dy * (1 - eOut(p))}px) scale(${lerp(.92, 1, eBack(p))})`; return p; }
+
+// ---------- build the DOM ----------
+const road = $('road');
+road.innerHTML = `<div class="br"><img src="../../assets/logo.jpg" alt=""><b>دالة</b><span>· باك 2027</span></div>
+  <div class="u">${U.unit} · ${U.stream}</div><div class="ut">${U.title}</div>` +
+  L.map((l, k) => `<div class="row"><div class="n">${k + 1}</div><div class="tt">${l.t}${l.sub ? `<small>${tx(l.sub)}</small>` : ''}</div><div class="d">${mmss(l.cut)}</div></div>`).join('');
+const rows = [...road.querySelectorAll('.row')];
+const bullets = (bs, cls = '') => bs.map(b => `<div class="bl ${cls}"><i></i><div>${tx(b)}</div></div>`).join('');
+function fillLearn(k) {
+  const l = L[k - 1];
+  $('learn').innerHTML = `<span class="k">الدرس ${k} من ${NL}</span><div class="h">${l.full}</div><div class="s">في هذا الدرس:</div>${bullets(l.b, 'lb')}`;
+}
+const hero = $('hero');
+
+// row states: 0 upcoming, 1 now, 2 done. p = pop progress of the "now" state
+function setRow(k, st, p = 1) {
+  const r = rows[k], n = r.querySelector('.n');
+  r.style.background = st === 1 ? 'rgba(255,210,63,.10)' : 'transparent';
+  r.style.borderColor = st === 1 ? `rgba(255,210,63,${.9 * p})` : 'transparent';
+  r.style.boxShadow = st === 1 ? `0 0 ${36 * p}px rgba(255,210,63,.35)` : 'none';
+  r.querySelector('.tt').style.opacity = st === 0 ? .5 : st === 2 ? .8 : 1;
+  r.querySelector('.tt').style.color = st === 1 ? '#fff' : '';
+  n.style.background = st === 2 ? GR : st === 1 ? YE : '#1b2b44';
+  n.style.borderColor = st ? 'transparent' : 'rgba(255,255,255,.22)';
+  n.style.color = st ? '#0b1626' : '#fff';
+  n.textContent = st === 2 ? '✓' : String(k + 1);
+  n.style.transform = `scale(${st === 1 ? lerp(.6, 1, eBack(p)) : 1})`;
+  let nw = r.querySelector('.now');
+  if (st === 1 && !nw) { nw = document.createElement('div'); nw.className = 'now'; nw.textContent = 'الآن ▶'; r.appendChild(nw); }
+  if (nw) nw.style.display = st === 1 ? '' : 'none';
+}
+// the rail between the numbers: green up to the done ones
+const rail = $('rail'), rc = rail.getContext('2d');
+function drawRail(done) {        // done: how many rows are complete (fractional while filling)
+  rc.clearRect(0, 0, 590, 1080);
+  const xs = 590 - 20 - 31 - 3;  // centre of the number circles (RTL: on the right)
+  const ys = rows.map(r => r.offsetTop + 59 + road.offsetTop);
+  rc.lineCap = 'round';
+  rc.strokeStyle = 'rgba(255,255,255,.14)'; rc.lineWidth = 6; rc.beginPath(); rc.moveTo(xs, ys[0]); rc.lineTo(xs, ys[NL - 1]); rc.stroke();
+  const d = clamp(done, 0, NL - 1);
+  if (d > 0) {
+    const k = Math.floor(d), f = d - k, yEnd = k >= NL - 1 ? ys[NL - 1] : lerp(ys[k], ys[k + 1], f);
+    rc.strokeStyle = GR; rc.shadowColor = GR; rc.shadowBlur = 12; rc.lineWidth = 6; rc.beginPath(); rc.moveTo(xs, ys[0]); rc.lineTo(xs, yEnd); rc.stroke(); rc.shadowBlur = 0;
+  }
+}
+
+// ---------- background, with the video window ----------
+const cv = $('cv'), ctx = cv.getContext('2d');
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+function drawBg(hole, frameP = 1) {
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, 1920, 1080);
+  ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.strokeStyle = 'rgba(56,214,255,.05)'; ctx.lineWidth = 2;
+  for (let x = 0; x <= 1920; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1080); ctx.stroke(); }
+  for (let y = 0; y <= 1080; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1920, y); ctx.stroke(); }
+  if (hole === 'cut') {                    // transparent window: the lesson video shows through
+    ctx.globalCompositeOperation = 'destination-out'; rrect(ctx, HOLE.x, HOLE.y, HOLE.w, HOLE.h, HOLE.r); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+  } else if (hole === 'empty' && frameP > 0) {   // the window drawn empty (intro, before the first lesson)
+    ctx.save(); ctx.globalAlpha = frameP; ctx.fillStyle = '#0d1b2e'; rrect(ctx, HOLE.x, HOLE.y, HOLE.w, HOLE.h, HOLE.r); ctx.fill(); ctx.restore();
+  }
+  if (hole && frameP > 0) {
+    ctx.save(); ctx.globalAlpha = frameP; ctx.strokeStyle = 'rgba(56,214,255,.55)'; ctx.lineWidth = 4; ctx.shadowColor = CY; ctx.shadowBlur = 26;
+    rrect(ctx, HOLE.x - 2, HOLE.y - 2, HOLE.w + 4, HOLE.h + 4, HOLE.r + 2); ctx.stroke(); ctx.restore();
+  }
+}
+
+// ---------- the parts ----------
+window.SFX = [];
+const sfx = (t, s) => window.SFX.push({ t, s });
+let renderAt;
+
+if (PART === 'panel') {
+  // a still PNG laid over lesson I: transparent window, roadmap with I current
+  fillLearn(I);
+  renderAt = () => { drawBg('cut'); rows.forEach((_, k) => setRow(k, k < I - 1 ? 2 : k === I - 1 ? 1 : 0)); drawRail(I - 1); hero.style.display = 'none'; };
+  window.DUR = 1;
+}
+
+if (PART === 'intro') {
+  fillLearn(1);
+  hero.innerHTML = `<div class="pl">📚 الباك · <span class="cy">${U.stream}</span></div><div class="big">${U.title}</div>
+    <div class="sub">كامل الوحدة فـ <span class="ye">${NL} دروس</span></div><div class="sub2">⏱ أقل من 9 دقائق · بالدارجة</div>`;
+  const [pl, big, sub, sub2] = hero.children;
+  const RT = [1.3, 1.6, 1.9, 2.2, 2.5], OUT = 3.7, NOW = 4.1;
+  window.DUR = U.intro;
+  sfx(.05, 'whoosh'); sfx(.75, 'pop'); sfx(1.1, 'pop'); RT.forEach(x => sfx(x, 'tick')); sfx(OUT, 'whoosh'); sfx(NOW, 'ding');
+  renderAt = t => {
+    const fp = eIO(seg(t, OUT, OUT + .8));
+    drawBg('empty', fp);
+    pl.style.opacity = 1 - fp;
+    const bp = seg(t, 0, .6); big.style.opacity = Math.max(.15, bp) * (1 - fp); big.style.transform = `scale(${lerp(1.25, 1, eOut(bp))})`;
+    sub.style.opacity = seg(t, .7, 1.0) * (1 - fp); sub.style.transform = `translateY(${30 * (1 - eOut(seg(t, .7, 1.1)))}px)`;
+    sub2.style.opacity = seg(t, 1.05, 1.35) * (1 - fp);
+    hero.style.transform = `translateY(${-40 * fp}px)`;
+    road.querySelectorAll('.br, .u, .ut').forEach(e => inn(e, t, .35, -20));
+    rows.forEach((r, k) => { const p = inn(r, t, RT[k], 0); r.style.transform = `translateX(${-80 * (1 - eOut(p))}px)`; setRow(k, t >= NOW ? (k === 0 ? 1 : 0) : 0, seg(t, NOW, NOW + .35)); });
+    drawRail(0);
+    const lp = seg(t, OUT + .3, OUT + .8); $('learn').style.opacity = lp; $('learn').style.transform = `translateX(${-60 * (1 - eOut(lp))}px)`;
+    const cp = seg(t, OUT + .5, OUT + 1.0); $('cta').style.opacity = cp; $('cta').style.transform = `translateY(${40 * (1 - eOut(cp))}px)`;
+  };
+}
+
+if (PART === 'card') {
+  // between lessons: lesson I−1 gets its ✓, then lesson I is introduced
+  const l = L[I - 1];
+  fillLearn(I);
+  hero.innerHTML = `<div class="pl" style="border-color:var(--yellow)">الدرس <span class="ye">${I}</span> من ${NL}</div><div class="ct">${l.full}</div><div class="cb">${bullets(l.b)}</div>`;
+  const [pl, ct, cb] = hero.children, bls = [...cb.children];
+  const DONE = .25, NOW = .75, OUT = U.card - .55;
+  window.DUR = U.card;
+  sfx(.02, 'whoosh'); sfx(DONE, 'ding'); sfx(NOW, 'pop'); sfx(.35, 'pop'); [.9, 1.1, 1.3].forEach(x => sfx(x, 'tick'));
+  renderAt = t => {
+    const fo = eIO(seg(t, OUT, U.card));
+    drawBg('empty', fo);
+    inn(pl, t, .1); inn(ct, t, .35, 40); cb.style.opacity = seg(t, .8, 1.0);
+    bls.forEach((b, k) => { const p = seg(t, .9 + .2 * k, 1.2 + .2 * k); b.style.opacity = p; b.style.transform = `translateX(${-40 * (1 - eOut(p))}px)`; });
+    hero.style.opacity = 1 - fo; hero.style.transform = `scale(${lerp(1, .94, fo)})`;
+    rows.forEach((_, k) => setRow(k, k < I - 2 ? 2 : k === I - 2 ? (t >= DONE ? 2 : 1) : k === I - 1 ? (t >= NOW ? 1 : 0) : 0, k === I - 1 ? seg(t, NOW, NOW + .35) : 1));
+    drawRail(I - 2 + eIO(seg(t, DONE, NOW)));
+    $('learn').style.opacity = fo; $('cta').style.opacity = fo;
+  };
+}
+
+if (PART === 'outro') {
+  hero.innerHTML = `<div class="pl" style="border-color:var(--green)">✓ كمّلت <span class="gr">${U.unit}</span></div><div class="big" style="font-size:140px">${U.title}</div>
+    <div id="ft"><div class="r"><img class="lg" src="../../assets/logo.jpg" alt=""><div>هبط تطبيق <span class="cy">دالة</span> باش تتهنى من الرياضيات فالباك</div></div><div class="gp"><img src="../../assets/google-play-icon.svg" alt=""><div><span>GET IT ON</span><b>Google Play</b></div></div></div>
+    <div class="sub2" style="margin-top:34px">الجاية: <span class="cy">${U.next}</span></div>`;
+  const [pl, big, ft, nx] = hero.children;
+  $('learn').style.display = 'none'; $('cta').style.display = 'none';
+  const DONE = .3;
+  window.DUR = U.outro;
+  sfx(.02, 'whoosh'); sfx(DONE, 'ding'); sfx(.6, 'pop'); sfx(1.3, 'pop'); sfx(2.2, 'tick');
+  renderAt = t => {
+    drawBg(null);
+    rows.forEach((_, k) => setRow(k, k < NL - 1 ? 2 : (t >= DONE ? 2 : 1)));
+    drawRail(NL - 2 + eIO(seg(t, DONE - .2, DONE + .3)));
+    const g = seg(t, .6, 1.0) * (1 - seg(t, 1.8, 2.4));
+    rows.forEach(r => { r.style.boxShadow = g > 0 ? `0 0 ${30 * g}px rgba(62,224,143,.35)` : 'none'; });
+    inn(pl, t, .5); inn(big, t, .6, 40); inn(ft, t, 1.3, 50); inn(nx, t, 2.2, 20);
+  };
+}
+
+if (PART === 'thumb') {
+  // the YouTube thumbnail (1920×1080, scaled to 1280×720 by the tool): frames from the five lessons fanned out
+  $('road').style.display = 'none'; $('learn').style.display = 'none'; $('cta').style.display = 'none'; hero.style.display = 'none'; rail.style.display = 'none';
+  const th = $('thumb'); th.style.display = '';
+  const pos = [[60, 330, -10], [250, 250, -5], [440, 200, 0], [630, 250, 5], [820, 330, 10]];
+  th.innerHTML = `<div class="tl"><div class="a">${U.title}</div><div class="b">كامل الوحدة</div><div class="c">${NL} دروس · باك 2027</div></div>` +
+    L.map((l, k) => `<div class="ph" style="left:${pos[k][0]}px;top:${pos[k][1]}px;transform:rotate(${pos[k][2]}deg);z-index:${k === 2 ? 5 : k === 1 || k === 3 ? 4 : 3}"><img src="thumb/l${k + 1}.jpg" alt=""><b style="${k < 2 ? 'right:auto;left:14px' : ''}">${k + 1}</b></div>`).join('') +
+    `<div class="lgo"><img src="../../assets/logo.jpg" alt=""><span>دالة</span></div>`;
+  renderAt = () => drawBg(null);
+  window.DUR = 1;
+}
+
+window.renderAt = renderAt;
+window.SFX.sort((a, b) => a.t - b.t);
+if (!window.__RENDER__) {
+  let t0 = performance.now();
+  const loop = () => { renderAt(((performance.now() - t0) / 1000) % window.DUR); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>

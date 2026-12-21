@@ -205,3 +205,15 @@ SFX cue list               ─┘                │
 - **Caption gotcha:** two math tokens next to each other in an Arabic phrase («و $f(2)$ $=-2$») come out in the wrong order; write them as one token («و $f(2)=-2$»).
 - **CSS gotcha:** `.qc span{opacity:.8}` also hit KaTeX's nested spans in the chips, so f′ was almost invisible; use `.qc>span`.
 
+
+## Lesson video mt_func_l5 at a glance (المماس والمقاربات والوضع النسبي)
+- **Fifth and last lesson video of unit 1** (`math_tech`, `mt_func_l5`, a practice lesson; then the unit test `mt_func_boss`, which has no video). Content read from Supabase on Dec 21: hook text, formula card `fc_mt_func_asymptote`, worked example (x² − x + 2)/(x − 1), five questions. The video uses f(x) = 2x + 1 − 2/(x + 1) (x = −1, y = 2x + 1, below on the right / above on the left) and the tangent y = 4x − 1 at 0.
+- **Voice first:** the owner's 107.2 s recording (WAV → FLAC), aligned with `tools/align.py` (57 segments) and silencedetect at −30 dB / 0.06 s. The owner rewrote the opening («ارواح نشوفو الحالات كامل، في مثال واحد وفأقل من دقيقتين»), so the hook shows a «؟» and a pill instead of an early asymptote.
+- **A view that zooms:** `setView(s)` rescales the plane each frame; for the oblique asymptote a dot runs along the curve to x = 1000 while s grows (and back on a log scale), with a live gap readout. Axis ticks and labels fade as soon as s > 1.
+- **The horizontal case without a fake asymptote:** y = 3 is drawn only in a small inset with a generic curve, never on the real plane, so the video never suggests this f has one.
+
+## Unit compilation mt_func (YouTube, 16:9)
+- **Why 16:9:** past 3 minutes YouTube treats a video as a regular one, not a Short, and long videos are mostly watched in landscape. The 9:16 lessons sit in a 594×1056 window in the middle of a 1920×1080 frame.
+- **One frame, not five clips:** the right panel is the unit's roadmap (read first in RTL): the playing lesson highlighted with «الآن ▶», finished ones ✓ on a green rail. The left panel shows «في هذا الدرس» (three bullets, no spoilers) and a permanent app badge. Cards before lessons 2–5 tick the previous lesson, move the highlight and announce the next one; the outro carries the app footer.
+- **How it's built:** `compilations/mt_func/index.html` holds `window.UNIT` (lessons, cuts, bullets) and draws every part from `?part=intro|card&i=k|outro|panel&i=k|thumb`. `tools/compile_unit.js` screenshots the panels with a transparent window (`omitBackground`), renders the animated parts with `render.js`, lays each lesson under its panel with ffmpeg, then joins all segments with `xfade` / `acrossfade` (0.5 s) and a progress bar (`overlay` with `eval=frame`).
+- **render.js options added:** `window.SIZE` sets the frame size (default 1080×1920) and `window.LOUDNORM = false` skips the loudness pass, so sfx-only title cards aren't pushed up to −14 LUFS between voiced lessons.

@@ -46,6 +46,8 @@
     "preview:l4": "node render.js lessons/mt_func_l4/index.html renders/preview --preview 0.5,5,8.8,12.5,19.5,23,29,33,41.5,52,57.5,64.5,69.5,74.5,77,81.5,85.6,89.8,91.5,97,100.5,104",
     "render:l5": "node render.js lessons/mt_func_l5/index.html renders/lessons/mt_func_l5_113s.mp4 30",
     "preview:l5": "node render.js lessons/mt_func_l5/index.html renders/preview --preview 1.5,6.5,13,22.5,28.9,34.5,39.5,47.5,53,63.8,68,78,83.9,90.3,96,106,111",
+    "compile:mt_func": "node tools/compile_unit.js compilations/mt_func/index.html",
+    "thumb:mt_func": "node tools/compile_unit.js compilations/mt_func/index.html --thumb",
     "align": "python3 tools/align.py"
   },
   "dependencies": {
