@@ -20,6 +20,16 @@ function sfxLib(dir) {
     bell: "aevalsrc='0.3*sin(2*PI*1250*t)*(0.55+0.45*sin(2*PI*26*t))*exp(-2.8*t)':d=0.9", // school bell trill (reel 07)
     notif: "aevalsrc='0.3*sin(2*PI*if(lt(t,0.07),1046,1568)*t)*exp(-6*t)':d=0.35",     // two-tone message chime (reel 07)
     thud: "aevalsrc='sin(2*PI*t*(55+110*exp(-28*t)))*exp(-11*t)':d=0.32,volume=0.3,afade=t=out:st=0.2:d=0.12", // a low kick for impacts (reel 08)
+    // softer UI sounds for the 16:9 promo (reel 19)
+    swoosh: 'anoisesrc=d=0.6:c=pink:a=0.5,highpass=f=250,lowpass=f=2600,afade=t=in:st=0:d=0.32:curve=qsin,afade=t=out:st=0.32:d=0.28:curve=qsin,volume=0.7',
+    blip: "aevalsrc='0.32*sin(2*PI*(600*t+2400*t*t))*exp(-18*t)':d=0.2",
+    click: "aevalsrc='0.45*sin(2*PI*1900*t)*exp(-120*t)+0.2*sin(2*PI*3800*t)*exp(-160*t)':d=0.06",
+    chime: "aevalsrc='0.2*sin(2*PI*1046.5*t)*exp(-4*t)+0.2*gte(t,0.09)*sin(2*PI*1568*(t-0.09))*exp(-4*(t-0.09))':d=1.0",
+    shimmer: "aevalsrc='0.09*(sin(2*PI*2093*t)*exp(-4*t)+gte(t,0.07)*sin(2*PI*2637*(t-0.07))*exp(-4*(t-0.07))+gte(t,0.14)*sin(2*PI*3136*(t-0.14))*exp(-4*(t-0.14))+gte(t,0.21)*sin(2*PI*4186*(t-0.21))*exp(-4*(t-0.21)))':d=1.2",
+    rise: 'anoisesrc=d=1.0:c=white:a=0.3,highpass=f=1500,lowpass=f=7000,afade=t=in:st=0:d=0.95:curve=exp,afade=t=out:st=0.95:d=0.05,volume=0.6',
+    coin: "aevalsrc='0.18*sin(2*PI*1975.5*t)*exp(-10*t)+0.18*gte(t,0.06)*sin(2*PI*2637*(t-0.06))*exp(-7*(t-0.06))':d=0.5",
+    boom: "aevalsrc='0.7*sin(2*PI*t*(42+60*exp(-14*t)))*exp(-4.5*t)':d=0.9",
+    wrong: "aevalsrc='0.22*sin(2*PI*220*t)*exp(-6*t)+0.16*gte(t,0.09)*sin(2*PI*196*(t-0.09))*exp(-6*(t-0.09))':d=0.5",
   };
   for (const [k, f] of Object.entries(defs)) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f, '-ar', '44100', '-ac', '2', path.join(dir, k + '.wav')]);

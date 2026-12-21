@@ -33,6 +33,7 @@ Each reel is a **single HTML scene** driven by a timeline function `renderAt(t)`
 | 16 | تمرين المتتاليات: 3 أسئلة، نفس الطريقة. A remake of reel 02 in reel 10's format: the BAC sheet, «الأسئلة هي هي», then one sequence (u₀ = 0, uₙ₊₁ = 5uₙ + 1) through induction (uₙ ∈ ℕ, dominoes), the geometric sequence vₙ = uₙ + ¼ (q = 5, uₙ = (5ⁿ − 1)/4) and the sum (n + 1 terms), a quiz with letters and the «اكتب دالة» CTA, **with a Darija voiceover** | 95.5s | [`reels/16-suites-scenario`](reels/16-suites-scenario/index.html) | [`renders/16-suites-scenario_95s.mp4`](renders/16-suites-scenario_95s.mp4) | [`script.md`](reels/16-suites-scenario/script.md) |
 | 17 | إشارة 1 − ln x فثواني، بلا مشتقة: the BAC sheet (f(x) = x(2 − ln x), f′ = 1 − ln x), then one plane with y = ln x and y = 1: the domain x > 0 (the table starts at 0, not −∞), 1 − ln x = 0 ⇔ x = e, 1 − ln x > 0 ⇔ ln x < 1 ⇔ x < e (ln is increasing), the checks x = 1 and x = e², the sign table, a quiz (2 − ln x = 0?) and the «اكتب دالة» CTA, **with a Darija voiceover** | 62s | [`reels/17-ln-sign`](reels/17-ln-sign/index.html) | [`renders/17-ln-sign_62s.mp4`](renders/17-ln-sign_62s.mp4) | [`script.md`](reels/17-ln-sign/script.md) |
 | 18 | معادلة المماس بثلاث أرقام: the tangent is three numbers, a, f(a) and f′(a), in y = f′(a)(x − a) + f(a). The BAC sheet, three boxes that fill with 3, 3 and 4, then on f(x) = x² − 2x a dot climbs to (3 ; 3), a slope triangle shows 4, and the line becomes (T): y = 4x − 9; a quiz (f(x) = x², a = −1) and the «اكتب رابط» CTA, **with a Darija voiceover** | 64s | [`reels/18-tangent`](reels/18-tangent/index.html) | [`renders/18-tangent_64s.mp4`](renders/18-tangent_64s.mp4) | [`script.md`](reels/18-tangent/script.md) |
+| 19 | **App promo, 16:9** (YouTube, the Google Play promo video, Facebook): the Gauth-style promo in the app's own colours and fonts. A blue brand card, then a pastel world where words blur in and pieces of the app lift out of a tilted phone: your stream, a daily lesson, the quiz correction, weak points, the streak, the daily challenge, the leaderboard, sharing, inviting friends, and Dalla+ with the BAC simulation. **Sound effects only** (add music when posting) | 70.5s | [`reels/19-promo-wide`](reels/19-promo-wide/index.html) | [`renders/19-promo-wide_70s.mp4`](renders/19-promo-wide_70s.mp4) | [`script.md`](reels/19-promo-wide/script.md) |
 
 ## Lesson videos
 
@@ -66,7 +67,7 @@ npm install
 npm run render:exp
 ```
 
-Each reel has its own script: `npm run render:suites` (02), `render:geo` (03), `render:sym` (04), `render:pivot` (05), `render:abs` (06), `render:telegram` (07), `render:promo` (08), `render:diffeq` (09), `render:fn` (10), `render:ln` (11), `render:arith` (12), `render:trig` (13), `render:calc` (14), `render:discuss` (15). Most also have a `preview:` twin.
+Each reel has its own script: `npm run render:suites` (02), `render:geo` (03), `render:sym` (04), `render:pivot` (05), `render:abs` (06), `render:telegram` (07), `render:promo` (08), `render:diffeq` (09), `render:fn` (10), `render:ln` (11), `render:arith` (12), `render:trig` (13), `render:calc` (14), `render:discuss` (15), `render:promo-wide` (19, 1920×1080). Most also have a `preview:` twin.
 
 To render any scene: `node render.js <scene.html> <out.mp4> [fps]`
 

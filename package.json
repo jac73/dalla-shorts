@@ -38,6 +38,8 @@
     "preview:suites-scenario": "node render.js reels/16-suites-scenario/index.html renders/preview --preview 1.2,2.4,5.3,9.3,12.8,17,20.5,26.9,32,34.6,39.5,45,50.9,53.6,57,63,66.9,72.9,78.6,81.6,82.9,86.8,92.2",
     "render:tangent": "node render.js reels/18-tangent/index.html renders/18-tangent_64s.mp4 30",
     "preview:tangent": "node render.js reels/18-tangent/index.html renders/preview --preview 0.5,2.8,5.8,9.5,13,16.5,21,24.2,27.9,29.1,32,35.9,39.8,42.6,46.2,48.8,53,56,60.6",
+    "render:promo-wide": "node render.js reels/19-promo-wide/index.html renders/19-promo-wide_70s.mp4 30",
+    "preview:promo-wide": "node render.js reels/19-promo-wide/index.html renders/preview --preview 0.3,4.5,8.6,12.5,16,21.8,26.5,30.3,33.6,37.2,41.2,44,46,49.4,52.4,54.4,56.3,59.9,61.4,63,64.5,68.5",
     "render:l2": "node render.js lessons/mt_func_l2/index.html renders/lessons/mt_func_l2_91s.mp4 30",
     "preview:l2": "node render.js lessons/mt_func_l2/index.html renders/preview --preview 4.6,9.2,12.5,22.6,26.4,32.5,35.6,42.6,48.6,56.5,62.6,68.9,77.8,81.8,86.2,90",
     "render:l3": "node render.js lessons/mt_func_l3/index.html renders/lessons/mt_func_l3_96s.mp4 30",
