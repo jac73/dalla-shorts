@@ -1,64 +1,106 @@
 # TikTok strategy for دالة (Dec 21, 2026)
 
-Instagram @dalla.rf.gd is growing. TikTok @dalla.rf.gd is not, even with the same videos. This note covers why that probably happens, what to change on TikTok, which accounts to study, and a 3-week test with a way to judge it.
+Instagram @dalla.rf.gd grows faster than TikTok @dalla.rf.gd with the same videos. This note covers what the TikTok numbers show, what to change on TikTok, which accounts to study, and a 3-week test with a way to judge it.
 
-**Caveats:**
-- No TikTok numbers were read for this note: TikTok isn't on this environment's network allowlist, and Windsor's TikTok connector (`tiktok_organic`) isn't connected yet. Every TikTok cause below is a hypothesis to check in TikTok Studio. Section 7 says how.
-- What's known about TikTok's algorithm comes from TikTok's own help pages plus marketing blogs that often disagree. Rules marked *(official)* come from TikTok. The rest is practitioner advice.
+**Sources and caveats:**
+- TikTok numbers: the account was connected to Windsor (`tiktok_organic`) on Dec 21. The Windsor trial reads only the last 30 days (videos from Nov 22).
+- Claims about TikTok's algorithm come from TikTok's own pages plus marketing blogs that often disagree. Rules marked *(official)* come from TikTok; the rest is practitioner advice.
 
 ## 1. The short answer
 
-1. **Instagram and TikTok decide who sees a video in different ways.**
-   - TikTok's For You feed is driven by interest: it tests each video on people who like that topic, whoever posted it.
-   - Reels lean more on relationships, past behaviour and the account itself.
-2. **Your TikTok account has a history that works against you:** random promo edits, then paid boosts.
-   - TikTok says Promote doesn't penalize other videos *(official)*.
-   - But the followers and viewers it brought aren't BAC students. They are the first people TikTok tests each new video on, and they don't watch math.
-3. **The videos are cut for Instagram.** TikTok also works as a search engine for students. It reads the caption, the on-screen text and the speech, and it ranks watch time. Hashtag-only captions and 80–117 s videos watched for 11–15 s leave both doors half-shut.
-4. **This gap is normal for this style.** @ramzibuild, the faceless Darija animation creator these reels are modelled on, reports about 28.9M Instagram views against 10.7M on TikTok: Instagram is about 2.7× bigger for him too. TikTok can work, but it needs its own packaging, and it takes longer.
+1. **TikTok isn't failing. It's about a third of Instagram, which is normal for this style.**
+   - Math videos posted since Dec 7 got about **110,000 TikTok views and about 1,300 new followers**. Instagram got about 327,000 views over the same period.
+   - @ramzibuild, the faceless Darija animation creator these reels follow, reports the same gap: about 28.9M Instagram views against 10.7M on TikTok.
+2. **The account isn't blocked, and its old audience isn't holding it back.**
+   - **83–98% of every video's views come from For You**, and almost none from Following (0–1%).
+   - The followers from the old promos and paid boosts (36% are 35 or older, 22% outside Algeria) barely see the new videos, so they don't decide how far a video goes.
+   - Keep the account: no need to start a new one.
+3. **TikTok ranks the videos differently from Instagram.**
+   - Several plain concept videos did better on TikTok than on Instagram:
+     - المتتالية الحسابية: 13.6k against 2.0k,
+     - sin/cos: 11.3k against 4.8k,
+     - |f(x)|: 6.7k against 3.5k.
+   - They are the ones watched longest on TikTok (15–17 s), and they brought the most followers per view.
+   - The Instagram winners did less well on TikTok: نقطة الدوران 8.6k against 54k, the lesson النهايات 5.0k against 34k, معادلة المماس 0.3k against 21k.
+4. **The last week dropped.**
+   - From Dec 16, most TikTok posts stayed between 300 and 650 views. The exceptions are النهايات (5.0k), القيم المتوسطة (4.0k) and الحصر (2.0k).
+   - In that week:
+     - Several days had 2–3 posts.
+     - Two of them were photo promos (the iPhone post and the gift code) with 2–4 s average watch.
+     - One video had an empty caption.
+5. **Two doors are still shut.**
+   - **Search brings about 1% of views.** The one post with a real sentence in its caption (المتتاليات, Dec 16) got 11% from search.
+   - **Almost nobody watches to the end** (under 2% on the 90–117 s videos). Shorter cuts and part series are the main tests.
 
-## 2. What the numbers say (Instagram, Dec 7–21)
+## 2. The numbers
 
-Pulled through Windsor on Dec 21.
-- **24 posts, about 327,000 views.** The six above 20k are all exam-payoff reels or the first lesson video:
+### TikTok, per video (totals on Dec 21)
 
-| Post | Views | Avg watch | Skipped in 0–3 s |
-|---|---|---|---|
-| 10 تمرين الدوال (Dec 12) | 118,963 | 11.3 s | 63% |
-| 05 نقطة الدوران (Dec 9) | 54,347 | 15.7 s | 51% |
-| lesson `mt_func_l1` النهايات وحالات عدم التعيين (Dec 18) | 34,330 | **17.4 s** | 56% |
-| 16 تمرين المتتاليات (Dec 16) | 24,561 | 9.3 s | 67% |
-| 15 المناقشة البيانية (Dec 15) | 22,863 | 12.3 s | 59% |
-| 18 معادلة المماس (Dec 17) | 21,156 | 10.1 s | 65% |
-| lesson `mt_func_l3` القيم المتوسطة (Dec 20) | 13,654 | 15.1 s | 56% |
+| Video | Posted | Length | TikTok views | Instagram views | TikTok avg watch | Favorites / views | Shares / views | New followers |
+|---|---|---|---|---|---|---|---|---|
+| 10 تمرين الدوال | Dec 12 | 79 s | **36,962** | 118,963 | 9.7 s | **4.7%** | **2.6%** | **397** |
+| 12 المتتالية الحسابية | Dec 7 | 94 s | **13,617** | 2,029 | **17.4 s** | 1.7% | 1.5% | **304** |
+| 13 sin/cos | Dec 12 | 68 s | **11,274** | 4,802 | 15.6 s | 1.9% | 1.7% | **207** |
+| 05 نقطة الدوران | Dec 9 | 96 s | 8,620 | 54,347 | 11.0 s | 3.3% | 1.6% | 78 |
+| 15 المناقشة البيانية | Dec 15 | 117 s | 7,477 | 22,863 | 9.9 s | 3.6% | 2.1% | 67 |
+| 06 \|f(x)\| | Dec 10 | 82 s | 6,660 | 3,549 | 11.1 s | 2.2% | 2.1% | 104 |
+| lesson `l1` النهايات | Dec 18 | 103 s | 5,011 | 34,330 | 11.9 s | 2.1% | 0.5% | 16 |
+| lesson `l3` القيم المتوسطة | Dec 20 | 96 s | 3,951 | 13,654 | 12.1 s | 2.4% | 0.9% | 13 |
+| 04 f(−x) | Dec 9 | 69 s | 3,402 | 2,097 | 10.5 s | 1.9% | 2.4% | 39 |
+| 02 المتتاليات (3 أسئلة) | Dec 8 | 94 s | 3,047 | 717 | 6.4 s | 3.1% | 1.7% | 31 |
+| 14 الاشتقاق والتكامل | Dec 14 | 93 s | 2,576 | 3,371 | 10.7 s | 2.4% | 1.2% | 5 |
+| lesson `l2` الحصر | Dec 19 | 92 s | 1,979 | 4,027 | 10.7 s | 2.3% | 1.0% | 6 |
+| lesson `l4` الاشتقاقية (empty caption) | Dec 20 | 106 s | 645 | 4,084 | 11.5 s | 3.7% | 2.6% | 1 |
+| 16 تمرين المتتاليات | Dec 16 | 96 s | 592 | 24,561 | 8.8 s | 4.2% | 0.7% | 5 |
+| 17 إشارة 1 − ln x | Dec 16 | 62 s | 451 | 2,240 | 8.9 s | 2.9% | 2.4% | 4 |
+| 18 معادلة المماس | Dec 17 | 64 s | 307 | 21,156 | 12.0 s | 4.2% | 2.0% | 0 |
 
-- **The new finding: lesson videos work too.** `mt_func_l1` has the best watch time of any post so far (17.4 s), with no exam-scenario hook and no keyword CTA, just the owner's voice and a clean lesson.
-  - The other lesson videos are lower. `l2` (4.0k) and `l4` (4.1k) are older than a day. `l5` (1.6k) was only a few hours old.
-  - TikTok rewards total watch time, so lessons like `l1` and `l3` are strong TikTok candidates.
+Below 1,000 views on both platforms: 01, 03, 07, 09, 11 and 08 (promo).
 
-## 3. Why the same videos do worse on TikTok: likely causes and how to check each
+Other posts:
+- **The 8-second app promo (Nov 22):** 30,515 views, 29% watched in full, 89 followers.
+- **The photo promos (Dec 17 iPhone, Dec 19 gift code):** 207 and 172 views.
 
-Ranked by how likely each one is. Each has a check you can do in TikTok Studio (Analytics → Content → open a video).
+### The TikTok audience (followers, Dec 21)
 
-1. **The account's history (most likely).**
-   - Promote and the old promo edits brought viewers and followers who aren't BAC students.
-   - **Check:** on 3–5 of the recent math videos, look at *Traffic source* (For You / Following / Profile / Search) and *Viewers* (age, gender, country).
-   - Healthy: most views from For You, viewers in Algeria and aged 13–24.
-   - A problem: views stall early, and the viewers are older, outside Algeria or mostly existing followers.
-2. **The file and the packaging.**
-   - TikTok keeps out of For You any content that's "unoriginal or reproduced… without any new or creative changes" *(official)*.
-   - Your own videos are original. A copy downloaded from Instagram is still a weak upload, and a TikTok watermark gets the same video held back on Instagram.
-   - **Check:** upload the original mp4 from `renders/` to each platform, never a copy downloaded from the other app.
-3. **No search signal.**
-   - Captions posted on Instagram were often hashtags only («#رياضيات #باك #دالة»).
-   - TikTok indexes the caption, the on-screen text and the speech, and students type exact phrases («تمرين الدوال باك», «المتتاليات العددية», «النهايات حالات عدم التعيين»).
-   - **Check:** the *Search* share in Traffic source. If it's close to 0%, search isn't working for you yet.
-4. **Length against watch time.**
-   - The reels are 62–117 s and most viewers leave by 11–15 s. That's a low share of the video watched.
-   - Blog data suggests 1–3 minute videos get the most total views when the hook holds, but completion falls as length grows.
-   - **Check:** *Average watch time* and *Watched full video %* on your TikTok posts, against these Instagram numbers.
-5. **Judging too early.** TikTok often keeps sending a video for days, while a Reel that stalls early rarely recovers. Judge TikTok posts at 7 days, not 48 h.
-6. **Culture.** Algerian student TikTok is more face-to-camera, humour, BAC-stress trends and «التصحيح النموذجي» moments than polished lessons. A pure lesson can still win, but a TikTok-native opening helps (section 4).
+- 2,082 followers and 33 videos.
+- Countries: Algeria 75%, other countries 22%, Morocco and Tunisia 0.5% each.
+- Ages (TikTok only reports adults): 18–24 37%, 25–34 27%, 35–44 18%, 45+ 18%. On Instagram, 35+ is about 12%.
+- Gender: 51% women.
+- The account is a personal account, not a business account.
+
+### Where TikTok views come from
+
+| Source | Share of views (typical) | Notes |
+|---|---|---|
+| For You | 83–98% | The videos are being tested on strangers, as they should be. |
+| Following | 0–1% | Followers don't decide a video's reach. |
+| Search | 0.3–2% | 11% on the one post with a full caption sentence, about 6% on two others. |
+| Profile | 1–27% | High only on the weak posts, where little For You traffic came at all. |
+
+### Instagram, for comparison (Dec 7–21)
+
+- 24 posts, about 327,000 views. The full per-reel table is in `docs/instagram-insights-2026-12.md`.
+- The lesson video `mt_func_l1` has the best Instagram watch time so far: 17.4 s.
+
+## 3. What the TikTok data means
+
+1. **TikTok rewards watch time and curiosity more, and Instagram rewards the exam promise more.**
+   - The calm «شرح مبسط بالانميشن» concept videos (arithmetic sequences, sin/cos, |f(x)|) held TikTok viewers 15–17 s and earned 16–22 new followers per 1,000 views.
+   - The exam-payoff winners earned 9–11 per 1,000, and the lesson videos about 3.
+   - Reel 10 is the one video that wins on both platforms. It combines the exam promise with very high saves (4.7% favorites).
+   - On TikTok, put the curiosity first («علاش …؟», a real-life picture like sin/cos's ladder) and the BAC payoff right after, in the same first 3 s.
+2. **The exam-scenario hook alone didn't carry 16 and 18 on TikTok.**
+   - Both had good favorites rates (4.2%), but TikTok stopped testing them early (592 and 307 views).
+   - They went out in a week with 2–3 posts a day and two photo promos with 2–4 s watch.
+   - A likely cause is the pace and the weak promo posts around them, not the videos themselves. That's a hypothesis: the test below checks it by posting once a day, with no photo promos.
+3. **Search is the cheapest gain.**
+   - Captions were mostly hashtags only. The one post with a real sentence got 10× the usual search share.
+   - Write every caption with the search phrase first (section 4).
+4. **Full-watch rates are under 2% on the long videos.** The part series and the 20–40 s «فثواني» cuts are the main test for this.
+5. **Promos as separate posts don't work on TikTok** (172–415 views), while the 8-second promo with a strong hook got 30k.
+   - Put the app inside the math videos (the end card and one spoken line) instead of separate photo posts.
+   - If you make a promo, make it a short video, not photos.
 
 ## 4. What to post on TikTok
 
@@ -76,7 +118,7 @@ All of this is content and growth work: it's allowed under the app's feature fre
 2. **Lesson videos as they are** (`mt_func_l1` … `l5`, then the next units), with TikTok packaging:
    - the search title in frame 0,
    - a caption that starts with the topic.
-   - These carry the best watch time you have.
+   - On Instagram they carry the best watch time. On TikTok they get average reach (2–5k) and few follows, so mix them with concept videos.
 3. **«… فثواني», 20–40 s.** One shortcut each: center of symmetry, the tangent in three numbers (reel 18), the sign of a quadratic, the inflection point. Short means a high share of the video watched.
 4. **Photo carousels** of unit summaries and formula sheets («كل قوانين النهايات في 6 صور»).
    - Blogs agree that educational carousels are saved more than videos, and TikTok indexes the text on the slides.
@@ -112,22 +154,23 @@ All of this is content and growth work: it's allowed under the app's feature fre
 
 ### Money
 
-- **Stop using Promote to buy views.** It brings viewers who aren't students. That's the problem in section 3.1.
+- **Stop using Promote to buy views.** It brings viewers who aren't students. Your 35+ and non-Algerian followers probably came from it.
 - If you spend later, boost only an organic winner (one that has already beaten the account's median) as a **Spark Ad with an app-install goal**, on a small budget, and judge it by installs (Play Console, `utm_source=tiktok_ads`), not views.
 
-## 5. Keep this account or start a new one?
+## 5. Keep this account
 
-Decide with data, after the 3-week test (section 6). Use this rule of thumb (my judgment, not a TikTok rule):
-- **Keep it** if natively uploaded, TikTok-packaged posts get most of their views from For You, and the viewers are young and in Algeria, even if the totals are still small.
-- **Start fresh** if, after about 10 such posts, most still stall early and Studio shows the views coming from non-student, non-Algerian or follower-only audiences.
-  - Make the new account only about BAC math from the first post (for example @dalla.bac), and never Promote it.
-  - Don't upload the same files to both accounts: post new edits (the part splits, the carousels) on the new one.
+The data answers this: keep @dalla.rf.gd.
+- Its videos get 83–98% of their views from For You.
+- 75% of followers are in Algeria.
+- Math videos brought about 1,300 new followers in two weeks.
+- The older followers from the past boosts barely see new videos (Following is 0–1% of views), so they don't hold reach back.
+- Don't Promote again for views: it would add more of that audience.
 
 ## 6. The 3-week test (Dec 22 – Jan 11)
 
 | Week | Post | Purpose |
 |---|---|---|
-| 1 | One TikTok-packaged native upload a day of the Instagram winners not yet on TikTok (lesson `l1`, `l3`, reels 05, 15, 16, 18), plus 1 carousel. Already on TikTok? Don't repost the same file: use a new edit (a part split or a short cut). | Packaging and search alone, with proven content |
+| 1 | **One post a day, no photo promos.** Lesson `l5` and the next reels with a full search caption, plus 1 carousel and a 30–40 s «فثواني» cut of reel 18 (TikTok stopped the full one at 307 views). Every video is already on TikTok, so post only new edits, never the same file twice. | Pace, captions and search |
 | 2 | Reel 10 as Parts 1–3 (three days in a row, part 2 announced at the end of part 1), 1 carousel, 1 reply-with-video | The series and follows |
 | 3 | Two «فثواني» shorts (20–40 s), two past-paper exercises, the next lesson videos | Short against long, and search-driven papers |
 
@@ -151,11 +194,9 @@ Starting bars to recalibrate after week 2 (guesses, not benchmarks):
 
 ## 7. Getting the TikTok numbers here
 
-Either of these lets a session read TikTok numbers properly:
-- **Connect TikTok to Windsor** (connector `tiktok_organic`, the same Windsor account as Instagram). A session can then pull every post's numbers itself.
-- **Or send screenshots** from TikTok Studio of 3–5 recent math videos: the Overview, *Traffic source* and *Viewers* tabs. Add the account's overview with follower count and age, gender and country.
-
-Profiles can't be opened from the cloud environment: `www.tiktok.com` isn't on the allowed hosts.
+- TikTok is connected to Windsor (`tiktok_organic`, account «دالة»). A session can pull per-video views, watch time, full-watch rate, favorites, shares, followers and traffic sources, plus the follower audience.
+- The trial reads only the last 30 days.
+- TikTok profiles can't be opened from the cloud environment (`www.tiktok.com` isn't on the allowed hosts), but Windsor is enough.
 
 ## 8. Accounts to study
 

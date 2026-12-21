@@ -35,6 +35,7 @@ Write scripts with the skill in `.claude/skills/bac-math-reels-script/SKILL.md`.
 - **Judge a reel at 48 h** on saves / reach and shares / reach; the target is ≥ 3.5% each. Log the result in the insights doc.
 
 ## TikTok (see `docs/tiktok-strategy-2026-12.md`)
+- TikTok data (Dec 21): 83–98% of views come from For You, so keep the account. TikTok favours long-watched concept videos (arithmetic sequences, sin/cos) more than Instagram does. Search brings about 1%, and the last week dropped with 2–3 posts a day and photo promos.
 - TikTok needs its own packaging: upload the original file from `renders/` (never a copy saved from Instagram), the search phrase in frame 0 and in the caption's first line, and a «ابحث على دالة في Google Play» CTA (no comment → DM there). Judge TikTok posts at 7 days, not 48 h. Don't use Promote for views.
 - The 3-week test (Dec 22 – Jan 11) and its log table are in that doc.
 
