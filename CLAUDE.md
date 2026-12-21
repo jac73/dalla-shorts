@@ -34,6 +34,10 @@ Write scripts with the skill in `.claude/skills/bac-math-reels-script/SKILL.md`.
 - **Caption:** a hook sentence with correctly spelled search words, plus 3–5 hashtags. **Posting:** at least 6 h between reels, never three on one day. Test the 17:00–20:00 Algeria-time slot.
 - **Judge a reel at 48 h** on saves / reach and shares / reach; the target is ≥ 3.5% each. Log the result in the insights doc.
 
+## TikTok (see `docs/tiktok-strategy-2026-12.md`)
+- TikTok needs its own packaging: upload the original file from `renders/` (never a copy saved from Instagram), the search phrase in frame 0 and in the caption's first line, and a «ابحث على دالة في Google Play» CTA (no comment → DM there). Judge TikTok posts at 7 days, not 48 h. Don't use Promote for views.
+- The 3-week test (Dec 22 – Jan 11) and its log table are in that doc.
+
 ## Voiceover
 - Hugging Face doesn't work for this project: don't use it.
 - Use `tools/align.py` (ffmpeg pauses + Whisper via sherpa-onnx, model from the GitHub releases) to get the speech segments, then fill the scene's `V` list. See `reels/02-suites`.
