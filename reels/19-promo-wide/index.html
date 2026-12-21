@@ -178,28 +178,7 @@ svg.ic{display:block;flex:none}
 #shareBtn{position:relative;display:flex;align-items:center;gap:14px;padding:12px 44px 16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:900;font-size:40px;box-shadow:0 20px 50px rgba(13,71,161,.35)}
 .dest{padding:8px 28px 12px;border-radius:999px;background:#fff;font-weight:800;font-size:30px;color:var(--ink);box-shadow:0 14px 34px rgba(13,71,161,.16);white-space:nowrap}
 
-/* scene K: invite a friend (referral card) */
-#ref{width:960px;padding:44px 50px 44px;border-radius:48px;background:#fff;box-shadow:0 50px 110px rgba(13,71,161,.18);font-family:Tajawal,Cairo,sans-serif}
-#ref .top{display:flex;align-items:center;gap:26px}
-#ref .ico{width:104px;height:104px;border-radius:32px;background:var(--pc);display:flex;align-items:center;justify-content:center;flex:none}
-#ref .tt{font-family:Cairo;font-weight:900;font-size:46px;line-height:1.35}
-#ref .bdy{font-weight:500;font-size:30px;color:var(--muted);margin-top:18px;line-height:1.5}
-#ref .slots{display:flex;align-items:center;gap:22px;margin-top:34px}
-#ref .slot{width:96px;height:96px;border-radius:50%;border:4px dashed #C7CEDB}
-#ref .cnt{font-family:Cairo;font-weight:800;font-size:34px;color:var(--blue);margin-right:12px;white-space:nowrap}
-#ref .code{display:flex;align-items:center;gap:20px;margin-top:34px}
-#ref .code .k{font-weight:700;font-size:30px;color:var(--muted)}
-#ref .code .v{font-family:Cairo;font-weight:900;font-size:50px;letter-spacing:.22em;direction:ltr;background:var(--alt);border-radius:22px;padding:0 30px 4px;color:var(--ink)}
-#ref .code .cp{font-weight:700;font-size:30px;color:var(--blue);border:3px solid var(--pc);border-radius:999px;padding:6px 26px 10px}
-#ref .btn{margin-top:34px;height:100px;border-radius:999px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Cairo;font-weight:900;font-size:40px}
-.fav{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:44px;border:5px solid #fff;box-shadow:0 12px 30px rgba(13,71,161,.25)}
-.ice{font-weight:900;font-size:28px;color:#1a6fb5;white-space:nowrap;background:#fff;border-radius:999px;padding:2px 16px 6px;box-shadow:0 8px 20px rgba(13,71,161,.18)}
-.conf{width:16px;height:26px;border-radius:5px}
-
-/* scene L: Dalla+ */
-#plus{display:flex;flex-direction:column;align-items:center}
-#plus .pt{font-weight:900;font-size:230px;line-height:1.2;background:linear-gradient(90deg,#3A8DFF 0%,#1666D8 45%,#0D47A1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 20px}
-#plus .ps{font-weight:700;font-size:54px;color:#3d4457;margin-top:-10px}
+/* BAC simulation */
 #timer{display:flex;align-items:center;gap:18px;padding:14px 40px 18px;border-radius:999px;background:#0B1F45;color:#fff;box-shadow:0 26px 60px rgba(7,31,77,.35)}
 #timer .k{font-family:Tajawal;font-weight:700;font-size:30px;color:#FFD23F}
 #timer .v{font-weight:900;font-size:64px;line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums}
@@ -210,10 +189,6 @@ svg.ic{display:block;flex:none}
 #score .rg .v b{font-weight:900;font-size:96px;line-height:1}
 #score .rg .v span{font-weight:800;font-size:30px;color:var(--muted);direction:ltr}
 #score .tier{font-weight:900;font-size:40px;color:var(--green);margin-top:8px}
-.ben{width:720px;height:104px;white-space:nowrap;border-radius:30px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 28px;box-shadow:0 22px 50px rgba(13,71,161,.12);font-family:Tajawal,Cairo,sans-serif}
-.ben .bi{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
-.ben .bt{font-weight:700;font-size:37px}
-
 /* scene N: outro */
 #orb{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3A8DFF,#0D47A1 60%,#071F4D);display:flex;align-items:center;justify-content:center;
   color:#fff;font-weight:900;font-size:210px;line-height:1}
@@ -349,21 +324,7 @@ svg.ic{display:block;flex:none}
   <div class="hl r" id="hJ" data-spec="شارك|[تقدّمك]" data-fs="120,160" style="top:230px"></div>
   <div class="sub r" id="sJ" style="top:690px">صورة جاهزة للستوري وواتساب وتيليغرام</div>
 
-  <!-- K -->
-  <div class="L" id="ref">
-    <div class="top"><div class="ico" id="refIco"></div><div class="tt">ادعُ 5 أصدقاء واربح 7 أيام من دالة+</div></div>
-    <div class="bdy">يُحسب الصديق عندما ينجح في درس. وكل صديق يمنحك تجميد سلسلة 🧊</div>
-    <div class="slots"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="cnt" id="refCnt">0 من 5 أصدقاء</div></div>
-    <div class="code"><span class="k">رمزك</span><span class="v">K7Q2MD</span><span class="cp">نسخ الرمز</span></div>
-    <div class="btn">ادعُ أصدقاءك</div>
-  </div>
-  <div id="friends"></div>
-  <div class="L pill" id="refWin" style="background:linear-gradient(90deg,#F5A623,#FFC83D);color:#2a1c00">ربحت 7 أيام من دالة+ 🎉</div>
-  <div class="hl r" id="hK" data-spec="ادعُ|[أصدقاءك]" data-fs="120,150" style="left:1180px;width:640px;top:250px"></div>
-  <div class="sub r" id="sK" style="left:1180px;width:640px;top:640px;font-size:40px">5 أصدقاء ينجحون في درس<br><b>= 7 أيام من دالة+</b></div>
-
-  <!-- L -->
-  <div class="L" id="plus"><div id="crown"></div><div class="pt">دالة+</div><div class="ps">اجلس لبكالوريا الرياضيات قبل يوم الامتحان</div></div>
+  <!-- BAC simulation -->
   <div class="hl r" id="hL" data-spec="[محاكاة البكالوريا]" data-fs="104" style="top:44px"></div>
   <div class="sub r" id="sL" style="top:196px">مواضيع رسمية <b>بالمدة الرسمية</b>، ونتيجتك بالنقاط</div>
   <div class="L" id="timer"><div id="tIco"></div><div class="k">المدة الرسمية</div><div class="v" id="tVal">03:30:00</div></div>
@@ -372,9 +333,6 @@ svg.ic{display:block;flex:none}
       <circle id="scArc" cx="50" cy="50" r="42" fill="none" stroke="#16803D" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="263.89" stroke-dashoffset="263.89"/></svg>
       <div class="v"><b id="scNum">0</b><span>/ 20</span></div></div>
     <div class="tier">نتيجة قويّة</div></div>
-  <div class="hl r" id="hL3" data-spec="وكل هذا مع [دالة+]" data-fs="104" style="top:70px"></div>
-  <div id="bens"></div>
-
   <!-- N -->
   <div class="L oring" id="or1"></div><div class="L oring" id="or2"></div><div class="L oring" id="or3"></div>
   <div class="L" id="orb"><span>د</span></div>
@@ -393,7 +351,22 @@ svg.ic{display:block;flex:none}
 
 <script>
 window.SIZE = { w: 1920, h: 1080 };
-window.DUR = 70.5;
+// the cut (Dec 21, second version): … weak points → BAC simulation → motivation → challenge → leaderboard → share → end card
+const OG = 6.2, ON = -7.3;   // shift of scenes G–J and of the end card, from where they were first written
+// voice timing: knots [design time, video time]. Identity until the voiceover is recorded; then each
+// line's start and end from tools/align.py become knots, so every scene stretches to fit the voice.
+const KN = [[0, 0], [63.2, 63.2]];
+function warp(tv) {   // video time → design time
+  for (let i = 1; i < KN.length; i++) if (tv <= KN[i][1] || i === KN.length - 1) {
+    const [d0, v0] = KN[i - 1], [d1, v1] = KN[i]; return d0 + (d1 - d0) * (tv - v0) / (v1 - v0);
+  }
+}
+function unwarp(td) { // design time → video time
+  for (let i = 1; i < KN.length; i++) if (td <= KN[i][0] || i === KN.length - 1) {
+    const [d0, v0] = KN[i - 1], [d1, v1] = KN[i]; return v0 + (v1 - v0) * (td - d0) / (d1 - d0);
+  }
+}
+window.DUR = KN[KN.length - 1][1];
 window.LOUDNORM = false;   // sound effects only: the poster adds a trending sound on top
 window.SFX_GAIN = 3;
 
@@ -563,25 +536,14 @@ $('shStats').innerHTML = [['bolt', '1003', 'نقطة'], ['book', '18', 'دروس
 $('shStore').insertAdjacentHTML('afterbegin', ic('shop', '#01875F', 22));
 $('shareBtn').insertAdjacentHTML('afterbegin', ic('share', '#fff', 40));
 
-// K
-$('refIco').innerHTML = ic('people', '#0D47A1', 60);
-const FR = [['م', '#7E57C2'], ['ر', '#26A69A'], ['ي', '#EF6C00'], ['ل', '#EC407A'], ['ن', '#5C6BC0']];
-$('friends').innerHTML = FR.map((f, i) => `<div class="L fav" id="fr${i}" style="background:${f[1]}">${f[0]}</div><div class="L ice" id="ic${i}">🧊 +1</div>`).join('') +
-  Array.from({ length: 26 }, (_, i) => `<div class="L conf" id="cf${i}" style="background:${['#FFC83D', '#2F80ED', '#16803D', '#E53935', '#5B4FC4', '#FF8A3D'][i % 6]}"></div>`).join('');
-
-// L
-$('crown').innerHTML = `<svg class="ic" viewBox="0 0 24 24" width="140" height="140"><defs><linearGradient id="cg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F5A623"/><stop offset="1" stop-color="#FFD54F"/></linearGradient></defs><path fill="url(#cg)" d="${ICONS.crown}"/></svg>`;
+// BAC simulation
 $('tIco').innerHTML = ic('timer', '#FFD23F', 52);
-const BENS = [['cal', '#0D47A1', '#DCE7FB', 'محاكاة البكالوريا بمواضيع رسمية'], ['unlock', '#5B4FC4', '#ECE9FB', 'كل الدروس مفتوحة، بالترتيب لي تحب'],
-  ['heart', '#E53935', '#FDE7E7', 'قلوب غير محدودة'], ['block', '#16803D', '#E8F8EE', 'بدون إعلانات']];
-$('bens').innerHTML = BENS.map((b, i) => `<div class="L ben" id="bn${i}"><div class="bi" style="background:${b[2]}">${ic(b[0], b[1], 40)}</div><div class="bt">${b[3]}</div></div>`).join('');
-
 // N
 $('oWebIco').innerHTML = ic('globe', '#0D47A1', 34);
 
 /* ---------- the phone ---------- */
 const PW = 430, PHH = 862, SK = .44889;
-const SEGS = [[10.7, 29.3], [39.3, 45.8], [56.9, 64.1]];
+const SEGS = [[10.7, 35.1], [45.5, 52.0]];
 let POSE = null;
 function phonePose(t) {
   for (const [a, b] of SEGS) {
@@ -610,7 +572,7 @@ function phonePt(sx, sy) {
   const d = 2200, ox = 470, oy = 540, f = d / (d - z);
   return [ox + (x - ox) * f, oy + (y - oy) * f];
 }
-const SCR = [['s_ch', 10.7, 0], ['s_ls', 14.2, 1], ['s_mcq', 17.5, 1], ['s_weak', 23.5, 1], ['s_lb', 39.3, 0], ['s_sims', 56.9, 0]];
+const SCR = [['s_ch', 10.7, 0], ['s_ls', 14.2, 1], ['s_mcq', 17.5, 1], ['s_weak', 23.5, 1], ['s_sims', 29.0, 1], ['s_lb', 45.5, 0]];
 function phone(t) {
   const ph = $('phone');
   POSE = phonePose(t);
@@ -657,8 +619,8 @@ const TAPS = [ // [time, () => [x, y]]
   [8.55, () => STON()],
   [13.75, () => phonePt(279, 1466)],
   [26.95, () => [CP1.x - 205, CP1.y - 2]],
-  [37.15, () => CHGO()],
-  [49.1, () => SHB()],
+  [37.15 + OG, () => CHGO()],
+  [49.1 + OG, () => SHB()],
 ];
 let CP1 = { x: 0, y: 0 };
 function taps(t) {
@@ -871,66 +833,22 @@ function sJ(t) {
   });
 }
 
-function sK(t) {
-  const rf = $('ref');
-  const cx = 660, cy = 560;
-  card(rf, t, 50.35, 55.55, cx, cy, { fy: 120, frx: 18, ry: 6, di: .8, do: .45, float: 4, ty: -30 });
-  HL('hK', t, 50.75, 55.55);
-  SUB('sK', t, 51.3, 55.5);
-  // the five slots sit on the card's third row
-  const slots = rf.querySelectorAll('.slot');
-  let cnt = 0;
-  FR.forEach((f, k) => {
-    const el = $('fr' + k), a = 51.4 + k * .45, land = a + .55;
-    if (t >= land) cnt++;
-    if (t < a || t > 55.55) { hide(el); hide($('ic' + k)); return; }
-    const [sx, sy] = ctr(slots[k]);
-    const m = eio(P(t, a, land));
-    const x = lerp(1960, sx, m), y = lerp(sy - 260, sy, m) - Math.sin(Math.PI * m) * 160;
-    const q = eio(P(t, 55.15, 55.55));
-    put(el, x, y + 4 * Math.sin(t * 1.5), { o: cl(P(t, a, a + .15) * 5) * (1 - q), s: 1 + .25 * Math.sin(Math.PI * P(t, land, land + .3)), r: 360 * (1 - m) });
-    const ice = $('ic' + k);
-    if (t < land || t > land + 1.1) hide(ice);
-    else { const u = P(t, land, land + 1.1); put(ice, sx, sy - 66 - 50 * eo(u), { o: cl(Math.sin(Math.PI * u) * 1.6), s: .8 + .2 * eb(cl(u * 2)) }); }
-  });
-  $('refCnt').textContent = `${Math.min(cnt, 5)} من 5 أصدقاء`;
-  slots.forEach((s, k) => s.style.borderColor = k < cnt ? 'transparent' : '#C7CEDB');
-  // reward
-  const w = $('refWin');
-  card(w, t, 54.0, 55.5, cx, cy - 330, { fy: 30, s0: .3, di: .5, do: .35, float: 3 });
-  for (let k = 0; k < 26; k++) {
-    const el = $('cf' + k), a = 54.0;
-    if (t < a || t > a + 1.6) { hide(el); continue; }
-    const u = P(t, a, a + 1.6), ang = (k / 26) * Math.PI * 2 + k, v = 380 + (k * 53) % 260;
-    put(el, cx + Math.cos(ang) * v * eo(u), cy - 330 + Math.sin(ang) * v * eo(u) * .7 + 420 * u * u, { o: 1 - u * u, r: k * 40 + 700 * u, s: 1 });
-  }
-}
-
-function sL(t) {
-  // L1: the Dalla+ title
-  const pl = $('plus');
-  card(pl, t, 55.6, 57.35, 960, 520, { fy: 60, s0: .7, di: .8, do: .5, ty: -120, ts: .4, float: 3 });
-  const cr = eb(P(t, 55.95, 56.5));
-  $('crown').style.transform = `translateY(${-30 * (1 - cr)}px) scale(${cr}) rotate(${-14 * (1 - cr)}deg)`;
-  // L2: official papers, the official time, the score
-  HL('hL', t, 57.3, 61.75);
-  SUB('sL', t, 57.75, 61.7);
-  crop('c22', t, 57.9, 60.35, 1170, 610, { r: -8, tx: -120 });
-  crop('c23', t, 58.15, 60.4, 1320, 635, { r: -3, tx: -120, ph: 1 });
-  crop('c24', t, 58.4, 60.45, 1480, 665, { r: 3, tx: -120, ph: 2 });
-  const tm = $('timer');
-  card(tm, t, 59.1, 60.5, 1360, 905, { fy: 40, s0: .5, di: .5, do: .4, float: 3 });
-  const el = cl(t - 59.35, 0, 99) * 7;   // the clock runs fast: 7 s per second
+function sSim(t) {
+  // official papers lift out, the official time runs, then the score
+  HL('hL', t, 29.25, 34.95);
+  SUB('sL', t, 29.7, 34.9);
+  crop('c22', t, 29.9, 32.75, 1170, 610, { r: -8, tx: -120 });
+  crop('c23', t, 30.15, 32.8, 1320, 635, { r: -3, tx: -120, ph: 1 });
+  crop('c24', t, 30.4, 32.85, 1480, 665, { r: 3, tx: -120, ph: 2 });
+  card($('timer'), t, 31.2, 32.9, 1360, 905, { fy: 40, s0: .5, di: .5, do: .4, float: 3 });
+  const el = cl(t - 31.45, 0, 99) * 7;   // the clock runs fast: 7 s per second
   const left = 3 * 3600 + 30 * 60 - Math.floor(el);
   $('tVal').textContent = [Math.floor(left / 3600), Math.floor(left % 3600 / 60), left % 60].map(v => String(v).padStart(2, '0')).join(':');
-  card($('score'), t, 60.4, 61.75, 1120, 630, { fy: 60, s0: .6, di: .6, do: .4, float: 3 });
-  const sc = eo(P(t, 60.6, 61.3));
+  card($('score'), t, 32.8, 34.95, 1120, 630, { fy: 60, s0: .6, di: .6, do: .4, float: 3 });
+  const sc = eo(P(t, 33.0, 33.8));
   $('scNum').textContent = Math.round(16 * sc);
   $('scArc').style.strokeDashoffset = 263.89 * (1 - .8 * sc);
-  crop('cBrk', t, 60.75, 61.8, 1575, 630, { r: 1.5 });
-  // L3: everything Dalla+ opens
-  HL('hL3', t, 61.85, 64.0);
-  BENS.forEach((b, k) => card($('bn' + k), t, 62.15 + k * .16, 64.0, 1430, 370 + k * 135, { fy: 0, fx: -80, s0: .7, di: .55, do: .4, float: 3, ph: k }));
+  crop('cBrk', t, 33.2, 35.0, 1575, 630, { r: 1.5 });
 }
 
 function sN(t) {
@@ -968,14 +886,16 @@ function sN(t) {
   if (t < 67.4) hide(wb); else { const i = eo(P(t, 67.4, 67.9)); put(wb, 960, 975 + 20 * (1 - i), { o: i }); }
 }
 
-function renderAt(t) {
+function renderAt(tv) {
+  const t = warp(tv);
   bg(t); sA(t);
   if (t < 2.7) return;
-  sB(t); sC(t); phone(t); sD(t); sE(t); sF(t); sG(t); sH(t); sI(t); sJ(t); sK(t); sL(t); sN(t); taps(t);
+  // scenes G–J were authored 6.2 s earlier and the end card 7.3 s later: shift them into the new cut
+  sB(t); sC(t); phone(t); sD(t); sE(t); sF(t); sSim(t); sG(t - OG + .4); sH(t - OG); sI(t - OG); sJ(t - OG); sN(t - ON); taps(t);
 }
 
 /* ---------- sound effects (render.js synthesises them) ---------- */
-window.SFX = [
+const SFX0 = [
   { t: 0.0, s: 'boom' }, { t: 0.18, s: 'swoosh' }, { t: 0.6, s: 'blip' },
   { t: 2.75, s: 'swoosh' }, { t: 3.2, s: 'shimmer' },
   ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ t: 3.35 + i * .08, s: 'tick' })),
@@ -999,6 +919,11 @@ window.SFX = [
   { t: 61.9, s: 'swoosh' }, ...[0, 1, 2, 3].map(i => ({ t: 62.2 + i * .16, s: 'blip' })),
   { t: 63.5, s: 'rise' }, { t: 64.85, s: 'boom' }, { t: 65.0, s: 'shimmer' }, { t: 66.45, s: 'swoosh' }, { t: 67.05, s: 'blip' },
 ];
+const SFX_SIM = [{ t: 29.0, s: 'swoosh' }, { t: 29.95, s: 'blip' }, { t: 30.2, s: 'blip' }, { t: 30.45, s: 'blip' },
+  { t: 31.25, s: 'tick' }, { t: 31.7, s: 'tick' }, { t: 32.15, s: 'tick' }, { t: 32.85, s: 'swoosh' }, { t: 33.8, s: 'chime' }];
+const SFX_D = SFX0.flatMap(x => x.t < 28.85 ? [x] : x.t < 31 ? [{ t: x.t + OG - .4, s: x.s }] : x.t <= 49.6 ? [{ t: x.t + OG, s: x.s }] : x.t >= 63.4 ? [{ t: x.t + ON, s: x.s }] : [])
+  .concat(SFX_SIM).sort((a, b) => a.t - b.t);
+window.SFX = SFX_D.map(x => ({ t: +unwarp(x.t).toFixed(3), s: x.s }));
 
 if (!window.__RENDER__) {
   const t0 = performance.now();
