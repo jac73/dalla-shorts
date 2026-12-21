@@ -1,15 +1,15 @@
-# Reel 19: دالة, the 16:9 app promo (63 s, voice to come)
+# Reel 19: دالة, the 16:9 app promo (63 s, with the owner's voice)
 
 A landscape promo for the whole app, in the style of the Gauth promo the owner sent (Dec 21): a brand card, then a light pastel world where words blur in and pieces of the app lift out of a tilted phone. It uses the **app's** look, not the reels' navy: `#0D47A1` blue, the blue gradient of the share card, amber for the streak, Cairo for headings and Tajawal for app text (the app's two fonts).
 
-**Status:** second cut rendered without voice: `renders/19-promo-wide_63s.mp4` (1920×1080, 30 fps). **Waiting for the owner's voiceover** (script below). When it arrives, the video is retimed to the voice and rendered again.
+**Status:** done. `renders/19-promo-wide_63s.mp4` (1920×1080, 30 fps, 63.0 s) carries the owner's Darija voiceover (`voice.flac`, recorded Dec 21) with the sound effects under it, loudness normalised to −14 LUFS. Every scene is retimed to its line.
 
 **Second cut (owner's notes, Dec 21):**
 - The invite-a-friend scene is removed.
 - The BAC simulation is a normal feature, right after weak points, before the motivation part and the leaderboard.
 - No mention of دالة+: its title card and its list of benefits are gone.
 
-**Sound:** sound effects now (whooshes, pops, taps, chimes; the new sounds in `render.js` are swoosh, blip, click, chime, shimmer, rise, coin, boom, wrong). With the voice they go under it. Add music when posting:
+**Sound:** the owner's voice, with sound effects under it (whooshes, pops, taps, chimes; the new sounds in `render.js` are swoosh, blip, click, chime, shimmer, rise, coin, boom, wrong). Add music when posting, kept low:
 - **TikTok / Instagram / Facebook:** a trending sound, kept low under the voice.
 - **YouTube / Google Play:** a free track from the YouTube Audio Library.
 
@@ -19,7 +19,7 @@ A landscape promo for the whole app, in the style of the Gauth promo the owner s
 - **Real screenshots:** the seven from reel 08 (`reels/08-promo/shots/`: chapters, lesson, quiz, weak points, simulations, result), used as they are, inside the phone and as lifted pieces.
 - **Rebuilt in HTML** from the app's code and strings (same colours, fonts and Arabic text): the leaderboard, the streak card, the daily challenge and the share card. Swap them for real screenshots later if you like: each is one block in `index.html`.
 
-## Voiceover script (Algerian Darija), for the owner to record
+## Voiceover (Algerian Darija), as recorded by the owner
 
 **How to record:**
 - Read the lines in order, all in **one file**, with about **one second of silence between numbered lines**: that's where the video gets cut to your voice.
@@ -46,13 +46,16 @@ A landscape promo for the whole app, in the style of the Gauth promo the owner s
 
 About 60 s of speech at a relaxed pace. Line 14 is the app footer word for word, and line 1 is the tagline on the brand card.
 
-**After the recording:**
-1. Save it as `reels/19-promo-wide/voice.flac`.
-2. Run `tools/align.py` to get each line's start and end.
-3. Put the start of each line in `KN` in `index.html` as a knot `[design time, voice time]`, using the scene start from the table above as the design time. Each scene then stretches to its line.
-4. Set `window.VOICE = { src: 'voice.flac' }`, lower `SFX_GAIN`, turn `LOUDNORM` back on, and render.
+**How the voice is fitted:** the recording (60.8 s) is `voice.flac`, placed at 0.4 s. `tools/align.py` gave each line's start. In the video, the lines start at 0.4, 4.74, 8.30, 11.50, 15.37, 18.94, 24.15, 29.60, 35.50, 37.58, 43.09, 47.57, 52.08, 55.94 and 59.53 s, and the voice ends at 61.16 s. The knots in `KN` (`index.html`) pin each scene's headline to its line, and a few moments to a word:
+- the wrong answer on «وكي تغلط»;
+- the 16/20 on «نتيجتك على عشرين»;
+- the climb to 4th on «وتشوف روحك تطلع»;
+- the Play footer on «باش تتهنى»;
+- the «مجاناً» sticker on «مجاناً».
 
-## Timed storyboard (design times; the voice will stretch them)
+Sound effects are at `SFX_GAIN = -4` under the voice. To re-record, keep the same line order, run `tools/align.py`, and move the video times in `KN` to the new line starts.
+
+## Timed storyboard (design times; `KN` maps them to the voice)
 
 | Time | Scene | On screen |
 |---|---|---|
