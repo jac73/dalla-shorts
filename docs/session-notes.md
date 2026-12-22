@@ -217,3 +217,9 @@ SFX cue list               ─┘                │
 - **One frame, not five clips:** the right panel is the unit's roadmap (read first in RTL): the playing lesson highlighted with «الآن ▶», finished ones ✓ on a green rail. The left panel shows «في هذا الدرس» (three bullets, no spoilers) and a permanent app badge. Cards before lessons 2–5 tick the previous lesson, move the highlight and announce the next one; the outro carries the app footer.
 - **How it's built:** `compilations/mt_func/index.html` holds `window.UNIT` (lessons, cuts, bullets) and draws every part from `?part=intro|card&i=k|outro|panel&i=k|thumb`. `tools/compile_unit.js` screenshots the panels with a transparent window (`omitBackground`), renders the animated parts with `render.js`, lays each lesson under its panel with ffmpeg, then joins all segments with `xfade` / `acrossfade` (0.5 s) and a progress bar (`overlay` with `eval=frame`).
 - **render.js options added:** `window.SIZE` sets the frame size (default 1080×1920) and `window.LOUDNORM = false` skips the loudness pass, so sfx-only title cards aren't pushed up to −14 LUFS between voiced lessons.
+
+## Reel 20 at a glance (تمرين المتتاليات, the fraction type)
+- **From a source video:** the owner gave a teacher's transcript. We kept the order of the questions, used our own numbers (ratio ½ instead of 8/9) and named no BAC year, because the teacher's list isn't checked.
+- **One world that grows:** one plane, uₙ against n. `view(t)` rescales it: [0,78 ; 2,2] for questions 1–5, then a zoom-out where the terms stack into Sₙ above y = 2n.
+- **Voice:** 2.45 s cut around a repeated word; the original stays as `voice-raw.flac`.
+- **The owner dropped the quiz** from the recording, so the reel ends on the map of the six questions and the «رابط» end card. The quiz idea moved to the 24 h comment and the story.
