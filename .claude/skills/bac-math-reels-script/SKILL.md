@@ -126,8 +126,12 @@ that best serves the idea. A useful default is:
 -   **Within 3 seconds,** *(new)* the BAC and the topic must be on screen
     **and** in the voice. 47–64% of viewers swiped away within 3 s on
     every reel.
--   **Frame 0 is mid-action:** a sheet already sliding, a line already
-    spinning. It is never an empty background that builds up.
+-   **Frame 0 is mid-action:** a line already spinning, a character in
+    mid-air. It is never an empty background that builds up.
+-   **A new hook every time** *(owner's rule, 23 Dec 2026)*: don't open
+    with the BAC sheet sliding up any more, and don't reuse an earlier
+    hook. Take a picture from the voice line itself («كاين فخ» → a real
+    mousetrap, `lessons/mt_seq_l1`). See the Hook section of CLAUDE.md.
 -   **Patterns that worked:**
     - The exam sheet with its points and a 😰, plus the promise
       («تمرين الدوال في الباك يبان طويل ويخلع؟»).

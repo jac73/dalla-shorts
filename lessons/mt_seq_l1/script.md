@@ -1,9 +1,9 @@
-# Lesson video mt_seq_l1: تعريف المتتاليات وحساب حدودها (≈ 104 s)
+# Lesson video mt_seq_l1: تعريف المتتاليات وحساب حدودها (105 s)
 
-**Status:** script, waiting for the owner's review and recording. The times below are **estimates** (209 words, at the pace of `mt_func_l5`: 229 words in 107 s, pauses included). Once the voice is recorded, `tools/align.py` gives the real times.
+**Status:** rendered. Video: `renders/lessons/mt_seq_l1_105s.mp4`. Cover: `cover.png`. Voice: `voice.flac` (98.9 s, the owner's recording, WAV → FLAC; it follows the script word for word). The times below come from the recording: `tools/align.py` (50 segments, Whisper small) plus silencedetect at −30 dB / 0.06 s for the word pins.
 
 **Where it plays:**
-- **In the app:** the first lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`, `mt_seq_l1`, a theory lesson), as the «شوف الشرح» video before the worked example. The embed stops about 2 s after the voice (≈ 100 s), while the summary is still on screen, so the app footer never shows inside the app.
+- **In the app:** the first lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`, `mt_seq_l1`, a theory lesson), as the «شوف الشرح» video before the worked example. The embed stops at **101 s** (`end=101`), 2.1 s after the voice, while the summary is still on screen, so the app footer never shows inside the app.
 - **On YouTube:** the whole file as a Short, with the 4 s app end card (`templates/quiz-footer.html`) after the summary.
 
 **What it covers (from the lesson in Supabase, read Dec 23):**
@@ -23,18 +23,17 @@
 
 - **Topic:** the two ways to define a sequence, how to compute terms with each, and the two mistakes that lose the first question.
 - **Angle:** the sequences exercise in the BAC usually opens with «احسب u₁، u₂، u₃». It looks free, but putting the **index** in place of the **previous term** gives u₃ = 4 instead of 28.
-- **One world that grows:** one long row of numbered boxes. The number **under** a box is n, the number **inside** is uₙ. Everything happens on that row:
-  - the recurrence is an arrow «×3 − 2» that hops from one box to the next;
-  - u₁₀ is far away, so the camera slides along the row, box after box (10 hops);
-  - the general term is a beam that goes straight from n to its box (1 step);
-  - uₙ₊₁ moves to the next box, uₙ + 1 changes what is inside the same box;
-  - for vₙ, boxes 0 to 3 are locked and the row starts at 4.
-- **Hook (0–5.8 s):** frame 0 is mid-action: the BAC sheet is already sliding up, with u₀ = 2, uₙ₊₁ = 3uₙ − 2 and «1) احسب u₁، u₂، u₃» highlighted.
-- **The puzzle (6–11.6 s):** a pen writes u₃ = 3 × 2 − 2 = 4, a red ✗ lands on it, then 28 ✓. The viewer sees the mistake but not yet the reason.
+- **One world that grows:** one long row of numbered boxes, and a little mouse with a school bag that lives on it. The number **under** a box is n, the number **inside** is uₙ. Everything happens on that row:
+  - the recurrence is a hop: the mouse carries the previous term, passes «×3 − 2», and drops the next term in the next box;
+  - u₁₀ is far away: 8 more hops (step 10 in total), and the mouse arrives exhausted;
+  - the general term is the school bag turning into a rocket: from box 0 to box 10 in one flight;
+  - uₙ₊₁ is a hop to the next box, uₙ + 1 is a «+1» dropped on the same box;
+  - for vₙ, padlocks slam on boxes 0 to 3 behind the running mouse, and the row starts at 4.
+- **Hook (0–12 s), a new one on purpose:** the owner asked for no more repeated openings (the BAC sheet sliding up opened almost every reel). «كاين فخ» is taken literally: a real mousetrap. Frame 0 is mid-action: the mouse is in the air above the boxes and a sign «الباك · تمرين المتتاليات» is swinging. On box u₃ waits a piece of cheese marked **4**. The viewer sees the red bar before the mouse does; it snaps on «أربعة», then the box bursts open with **28**.
 - **Discovery:** the same numbers come out of both definitions (3⁰ + 1 = 2, 3¹ + 1 = 4, 3² + 1 = 10, 3³ + 1 = 28), so one sequence can have two definitions, and one of them gets to u₁₀ in one step.
 - **Core takeaway:** recurrence = from the previous term; general term = replace n directly.
 - **Callbacks:**
-  - The struck-out u₃ = 4 from the hook comes back when the trap is explained.
+  - The mousetrap and its cheese «4» come back when the mistake is explained.
   - The four chips (تراجعية · حد عام · uₙ₊₁ ≠ uₙ + 1 · أول حد) are the steps and the four lines of the summary.
 - **Ending:** the summary in four lines, then stop. Lesson videos end on the takeaway, not on a question.
 
@@ -47,23 +46,25 @@
   - One world that grows, chips that turn into ✓.
   - No header strip, the thin progress bar only.
 
-## Timed plan (estimated times)
+## Timed plan (real times from the voice)
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0.0 – 5.8 | The BAC sheet «الباك · المتتاليات / التمرين 1» slides up (already moving at frame 0): **u₀ = 2**, **uₙ₊₁ = 3uₙ − 2**, then «1) احسب u₁، u₂، u₃», highlighted as it is read | فالباك، تمرين المتتاليات غالباً يبدا ب: احسب u واحد، u اثنين، u ثلاثة. |
-| 6.2 – 11.6 | A pen writes **u₃ = 3 × 2 − 2 = 4**; a red ✗ lands with a thud at «أربعة»; **28 ✓** in green at «ثمانية وعشرين» | ساهلة؟ كاين فخ يخليك تلقى u ثلاثة تساوي أربعة، والصحيح ثمانية وعشرين! |
-| 12.0 – 15.1 | The sheet flies off. Four chips pop: **تراجعية · حد عام · uₙ₊₁ ≠ uₙ + 1 · أول حد**. Pill «⏱ أقل من دقيقتين» | ارواح نفهموها من الأول، فأقل من دقيقتين. |
-| 15.6 – 22.7 | The row of boxes rolls in: 0, 1, 2, 3, … **under** the boxes (label «n: رقم الصندوق», cyan), a «?» **inside** each (label «uₙ: العدد لي داخلو», yellow) | المتتالية: تخيّلها صناديق مرقّمة. n هو رقم الصندوق، و u تاع n هو العدد لي داخلو. |
-| 23.1 – 32.9 | Chip تراجعية lights. Box 0 opens: **2**. Card **u₀ = 2**, then **uₙ₊₁ = 3uₙ − 2**; the arrow «×3 − 2» appears between box 0 and box 1. uₙ₊₁ is tagged «الحد لي من بعد», uₙ «الحد لي قبلو» | الطريقة الأولى: علاقة تراجعية. يعطيوك الحد الأول، u صفر يساوي اثنين، والقاعدة: كل حد يساوي ثلاثة ضرب الحد لي قبلو، ناقص اثنين. |
-| 33.4 – 44.5 | The arrow hops three times; each time the number flies out of its box into the card, and the result drops in the next box: **u₁ = 3 × 2 − 2 = 4**, **u₂ = 3 × 4 − 2 = 10**, **u₃ = 3 × 10 − 2 = 28** | u واحد: ثلاثة ضرب اثنين، ناقص اثنين، أربعة. u اثنين: ثلاثة ضرب أربعة، ناقص اثنين، عشرة. u ثلاثة: ثلاثة ضرب عشرة، ناقص اثنين، ثمانية وعشرين. |
-| 44.9 – 49.8 | The hook's struck-out line comes back: u₃ = 3 × **2** − 2 = 4 ✗. On box 2, the index 2 below glows red (✗) and the 10 inside glows green (✓) | وين الفخ؟ تعوّض برقم الصندوق، اثنين، بلاصة العدد لي داخلو، عشرة. |
-| 50.3 – 55.6 | «u₁₀ = ؟». The camera slides along the row while the arrow hops box after box, with a counter «خطوة 1 … 10»; the boxes fill: 82, 244, 730, 2188, 6562, 19684, **59050**. Chip ✓ | بصح لو يطلبو u عشرة؟ لازم تفتح الصناديق واحد بواحد: عشر خطوات! |
-| 56.0 – 64.9 | Chip حد عام lights. Card **uₙ = 3ⁿ + 1**; small and silent under the first boxes: 3⁰ + 1 = 2, 3¹ + 1 = 4, 3² + 1 = 10, 3³ + 1 = 28, each with a ✓, and the small note «تتبرهن بالتراجع (الدرس 5)». Then n = 10: a beam goes straight to box 10, **u₁₀ = 3¹⁰ + 1 = 59050**, counter «خطوة 1». Chip ✓ | الطريقة الثانية: الحد العام، بدلالة n. نفس المتتالية تتكتب: ثلاثة أس n، زائد واحد. تعوّض n بعشرة، وتوصل فخطوة وحدة. |
-| 65.4 – 75.2 | Chip uₙ₊₁ ≠ uₙ + 1 lights, on boxes 2 and 3. Left card **u₂₊₁ = u₃ = 28**, the +1 glowing in the index, and the marker steps to box 3. Right card **u₂ + 1 = 10 + 1 = 11**, the +1 glowing outside, and the marker stays on box 2. Chip ✓ | ردبالك من الكتابة: زائد واحد لتحت، مع n: الصندوق لي من بعد. زائد واحد برّا: نفس الصندوق، ونزيدو واحد للعدد لي داخلو. |
-| 75.6 – 86.3 | Chip أول حد lights. A new row for **vₙ = √(n − 4)**. n = 3: √(−1) ✗. Boxes 0–3 lock with a click, one after the other; **n − 4 ≥ 0 ⇔ n ≥ 4**; box 4 opens: **v₄ = √0 = 0**, tagged «n₀ = 4», then silently v₅ = 1. Chip ✓ | وآخر حاجة: منين تبدا المتتالية؟ v تاع n يساوي جذر n ناقص أربعة. قبل أربعة، الجذر ما يتحسبش، إذن أول حد هو v أربعة. |
-| 86.7 – 100 | The summary «الخلاصة», one line per phrase: **① uₙ₊₁ = f(uₙ) ⇐ من الحد لي قبلو** · **② uₙ = f(n) ⇐ نعوّض n مباشرة** · **③ uₙ₊₁ الحد الموالي · uₙ + 1 نزيدو 1** · **④ أول حد: n₀**. Held 2 s after the voice | الخلاصة: تراجعية، كل حد من لي قبلو. حد عام، تعوّض n مباشرة. زائد واحد لتحت، الحد لي من بعد. وقبل ما تحسب، شوف منين تبدا. |
-| 100 – 104 | *(YouTube only: the app embed ends before it)* End card «📚 تعريف المتتاليات / التمارين تاع هذا الدرس فالتطبيق» with the app footer from `templates/quiz-footer.html` | |
+| 0.0 – 2.9 | The mouse lands on box u₀ (0.42), which opens on **2** (0.55). The swinging sign «الباك / تمرين **المتتاليات**», then on it **u₀ = 2** (1.5) and **uₙ₊₁ = 3uₙ − 2** (2.1) | فالباك، تمرين المتتاليات غالباً يبدا ب: |
+| 3.2 – 5.2 | The mouse hops to boxes 1 and 2; tags **u₁ = ?** (3.62), **u₂ = ?** (4.14), **u₃ = ?** (4.67). On box 3: cheese marked **4**, on a mousetrap | احسب u واحد، u اثنين، u ثلاثة. |
+| 6.1 – 9.8 | Stars in the mouse's eyes (6.0). The view closes in, the screen turns red and the bar glows (7.2); the mouse tiptoes and reaches out. **SNAP** on «أربعة» (9.42): white flash, shake, the mouse jumps, **u₃ = 4 ✗** | ساهلة؟ كاين فخ يخليك تلقى u ثلاثة تساوي أربعة، |
+| 10.1 – 11.4 | Box 3 bursts open (10.75): the trap flies off, confetti, **u₃ = 28 ✓** | والصحيح ثمانية وعشرين! |
+| 12.5 – 14.7 | Four chips pop: **تراجعية · حد عام · uₙ₊₁ ≠ uₙ + 1 · أول حد**. Pill «⏱ أقل من دقيقتين» (13.8). The mouse runs back to box 0 | ارواح نفهموها من الأول، فأقل من دقيقتين. |
+| 15.7 – 22.7 | The boxes close and ripple; zoom out on the row; the numbers 0, 1, 2… pop under them (17.86). They glow cyan: **n ← رقم الصندوق** (19.11); the windows glow yellow: **uₙ ← العدد لي داخلو** (20.94) | المتتالية: تخيّلها صناديق مرقّمة. n هو رقم الصندوق، و u تاع n هو العدد لي داخلو. |
+| 23.7 – 33.9 | Chip تراجعية. Card «علاقة تراجعية» with **uₙ₊₁ = f(uₙ)** (24.9), then **u₀ = 2** (27.95), box 0 opens (28.6); **uₙ₊₁** «الحد الموالي» (30.4) **= 3 ×** (31.5) **uₙ** «لي قبلو» (32.05) **− 2** (33.0) | الطريقة الأولى: علاقة تراجعية. يعطيوك الحد الأول، u صفر يساوي اثنين، والقاعدة: كل حد يساوي ثلاثة ضرب الحد لي قبلو، ناقص اثنين. |
+| 34.8 – 44.9 | Three hops, each through «×3 − 2», the carried number changing at the top: **u₁ = 3 × 2 − 2 = 4** (37.33), **u₂ = 3 × 4 − 2 = 10** (40.78), **u₃ = 3 × 10 − 2 = 28** (43.85) | u واحد: … أربعة. u اثنين: … عشرة. u ثلاثة: … ثمانية وعشرين. |
+| 45.7 – 50.5 | Pill «🧀 وين الفخ؟». The trap falls back on box 3 (46.2). **u₃ = 3 × 2 − 2 = 4 ✗** (46.88); it snaps while the **2 under** box 2 turns red (48.35); the **10 inside** turns green and **u₃ = 3 × 10 − 2 = 28 ✓** (50.15) | وين الفخ؟ تعوّض برقم الصندوق، اثنين، بلاصة العدد لي داخلو، عشرة. |
+| 51.4 – 55.9 | **u₁₀ = ?** (51.9). Eight hops from box 2 to box 10 (52.65–55.29), a counter «الخطوة 3 … 10», the boxes open one by one: 82, 244, 730, 2188, 6562, 19684, **59050**. The mouse is exhausted. Chip ✓ | بصح لو يطلبو u عشرة؟ لازم تفتح الصناديق واحد بواحد: عشر خطوات! |
+| 57.2 – 67.2 | Chip حد عام. Card «الحد العام (بدلالة n)»: **uₙ = f(n)** (58.05), then **uₙ = 3ⁿ + 1** (62.32); silent: 3⁰ + 1 ✓, 3¹ + 1 ✓, 3² + 1 ✓, 3³ + 1 ✓ above the open boxes (63.45) and «نبرهنوها بالتراجع فالدرس 5». **u₁₀ = 3¹⁰ + 1** (64.75); the rocket flight (65.55–66.95), **= 59050**, «🚀 خطوة وحدة». Chip ✓ | الطريقة الثانية: الحد العام، بدلالة n. نفس المتتالية تتكتب: ثلاثة أس n، زائد واحد. تعوّض n بعشرة، وتوصل فخطوة وحدة. |
+| 68.1 – 76.7 | Chip uₙ₊₁ ≠ uₙ + 1. **uₙ₊₁** «+1 لتحت: لي من بعد» (69.24): the mouse hops from box 2 to box 3, **u₂₊₁ = u₃ = 28** (71.9). **uₙ + 1** «+1 برّا: نفس الصندوق» (73.05): back on box 2, a «+1» falls on it (75.5), **u₂ + 1 = 10 + 1 = 11** (76.05–76.2). The box still shows 10: u₂ itself doesn't change. Chip ✓ | ردبالك من الكتابة: زائد واحد لتحت، مع n: الصندوق لي من بعد. زائد واحد برّا: نفس الصندوق، ونزيدو واحد للعدد لي داخلو. |
+| 77.7 – 87.2 | Chip أول حد. The boxes flip into a new row, v₀, v₁, … (77.5). **vₙ = √(n − 4)** (80.24–81.15). Padlocks slam on boxes 0 to 3 behind the fleeing mouse (83.42–84.08); **√(3 − 4) ✗** and **n − 4 ≥ 0 ⇔ n ≥ 4** (84.24); box 4 opens: **v₄ = √0 = 0**, tag **n₀ = 4** (86.6), silent v₅ = 1. Chip ✓ | وآخر حاجة: منين تبدا المتتالية؟ v تاع n يساوي جذر n ناقص أربعة. قبل أربعة، الجذر ما يتحسبش، إذن أول حد هو v أربعة. |
+| 87.7 – 101 | The summary «الخلاصة», the mouse standing on the card, one line per phrase: **① uₙ₊₁ = f(uₙ) ⇐ من الحد لي قبلو** (88.83) · **② uₙ = f(n) ⇐ نعوّض n مباشرة** (91.48) · **③ uₙ₊₁ الحد الموالي · uₙ + 1 نزيدو 1** (94.56) · **④ قبل ما تحسب: منين تبدا؟ n₀** (96.98). Held 2.1 s after the voice | الخلاصة: تراجعية، كل حد من لي قبلو. حد عام، تعوّض n مباشرة. زائد واحد لتحت، الحد لي من بعد. وقبل ما تحسب، شوف منين تبدا. |
+| 101 – 105 | *(YouTube only: the app embed ends at 101 s)* End card «📚 تعريف المتتاليات / التمارين تاع هذا الدرس فالتطبيق» with the app footer from `templates/quiz-footer.html` | |
 
 Captions: word by word, `[k]` yellow for the key words (المتتاليات, فخ, مرقّمة, داخلو, تراجعية, لي قبلو, الحد العام, خطوة وحدة, ردبالك, لتحت, برّا, منين تبدا), `[c]` cyan for the expressions.
 
@@ -73,7 +74,7 @@ Colour code:
 - green = the right result;
 - red = the wrong substitution, the locked boxes.
 
-## Voiceover (copy-ready, 209 words)
+## Voiceover (as recorded)
 
 فالباك، تمرين المتتاليات غالباً يبدا ب: احسب u واحد، u اثنين، u ثلاثة.
 
@@ -99,12 +100,6 @@ u واحد: ثلاثة ضرب اثنين، ناقص اثنين، أربعة. u �
 
 الخلاصة: تراجعية، كل حد من لي قبلو. حد عام، تعوّض n مباشرة. زائد واحد لتحت، الحد لي من بعد. وقبل ما تحسب، شوف منين تبدا.
 
-**Recording tips:**
-- «ثلاثة أس n، زائد واحد»: a short pause after n, so it isn't heard as 3ⁿ⁺¹.
-- «جذر، n ناقص أربعة»: say «n ناقص أربعة» in one breath, because the root covers all of it.
-- Stress «لتحت» and «برّا»: the whole difference between uₙ₊₁ and uₙ + 1 is there.
-- Leave about half a second between paragraphs. Any wording that feels more natural is fine: the scene follows the recording.
-
 ## Post package (YouTube Short)
 
 ### When to post
@@ -122,7 +117,7 @@ u واحد: ثلاثة ضرب اثنين، ناقص اثنين، أربعة. u �
 Spell-check: «المتتاليات», «العلاقة التراجعية», «الحد العام».
 
 ### Cover (thumbnail frame)
-The trap frame (≈ 47 s: the row 2, 4, 10, 28 with box 2's index in red and its content in green), with the title «احسب u₁ u₂ u₃» and «الفخ لي يضيّع النقطة». Final time and `tools/cover.js` command once the scene exists.
+`cover.png`: the hook at 9.2 s (the mouse reaching for the cheese marked 4, the red bar about to snap), with the title «فخ المتتاليات» and «علاه u₃ ماشي 4؟». Made with `tools/cover.js lessons/mt_seq_l1/index.html 9.2 … --top 262` (the u₃ of line 2 is passed as HTML).
 
 ### Pinned comment
 📲 تمارين هذا الدرس (وكامل دروس الباك) في تطبيق دالة: [Google Play link]
@@ -156,9 +151,9 @@ The trap frame (≈ 47 s: the row 2, 4, 10, 28 with box 2's index in red and its
 ## Math check
 
 - **The recurrence:** u₀ = 2, uₙ₊₁ = 3uₙ − 2: u₁ = 6 − 2 = 4, u₂ = 12 − 2 = 10, u₃ = 30 − 2 = 28, then 82, 244, 730, 2188, 6562, 19684, u₁₀ = 59050 ✔ (computed with a script).
-- **The trap:** putting the index n = 2 in place of u₂ gives 3 × 2 − 2 = 4, which is wrong; the right value is 3 × u₂ − 2 = 3 × 10 − 2 = 28 ✔. (4 is also the value of u₁, a coincidence: the row shows both, so the red mark goes on the index 2 only.)
+- **The trap:** putting the index n = 2 in place of u₂ gives 3 × 2 − 2 = 4, which is wrong; the right value is 3 × u₂ − 2 = 3 × 10 − 2 = 28 ✔. (4 is also the value of u₁, because the index 2 happens to equal u₀; the red mark goes on the index 2 only.)
 - **The general term:** uₙ = 3ⁿ + 1. Base: 3⁰ + 1 = 2 = u₀ ✔. Step: 3(3ⁿ + 1) − 2 = 3ⁿ⁺¹ + 1 ✔. It matches the recurrence for n = 0 to 10 ✔. 3¹⁰ + 1 = 59049 + 1 = 59050 ✔. The video states it and says on screen that it is proved by induction; it does not claim that four matching values are a proof.
-- **Number of steps:** from u₀, u₁₀ takes 10 applications of the recurrence ✔.
+- **Number of steps:** from u₀, u₁₀ takes 10 applications of the recurrence ✔. The counter shows the step that reaches each box (3 for u₃ … 10 for u₁₀).
 - **uₙ₊₁ against uₙ + 1 at n = 2:** u₃ = 28, u₂ + 1 = 11 ✔.
 - **The first index:** √(n − 4) needs n − 4 ≥ 0, so n ≥ 4 (n a natural number); v₃ = √(−1) is not defined in ℝ; v₄ = 0, v₅ = 1 ✔. «قبل أربعة» = n ∈ {0, 1, 2, 3} ✔.
 - **The exam claim:** «غالباً يبدا ب» (often), not «ديما»; no year is named.

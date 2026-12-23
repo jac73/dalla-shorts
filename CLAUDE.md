@@ -18,6 +18,11 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 - Same look and voice as the reels. Differences: no comment-keyword CTA, no pill and **no closing question**: end on the summary (the takeaway), because the lesson's own questions follow the video in the app. Use new examples, never the lesson's own questions or worked example. The app footer is only on a 4 s end card after the voice, and the app embed stops before it (`end=`). See `lessons/mt_func_l1`.
 - Published as a public YouTube Short; the app embeds that video by id.
 
+## Hook: a new idea every time (the owner's rule, 23 Dec 2026)
+- **Never open with the BAC sheet sliding up** (nor with the 😰, the red stamp or the red «؟» landing on it): almost every reel and lesson video up to `mt_func_l5` did. Don't reuse any earlier hook either; before writing one, read the hooks already used: `grep -rn -i "hook" reels/*/script.md lessons/*/script.md`.
+- Find the picture inside the voice line and take it literally. Example: `mt_seq_l1`, where «كاين فخ» became a real mousetrap with the wrong answer written on the cheese. Don't reuse the mouse as the hook of another video.
+- What stays: frame 0 is mid-action, and the BAC and the topic are on screen and in the voice by 3 s (a sign, a label, an object; not an exam sheet).
+
 ## Look
 - **No header strip** (no top banner with logo, دالة, dalla.rf.gd, topic or BAC 3AS). Keep only the thin progress bar at the very top, and start the captions near the top of the frame. Reels 01, 02, 03, 11 and 12 were made before this rule: leave them as they are. 11 and 12 were first numbered 02 (`02-ln`, `02-arith`) on their own branches and were renumbered when all the reels were brought into `main`.
   - Before rendering, also check that the new reel has no `id="hdr"`.
