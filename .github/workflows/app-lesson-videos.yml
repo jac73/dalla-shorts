@@ -1,0 +1,42 @@
+name: App lesson videos
+
+# Puts new or changed lesson videos (renders/lessons) in the Dalla app: cuts
+# the end card, shrinks, uploads and registers them (tools/publish_app.mjs).
+# It signs in with GitHub's OIDC token, accepted only for this workflow on
+# main: there is no secret here, and a pull request can't upload.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'renders/lessons/**'
+      - 'lessons/**'
+      - 'tools/publish_app.mjs'
+      - '.github/workflows/app-lesson-videos.yml'
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: app-lesson-videos
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            lessons
+            renders/lessons
+            tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tools/publish_app.test.mjs
+      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: node tools/publish_app.mjs
