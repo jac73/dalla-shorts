@@ -20,7 +20,7 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 
 ## Hook: a new idea every time (the owner's rule, 23 Dec 2026)
 - **Never open with the BAC sheet sliding up** (nor with the 😰, the red stamp or the red «؟» landing on it): almost every reel and lesson video up to `mt_func_l5` did. Don't reuse any earlier hook either; before writing one, read the hooks already used: `grep -rn -i "hook" reels/*/script.md lessons/*/script.md`.
-- Find the picture inside the voice line and take it literally. Example: `mt_seq_l1`, where «كاين فخ» became a real mousetrap with the wrong answer written on the cheese. Don't reuse the mouse as the hook of another video.
+- Find the picture inside the voice line and take it literally. Example: `mt_seq_l1`, where «كاين فخ» became a real mousetrap with the wrong answer written on the cheese. In `mt_seq_l2`, «وتطيح!» became a goat leaping to a pillar that isn't there. Don't reuse the mouse or the goat as the hook of another video.
 - What stays: frame 0 is mid-action, and the BAC and the topic are on screen and in the voice by 3 s (a sign, a label, an object; not an exam sheet).
 
 ## Look
