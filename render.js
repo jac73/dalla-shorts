@@ -37,16 +37,20 @@ function sfxLib(dir) {
 }
 
 (async () => {
-  // set CHROMIUM_PATH to use an already-installed Chromium instead of 'npx playwright install'
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-  await page.addInitScript(() => { window.__RENDER__ = true; });
-  await page.goto('file://' + path.resolve(page_));
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(300);
-  // optional frame size: window.SIZE = { w: 1920, h: 1080 } (unit compilations); default 1080×1920
-  const size = await page.evaluate(() => window.SIZE || null);
-  if (size) await page.setViewportSize({ width: size.w, height: size.h });
+  const open = async () => {
+    // set CHROMIUM_PATH to use an already-installed Chromium instead of 'npx playwright install'
+    const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+    await page.addInitScript(() => { window.__RENDER__ = true; });
+    await page.goto('file://' + path.resolve(page_));
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    // optional frame size: window.SIZE = { w: 1920, h: 1080 } (unit compilations); default 1080×1920
+    const size = await page.evaluate(() => window.SIZE || null);
+    if (size) await page.setViewportSize({ width: size.w, height: size.h });
+    return [browser, page];
+  };
+  const [browser, page] = await open();
   const DUR = await page.evaluate(() => window.DUR);
 
   if (flag === '--preview') {
@@ -59,11 +63,18 @@ function sfxLib(dir) {
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dalla-frames-'));
   const N = Math.round(DUR * FPS);
-  for (let i = 0; i < N; i++) {
-    await page.evaluate(t => renderAt(t), i / FPS);
-    await page.screenshot({ path: path.join(tmp, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
-    if (i % 150 === 0) console.log(`frame ${i}/${N}`);
-  }
+  // JOBS=4 draws the frames in 4 browsers at once (each frame depends only on its time); default 1
+  const JOBS = Math.max(1, +(process.env.JOBS || 1));
+  let done = 0;
+  await Promise.all(Array.from({ length: JOBS }, async (_, j) => {
+    const [b, p] = j ? await open() : [null, page];
+    for (let i = Math.floor(N * j / JOBS); i < Math.floor(N * (j + 1) / JOBS); i++) {
+      await p.evaluate(t => renderAt(t), i / FPS);
+      await p.screenshot({ path: path.join(tmp, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
+      if (done++ % 150 === 0) console.log(`frame ${done}/${N}`);
+    }
+    if (b) await b.close();
+  }));
   const sfx = await page.evaluate(() => window.SFX.filter(s => s.s !== 'none'));
   // optional voiceover: window.VOICE = { src: 'voice.flac' (relative to the scene), t: 0, db: 0 }, window.SFX_GAIN = dB
   // older scenes: VOICE as a plain path (reel 11), SFX_GAIN as '1dB' (reel 11), or VOICE.sfxDb (reels 12 and 03)
