@@ -8,7 +8,7 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 - Before rendering, run `grep -rnE "تابع|id=\"hdr\"" reels/<new-reel>/`. It must find nothing.
 
 ## Numbering
-- Every reel lives in `main` as `reels/NN-x` with its video in `renders/NN-x_<len>s.mp4`. A new reel takes the next free number (the next one is 20). Merge it into `main` when it's done, so reels don't stay scattered on session branches.
+- Every reel lives in `main` as `reels/NN-x` with its video in `renders/NN-x_<len>s.mp4`. A new reel takes the next free number (the next one is 21). Merge it into `main` when it's done, so reels don't stay scattered on session branches.
   - Reel 19 (`reels/19-promo-wide`) is the 16:9 app promo (1920×1080, sound effects only, the app's colours instead of the reels' navy); merge it into `main` with this session's branch.
   - Reels 01–18 are all in `main` (17 and 18 were merged on Dec 20, with the lesson videos `mt_func_l1` and `mt_func_l2`). Reel 16 (`reels/16-suites-scenario`, a remake of 02) is rendered with its `cover.png` and ready to post.
 
