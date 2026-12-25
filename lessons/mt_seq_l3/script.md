@@ -1,6 +1,6 @@
 # Lesson video mt_seq_l3: المتتاليات الحسابية والهندسية، الحد العام والمجموع
 
-**Status:** script ready, waiting for the owner's voiceover. The scene is timed on the recording. Estimate: about 121 s for the lesson at the pace of `mt_seq_l2`, plus about 15 s for the YouTube CTA.
+**Status:** script ready, waiting for the owner's voiceover. The scene is timed on the recording. Estimate: about 122 s for the lesson at the pace of `mt_seq_l2`, plus about 13 s for the YouTube CTA.
 
 **Where it plays:** the third lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`), before the worked example. The app's copy stops after the summary; YouTube gets the app tour and the «رابط» CTA, as in `mt_seq_l2`.
 
@@ -16,17 +16,15 @@
 
 - **Topic:** the general term and the sum of arithmetic and geometric sequences.
 - **Angle:** both sum formulas come from the same move: make a **copy**. Arithmetic: flip it. Geometric: multiply it by q. A student who forgets the formula can rebuild it.
-- **Hook, a new one:** «دير نسخة، اقلبها، وركّبها» taken literally. A staircase of 20 brick columns; its copy lifts off, turns upside down in the air, drops on top and locks into a perfect rectangle. Frame 0: the columns are already rising. The BAC sign and «المجموع = ؟» are on the wall. Unlike `mt_seq_l1` and `mt_seq_l2`, the hook is not a wrong answer.
+- **Hook, a new one (simplified at the owner's request, Dec 25):** «نسيت القانون» taken literally. The sum formula is a wall of bricks, and it is already falling apart in frame 0, with the sign «الباك · مجموع المتتالية» above it. On «بحيلة وحدة» the fallen bricks jump back up into a staircase, the one the lesson uses. The hook gives the pain, then the promise; the flip is kept for the sum.
 - **One world that grows:** the bricks. Each column is a term: +3 bricks for the arithmetic sequence, ×3 for the geometric one.
 - **Callback:** the last line, «نسيت القانون؟ دير نسخة!», replays the flip.
 
 ## Voiceover (copy-ready)
 
-فالباك: احسب مجموع عشرين حد تاع متتالية حسابية. تجمعهم واحد بواحد؟
+نسيت قانون مجموع المتتالية نهار الباك؟ ما تخافش! بحيلة وحدة، ترجّعو وحدك.
 
-لا! دير نسخة، اقلبها، وركّبها فوق الأولى… مستطيل! والمجموع هو النصف.
-
-ارواح نشوفو الحسابية والهندسية، فأقل من دقيقتين.
+وفأقل من دقيقتين، تعرف تحسب الحد العام والمجموع، حسابية ولا هندسية.
 
 الحسابية: نزيدو ديما نفس العدد، الأساس r. مثال: u صفر يساوي سبعة، و r يساوي ثلاثة: سبعة، عشرة، ثلطاش…
 
@@ -34,11 +32,11 @@
 
 المجموع، من u صفر لـ u تسعطاش: عشرين حد، ماشي تسعطاش، خاطر u صفر يتحسب تاني.
 
-نرجعو للمستطيل. العرض: عدد الحدود، عشرين. العلو: الأول زائد الأخير، واحد وسبعين. نضربو، ونقسمو على اثنين: سبعمية وعشرة.
+والحيلة؟ دير نسخة، اقلبها، وركّبها فوق الأولى: مستطيل! العرض: عدد الحدود، عشرين. العلو: الأول زائد الأخير، واحد وسبعين. نضربو، ونقسمو على اثنين: سبعمية وعشرة.
 
 الهندسية: نضربو ديما فنفس العدد، الأساس q. مثال: v صفر يساوي أربعة، و q يساوي ثلاثة: أربعة، اطناش، ستة وثلاثين… الحد العام: v صفر، ضرب q أس n.
 
-ومجموع خمس حدود؟ تاني دير نسخة، بصح اضربها فثلاثة. نطرحو: كلش يروح، غير أول حد من الأولى، وآخر حد من النسخة.
+ومجموع خمس حدود؟ نفس الحيلة: دير نسخة، بصح اضربها فثلاثة. نطرحو: كلش يروح، غير أول حد من الأولى، وآخر حد من النسخة.
 
 ومنها يجي القانون: أول حد، ضرب، واحد ناقص q أس عدد الحدود، على واحد ناقص q. بشرط q ما يساويش واحد. هنا: أربعمية وأربعة وثمانين.
 
@@ -46,21 +44,26 @@
 
 الخلاصة: حسابية، نزيدو r. هندسية، نضربو فـ q. فالمجموع، احسب عدد الحدود هو الأول. ونسيت القانون؟ دير نسخة!
 
-*(YouTube only, after a 2 s pause)* واذا حاب تشوف هاذ الدروس، وجميع دروس مادة الرياضيات بطريقة منظمة، وتمارين بعد كل درس، وباكلوريات سابقة، وتحديات مع الآخرين، اكتب «رابط» ونبعثلك تطبيق دالة.
+*(YouTube only, after a 2 s pause)*
+
+وهاذ الدرس، وجميع دروس الرياضيات، تلقاهم منظمين فتطبيق دالة: تمارين بعد كل درس، باكلوريات سابقة، وتحديات مع الآخرين.
+
+اكتب «رابط» فالتعليقات، ونبعثهولك.
 
 ## Shot plan (times come from the recording)
 
 | Part | On screen |
 |---|---|
-| The hook | 20 brick columns rise mid-action; sign «الباك · مجموع متتالية حسابية». The copy lifts, flips, drops: a rectangle. Half of it lights up: «S = ½ المستطيل» |
+| The hook | The brick wall «S = …» crumbles; sign «الباك · مجموع المتتالية». The bricks fly back up as a staircase of 20 columns, with a glowing «؟» |
 | The promise | Chips **الحسابية · المجموع · الهندسية · المجموع · عدد الحدود** |
 | الحسابية | Columns 7, 10, 13, with a «+3» layer landing each time. **uₙ = u₀ + n r**; u₁₉ = 7 + 19 × 3 = **64** |
-| Its sum | A counter runs 0 → 19 under the columns: **20 حد**. The rectangle again: width 20, height 7 + 64 = **71**. S = 20 × 71 / 2 = **710**; the formula card |
+| Its sum | A counter runs 0 → 19 under the columns: **20 حد**. The copy lifts, flips and drops: a rectangle, width 20, height 7 + 64 = **71**. S = 20 × 71 / 2 = **710**; the formula card |
 | الهندسية | Columns 4, 12, 36, each one tripled. **vₙ = v₀ × qⁿ** |
 | Its sum | S = 4 + 12 + 36 + 108 + 324; the copy 3S = 12 + 36 + 108 + 324 + 972 slides under it, equal terms aligned and popping in pairs. **S − 3S = 4 − 972** |
 | The formula | **S = أول حد × (1 − q^عدد الحدود)/(1 − q)**, pill «q ≠ 1»; 4 × (1 − 3⁵)/(1 − 3) = 4 × 121 = **484** |
 | ردبالك | Indices 3 to 10 light up one by one: 10 − 3 + 1 = **8** |
 | الخلاصة | Four lines; the flip plays once more on «دير نسخة». `APP_END` right after it |
+| The app (YouTube only) | The phone with the real screens, as in `mt_seq_l2`: the chapters, an exercise, the BAC papers, the leaderboard; «رابط» typed as a comment, then the app footer |
 
 ## Post package (YouTube Short)
 
