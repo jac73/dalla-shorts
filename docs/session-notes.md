@@ -229,6 +229,11 @@ SFX cue list               ─┘                │
 - **Audio edit:** the CTA started 0.2 s after the summary, too tight to cut the app's copy there, so 1.7 s of silence was added at 116.27 s.
 - **App tour outro:** reel 10's phone with the screens of `reels/08-promo/shots/`, plus the leaderboard of reel 19 saved in `assets/app-screens/`.
 
+## Lesson video mt_seq_l3 at a glance (الحسابية والهندسية)
+- **One world:** bricks. `VF` / `VP` / `VA` are views of the same staircase (spacing, width, px per brick, floor) and `mix()` blends them; `flip()` is the copy that turns over, used for the sum and again in the summary.
+- **Built from `mt_seq_l2`:** same `V` list with named words, chips, cards and app outro.
+- **The app's lesson screen comes from the app's code,** not from a phone: a widget test draws `LessonVideoIntro` twice, with a black and a white video background, and the difference gives a transparent video area. Flutter 3.35.6 from `storage.googleapis.com` works in the cloud session.
+
 ## Unit compilation mt_func (YouTube, 16:9)
 - **Why 16:9:** past 3 minutes YouTube treats a video as a regular one, not a Short, and long videos are mostly watched in landscape. The 9:16 lessons sit in a 594×1056 window in the middle of a 1920×1080 frame.
 - **One frame, not five clips:** the right panel is the unit's roadmap (read first in RTL): the playing lesson highlighted with «الآن ▶», finished ones ✓ on a green rail. The left panel shows «في هذا الدرس» (three bullets, no spoilers) and a permanent app badge. Cards before lessons 2–5 tick the previous lesson, move the highlight and announce the next one; the outro carries the app footer.
