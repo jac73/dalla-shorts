@@ -8,7 +8,7 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 - Before rendering, run `grep -rnE "تابع|id=\"hdr\"" reels/<new-reel>/`. It must find nothing.
 
 ## Numbering
-- Every reel lives in `main` as `reels/NN-x` with its video in `renders/NN-x_<len>s.mp4`. A new reel takes the next free number (the next one is 20). Merge it into `main` when it's done, so reels don't stay scattered on session branches.
+- Every reel lives in `main` as `reels/NN-x` with its video in `renders/NN-x_<len>s.mp4`. A new reel takes the next free number (the next one is 21). Merge it into `main` when it's done, so reels don't stay scattered on session branches.
   - Reel 19 (`reels/19-promo-wide`) is the 16:9 app promo (1920×1080, sound effects only, the app's colours instead of the reels' navy); merge it into `main` with this session's branch.
   - Reels 01–18 are all in `main` (17 and 18 were merged on Dec 20, with the lesson videos `mt_func_l1` and `mt_func_l2`). Reel 16 (`reels/16-suites-scenario`, a remake of 02) is rendered with its `cover.png` and ready to post.
 
@@ -17,6 +17,11 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 - They live in `lessons/<lesson_id>/` (`script.md`, then `index.html`), video in `renders/lessons/<lesson_id>_<len>s.mp4`. They don't use the reel numbers.
 - Same look and voice as the reels. Differences: no comment-keyword CTA, no pill and **no closing question**: end on the summary (the takeaway), because the lesson's own questions follow the video in the app. Use new examples, never the lesson's own questions or worked example. The app footer is only on a 4 s end card after the voice, and the app's copy stops before it (`APP_END`). See `lessons/mt_func_l1`.
 - Published as a public YouTube Short, and in the app: once the lesson is in `main`, the workflow `app-lesson-videos.yml` (`tools/publish_app.mjs`) cuts it at `APP_END`, uploads a 720p copy and the cover to the app's storage and registers it. Nothing to do by hand. Each lesson therefore needs `APP_END` in its `index.html`, a `cover.png`, and exactly one render in `renders/lessons/`. Check locally with `node tools/publish_app.mjs --out /tmp/app <lesson_id>`; test: `node --test tools/publish_app.test.mjs`.
+
+## Hook: a new idea every time (the owner's rule, 23 Dec 2026)
+- **Never open with the BAC sheet sliding up** (nor with the 😰, the red stamp or the red «؟» landing on it): almost every reel and lesson video up to `mt_func_l5` did. Don't reuse any earlier hook either; before writing one, read the hooks already used: `grep -rn -i "hook" reels/*/script.md lessons/*/script.md`.
+- Find the picture inside the voice line and take it literally. Example: `mt_seq_l1`, where «كاين فخ» became a real mousetrap with the wrong answer written on the cheese. Don't reuse the mouse as the hook of another video.
+- What stays: frame 0 is mid-action, and the BAC and the topic are on screen and in the voice by 3 s (a sign, a label, an object; not an exam sheet).
 
 ## Look
 - **No header strip** (no top banner with logo, دالة, dalla.rf.gd, topic or BAC 3AS). Keep only the thin progress bar at the very top, and start the captions near the top of the frame. Reels 01, 02, 03, 11 and 12 were made before this rule: leave them as they are. 11 and 12 were first numbered 02 (`02-ln`, `02-arith`) on their own branches and were renumbered when all the reels were brought into `main`.

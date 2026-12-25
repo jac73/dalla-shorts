@@ -212,8 +212,22 @@ SFX cue list               ─┘                │
 - **A view that zooms:** `setView(s)` rescales the plane each frame; for the oblique asymptote a dot runs along the curve to x = 1000 while s grows (and back on a log scale), with a live gap readout. Axis ticks and labels fade as soon as s > 1.
 - **The horizontal case without a fake asymptote:** y = 3 is drawn only in a small inset with a generic curve, never on the real plane, so the video never suggests this f has one.
 
+## Lesson video mt_seq_l1 at a glance (تعريف المتتاليات وحساب حدودها)
+- **First lesson video of unit 2** (`math_tech`, `mt_seq`). Content read from Supabase on Dec 23: hook text, formula card `fc_mt_seq_defs`, worked example −2uₙ + 5 from 1, five questions. The video uses u₀ = 2, uₙ₊₁ = 3uₙ − 2 (= 3ⁿ + 1) and vₙ = √(n − 4).
+- **A new hook (the owner's request: stop repeating the BAC-sheet opening):** a mouse, numbered boxes, and a real mousetrap whose cheese is marked 4, the wrong u₃. It snaps on «أربعة» (9.42 s). The rule is now in CLAUDE.md («Hook: a new idea every time»).
+- **One world that grows:** the row of boxes (`drawBox`, `OPEN` for when each window opens), the mouse (`MOVES` keyframes, `mouse()` vector drawing with moods happy / love / shock / tired), a camera (`CAM` keyframes: centre box and zoom). `trap()` is a small oblique projection, so the bar really swings over.
+- **Accuracy choice:** when uₙ + 1 is explained, box 2 keeps its 10 and the sum sits on a tag, because u₂ doesn't become 11.
+- **Captions:** an expression with a minus must be one `$…$` token. Split in two, the right-to-left line shows «−2 3×2».
+- **render.js:** `JOBS=4` draws the frames in 4 browsers at once.
+
 ## Unit compilation mt_func (YouTube, 16:9)
 - **Why 16:9:** past 3 minutes YouTube treats a video as a regular one, not a Short, and long videos are mostly watched in landscape. The 9:16 lessons sit in a 594×1056 window in the middle of a 1920×1080 frame.
 - **One frame, not five clips:** the right panel is the unit's roadmap (read first in RTL): the playing lesson highlighted with «الآن ▶», finished ones ✓ on a green rail. The left panel shows «في هذا الدرس» (three bullets, no spoilers) and a permanent app badge. Cards before lessons 2–5 tick the previous lesson, move the highlight and announce the next one; the outro carries the app footer.
 - **How it's built:** `compilations/mt_func/index.html` holds `window.UNIT` (lessons, cuts, bullets) and draws every part from `?part=intro|card&i=k|outro|panel&i=k|thumb`. `tools/compile_unit.js` screenshots the panels with a transparent window (`omitBackground`), renders the animated parts with `render.js`, lays each lesson under its panel with ffmpeg, then joins all segments with `xfade` / `acrossfade` (0.5 s) and a progress bar (`overlay` with `eval=frame`).
 - **render.js options added:** `window.SIZE` sets the frame size (default 1080×1920) and `window.LOUDNORM = false` skips the loudness pass, so sfx-only title cards aren't pushed up to −14 LUFS between voiced lessons.
+
+## Reel 20 at a glance (تمرين المتتاليات, the fraction type)
+- **From a source video:** the owner gave a teacher's transcript. We kept the order of the questions, used our own numbers (ratio ½ instead of 8/9) and named no BAC year, because the teacher's list isn't checked.
+- **One world that grows:** one plane, uₙ against n. `view(t)` rescales it: [0,78 ; 2,2] for questions 1–5, then a zoom-out where the terms stack into Sₙ above y = 2n.
+- **Voice:** 2.45 s cut around a repeated word; the original stays as `voice-raw.flac`.
+- **The owner dropped the quiz** from the recording, so the reel ends on the map of the six questions and the «رابط» end card. The quiz idea moved to the 24 h comment and the story.
