@@ -94,6 +94,25 @@ const register = async (body) => JSON.parse(await send(REGISTER, {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
 }));
 
+/** Reads the video back like a phone does, so a broken one never goes live. */
+export async function playable(url, bytes, { get = fetch, tries = 10, pause = 15_000 } = {}) {
+  let seen;
+  for (let left = tries; left > 0; left--) {
+    try {
+      const response = await get(url, { headers: { range: 'bytes=0-99' } });
+      const range = response.headers.get('content-range');
+      const type = response.headers.get('content-type');
+      await response.arrayBuffer();
+      if (response.status === 206 && range === `bytes 0-99/${bytes}` && type === 'video/mp4') return;
+      seen = `${response.status} ${range} ${type}`;
+    } catch (error) {
+      seen = error.message;
+    }
+    if (left > 1) await new Promise((done) => setTimeout(done, pause));
+  }
+  throw new Error(`The uploaded video doesn't play: ${seen}`);
+}
+
 async function main() {
   const at = process.argv.indexOf('--out');
   const out = at > 0 ? process.argv[at + 1] : null;
@@ -118,6 +137,7 @@ async function main() {
       const folder = `${plan.base_url}/lessons/${id}/${version}`;
       await send(`${folder}/video.mp4`, { method: 'PUT', body: readFileSync(video) });
       await send(`${folder}/poster.jpg`, { method: 'PUT', body: readFileSync(poster) });
+      await playable(`${folder}/video.mp4`, facts.bytes);
       await register({ action: 'register', lesson_id: id, version, ...facts });
       console.log(`${id}: in the app`);
     } catch (error) {

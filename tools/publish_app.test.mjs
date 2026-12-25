@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { appEnd, lessonVideos, versionOf } from './publish_app.mjs';
+import { appEnd, lessonVideos, playable, versionOf } from './publish_app.mjs';
 
 test('finds one video per lesson and ignores other files', () => {
   assert.deepEqual(lessonVideos(['mt_func_l2_91s.mp4', 'mt_func_l1_102s.mp4', '.DS_Store', 'preview_1.png']), [
@@ -20,4 +20,20 @@ test('a change in the video, cover or cut makes a new version', () => {
   assert.match(version, /^[0-9a-f]{12}$/);
   assert.equal(version, versionOf('v1', '98.5', Buffer.from('video'), Buffer.from('cover')));
   assert.notEqual(version, versionOf('v1', '98', Buffer.from('video'), Buffer.from('cover')));
+});
+
+test('only registers a video that reads back whole', async () => {
+  const reply = (status, range) => async (_, { headers }) => {
+    assert.equal(headers.range, 'bytes=0-99');
+    return new Response('x', { status, headers: { 'content-range': range, 'content-type': 'video/mp4' } });
+  };
+  const quick = { tries: 2, pause: 0 };
+  await playable('https://v.test/a', 500, { get: reply(206, 'bytes 0-99/500'), ...quick });
+  await assert.rejects(playable('https://v.test/a', 500, { get: reply(206, 'bytes 0-99/499'), ...quick }), /doesn't play/);
+  await assert.rejects(playable('https://v.test/a', 500, { get: reply(404, 'none'), ...quick }), /404/);
+  // A new address can take a moment to answer.
+  let calls = 0;
+  const late = async (...args) => (++calls === 1 ? Promise.reject(new Error('tls')) : reply(206, 'bytes 0-99/500')(...args));
+  await playable('https://v.test/a', 500, { get: late, ...quick });
+  assert.equal(calls, 2);
 });
