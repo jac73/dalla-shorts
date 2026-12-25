@@ -1,8 +1,10 @@
-# Lesson video mt_seq_l3: المتتاليات الحسابية والهندسية، الحد العام والمجموع
+# Lesson video mt_seq_l3: المتتاليات الحسابية والهندسية، الحد العام والمجموع (130 s)
 
-**Status:** script ready, waiting for the owner's voiceover. The scene is timed on the recording. Estimate: about 122 s for the lesson at the pace of `mt_seq_l2`, plus about 13 s for the YouTube CTA.
+**Status:** rendered with the owner's voiceover (Dec 25): `renders/lessons/mt_seq_l3_130s.mp4`, `cover.png`.
 
-**Where it plays:** the third lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`), before the worked example. The app's copy stops after the summary; YouTube gets the app tour and the «رابط» CTA, as in `mt_seq_l2`.
+**The voice:** the owner's 125.49 s recording. 1.7 s of silence was added at 112.88 s, between the summary and the outro, so the app's copy can stop cleanly. Nothing was cut.
+
+**Where it plays:** the third lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`), before the worked example. The app's copy stops at `APP_END` = 114.2 s, after the summary; YouTube gets the app tour and the «رابط» CTA, as in `mt_seq_l2`.
 
 **What it covers (from the lesson in Supabase, read Dec 25):**
 - **Hook text:** arithmetic = a constant step r is added; geometric = a constant q multiplies. Both have a direct general term and an explicit sum.
@@ -20,7 +22,7 @@
 - **One world that grows:** the bricks. Each column is a term: +3 bricks for the arithmetic sequence, ×3 for the geometric one.
 - **Callback:** the last line, «نسيت القانون؟ دير نسخة!», replays the flip.
 
-## Voiceover (copy-ready)
+## Voiceover (as recorded)
 
 نسيت قانون مجموع المتتالية نهار الباك؟ ما تخافش! بحيلة وحدة، ترجّعو وحدك.
 
@@ -50,28 +52,39 @@
 
 اكتب «رابط» فالتعليقات، ونبعثهولك.
 
-## Shot plan (times come from the recording)
+## Timed plan (real times)
 
-| Part | On screen |
-|---|---|
-| The hook | The brick wall «S = …» crumbles; sign «الباك · مجموع المتتالية». The bricks fly back up as a staircase of 20 columns, with a glowing «؟» |
-| The promise | Chips **الحسابية · المجموع · الهندسية · المجموع · عدد الحدود** |
-| الحسابية | Columns 7, 10, 13, with a «+3» layer landing each time. **uₙ = u₀ + n r**; u₁₉ = 7 + 19 × 3 = **64** |
-| Its sum | A counter runs 0 → 19 under the columns: **20 حد**. The copy lifts, flips and drops: a rectangle, width 20, height 7 + 64 = **71**. S = 20 × 71 / 2 = **710**; the formula card |
-| الهندسية | Columns 4, 12, 36, each one tripled. **vₙ = v₀ × qⁿ** |
-| Its sum | S = 4 + 12 + 36 + 108 + 324; the copy 3S = 12 + 36 + 108 + 324 + 972 slides under it, equal terms aligned and popping in pairs. **S − 3S = 4 − 972** |
-| The formula | **S = أول حد × (1 − q^عدد الحدود)/(1 − q)**, pill «q ≠ 1»; 4 × (1 − 3⁵)/(1 − 3) = 4 × 121 = **484** |
-| ردبالك | Indices 3 to 10 light up one by one: 10 − 3 + 1 = **8** |
-| الخلاصة | Four lines; the flip plays once more on «دير نسخة». `APP_END` right after it |
-| The app (YouTube only) | The phone with the real screens, as in `mt_seq_l2`: the chapters, an exercise, the BAC papers, the leaderboard; «رابط» typed as a comment, then the app footer |
+| Time | On screen | Voice-over |
+|---|---|---|
+| 0.0 – 3.0 | The brick wall that holds **S = 20 × ( ? ) / 2** is already falling apart; the sign «الباك · المتتاليات / قانون **المجموع**؟» swings | نسيت قانون مجموع المتتالية نهار الباك؟ ما تخافش! |
+| 3.2 – 4.9 | The fallen bricks fly up into a staircase of 20 columns. Pill «💡 حيلة وحدة» | بحيلة وحدة، ترجّعو وحدك |
+| 5.5 – 10.6 | Five chips. The staircase (**+ r**) next to a tripling chart (**× q**); card «الحد العام uₙ = ؟ / المجموع S = ؟» | وفأقل من دقيقتين … ولا هندسية |
+| 11.4 – 21.3 | Four columns: 7 blue bricks, and a yellow layer of 3 lands on each new one. **uₙ₊₁ = uₙ + r**, then **7, 10, 13**, 16 | الحسابية … ثلطاش |
+| 22.2 – 34.6 | The blue part is u₀, the layers are n × 3: **uₙ = u₀ + n r**. Zoom out to 20 columns, the last one is 7 + 19 × 3 = **64** | الحد العام … أربعة وستين |
+| 35.3 – 41.9 | The columns light up one by one, a counter goes to **20**; u₀ glows | المجموع … يتحسب تاني |
+| 42.4 – 47.4 | The green copy lifts off, turns upside down, drops: a **rectangle** | والحيلة؟ … مستطيل! |
+| 47.9 – 55.8 | Width **20**, height 7 + 64 = **71**; the copy leaves, half remains: **710**. Card **S = عدد الحدود × (الأول + الأخير) / 2** | العرض … سبعمية وعشرة |
+| 56.5 – 66.7 | Each column is three copies of the one before: **4, 12, 36**, 108. **vₙ₊₁ = vₙ × q** | الهندسية … ستة وثلاثين |
+| 67.6 – 71.4 | **vₙ = v₀ × qⁿ**, with 4 × 3⁰ … 4 × 3³ on the columns | الحد العام … q أس n |
+| 72.3 – 81.9 | S = 4 + 12 + 36 + 108 + 324; the copy, times 3, slides one place; the equal terms are struck out in pairs. **4** and **972** glow | ومجموع خمس حدود؟ … من النسخة |
+| 82.3 – 93.2 | **S(1 − 3) = 4(1 − 3⁵)**, then the formula, the pill **q ≠ 1**, and **4 × 121 = 484** | ومنها يجي القانون … أربعمية وأربعة وثمانين |
+| 93.7 – 101.5 | u₃ to u₁₀ light up, numbered 1 to **8**. Card «الأخير − الأول + 1» | ردبالك … ماشي سبعة |
+| 101.7 – 114.2 | The summary in four lines; the flip plays again on «دير نسخة». **The app's copy stops at 114.2** | الخلاصة … دير نسخة! |
+| 114.4 – 117.4 | The phone: the chapters screen, this lesson ringed | وهاذ الدرس، وجميع دروس الرياضيات |
+| 117.5 – 119.7 | **The app's new lesson screen:** the cover with the play button, one tap, and this very lesson plays | تلقاهم منظمين فتطبيق دالة |
+| 119.7 – 124.7 | An exercise and its correction, the BAC papers, the leaderboard | تمارين … مع الآخرين |
+| 124.7 – 130.5 | «رابط» typed as a comment, the reply, then the app footer | اكتب «رابط» فالتعليقات، ونبعثهولك |
+
+**The new lesson screen:** `assets/app-screens/lesson-video-poster.png` and `lesson-video-playing.png` are the app's own `LessonVideoIntro` widget (repo `dalla`, commit `0bad176`), drawn at 900 × 1805 with this lesson's live title and hook text. The video area is transparent. `clip.jpg` is what plays in it: 40 frames of this video from 43.9 s at 15 fps (360 × 640, 7 per row), then `cover.png`. For another lesson, redraw the two PNGs with its title.
 
 ## Post package (YouTube Short)
 
+- **Before posting:** the outro shows the video lesson screen. On Dec 25 the live database had no `lesson_videos` table (migration 0119 of `dalla` not applied), so viewers would still see the text lesson. Turn the feature on first.
 - **When:** 17:00–20:00 Algeria time, after `mt_seq_l2`, at least 6 h after the previous upload. **Public.**
 - **Title:** نسيت قانون المجموع؟ دير نسخة 🧱 المتتاليات الحسابية والهندسية باك رياضيات
 - **Description:** المتتالية الحسابية والمتتالية الهندسية: الحد العام، مجموع الحدود، منين يجي كل قانون، وكيفاش تحسب عدد الحدود بلا غلط ✅ اكتب «رابط» في التعليقات ونبعثلك تطبيق دالة 📲 [Google Play link]
   #المتتاليات #الباك #bac2027 #رياضيات #Shorts
-- **Cover:** the flipped copy just above the staircase, «دير نسخة!».
+- **Cover:** `cover.png`: the copy upside down above the staircase. Made with `CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js lessons/mt_seq_l3/index.html 45.75 lessons/mt_seq_l3/cover.png "نسيت القانون؟" "دير نسخة! · المتتاليات" --top 1310`
 - **Pinned comment:** 📲 حاب التطبيق؟ اكتب «رابط» ونبعثهولك. وقولولنا: من u₅ لـ u₂₀، شحال من حد؟ 👇
 - **24 h answer:** 16 ✅ (20 − 5 + 1). لي قال 15 نسى يحسب u₅ 😉
 - **Replies:**

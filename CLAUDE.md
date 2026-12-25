@@ -16,11 +16,12 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 - One 9:16 video per app lesson, 1–3 min (aim for about 2), made **in the app's lesson order**, starting with شعبة رياضيات (`math_tech`, the stream with every unit): `mt_func_l1`, `mt_func_l2`, … Read the lesson's live order and content (hook text, worked example, questions) from Supabase, not from the seed migrations.
 - They live in `lessons/<lesson_id>/` (`script.md`, then `index.html`), video in `renders/lessons/<lesson_id>_<len>s.mp4`. They don't use the reel numbers.
 - Same look and voice as the reels. Differences: no comment-keyword CTA, no pill and **no closing question**: end on the summary (the takeaway), because the lesson's own questions follow the video in the app. Use new examples, never the lesson's own questions or worked example. The app footer is only on a 4 s end card after the voice, and the app embed stops before it (`end=`). See `lessons/mt_func_l1`.
+- In the outro's app tour, the lesson screen is the new one **with the video** (`assets/app-screens/lesson-video-poster.png` and `-playing.png`, the owner's request, `mt_seq_l3`), never `reels/08-promo/shots/lesson.jpg`, which shows the old text lesson.
 - Published as a public YouTube Short; the app embeds that video by id.
 
 ## Hook: a new idea every time (the owner's rule, 23 Dec 2026)
 - **Never open with the BAC sheet sliding up** (nor with the 😰, the red stamp or the red «؟» landing on it): almost every reel and lesson video up to `mt_func_l5` did. Don't reuse any earlier hook either; before writing one, read the hooks already used: `grep -rn -i "hook" reels/*/script.md lessons/*/script.md`.
-- Find the picture inside the voice line and take it literally. Example: `mt_seq_l1`, where «كاين فخ» became a real mousetrap with the wrong answer written on the cheese. Don't reuse the mouse as the hook of another video.
+- Find the picture inside the voice line and take it literally. Example: `mt_seq_l1`, where «كاين فخ» became a real mousetrap with the wrong answer written on the cheese. Don't reuse the mouse as the hook of another video. In `mt_seq_l3`, «نسيت القانون» became a brick wall holding the formula that falls apart: don't reuse it either.
 - What stays: frame 0 is mid-action, and the BAC and the topic are on screen and in the voice by 3 s (a sign, a label, an object; not an exam sheet).
 
 ## Look
