@@ -220,6 +220,15 @@ SFX cue list               ─┘                │
 - **Captions:** an expression with a minus must be one `$…$` token. Split in two, the right-to-left line shows «−2 3×2».
 - **render.js:** `JOBS=4` draws the frames in 4 browsers at once.
 
+## Lesson video mt_seq_l2 at a glance (رتابة المتتاليات وتحديدها)
+- **Second lesson video of unit 2.** Content read from Supabase on Dec 24: hook text, formula card `fc_mt_seq_mono`, worked example 2n² − 5n, five questions. The video uses n²(4 − n), (3n + 1)/(n + 1) and (n + 1)/3ⁿ.
+- **The scene came before the voice**, with estimated times. The recording (130.2 s) was slower than the estimate (93 s), and only the times in `V` had to change.
+- **Named words:** `word{#name}` in the `V` list gives `M.name`, the moment that word is said, and the whole animation is written with those names. A new recording only needs new times in `V` (`word{#name}@12.3` pins a word).
+- **The hook changed after the draft:** the first version had a goat leaping to a missing pillar; the owner asked for another one, so the whole world became a roller coaster.
+- **One world that grows:** `VIEW` describes each sequence (spacing, heights, labels, range of the rail), `SHOW` says when each one starts, and the towers blend from one to the next. `railH` is a monotone cubic through the tower tops, so the rail never overshoots a term. The cart (`MOVES`, `cartAt()`, `cart()`) keeps both wheels on the rail.
+- **Audio edit:** the CTA started 0.2 s after the summary, too tight to cut the app's copy there, so 1.7 s of silence was added at 116.27 s.
+- **App tour outro:** reel 10's phone with the screens of `reels/08-promo/shots/`, plus the leaderboard of reel 19 saved in `assets/app-screens/`.
+
 ## Unit compilation mt_func (YouTube, 16:9)
 - **Why 16:9:** past 3 minutes YouTube treats a video as a regular one, not a Short, and long videos are mostly watched in landscape. The 9:16 lessons sit in a 594×1056 window in the middle of a 1920×1080 frame.
 - **One frame, not five clips:** the right panel is the unit's roadmap (read first in RTL): the playing lesson highlighted with «الآن ▶», finished ones ✓ on a green rail. The left panel shows «في هذا الدرس» (three bullets, no spoilers) and a permanent app badge. Cards before lessons 2–5 tick the previous lesson, move the highlight and announce the next one; the outro carries the app footer.
