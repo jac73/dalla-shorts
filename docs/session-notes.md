@@ -234,6 +234,11 @@ SFX cue list               ─┘                │
 - **Built from `mt_seq_l2`:** same `V` list with named words, chips, cards and app outro.
 - **The app's lesson screen comes from the app's code,** not from a phone: a widget test draws `LessonVideoIntro` twice, with a black and a white video background, and the difference gives a transparent video area. Flutter 3.35.6 from `storage.googleapis.com` works in the cloud session.
 
+## Lesson video mt_seq_l4 at a glance (نهاية المتتاليات)
+- **One world:** the sky, drawn on the canvas. `balloon()`, `dolphin()`, `sea()`, `sky()` and `dot()` are the pieces; each part (`hook`, `idea`, `geometric`, `example`, `fraction`, `squeeze`, `mono`, `recap`) has its own scale, with the sea at 0 where 0 is in view.
+- **The q axis is live:** `QK` lists the values of q over time and the terms are q^n for that q. `axisQ()` then zooms in around 1 to tell 0,99 from 1,01.
+- **The app's lesson screen without Flutter:** `tools/lesson-screen.js` redraws the app's layout in Chromium with this lesson's title and hook text (sizes from `LessonVideoIntro`), and prints where the video goes.
+
 ## Unit compilation mt_func (YouTube, 16:9)
 - **Why 16:9:** past 3 minutes YouTube treats a video as a regular one, not a Short, and long videos are mostly watched in landscape. The 9:16 lessons sit in a 594×1056 window in the middle of a 1920×1080 frame.
 - **One frame, not five clips:** the right panel is the unit's roadmap (read first in RTL): the playing lesson highlighted with «الآن ▶», finished ones ✓ on a green rail. The left panel shows «في هذا الدرس» (three bullets, no spoilers) and a permanent app badge. Cards before lessons 2–5 tick the previous lesson, move the highlight and announce the next one; the outro carries the app footer.

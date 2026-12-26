@@ -2,6 +2,7 @@
 //
 //   node tools/publish_app.mjs              every new or changed lesson video
 //   node tools/publish_app.mjs --out dir    only make the files (a dry run)
+//   … <lesson_id> <lesson_id>              only these lessons
 //
 // For each renders/lessons/<lesson_id>_<len>s.mp4: cut the YouTube end card
 // (APP_END in lessons/<lesson_id>/index.html), shrink to 720p, make the
@@ -25,7 +26,7 @@ const AUDIENCE = 'dalla-lesson-videos';
 const RECIPE = 'v1';
 
 /** renders/lessons file names → one entry per lesson. */
-export function lessonVideos(names) {
+export function lessonVideos(names, only = []) {
   const found = new Map();
   for (const name of names) {
     const match = /^([a-z0-9_]+)_\d+s\.mp4$/.exec(name);
@@ -36,7 +37,9 @@ export function lessonVideos(names) {
     }
     found.set(id, name);
   }
-  return [...found].sort().map(([id, name]) => ({ id, name }));
+  const missing = only.filter((id) => !found.has(id));
+  if (missing.length) throw new Error(`No video in renders/lessons for ${missing.join(', ')}`);
+  return [...found].sort().map(([id, name]) => ({ id, name })).filter(({ id }) => !only.length || only.includes(id));
 }
 
 /** Where the app's version ends: just before the YouTube end card. */
@@ -116,11 +119,12 @@ export async function playable(url, bytes, { get = fetch, tries = 10, pause = 15
 async function main() {
   const at = process.argv.indexOf('--out');
   const out = at > 0 ? process.argv[at + 1] : null;
+  const only = process.argv.slice(2).filter((arg, i, args) => arg !== '--out' && args[i - 1] !== '--out');
   const plan = out ? { versions: {} } : await register({ action: 'plan' });
   if (!out && !plan.base_url) throw new Error('No video host yet: set lesson_video_settings.base_url (dalla, docs/lesson_videos.md).');
 
   const failed = [];
-  for (const { id, name } of lessonVideos(readdirSync('renders/lessons'))) {
+  for (const { id, name } of lessonVideos(readdirSync('renders/lessons'), only)) {
     try {
       const source = join('renders/lessons', name);
       const cover = join('lessons', id, 'cover.png');

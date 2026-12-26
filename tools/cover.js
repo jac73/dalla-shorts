@@ -25,7 +25,7 @@ if (!scene || !t || !out || !l1) { console.error('usage: node tools/cover.js <sc
     const cap = document.getElementById('cap'); if (cap) cap.style.visibility = 'hidden';
     const d = document.createElement('div');
     d.style.cssText = `position:absolute;left:40px;right:40px;top:${top}px;z-index:50;text-align:center;direction:rtl;font-family:Cairo,sans-serif;font-weight:900;
-      background:rgba(8,16,30,.92);border:5px solid #38d6ff;border-radius:40px;padding:26px 30px 34px;box-shadow:0 30px 90px rgba(0,0,0,.7)`;
+      background:rgba(8,16,30,.99);border:5px solid #38d6ff;border-radius:40px;padding:26px 30px 34px;box-shadow:0 30px 90px rgba(0,0,0,.7)`;
     d.innerHTML = `<div style="color:#ffd23f;font-size:118px;line-height:1.25;text-shadow:0 6px 0 rgba(0,0,0,.5)">${l1}</div>`
       + (l2 ? `<div style="color:#eaf2ff;font-size:78px;line-height:1.3;margin-top:6px">${l2}</div>` : '');
     document.getElementById('stage').appendChild(d);

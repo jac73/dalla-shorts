@@ -98,7 +98,7 @@ function sfxLib(dir) {
     parts.push(`[${vi}]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=${voice.db || 0}dB[vo]`, `[vo][sfx]amix=inputs=2:normalize=0:duration=longest[mix]`);
     bus = '[mix]';
   }
-  parts.push(`${bus}apad,atrim=0:${DUR}${norm ? ',loudnorm=I=-14:TP=-1.5:LRA=11' : ''},aresample=44100[aout]`);
+  parts.push(`${bus}apad,atrim=0:${DUR}${norm ? ',loudnorm=I=-14:TP=-1.5:LRA=11' : ''},aresample=44100${norm ? ',alimiter=limit=0.8:level=false' : ''}[aout]`);
   args.push('-filter_complex', parts.join(';'), '-map', '[aout]', path.join(tmp, 'audio.wav'));
   execFileSync('ffmpeg', args);
 
