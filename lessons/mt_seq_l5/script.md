@@ -1,8 +1,12 @@
-# Lesson video mt_seq_l5: البرهان بالتراجع والتقارب الرتيب (about 2 min)
+# Lesson video mt_seq_l5: البرهان بالتراجع والتقارب الرتيب (117 s)
 
-**Status:** script ready, waiting for the owner's voiceover. All times below are estimates.
+**Status:** rendered with the owner's voiceover (Dec 27): `renders/lessons/mt_seq_l5_117s.mp4`, `cover.png`.
 
-**Where it plays:** the fifth lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`), before the worked example. The app's copy will stop at `APP_END`, right after the summary; YouTube also gets the app tour and the «رابط» CTA.
+**The voice:** the owner's 112.5 s recording, word for word the script below. 1.3 s of silence was added at 97.1 s, between the summary and the outro, so the app's copy can stop cleanly. Nothing was cut. The recording touches 0 dB, so after `render.js` the render's audio went through a limiter (`alimiter=limit=0.72`, picture copied): peaks at −2.5 dB, −15 LUFS.
+
+**The app tour:** the screens of version 1.7.0 (`assets/app-screens/v1.7.0/`, the owner's request), drawn by the app's own code with `tools/app-shots`: this lesson open in the chapters, its video, its first question, the new exam tab with the expected mark, the leaderboard.
+
+**Where it plays:** the fifth lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`), before the worked example. The app's copy stops at `APP_END` = 98.1 s, right after the summary; YouTube also gets the app tour and the «رابط» CTA.
 
 **What it covers (from the lesson in Supabase, read Dec 27):**
 - **Hook text:** for uₙ₊₁ = f(uₙ): induction for a property such as the bounds, then the variations, then the monotone convergence theorem, which proves convergence without knowing the limit.
@@ -16,14 +20,14 @@
 
 - **Topic:** the BAC trio for a recursive sequence: bounded (by induction), monotone, convergent.
 - **Angle:** «من أجل كل n» is infinitely many checks. Two steps replace them all, and each answer is the tool for the next question.
-- **Hook, a new one:** «عمرك ما تكمل» taken literally: a train with no last wagon. The wagons are marked u₀, u₁, u₂…; an inspector stamps ✓ on them one by one as they roll past, and the camera pulls back: the train goes on to the horizon. (The dominoes of reel 16 are not reused.)
+- **Hook, a new one:** «عمرك ما تكمل» taken literally: a train with no last wagon. The wagons are marked u₀, u₁, u₂…; a rubber stamp puts ✓ on them one by one, faster and faster, and the camera pulls back: the train goes on to the horizon. (The dominoes of reel 16 are not reused.)
 - **One world that grows:** the train.
   - Base case = the first wagon moves. Induction step = every wagon pulls the one behind it.
   - No base case: every wagon is coupled, and nothing moves.
   - The load on wagon n is as high as uₙ, to scale: 0 ; 1,41 ; 1,85 ; 1,96 ; 1,99. The bound 2 is the ceiling of a tunnel.
 - **Callback:** the last line, «والقطار كامل يمشي!», moves the endless train of the hook.
 
-## Voiceover (to record)
+## Voiceover (as recorded)
 
 البرهان بالتراجع فالباك: برهن، من أجل كل n.
 
@@ -55,22 +59,29 @@
 
 اكتب «رابط» فالتعليقات، ونبعثهولك.
 
-## Planned scenes (times are estimates until the voice is recorded)
+## Timed plan (real times)
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0 – 4 | Frame 0: the train is already rolling, wagons **u₀, u₁, u₂…**, a ✓ stamp in mid-air. Station sign «الباك · البرهان بالتراجع / **من أجل كل n**» | البرهان بالتراجع … كل n |
-| 4 – 9 | ✓ ✓ ✓, faster and faster, the inspector 😰 runs out of breath. The camera pulls back: wagons to the horizon, **∞** | تتحقق منهم … ما عندوش آخر |
-| 9 – 17 | Two big keys, **①** and **②**. Then three chips: **0 ≤ uₙ ≤ 2**, **↗**, **متقاربة** | بصح زوج خطوات … دقيقتين |
-| 17 – 32 | Wagon u₀ starts (**① التهيئة: P(0)**). The coupling between two wagons glows, and k pulls k + 1 (**② الانتقال: P(k) ⇒ P(k+1)**) | كل عربة … زائد واحد |
-| 32 – 37 | The couplings are green but u₀ is off the rails: nothing moves. Card «2ⁿ يقبل القسمة على 3: الانتقال ✓ · التهيئة ✗ · غالطة» | نسيت التهيئة؟ … حتى وحدة! |
-| 37 – 50 | **u₀ = 0 ; uₙ₊₁ = √(uₙ + 2)**. The loads rise to scale and a tunnel with its ceiling at **2** slides over them | مثال … صفر واثنين |
-| 50 – 54 | **0 ≤ u₀ = 0 ≤ 2 ✓**, wagon u₀ turns green | التهيئة … محققة |
-| 54 – 73 | Line by line, the changed part in yellow: **0 ≤ u_k ≤ 2**, **2 ≤ u_k + 2 ≤ 4**, **√2 ≤ √(u_k + 2) ≤ 2**, **0 ≤ √2 ≤ u_{k+1} ≤ 2**. Wagon k pulls k + 1, and the whole train goes green | الانتقال … كملنا! |
-| 73 – 87 | **uₙ₊₁² − uₙ² = uₙ + 2 − uₙ² = (2 − uₙ)(uₙ + 1) ≥ 0**, each factor turns green from the tunnel's bounds. Small line «الحدود موجبة ⇒ uₙ₊₁ ≥ uₙ», then **↗** | الرتابة … متزايدة |
-| 87 – 95 | The loads climb and flatten under the ceiling. **↗ + محدودة من الأعلى ⇒ متقاربة**. Pill «هذا وحدو ما يبرهنش بلي النهاية 2» | التقارب … ما حسبناهاش! |
-| 95 – 111 | The summary in four lines, then the endless train of the hook moves off. **The app's copy stops here** | الخلاصة … يمشي! |
-| 113 – 130 | The app tour, «رابط» typed as a comment, the app footer | وهاذ الدرس … ونبعثهولك |
+| 0.0 – 3.8 | Frame 0: the train is rolling, **u₀** already ✓, a rubber stamp in mid-air. Station sign «الباك · المتتاليات / البرهان بالتراجع / برهن: من أجل **كل n**» | البرهان بالتراجع … كل n |
+| 4.4 – 8.8 | ✓ faster and faster, counter **26 / ∞**. The camera pulls back: the train winds to the horizon, **∞** | تتحقق منهم … ما عندوش آخر |
+| 9.3 – 16.6 | **خطوة 1**, **خطوة 2**, and the whole train turns green. Then the promise: **m ≤ uₙ ≤ M**, **uₙ₊₁ ≥ uₙ ?**, **uₙ → ℓ ?**. Pill «⏱ أقل من دقيقتين» | بصح زوج خطوات … دقيقتين |
+| 17.6 – 24.6 | Chip ①. The wagons take the names **u₀, u₁, u₂**; two empty tiles; the engine jerks u₀ forward: **① التهيئة P(0)** | كل عربة … هذي التهيئة |
+| 25.1 – 29.6 | Each coupling tightens and pulls the next wagon: **② الانتقال P(k) ⇒ P(k+1)**; two wagons become **k** and **k+1** | وكل عربة … زائد واحد |
+| 30.0 – 33.4 | The engine is gone (red outline, ✗). The couplings are green, **0 km/h**. Card «3 يقسم 2ⁿ: غالطة · الانتقال ✓ · التهيئة ✗ (2⁰ = 1)» | نسيت التهيئة؟ … حتى وحدة! |
+| 33.9 – 42.9 | **u₀ = 0, uₙ₊₁ = √(uₙ + 2)**. The loads rise to scale: 0 ; 1,41 ; 1,85 ; 1,96 ; 1,99. A tunnel slides over them, its ceiling at **2** | مثال … صفر واثنين |
+| 43.7 – 47.0 | **0 ≤ u₀ = 0 ≤ 2 ✓** | التهيئة … محققة |
+| 47.6 – 62.1 | The interval moves: [0 ; 2] **+2** → [2 ; 4], over the ceiling, then **√** → [√2 ; 2], back under it. Three values keep their order. The four lines build up, down to **0 ≤ √2 ≤ u_{k+1} ≤ 2** | الانتقال … صفر واثنين |
+| 62.6 – 63.8 | The whole train turns green: «0 ≤ uₙ ≤ 2 من أجل كل n ✓» | كملنا! |
+| 64.0 – 75.5 | Chip ②. **uₙ₊₁² = uₙ + 2**, then **uₙ₊₁² − uₙ² = (2 − uₙ)(uₙ + 1)**; the room under the ceiling is yellow. Each factor gets its **≥ 0** on «والحصر يعطيك الإشارة». «والحدود موجبة، إذن uₙ₊₁ ≥ uₙ ↗» | الرتابة … متزايدة |
+| 76.1 – 83.1 | Chip ③. The camera follows the train to u₁₃: the loads flatten under 2. «متزايدة ↗ + محدودة من الأعلى: إذن متقاربة ✓», **ℓ = ?**, pill «هذا وحدو ما يبرهنش بلي النهاية 2» | التقارب … ما حسبناهاش! |
+| 83.7 – 98.1 | The summary in five lines; the train jerks off, wagon after wagon, whistles and leaves. **The app's copy stops at 98.1** | الخلاصة … يمشي! |
+| 98.3 – 101.6 | The phone: the chapters, this lesson ringed | وهاذ الدرس، وجميع دروس الرياضيات |
+| 101.7 – 104.4 | The app's lesson screen: the cover, one tap, and this very lesson plays | تلقاهم منظمين فتطبيق دالة |
+| 104.5 – 106.3 | The lesson's first question, a wrong answer, and its correction | تمارين بعد كل درس |
+| 106.4 – 108.1 | The exam tab: the expected mark, then down to the papers 2022–2026 | باكلوريات سابقة |
+| 108.2 – 110.7 | The leaderboard: «أنت» climbs from 6th to 4th | وتحديات مع الآخرين |
+| 110.8 – 117.2 | «رابط» typed as a comment, the reply, the app footer | اكتب «رابط» … ونبعثهولك |
 
 ## Post package (YouTube Short)
 
@@ -79,7 +90,7 @@
 - **Title:** البرهان بالتراجع فزوج خطوات 🚂 المتتاليات التراجعية باك رياضيات
 - **Description:** البرهان بالتراجع خطوة بخطوة: التهيئة والانتقال، ثم اتجاه التغير والتقارب، على مثال واحد ✅ اكتب «رابط» في التعليقات ونبعثلك تطبيق دالة 📲 [Google Play link]
   #البرهان_بالتراجع #المتتاليات #الباك #bac2027 #Shorts
-- **Cover:** the endless train, with «من أجل كل n؟» and «البرهان بالتراجع».
+- **Cover:** `cover.png` (the endless train), made with `CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js lessons/mt_seq_l5/index.html 12.3 lessons/mt_seq_l5/cover.png "من أجل كل n؟" "البرهان بالتراجع" --top 1120`
 - **Pinned comment:** 📲 حاب التطبيق؟ اكتب «رابط» ونبعثهولك. وقولولنا: إذا u_k ≤ 3، واش هو أكبر عدد يقدر يوصلو √(u_k + 6)؟ 👇
 - **24 h answer:** 3 ✅ خاطر u_k + 6 ≤ 9 والجذر متزايد، إذن √(u_k + 6) ≤ 3. نفس السقف: هذا هو الانتقال 😉
 - **Replies:**

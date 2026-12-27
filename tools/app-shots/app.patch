@@ -1,0 +1,57 @@
+diff --git a/lib/features/home/presentation/screens/home_screen.dart b/lib/features/home/presentation/screens/home_screen.dart
+index 7ea37fb..c511e1e 100644
+--- a/lib/features/home/presentation/screens/home_screen.dart
++++ b/lib/features/home/presentation/screens/home_screen.dart
+@@ -665,3 +665,5 @@ class _NavItem extends StatelessWidget {
+     );
+   }
+ }
++
++Widget shotNav(int i) => _HomeBottomNav(index: i, onSelect: (_) {});
+diff --git a/lib/features/leaderboard/presentation/screens/leaderboard_screen.dart b/lib/features/leaderboard/presentation/screens/leaderboard_screen.dart
+index d7a6ce4..cbb24dd 100644
+--- a/lib/features/leaderboard/presentation/screens/leaderboard_screen.dart
++++ b/lib/features/leaderboard/presentation/screens/leaderboard_screen.dart
+@@ -10,6 +10,7 @@ import '../../../../core/widgets/custom_error.dart';
+ import '../../../../core/widgets/custom_shimmer.dart';
+ import '../../../../core/widgets/no_result_card.dart';
+ import '../../data/models/leaderboard_models.dart';
++import '../../data/repos/leaderboard_repo.dart';
+ import '../../data/repos/leaderboard_repo_impl.dart';
+ import '../cubit/leaderboard_cubit.dart';
+ import '../cubit/leaderboard_state.dart';
+@@ -19,6 +20,8 @@ import 'widgets/leaderboard_colors.dart';
+ import 'widgets/leaderboard_podium.dart';
+ import 'widgets/leaderboard_row.dart';
+ 
++LeaderboardRepo? shotLeaderboard;
++
+ /// Leaderboard tab: weekly / all-time rankings with a top-3 podium, a ranked
+ /// tail, and a pinned "you" bar. Ranking comes from the `get_leaderboard` /
+ /// `get_my_leaderboard_rank` RPCs — `profiles` RLS only allows reading your
+@@ -38,7 +41,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
+   @override
+   Widget build(BuildContext context) {
+     return BlocProvider(
+-      create: (_) => LeaderboardCubit(LeaderboardRepoImpl())..load(_tab),
++      create: (_) => LeaderboardCubit(shotLeaderboard ?? LeaderboardRepoImpl())..load(_tab),
+       // A Builder here (rather than reading the outer `context`) is required,
+       // not stylistic: `_TimeframeTabs.onChanged` needs `context.read` to see
+       // the LeaderboardCubit just created above, and the outer `build`
+diff --git a/lib/features/lesson/presentation/screens/widgets/lesson_video_player.dart b/lib/features/lesson/presentation/screens/widgets/lesson_video_player.dart
+index e18afe9..04cc8a6 100644
+--- a/lib/features/lesson/presentation/screens/widgets/lesson_video_player.dart
++++ b/lib/features/lesson/presentation/screens/widgets/lesson_video_player.dart
+@@ -13,9 +13,11 @@ import '../../../../../core/widgets/custom_loading.dart';
+ import '../../../../../core/widgets/tap_feel.dart';
+ import '../../lesson_video_session.dart';
+ 
++Color shotBg = const Color(0xFF000000);
++
+ /// Colours drawn over the video: the same in both themes, like the video.
+ abstract final class _Over {
+-  static const background = Color(0xFF0B1626);
++  static Color get background => shotBg;
+   static const text = Color(0xFFFFFFFF);
+   static const softText = Color(0xFFC3C9DA);
+   static const accent = Color(0xFFA9C7FF);
