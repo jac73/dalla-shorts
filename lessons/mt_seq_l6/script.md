@@ -16,41 +16,41 @@
 
 - **Topic:** the helper sequence vₙ, from «بيّن أن (vₙ) هندسية» to the limit of uₙ.
 - **Angle:** the geometric sequence is already there, hidden. Subtracting α only uncovers it.
-- **Hook, a new one:** «غرقت؟» taken literally. Five columns, 10 ; 6 ; 4 ; 3 ; 2,5, stand in a glass tank while the water rises. It looks like trouble, but it stops at 2, and what sticks out is 8 ; 4 ; 2 ; 1 ; 0,5: each one is half of the one before.
+- **Hook, a new one (second version, Dec 28):** a number puzzle the viewer can solve. 10 ; 6 ; 4 ; 3 has no pattern; take 2 off each and it is 8 ; 4 ; 2 ; 1, half every time. «مخبية» is taken literally: the 2 is hidden under water, in a glass tank that is filling up in frame 0. The first version («غرقت؟») gave the picture before the puzzle, and read more algebra aloud.
 - **One world that grows:** the tank, to scale.
   - The water level is α = 2. Above the water is vₙ; the whole column is uₙ.
   - «ارجع لـ uₙ» = add back the part under the water (+2).
   - The limit: the tops come down to the water, and never go under it.
   - A small yellow paper boat floats on the water, so the level is always easy to see.
-- **Callback:** the last line, «طلّع الماء، والهندسية تبان!», fills the tank again.
+- **Callback:** the last line, «الهندسية كانت تما من الأول… غير مخبية!», fills the tank of the hook again.
 
 ## Voiceover (to record)
 
-المتتاليات فالباك: لا حسابية، لا هندسية. غرقت؟
+متتالية فالباك: عشرة، ستة، أربعة، ثلاثة. لا حسابية، لا هندسية!
 
-خلي الماء يطلع! وشوف واش يبقى الفوق: ثمانية، أربعة، اثنين، واحد. كل مرة النص. هندسية، وكانت مخبية!
+بصح نقّص اثنين من كل وحدة: ثمانية، أربعة، اثنين، واحد. شفت؟ كل مرة النص! الهندسية كانت مخبية.
 
-هذي هي المتتالية المساعدة. ارواح نشوفو كيفاش تخدم بيها، فأقل من دقيقتين.
+هاذ الحيلة اسمها المتتالية المساعدة. وفالباك، غالباً يعطوهالك واجدة. أنت عليك ثلاث خطوات برك.
 
-مثال: u صفر يساوي عشرة، و u تاع n زائد واحد، يساوي نص u n، زائد واحد. ويعطوك: v n يساوي u n، ناقص اثنين. هذاك الاثنين، هو مستوى الماء.
+شوف الأعمدة: العمود كامل هو u n. غطينا اثنين بالماء، ولي بقى الفوق هو v n.
 
-الخطوة الأولى: ابدا ديما من v تاع n زائد واحد. هي u تاع n زائد واحد، ناقص اثنين.
+والسؤال: u تاع n زائد واحد، يساوي نص u n، زائد واحد. بيّن بلي v n هندسية.
 
-عوّض: نص u n، ناقص واحد. خرّج النص عامل مشترك: نص، ضرب، u n ناقص اثنين. وهذي هي v n!
+الخطوة الأولى: ما تبداش من u n، ابدا من v تاع n زائد واحد. هي u تاع n زائد واحد، ناقص اثنين.
 
-إذن هندسية، أساسها نص، وحدها الأول: عشرة ناقص اثنين، ثمانية.
+عوّض، تلقى: نص u n، ناقص واحد. ودرك أهم حركة: خرّج النص عامل مشترك. واش يبقى فالقوس؟ u n ناقص اثنين… هذي هي v n! هندسية، وأساسها نص.
 
-الخطوة الثانية: v n يساوي ثمانية، ضرب، نص أس n. وباش ترجع لـ u n، زيد لي تحت الماء: زائد اثنين.
+الخطوة الثانية: الحد الأول ثمانية، إذن v n يساوي ثمانية، ضرب، نص أس n. وتحوس على u n؟ رجّع الاثنين لي نقصتهم. ما تنساهمش!
 
-الخطوة الثالثة، النهاية: نص أس n يروح للصفر. يبقى اثنين: الأعمدة تهبط حتى لمستوى الماء.
+الخطوة الثالثة، النهاية: نص أس n يروح للصفر. واش يبقى؟ اثنين. شوف الأعمدة: تهبط، تهبط، حتى لمستوى الماء.
 
-ومنين جابو الاثنين؟ هو العدد لي ما يتبدلش: نص الاثنين، زائد واحد، يساوي اثنين.
+وعلاه اثنين بالذات؟ دخّلو فالعلاقة: نص الاثنين، زائد واحد… يخرج اثنين. هو العدد لي ما يتحركش!
 
-وإذا كانت العلاقة كسر؟ يعطوك v n كسر تاني. نفس الخطوات: احسب البسط وحدو، والمقام وحدو، واختزل. هنا تلقى: ربع v n. هندسية!
+وإذا جاتك العلاقة كسر؟ ما تخلعكش. v n تاني كسر: احسب البسط وحدو، والمقام وحدو، واقسم. المقام المشترك يروح، وتلقى v n مضروبة فعدد. هنا: ربع. هندسية!
 
-v n تروح للصفر، إذن u n تروح للعدد لي يعدم البسط: واحد.
+v n تروح للصفر، إذن البسط تاعها يروح للصفر، و u n تروح لواحد.
 
-الخلاصة: ابدا من v تاع n زائد واحد، عوّض، وخرّج الأساس. ارجع لـ u n، واحسب النهاية. لا حسابية، لا هندسية؟ طلّع الماء، والهندسية تبان!
+الخلاصة: المتتالية ما تشبه لوالو؟ ابدا من v تاع n زائد واحد، خرّج الأساس، رجّع واش نقصت، واحسب النهاية. الهندسية كانت تما من الأول… غير مخبية!
 
 *(2 s pause, then YouTube only)*
 
@@ -62,19 +62,20 @@ v n تروح للصفر، إذن u n تروح للعدد لي يعدم البس�
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0 – 4 | Frame 0: water is already pouring into the glass tank, the boat rocking between the five columns **10 ; 6 ; 4 ; 3 ; 2,5**. Label on the glass: «الباك · المتتاليات / المتتالية المساعدة». Between the columns, −4, −2, −1 («حسابية ✗») and ×0,6, ×0,67, ×0,75 («هندسية ✗») | المتتاليات فالباك … غرقت؟ |
-| 4 – 12 | The water stops at **2** and the wet part fades. The dry parts light up as they are read: **8, 4, 2, 1**, then 0,5, with a **×½** arc between each pair. «هندسية!» | خلي الماء يطلع … وكانت مخبية! |
-| 12 – 18 | **vₙ = المتتالية المساعدة**. Three chips: **① (vₙ) هندسية**, **② uₙ بدلالة n**, **③ النهاية**. Pill «⏱ أقل من دقيقتين» | هذي هي … دقيقتين |
-| 18 – 33 | **u₀ = 10, uₙ₊₁ = ½uₙ + 1**, then **vₙ = uₙ − 2**. On one column: the whole height is uₙ, the dry part vₙ, the wet part 2 | مثال … مستوى الماء |
-| 33 – 53 | Chip ①. Line by line, the changed part in yellow: **vₙ₊₁ = uₙ₊₁ − 2**, **= ½uₙ + 1 − 2**, **= ½uₙ − 1**, **= ½(uₙ − 2)**, **= ½vₙ** (boxed) | الخطوة الأولى … هذي هي v n! |
-| 53 – 58 | **q = ½, v₀ = u₀ − 2 = 8**; the first column's dry part glows | إذن هندسية … ثمانية |
-| 58 – 68 | Chip ②. **vₙ = 8 × (½)ⁿ**. The wet part lights up and joins the formula: **uₙ = 8 × (½)ⁿ + 2**. Small red card: «uₙ = 10 × (½)ⁿ ✗: الهندسية هي vₙ، ماشي uₙ» | الخطوة الثانية … زائد اثنين |
-| 68 – 76 | Chip ③. The tank gets longer, more columns: the tops come down to the water. **−1 < ½ < 1 ⇒ (½)ⁿ → 0**, **lim uₙ = 2** | الخطوة الثالثة … مستوى الماء |
-| 76 – 83 | A machine «×½ ، +1»: 2 goes in, 2 comes out; 10 goes in, 6 comes out. **α = ½α + 1 ⇒ α = 2** | ومنين جابو … يساوي اثنين |
-| 83 – 94 | **u₀ = 4, uₙ₊₁ = (2uₙ + 2)/(uₙ + 3)**, **vₙ = (uₙ − 1)/(uₙ + 2)**. Two boxes: البسط **uₙ₊₁ − 1 = (uₙ − 1)/(uₙ + 3)**, المقام **uₙ₊₁ + 2 = 4(uₙ + 2)/(uₙ + 3)**. The (uₙ + 3) are crossed out: **vₙ₊₁ = ¼vₙ** | وإذا كانت … هندسية! |
-| 94 – 101 | **uₙ = (1 + 2vₙ)/(1 − vₙ)**, vₙ → 0, **lim uₙ = 1** | v n تروح للصفر … واحد |
-| 101 – 114 | The summary in four lines, then the tank of the hook fills again and the 8 ; 4 ; 2 ; 1 light up. **The app's copy stops here** | الخلاصة … والهندسية تبان! |
-| 116 – 132 | The app tour (screens of the latest version), «رابط» typed as a comment, the app footer | وهاذ الدرس … ونبعثهولك |
+| 0 – 5 | Frame 0: water is already pouring into the glass tank, around five columns. **10, 6, 4, 3** light up as they are read. Label on the glass: «الباك · المتتالية المساعدة». Then −4 ; −2 ; −1 «حسابية ✗» and ×0,6 ; ×0,67 ; ×0,75 «هندسية ✗» | متتالية فالباك … لا هندسية! |
+| 5 – 14 | The water reaches **2** and the wet part fades. The dry parts pop: **8, 4, 2, 1**, with a **×½** arc between each pair | بصح نقّص … كانت مخبية |
+| 14 – 21 | **المتتالية المساعدة**, then three chips: **① (vₙ) هندسية**, **② uₙ بدلالة n**, **③ النهاية** | هاذ الحيلة … خطوات برك |
+| 21 – 29 | One column alone: a bracket on its whole height (**uₙ**), on the wet part (**2**), on the dry part (**vₙ**). They become **vₙ = uₙ − 2** | شوف الأعمدة … هو v n |
+| 29 – 37 | **u₀ = 10, uₙ₊₁ = ½uₙ + 1**, and the question «بيّن أن (vₙ) هندسية» | والسؤال … هندسية |
+| 37 – 48 | Chip ①. «uₙ» as a start is crossed out; **vₙ₊₁ = uₙ₊₁ − 2** | الخطوة الأولى … ناقص اثنين |
+| 48 – 63 | Line by line, the changed part in yellow: **= ½uₙ + 1 − 2**, **= ½uₙ − 1**, **= ½(uₙ − 2)**. The bracket flips over: **vₙ**. Boxed: **vₙ₊₁ = ½vₙ**, q = ½ | عوّض … وأساسها نص |
+| 63 – 75 | Chip ②. **v₀ = 10 − 2 = 8**, **vₙ = 8 × (½)ⁿ**. The wet part joins the formula: **uₙ = 8 × (½)ⁿ + 2**. The + 2 shakes on «ما تنساهمش!» | الخطوة الثانية … ما تنساهمش! |
+| 75 – 84 | Chip ③. The tank gets longer, more columns: the tops come down to the water. **−1 < ½ < 1 ⇒ (½)ⁿ → 0**, **lim uₙ = 2** | الخطوة الثالثة … مستوى الماء |
+| 84 – 92 | A machine «×½ ، +1»: 10 goes in, 6 comes out; 2 goes in, 2 comes out. **α = ½α + 1 ⇒ α = 2** | وعلاه اثنين … ما يتحركش! |
+| 92 – 106 | **uₙ₊₁ = (2uₙ + 2)/(uₙ + 3)**, u₀ = 4, **vₙ = (uₙ − 1)/(uₙ + 2)**. Two boxes: البسط **uₙ₊₁ − 1 = (uₙ − 1)/(uₙ + 3)**, المقام **uₙ₊₁ + 2 = 4(uₙ + 2)/(uₙ + 3)**. The (uₙ + 3) are crossed out: **vₙ₊₁ = ¼vₙ** | وإذا جاتك … هندسية! |
+| 106 – 113 | **uₙ = (1 + 2vₙ)/(1 − vₙ)**, vₙ → 0, **lim uₙ = 1** | v n تروح … لواحد |
+| 113 – 126 | The summary in four lines, then the tank of the hook fills again and 8 ; 4 ; 2 ; 1 light up. **The app's copy stops here** | الخلاصة … غير مخبية! |
+| 128 – 145 | The app tour (screens of the latest version), «رابط» typed as a comment, the app footer | وهاذ الدرس … ونبعثهولك |
 
 ## Post package (YouTube Short)
 
@@ -83,7 +84,7 @@ v n تروح للصفر، إذن u n تروح للعدد لي يعدم البس�
 - **Title:** المتتالية المساعدة: لا حسابية لا هندسية؟ 🌊 باك رياضيات
 - **Description:** المتتالية المساعدة خطوة بخطوة: كيفاش تبرهن بلي vₙ هندسية، تكتب uₙ بدلالة n، وتحسب النهاية ✅ اكتب «رابط» في التعليقات ونبعثلك تطبيق دالة 📲 [Google Play link]
   #المتتالية_المساعدة #المتتاليات #الباك #bac2027 #Shorts
-- **Cover:** the tank with the water at 2 and the lit parts 8 ; 4 ; 2 ; 1, with «لا حسابية، لا هندسية؟» and «المتتالية المساعدة».
+- **Cover:** the tank with the water at 2 and the lit parts 8 ; 4 ; 2 ; 1, with «10 ، 6 ، 4 ، 3 … ؟» and «المتتالية المساعدة».
 - **Pinned comment:** 📲 حاب التطبيق؟ اكتب «رابط» ونبعثهولك. وقولولنا: إذا uₙ₊₁ = ¼uₙ + 6، واش هو العدد α لي يخلي vₙ = uₙ − α هندسية؟ 👇
 - **24 h answer:** 8 ✅ العدد لي ما يتبدلش: α = ¼α + 6، يعني ¾α = 6، إذن α = 8 😉
 - **Replies:**
@@ -102,7 +103,7 @@ v n تروح للصفر، إذن u n تروح للعدد لي يعدم البس�
 - **α:** α = ½α + 1 ⇒ α = 2 ✔. This needs a ≠ 1; for a = 1 the sequence is arithmetic.
 - **The fraction:** (2u + 2 − u − 3) = u − 1 and (2u + 2 + 2u + 6) = 4(u + 2), so vₙ₊₁ = ¼vₙ ✔. v₀ = 3/6 = ½. The terms are positive, so no denominator is zero ✔.
 - **Its limit:** v(u + 2) = u − 1 ⇒ u = (1 + 2v)/(1 − v), and v ≠ 1 because u − 1 ≠ u + 2. v → 0 ⇒ u → 1 ✔ (checked for n = 0 to 7).
-- **«العدد لي يعدم البسط»** is true here because vₙ → 0 (−1 < ¼ < 1). The formula on screen is the proof the exam wants.
+- **«البسط تاعها يروح للصفر»:** uₙ − 1 = vₙ(uₙ + 2), and the terms are bounded (1 ≤ uₙ ≤ 4), so uₙ − 1 → 0 ✔. The formula on screen is the proof the exam wants.
 - **Pinned question:** α = ¼α + 6 ⇒ α = 8 ✔.
 
 ## After the render
