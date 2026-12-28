@@ -33,6 +33,9 @@ function sfxLib(dir) {
     // the train of lesson mt_seq_l5
     whistle: "aevalsrc='(0.12*sin(2*PI*740*t+2*sin(2*PI*6*t))+0.1*sin(2*PI*880*t+2*sin(2*PI*6*t))+0.08*sin(2*PI*1109*t))*min(1,t*14)*min(1,(0.75-t)*6)':d=0.75",
     chug: 'anoisesrc=d=0.2:c=pink:a=0.6,highpass=f=180,lowpass=f=1500,afade=t=in:d=0.02,afade=t=out:st=0.04:d=0.16,volume=0.8',
+    // the water of lesson mt_seq_l6
+    pour: "anoisesrc=d=1.6:c=pink:a=0.5,highpass=f=500,lowpass=f=3200,tremolo=f=11:d=0.35,afade=t=in:d=0.25,afade=t=out:st=1.3:d=0.3,volume=0.3",
+    drop: "aevalsrc='0.4*sin(2*PI*(420*t+1500*t*t))*exp(-13*t)+0.25*gte(t,0.11)*sin(2*PI*(560*(t-0.11)+2100*(t-0.11)*(t-0.11)))*exp(-15*(t-0.11))':d=0.4",
   };
   for (const [k, f] of Object.entries(defs)) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f, '-ar', '44100', '-ac', '2', path.join(dir, k + '.wav')]);

@@ -1,8 +1,12 @@
-# Lesson video mt_seq_l6: المتتالية المساعدة (about 2 min)
+# Lesson video mt_seq_l6: المتتالية المساعدة (153 s)
 
-**Status:** script ready, waiting for the owner's voiceover. All times below are estimates.
+**Status:** rendered with the owner's voiceover (Dec 28): `renders/lessons/mt_seq_l6_153s.mp4`, `cover.png`.
 
-**Where it plays:** the sixth lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`), before the worked example. The app's copy will stop at `APP_END`, right after the summary; YouTube also gets the app tour and the «رابط» CTA.
+**The voice:** the owner's 148.7 s recording, the script below with a new opening («كي يعطيك متتالية فالباك»). 1.3 s of silence was added at 135.08 s, between the summary and the outro, so the app's copy can stop cleanly. Nothing was cut. The recording touches 0 dB, so after `render.js` the render's audio went through a limiter (picture copied), as for `mt_seq_l5`.
+
+**The app tour:** the same outro as `mt_seq_l5` (the owner's request). Only the chapters and the lesson screen are new, drawn by the app's own code (1.7.0, `tools/app-shots`) for this lesson; the question, the exam tab and the leaderboard are those of `mt_seq_l5` (`assets/app-screens/v1.7.0/`). `clip.jpg`, what plays in the lesson screen, is 40 frames of this video from 10.6 s, then the cover.
+
+**Where it plays:** the sixth lesson of unit 2 «المتتاليات العددية» of شعبة رياضيات (`math_tech`), before the worked example. The app's copy stops at `APP_END` = 135.9 s, right after the summary; YouTube also gets the app tour and the «رابط» CTA.
 
 **What it covers (from the lesson in Supabase, read Dec 28):**
 - **Hook text:** when (uₙ) is neither arithmetic nor geometric, the question gives a helper sequence: vₙ = uₙ − α if uₙ₊₁ = auₙ + b, or a fraction such as (uₙ − α)/(uₙ − β). Write vₙ₊₁ with vₙ, then deduce uₙ and its limit.
@@ -21,12 +25,12 @@
   - The water level is α = 2. Above the water is vₙ; the whole column is uₙ.
   - «ارجع لـ uₙ» = add back the part under the water (+2).
   - The limit: the tops come down to the water, and never go under it.
-  - A small yellow paper boat floats on the water, so the level is always easy to see.
+  - A small paper boat floats on the water, so the level is always easy to see.
 - **Callback:** the last line, «الهندسية كانت تما من الأول… غير مخبية!», fills the tank of the hook again.
 
-## Voiceover (to record)
+## Voiceover (as recorded)
 
-متتالية فالباك: عشرة، ستة، أربعة، ثلاثة. لا حسابية، لا هندسية!
+كي يعطيك متتالية فالباك: عشرة، ستة، أربعة، ثلاثة. لا حسابية، لا هندسية!
 
 بصح نقّص اثنين من كل وحدة: ثمانية، أربعة، اثنين، واحد. شفت؟ كل مرة النص! الهندسية كانت مخبية.
 
@@ -58,24 +62,27 @@ v n تروح للصفر، و u n تروح لواحد.
 
 اكتب «رابط» فالتعليقات، ونبعثهولك.
 
-## Planned scenes (times are estimates until the voice is recorded)
+## Timed plan (real times)
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0 – 5 | Frame 0: water is already pouring into the glass tank, around five columns. **10, 6, 4, 3** light up as they are read. Label on the glass: «الباك · المتتالية المساعدة». Then −4 ; −2 ; −1 «حسابية ✗» and ×0,6 ; ×0,67 ; ×0,75 «هندسية ✗» | متتالية فالباك … لا هندسية! |
-| 5 – 14 | The water reaches **2** and the wet part fades. The dry parts pop: **8, 4, 2, 1**, with a **×½** arc between each pair | بصح نقّص … كانت مخبية |
-| 14 – 20 | **المتتالية المساعدة**, then three chips: **① (vₙ) هندسية**, **② uₙ بدلالة n**, **③ النهاية** | هذي هي … خطوات برك |
-| 20 – 28 | One column alone: a bracket on its whole height (**uₙ**), on the wet part (**2**), on the dry part (**vₙ**). They become **vₙ = uₙ − 2** | شوف الأعمدة … هو v n |
-| 28 – 37 | **u₀ = 10, uₙ₊₁ = ½uₙ + 1**, and the question «بيّن أن (vₙ) هندسية» | والسؤال … هندسية |
-| 37 – 46 | Chip ①. **vₙ₊₁ = uₙ₊₁ − 2** | الخطوة الأولى … ناقص اثنين |
-| 46 – 60 | Line by line, the changed part in yellow: **= ½uₙ + 1 − 2**, **= ½uₙ − 1**, **= ½(uₙ − 2)**. The bracket flips over: **vₙ**. Boxed: **vₙ₊₁ = ½vₙ**, q = ½ | عوّض … وأساسها نص |
-| 60 – 72 | Chip ②. **v₀ = 10 − 2 = 8**, **vₙ = 8 × (½)ⁿ**. The wet part joins the formula: **uₙ = 8 × (½)ⁿ + 2**. The + 2 shakes on «ما تنساهمش!» | الخطوة الثانية … ما تنساهمش! |
-| 72 – 81 | Chip ③. The tank gets longer, more columns: the tops come down to the water. **−1 < ½ < 1 ⇒ (½)ⁿ → 0**, **lim uₙ = 2** | الخطوة الثالثة … مستوى الماء |
-| 81 – 89 | A machine «×½ ، +1»: 10 goes in, 6 comes out; 2 goes in, 2 comes out. **α = ½α + 1 ⇒ α = 2** | وعلاه اثنين … ما يتحركش! |
-| 89 – 100 | **uₙ₊₁ = (2uₙ + 2)/(uₙ + 3)**, u₀ = 4, **vₙ = (uₙ − 1)/(uₙ + 2)**. Two boxes: البسط **uₙ₊₁ − 1 = (uₙ − 1)/(uₙ + 3)**, المقام **uₙ₊₁ + 2 = 4(uₙ + 2)/(uₙ + 3)**. The (uₙ + 3) are crossed out: **vₙ₊₁ = ¼vₙ** | وإذا جاتك … هندسية! |
-| 100 – 105 | **uₙ = (1 + 2vₙ)/(1 − vₙ)**, vₙ → 0, **lim uₙ = 1** | v n تروح … لواحد |
-| 105 – 118 | The summary in four lines, then the tank of the hook fills again and 8 ; 4 ; 2 ; 1 light up. **The app's copy stops here** | الخلاصة … غير مخبية! |
-| 120 – 137 | The app tour (screens of the latest version), «رابط» typed as a comment, the app footer | وهاذ الدرس … ونبعثهولك |
+| 0.0 – 7.8 | Frame 0: water is already pouring into a glass tank, around five columns. Sign «الباك · المتتاليات / المتتالية المساعدة». **10, 6, 4, 3** light up as they are read. Then −4 ; −2 ; −1 «حسابية ✗» and ×0,6 ; ×0,67 ; ×0,75 «هندسية ✗» | كي يعطيك … لا هندسية! |
+| 8.1 – 18.3 | The water reaches **2**, the labels become **10 − 2, 6 − 2…**, then **8, 4, 2, 1, 0,5**, and the dry parts turn gold. **×½** from each column to the next, «هندسية ✓» | بصح نقّص … كانت مخبية |
+| 18.7 – 26.1 | **vₙ : المتتالية المساعدة**, «غالباً معطية فالسؤال ✓», then the three chips: **vₙ هندسية**, **uₙ بدلالة n**, **النهاية** | هذي هي … خطوات برك |
+| 26.9 – 34.8 | One column alone, with a bracket on the whole (**uₙ**), on the wet part (**2**) and on the dry part (**vₙ**). Card **vₙ = uₙ − 2** | شوف الأعمدة … هو v n |
+| 35.5 – 44.3 | **u₀ = 10, uₙ₊₁ = ½uₙ + 1**, with «×½ +1» from column to column; «بيّن أن (vₙ) هندسية» | والسؤال … هندسية |
+| 45.2 – 53.2 | Chip ①. Columns uₙ and uₙ₊₁ side by side. **vₙ₊₁ = uₙ₊₁ − 2** | الخطوة الأولى … ناقص اثنين |
+| 54.1 – 70.6 | **= ½uₙ + 1 − 2**, **= ½uₙ − 1**, **= ½(  )**, the bracket fills with **uₙ − 2**, and it is **vₙ**. Half of the dry part slides onto the next column. **vₙ₊₁ = ½vₙ** | عوّض … وأساسها نص |
+| 71.3 – 84.4 | Chip ②. **v₀ = u₀ − 2 = 8**, **vₙ = 8 × (½)ⁿ**. Then a **+2** on every wet part: **uₙ = 8 × (½)ⁿ + 2**. The red pill «uₙ = 8 × (½)ⁿ ✗» on «ما تنساهمش!» | الخطوة الثانية … ما تنساهمش! |
+| 85.4 – 95.7 | Chip ③. **−1 < ½ < 1 ⇒ (½)ⁿ → 0**, **lim uₙ = 2**. The camera moves on to u₁₀: 2,13 ; 2,06 ; 2,03 ; 2,02, down to the water | الخطوة الثالثة … لمستوى الماء |
+| 96.5 – 104.6 | A machine «×½ ، +1»: 10 goes in, 6 comes out; 2 goes in, 1 in the middle, 2 comes out and loops back, «ما يتحركش!». **α = ½α + 1 ⇒ α = 2** | وعلاه اثنين … ما يتحركش! |
+| 105.5 – 117.7 | **u₀ = 4, uₙ₊₁ = (2uₙ + 2)/(uₙ + 3)** and **vₙ = (uₙ − 1)/(uₙ + 2)**. البسط **uₙ₊₁ − 1**, المقام **uₙ₊₁ + 2**, the two (uₙ + 3) are struck out on «واقسم», **vₙ₊₁ = ¼vₙ**. The terms on top: 4 ; 1,43 ; 1,1 ; 1,02 ; 1,006 | وإذا جاتك … هندسية! |
+| 118.3 – 121.2 | **vₙ → 0**, **uₙ = (1 + 2vₙ)/(1 − vₙ)**, **lim uₙ = 1** | v n تروح … لواحد |
+| 121.4 – 135.9 | The four-line summary while the tank fills again; the columns turn gold one by one: 8, 4, 2, 1, 0,5. **The app's copy stops at 135.9** | الخلاصة … غير مخبية! |
+| 136.1 – 139.1 | The phone: the chapters, this lesson ringed | وهاذ الدرس … الرياضيات |
+| 139.1 – 141.8 | The app's lesson screen: the cover, one tap, and this very lesson plays | تلقاهم … دالة |
+| 141.8 – 146.7 | A question and its correction, the exam tab down to the past papers, the leaderboard | تمارين … مع الآخرين |
+| 146.8 – 153.4 | «رابط» typed as a comment, the reply, the app footer | اكتب «رابط» … ونبعثهولك |
 
 ## Post package (YouTube Short)
 
@@ -84,7 +91,7 @@ v n تروح للصفر، و u n تروح لواحد.
 - **Title:** المتتالية المساعدة: لا حسابية لا هندسية؟ 🌊 باك رياضيات
 - **Description:** المتتالية المساعدة خطوة بخطوة: كيفاش تبرهن بلي vₙ هندسية، تكتب uₙ بدلالة n، وتحسب النهاية ✅ اكتب «رابط» في التعليقات ونبعثلك تطبيق دالة 📲 [Google Play link]
   #المتتالية_المساعدة #المتتاليات #الباك #bac2027 #Shorts
-- **Cover:** the tank with the water at 2 and the lit parts 8 ; 4 ; 2 ; 1, with «10 ، 6 ، 4 ، 3 … ؟» and «المتتالية المساعدة».
+- **Cover:** `cover.png`, made with `CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js lessons/mt_seq_l6/index.html 17.9 lessons/mt_seq_l6/cover.png "10 ، 6 ، 4 ، 3 … ؟" "الهندسية مخبية!" --top 1500`
 - **Pinned comment:** 📲 حاب التطبيق؟ اكتب «رابط» ونبعثهولك. وقولولنا: إذا uₙ₊₁ = ¼uₙ + 6، واش هو العدد α لي يخلي vₙ = uₙ − α هندسية؟ 👇
 - **24 h answer:** 8 ✅ العدد لي ما يتبدلش: α = ¼α + 6، يعني ¾α = 6، إذن α = 8 😉
 - **Replies:**
