@@ -50,7 +50,7 @@ Take the first `todo` row. **Status:** `todo` → `waiting for voice` → `rende
 
 | Order | Idea | Reel | Not before | Status | Reach at 48 h | Shares / reach | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | `sinx-trap`: 6 out of 10 got this wrong | | Sat 2 Jan | todo | | | |
+| 1 | `sinx-trap`: 6 out of 10 got this wrong | 22 | Sat 2 Jan | waiting for voice | | | |
 | 2 | `curve-nail`: every curve through one nail | | Mon 4 Jan | todo | | | |
 | 3 | `bac-league`: the BAC league table | | Wed 6 Jan | todo | | | |
 | 4 | `birthday`: two people in your class share a birthday | | Fri 8 Jan | todo | | | |
@@ -75,9 +75,9 @@ School reopens on Sunday 3 January (from search results: the calendar pages coul
 - **The student writes:** "Solve it, no cheating."
 - **Line:** «ابعثها لصاحبك اللي يقول راني فاهم… قبل ما تشوف الجواب»
 - **Hook:** ten little students, six fall through trapdoors.
-- **Payoff:** lim sin x / x when x → 0. Options أ) 0, ب) 1, ج) +∞. The answer is **1**.
+- **Payoff:** lim sin x / x when x → 0. Options أ) 0, ب) 1, ج) +∞, د) غير موجودة, the same four as in the app. The answer is **1**.
 - **The trap:** sin 0 = 0, so people answer 0. But the denominator goes to 0 too: it is 0/0, and near 0, sin x ≈ x.
-- **Data:** in the app, on the first try since Dec 21, 51 of 83 were wrong (61%): 30 chose 0, 11 "doesn't exist", 10 +∞. Count again before writing «6 من 10», from Dec 21 only, because several questions were rewritten on Dec 20 under the same ID.
+- **Data (counted again Dec 29):** in the app, on the first try since Dec 21, **52 of 84 students of علوم** were wrong (62%): 30 chose 0, 11 +∞, 11 "doesn't exist". Say «علوم»: in شعبة رياضيات it is 13 of 36 (36%, multiple-choice answers only, because that copy took typed answers until Dec 24). Don't say it comes in the BAC: no limit with sin is in any of the app's 37 papers.
 - **Tests:** does asking before the answer raise sends?
 - **If it hits, a series:** x² − 4 is even worse (106 of 169 wrong, 63%; 45 chose (x − 4)(x + 4)).
 
