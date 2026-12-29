@@ -50,7 +50,7 @@ Take the first `todo` row. **Status:** `todo` → `waiting for voice` → `rende
 
 | Order | Idea | Reel | Not before | Status | Reach at 48 h | Shares / reach | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | `sinx-trap`: 6 out of 10 got this wrong | 22 | Sat 2 Jan | waiting for voice | | | |
+| 1 | `sinx-trap`: 6 out of 10 got this wrong | 22 | Sat 2 Jan | rendered | | | |
 | 2 | `curve-nail`: every curve through one nail | | Mon 4 Jan | todo | | | |
 | 3 | `bac-league`: the BAC league table | | Wed 6 Jan | todo | | | |
 | 4 | `birthday`: two people in your class share a birthday | | Fri 8 Jan | todo | | | |
@@ -73,7 +73,7 @@ School reopens on Sunday 3 January (from search results: the calendar pages coul
 
 ### `sinx-trap`: 6 out of 10 got this wrong
 - **The student writes:** "Solve it, no cheating."
-- **Line:** «ابعثها لصاحبك لي يقولك راني فاهم كلش… وما تقولوش الجواب!»
+- **Line:** «ابعثها لصاحبك اللي يقول راني فاهم… قبل ما تشوف الجواب»
 - **Hook:** ten little students, six fall through trapdoors.
 - **Payoff:** lim sin x / x when x → 0. Options أ) 0, ب) 1, ج) +∞, د) غير موجودة, the same four as in the app. The answer is **1**.
 - **The trap:** sin 0 = 0, so people answer 0. But the denominator goes to 0 too: it is 0/0, and near 0, sin x ≈ x.

@@ -250,3 +250,9 @@ SFX cue list               ─┘                │
 - **One world that grows:** one plane, uₙ against n. `view(t)` rescales it: [0,78 ; 2,2] for questions 1–5, then a zoom-out where the terms stack into Sₙ above y = 2n.
 - **Voice:** 2.45 s cut around a repeated word; the original stays as `voice-raw.flac`.
 - **The owner dropped the quiz** from the recording, so the reel ends on the map of the six questions and the «رابط» end card. The quiz idea moved to the 24 h comment and the story.
+
+## Reel 22 at a glance (sin x / x, the first shareable reel)
+- **The voice is sped up:** the owner found the recording slow. `voice.flac` is `voice-raw.flac` through `atempo=1.2`; `atempo` kept the tone closer to the original than `rubberband` (0.28 dB against 0.48 dB on the average spectrum). Every time in the scene is a time in the fast file.
+- **The recording wasn't the last draft:** the owner recorded the first draft with their own changes. Always transcribe before building. `tools/align.py --model medium` on a whole file is too slow for the cloud session (over 9 minutes): run small on everything, then medium only on the unclear phrases.
+- **One world:** a stage drawn on the canvas. `student()` draws one student (face, arms, glasses, scale); `studentState()` says what each of the ten does at a given time; `ANS` holds their answers, in the real proportions.
+- **The loop:** after `T.loop` the stage runs at `t − DUR`, behind the end card, so the last frame is the frame before frame 0.

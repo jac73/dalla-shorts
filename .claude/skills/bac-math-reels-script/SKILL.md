@@ -252,12 +252,12 @@ that best serves the idea. A useful default is:
     - Words the owner uses: لي، شحال، قدّاش، واش، علاه، كيفاش، بزاف،
       برك، ڨع، درك، بصح، خطركش / على خاطر، راه، ديما، ارواح، كيما هاك،
       السر، يروح لـ، ما نقدرو نقولو والو.
-    - Rejected in reel 22, then rewritten:
-      «أغلب اللي طاحو قالو: صفر» → «بزاف قالو صفر»;
-      «وقريب من الصفر، sin x تقريباً كيما x» → «كي x يصغار بزاف، sin x
-      يولّي تقريباً قدّو»;
-      «إذن النهاية تساوي واحد» → «وكي تقسم حاجة على قدّها، شحال تعطيك؟
-      واحد!».
+    - What the owner changed when recording reel 22: the statistic and
+      the metaphor. «ستة من عشرة تاع باك علوم طاحو فهاذ النهاية» →
+      «لي فوتو باك شعبة علوم ديما يغلطو في هاذ النهاية»; «أغلب اللي طاحو
+      قالو» → «أغلبهم قالو»; «وصاحبك؟ يبقى واقف، ولا يطيح؟» → «واش؟ صاحبك
+      يجيبها صحيحة ولا لا؟». Say it plainly («يغلطو», «يجيبها صحيحة»);
+      keep the picture (falling) and the exact number for the screen.
     - The caption, the pill and the replies follow the same rule.
 
 ## 7. Visual writing rules
