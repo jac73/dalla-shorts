@@ -1,0 +1,145 @@
+# Shareable reels: the playbook and the queue
+
+**The goal (owner, Dec 29, 2026):** make things a student sends to classmates. The number to beat is **shares / reach**, ahead of saves and views.
+
+**How to use it:** the owner sends «make the next shareable reel». The skill `.claude/skills/next-shareable-reel` takes the first `todo` row of the queue below and follows the recipe. Keep this file up to date: it is the only place where the queue lives.
+
+Evidence: `docs/instagram-insights-2026-12.md` ("Update, Dec 29") and the raw data in `docs/data/`.
+
+## Why these rules (31 reels, 7–28 Dec)
+
+- **Students send a trick or news about the exam. They save lessons.** Shares per 100 people reached: exam method 4.6, lesson videos 2.1, concept reels 1.6.
+- **Three reels passed 4:** 05 «find the point in seconds» (5.87), 10 «same questions every year» (4.72), 16 (4.28). Each promise fits in one sentence.
+- **The ask has to come early.** On TikTok 39% of viewers are left at 3 s, 19% at 12 s, 4% at 60 s. Only reel 13 ever asked viewers to send it, at 64 s.
+- **Picture hooks lose fewer viewers** in the first 3 s (55% skip) than the exam sheet (64%).
+- **Packaging wears out.** Reel 20 reused the sheet, the 😰 and the promise of 10 and 16: 73% skipped, 464 people reached.
+
+## The recipe
+
+These rules win over the general ones in `CLAUDE.md` and in the script skill when they differ. Everything else there still applies (look, footer, `f فتحة`, a new hook every time, math check).
+
+1. **Write the message first.** What does the student type when sending it? «شوف هاذي», «قلتلك!», «حلّها إذا تقدر». Put it at the top of `script.md`. No message means it's a lesson: don't make it as a shareable reel.
+2. **One thing in 20–40 s:** one trick, one number or one trap. That is 35–75 spoken words, math read out in words.
+3. **By 3 s:** the BAC (or the class) and the topic are on screen and in the voice. Frame 0 is mid-action, a picture and not an exam sheet.
+4. **By 8 s:** the trick, the number or the trap is delivered.
+5. **By 10 s: the ask,** in the voice and as the on-screen pill: «ابعثها لصاحبك اللي…». Name the person («اللي يقول راني فاهم», «اللي ديما ينسى الناقص») or the place («كروب القسم»). Never just "share".
+6. **One request per reel: the send.** No app keyword in the voice, the pill or the caption. «رابط» goes in the pinned comment only. The app footer still closes the reel, held for about 1–1.5 s.
+7. **End on the first frame,** so the reel loops.
+8. **Never claim more than the data says.** «6 من 10» needs the count behind it, and "it comes every year" needs a count of papers. (Reel 18 says the tangent is in nearly every functions exercise; by the app's tags it is in 20 papers out of 37.)
+
+### The timing to write to
+
+| Time | What happens |
+|---|---|
+| 0–3 s | Picture hook, mid-action, with the BAC or the class and the topic |
+| 3–8 s | The trick, the number or the trap |
+| 8–10 s | «ابعثها لـ…», voice and pill |
+| 10–30 s | The proof on one example, or the answer and why the trap works |
+| last 2–3 s | The app footer, then back to frame 0 |
+
+### The post, for a shareable reel
+
+- **Caption:** the hook sentence with correctly spelled search words, then the ask («ابعثها لـ…»), then 3–5 hashtags.
+- **Pinned comment:** «اكتب «رابط» 👇 ونبعثلك تطبيق دالة مجاناً 📲», plus one line about the reel's question if it has one. Every reel gets this comment.
+- **Slot:** 18:30 Algeria time, one shareable reel every two days, at least 6 h from any other post. The hour is fixed so that it doesn't blur the test.
+- **Lesson videos:** on Instagram post only the first lesson of a chapter, or a lesson hook cut to a 25 s trap. The others stay in the app and on YouTube.
+
+## The queue
+
+Take the first `todo` row. **Status:** `todo` → `waiting for voice` → `rendered` → `posted` → `scored` (or `dropped`). The reel number NN is given when the reel starts: the next free one in `reels/`.
+
+| Order | Idea | Reel | Not before | Status | Reach at 48 h | Shares / reach | Verdict |
+|---|---|---|---|---|---|---|---|
+| 1 | `sinx-trap`: 6 out of 10 got this wrong | | Sat 2 Jan | todo | | | |
+| 2 | `curve-nail`: every curve through one nail | | Mon 4 Jan | todo | | | |
+| 3 | `bac-league`: the BAC league table | | Wed 6 Jan | todo | | | |
+| 4 | `birthday`: two people in your class share a birthday | | Fri 8 Jan | todo | | | |
+| 5 | `calc-limit`: the calculator exposes the limit | | Sun 10 Jan | todo | | | |
+| 6 | `point-999`: 0,999… = 1 | | Tue 12 Jan | todo | | | |
+| 7 | `two-safe`: a safe that needs two people | | Thu 14 Jan | todo | | | |
+| 8 | `class-chat`: the class group the night before the test | | Sat 16 Jan | todo | | | |
+
+School reopens on Sunday 3 January (from search results: the calendar pages could not be opened). `sinx-trap`, `curve-nail`, `bac-league` and `calc-limit` copy something the data already rewards. `birthday`, `point-999`, `two-safe` and `class-chat` are experiments with no data behind them yet.
+
+### Scorecard: 48 h after posting, once the reel has reached 1,500 people
+
+- **4 or more shares per 100 reached:** a hit. Add a sequel to the queue, with one different reel between them.
+- **2.5 to 4:** keep the idea, remake the first 3 s once.
+- **Under 2.5:** drop it, and move ideas of the same kind down the queue. That is the lesson level.
+- **Under 1,500 reached:** the rate is noise. Read it again at 4–5 days, and don't judge the idea on it.
+- **Shares above saves** means it is really being sent. At 1,000+ reach only 05, 10, 16 and three small concept reels (04, 12, 13) have done that.
+
+## The ideas
+
+### `sinx-trap`: 6 out of 10 got this wrong
+- **The student writes:** "Solve it, no cheating."
+- **Line:** «ابعثها لصاحبك اللي يقول راني فاهم… قبل ما تشوف الجواب»
+- **Hook:** ten little students, six fall through trapdoors.
+- **Payoff:** lim sin x / x when x → 0. Options أ) 0, ب) 1, ج) +∞. The answer is **1**.
+- **The trap:** sin 0 = 0, so people answer 0. But the denominator goes to 0 too: it is 0/0, and near 0, sin x ≈ x.
+- **Data:** in the app, on the first try since Dec 21, 51 of 83 were wrong (61%): 30 chose 0, 11 "doesn't exist", 10 +∞. Count again before writing «6 من 10», from Dec 21 only, because several questions were rewritten on Dec 20 under the same ID.
+- **Tests:** does asking before the answer raise sends?
+- **If it hits, a series:** x² − 4 is even worse (106 of 169 wrong, 63%; 45 chose (x − 4)(x + 4)).
+
+### `curve-nail`: every curve through one nail (sequel to 05)
+- **The student writes:** "The pivot point trick works on curves too."
+- **Line:** «قاع المنحنيات (Cₘ) يفوتو من نقطة وحدة. تلقاها فسطر!»
+- **Hook:** parabolas swing wildly around one glowing nail from frame 0. It echoes 05 on purpose, so it must look different: a real nail, curves and not a line.
+- **Payoff:** fₘ(x) = x² + mx − m = x² + m(x − 1). Put x = 1 and m disappears: the point is **(1 ; 1)**. It is the only one, since m(x − 1) stays the same for every m only at x = 1.
+- **Comments on 05 to avoid:** «خلطتني m تقوليها a». Say «m» everywhere, and don't promise «بلا ما ترسم».
+- **Tests:** does the 05 trick repeat?
+
+### `bac-league`: the BAC league table
+- **The student writes:** "Look what comes every year."
+- **Line:** «17 موضوع باك علوم. شكون الأول فالترتيب؟»
+- **Hook:** a football league table where the chapters are the clubs, climbing and falling.
+- **Payoff:** the final table, held long enough to screenshot. From the app's 17 science papers (2018–2026), by skill tag: functions 17, sequences 17, probability 15, induction 13, integral 13, tangent 11, complex numbers 10.
+- **Before writing:** these are tags, not a hand check. Open the 17 papers and confirm each count. The second 2018 paper isn't in the app, so the voice says «17 موضوع», not «كل المواضيع». No prediction for 2027.
+- **Tests:** is it the news that worked in 10, or the exam sheet?
+
+### `birthday`: two people in your class share a birthday
+- **The student writes:** nothing, they send it to the class group to check.
+- **Line:** «قسم فيه 40 تلميذ: 89% كاين زوج زادو فنفس النهار. ابعثها لكروب القسم وشوفو!»
+- **Hook:** a classroom seen from above, two desks light up with 🎂.
+- **Payoff:** the BAC reflex for «على الأقل»: compute the opposite. 1 − (365 × 364 × … × 326)/365⁴⁰ ≈ **0.891**.
+- **Say it right:** it is a probability (birthdays spread evenly, no 29 February), not a promise that every class has a pair.
+- **Tests:** do class groups send more than friends?
+
+### `calc-limit`: the calculator exposes the limit
+- **The student writes:** "Do this before you hand in the paper."
+- **Line:** «النهاية اللي حسبتها صحيحة ولا غالطة؟ الكالكولاتريس تفضحها ف5 ثواني»
+- **Hook:** a calculator as a lie detector, the needle jumps to red on «0».
+- **Payoff:** √(x² + x) − x when x → +∞. Many say 0. Type x = 1000 and you get 0.4999, so it goes to **½**. The proof is the conjugate: 1/(√(1 + 1/x) + 1) → ½.
+- **Say it right:** the calculator checks the answer, it doesn't prove it. Use 1000 and not a huge number: from about 10¹² a calculator can round and show 0.
+- **Tests:** «فثواني» again, with a tool they already own.
+
+### `point-999`: 0,999… = 1, settle the argument
+- **The student writes:** "I told you so."
+- **Line:** «0,999… تساوي 1؟ تعاركو عليها فالقسم»
+- **Hook:** a tug of war between 0,999… and 1.
+- **Payoff:** 0,9 + 0,09 + 0,009 + … is a geometric sum with q = 1/10, so Sₙ = 1 − (1/10)ⁿ with n terms, which goes to **1**. It is the sequences sum question.
+- **Tests:** do arguments get sent?
+
+### `two-safe`: a safe that needs two people
+- **The student writes:** "I have my half, do yours."
+- **Line:** «أنت تحل أ، صاحبك يحل ب، والكود يفتح الخزنة»
+- **Hook:** a safe with two dials, one already turning.
+- **Payoff:** أ) f(x) = x³ − 4x, f′(2) = **8**. ب) arithmetic, u₀ = 1, r = 3, u₂ = **7**. The code is **87**, answered in the comments, and the safe opens only in the 24 h answer.
+- **Tests:** something you can't finish alone. No viewer has tagged a friend in our comments so far.
+
+### `class-chat`: the class group the night before the test
+- **The student writes:** "This is you."
+- **Line:** «كروب القسم ليلة الفرض: شكون فيهم أنت؟»
+- **Hook:** a chat filling up: "what's in the test?", "I studied nothing", 40 voice notes.
+- **Payoff:** one message solves it: 1 − ln x is positive on ]0 ; e[ and negative after e.
+- **Tests:** pure humour, about 20 s, cheap to make.
+
+## When the queue is empty
+
+Add at least three new ideas, each with the same fields as above, then make the first one. Where to look, best first:
+1. A sequel to anything that scored 4 or more.
+2. The questions most students get wrong in the app (Supabase, first attempts, from Dec 21, at least 30 answers).
+3. Another shortcut «فثواني» on a chapter already studied by that date. Check the app's calendar: the owner turned down a complex numbers reel in December because it came too early.
+4. Comments and DM questions that come back.
+
+Drop any idea whose message you can't write in one line, and any that repeats an earlier hook.

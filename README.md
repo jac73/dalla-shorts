@@ -121,5 +121,7 @@ This saves one frame of the scene with a big title (line 1 yellow, line 2 white)
 
 ## Docs
 
+- [`docs/shareable-reels.md`](docs/shareable-reels.md): the current goal, reels students send to classmates: the recipe, the queue of ideas and the scorecard. Say «make the next shareable reel» to start the next one
+- [`docs/instagram-insights-2026-12.md`](docs/instagram-insights-2026-12.md): what worked and what didn't on Instagram
 - [`docs/session-notes.md`](docs/session-notes.md): the goal, the process, the decisions, and the roadmap
 - [`docs/ramzi-buildz-analysis.md`](docs/ramzi-buildz-analysis.md): analysis of the reference creator's style, which our template follows

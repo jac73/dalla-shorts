@@ -2,6 +2,11 @@
 
 Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a scene works) before making a reel.
 
+## Shareable reels: the current goal (owner, 29 Dec 2026)
+- The next reels are **things a student sends to classmates**, judged on shares / reach. The playbook, the queue of ideas and the scorecard are in `docs/shareable-reels.md`.
+- **«make the next shareable reel»** (any spelling), or "make the next reel" with no topic: use the skill `next-shareable-reel`. It takes the next idea from the queue and writes the script without asking for a topic. The only stop is the owner's voice recording.
+- For these reels the playbook's recipe replaces the general rules on length (20–40 s), the CTA (the send, asked by 10 s; «رابط» only in the pinned comment), the pill and the caption.
+
 ## Footer (last frame / quiz or CTA card): ALWAYS the app footer
 - Use `templates/quiz-footer.html`: the logo, «هبط تطبيق **دالة** باش تتهنى من الرياضيات فالباك» («دالة» in cyan), and the «GET IT ON Google Play» badge (`assets/google-play-icon.svg`).
 - **Never** write the old line «تابع دالة باش تفهم الباك», nor «تابع دالة باش تطلع الرياضيات فالباك». Only the reels made before this rule keep the old footer: 01 (`reels/01-exp`), 11 (`reels/11-ln`) and 12 (`reels/12-arith`).
@@ -39,7 +44,7 @@ Write scripts with the skill in `.claude/skills/bac-math-reels-script/SKILL.md`.
 - **Exam payoff over concept explainer.** The winners (10: 98.6k views, 05: 36k) promise something for the BAC: «تمرين … = نفس الأسئلة», «… فثواني». Concept-only reels stop at about 2k.
 - **By 3 s:** the BAC and the topic are on screen and in the voice, and frame 0 is mid-action. No «تخيّل معايا…» before the BAC is visible.
 - **By about 12 s:** the promise or the core trick is delivered. Average watch time is 11–15 s on every reel, whatever its length.
-- **CTA:** the pinned comment and the caption ask for one comment keyword: «رابط» (reel 10) or «دالة» (reel 16). Use the same keyword in the voice, the pill and the end card. Add a small on-screen pill around 12–20 s, and say it once at the end. A CTA only spoken at the end gets no replies.
+- **CTA:** the pinned comment and the caption ask for one comment keyword: **«رابط»**. The test is settled: 9.4 requests per 10,000 people reached, against 3.7 for «دالة». (Shareable reels: pinned comment only.) Use the same keyword in the voice, the pill and the end card. Add a small on-screen pill around 12–20 s, and say it once at the end. A CTA only spoken at the end gets no replies.
 - **Quiz options use letters (أ / ب / ج),** never numbers that can be read as values. Reveal the answer in a pinned comment after 24 h.
 - **Caption:** a hook sentence with correctly spelled search words, plus 3–5 hashtags. **Posting:** at least 6 h between reels, never three on one day. Test the 17:00–20:00 Algeria-time slot.
 - **Judge a reel at 48 h** on saves / reach and shares / reach; the target is ≥ 3.5% each. Log the result in the insights doc.

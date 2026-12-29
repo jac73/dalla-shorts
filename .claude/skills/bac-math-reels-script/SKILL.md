@@ -20,6 +20,12 @@ Algerian 3AS students preparing for the Baccalauréat in Mathematics.
 > - §12: new section, the post package.
 > - §13: the workflow, which used to be §12, now includes the post and the 48 h review.
 
+> **Updated Dec 29, 2026 (31 reels).** The current goal is reels that
+> students **send to classmates**. For those, `docs/shareable-reels.md`
+> has the recipe and the queue, and it wins over this skill on length,
+> the ask, the pill and the caption (skill `next-shareable-reel`). The
+> comment keyword test is settled: use «رابط», not «دالة».
+
 ## 1. Purpose
 
 Create short, engaging videos that make mathematics feel understandable,
@@ -191,8 +197,8 @@ that best serves the idea. A useful default is:
     as values («① 2»). Make the question answerable from the card alone:
     a viewer wrote «مافهمتش سوؤالك» on reel 12.
 -   **The app CTA** *(new, requested by the user)*: one short line at the
-    very end («اكتب «رابط» ونبعثلك التطبيق», or «اكتب «دالة»…» as on
-    reel 16: one keyword per reel, the same everywhere), then the app footer. Few
+    very end («اكتب «رابط» ونبعثلك التطبيق», the same keyword
+    everywhere), then the app footer. Few
     viewers reach the end, so the CTA's real work happens in the pinned
     comment and the caption (§12). On reel 10, the pinned comment got 44
     link requests. On reel 14, the CTA spoken only at 85 s got none.
@@ -340,7 +346,7 @@ Before delivering, check:
     cards?
 -   *(new)* Do the quiz options use letters, and can the question be
     answered from the card alone?
--   *(new)* Is the keyword CTA («رابط» or «دالة») in the pinned comment and the caption, and
+-   *(new)* Is the keyword CTA («رابط») in the pinned comment and the caption, and
     not only at the end of the video?
 -   *(new)* Is the post package complete (§12)?
 
@@ -383,8 +389,9 @@ When the user shares performance data or audience comments:
   Algeria time, but evening flops exist too. Space posts at least 6 h
   apart and test the 17:00–20:00 slot.
 - **Open tests:**
-  - Reel 16 (the 02 remake with an exam-scenario hook and the pinned
-    «دالة» keyword CTA).
+  - The eight shareable reels of January (`docs/shareable-reels.md`).
+  - Closed: reel 16, the remake of 02, passed (21,511 reached, shares
+    4.3%, saves 4.2%), and its keyword «دالة» lost to «رابط».
   - A curiosity hook paired with an exam payoff.
   - The 17:00–20:00 slot against morning posts.
 
@@ -401,13 +408,13 @@ Every script ships with its post, ready to paste:
 2.  **Caption:** one hook sentence that names the benefit, with search
     words spelled correctly (المتتاليات، البرهان بالتراجع، نقطة الدوران،
     الدوال العددية…), then the CTA «اكتب «رابط» ونبعثلك تطبيق دالة
-    مجاناً 📲» (or the reel's keyword, e.g. «دالة»).
+    مجاناً 📲».
 3.  **Hashtags:** 3–5, specific first (#المتتاليات), then #الباك #bac2027
     #رياضيات #دالة. Hashtags made no visible difference to reach, so
     don't spend time on more.
 4.  **Cover:** the hook frame with a short title. It stays on the
     profile grid.
-5.  **Pinned comment:** the keyword CTA («رابط» or «دالة»), with one line pointing to the
+5.  **Pinned comment:** the keyword CTA («رابط»), with one line pointing to the
     quiz. Post and pin it right after publishing.
 6.  **DM automation:** comment keywords «رابط», «link», «lien» and «دالة»
     trigger a DM with the Google Play link. Don't paste the same link in

@@ -113,6 +113,7 @@ How each post was matched to its reel:
 
 Goal of the next reels: **things a student sends to classmates**. So shares / reach is the number to beat, ahead of saves.
 
+- What to do about it, with the eight ideas and the queue: `docs/shareable-reels.md`.
 - Report with charts (private to the account owner): https://claude.ai/artifact/8bktsZuRtYPRVNq3gfr1gN
 - Raw data: `docs/data/instagram-reels-2026-12-29.csv` (one row per reel), `instagram-daily-2026-12-29.csv`, `tiktok-retention-2026-12-29.csv`. The Windsor trial reads only the last 30 days, so posts from Dec 7 drop out from about Jan 6: use these files for them.
 - Totals: 407,635 views, 12,052 shares, 3,491 followers. The reel types and hook labels in the CSV were given by hand.
@@ -130,36 +131,9 @@ Goal of the next reels: **things a student sends to classmates**. So shares / re
 9. **The keyword test is settled: «رابط».** 9.4 requests per 10,000 people reached, against 3.7 for «دالة». Reel 18, which says «رابط» in the voice, got about 22; reel 10, with only the pinned comment, about 7.
 10. **Five big reels have no comment from us about the app** (05, `mt_func_l1`, `mt_func_l3`, `mt_func_l5`, `mt_seq_l1`): 124,252 people reached.
 
-### Rules for a reel made to be sent
+### What we do with it
 
-1. Write the message first: what does the student type when sending it? («شوف هاذي», «قلتلك!», «حلّها إذا تقدر»). If there is no such message, it's a lesson: keep it for the app and YouTube.
-2. One thing in 20–40 s: one trick, one number or one trap.
-3. Deliver by second 8, ask by second 10. The pill says «ابعثها لصاحبك اللي…» and names the person.
-4. One request per reel. In these reels it's the send, and «رابط» stays in the pinned comment. Exam-method reels keep the spoken «رابط».
-5. End on the first frame so it loops, with the app footer held for a moment.
-6. On Instagram, post only the first lesson of each chapter, plus any lesson hook that works alone as a 25 s trap.
-
-### Plan: eight reels, 18:30 Algeria time, one every two days
-
-School reopens on Sunday 3 January (dates from search results; the calendar pages could not be opened). Reels 1–4 copy something the data already rewards. Reels 5–8 are experiments.
-
-| Date | Reel | What it tests | Shares / reach at 48 h |
-|---|---|---|---|
-| Sat 2 Jan | 4. «6 out of 10 got this wrong»: lim sin x / x at 0 (61% of 83 first tries wrong in the app since Dec 21) | Asking before the answer | |
-| Mon 4 Jan | 1. Every curve (Cₘ) through one point: x² + m(x − 1), point (1 ; 1). Sequel to 05 | Does the 05 trick repeat? | |
-| Wed 6 Jan | 2. The BAC league table: 17 science papers, chapters as clubs | News, without the exam sheet | |
-| Fri 8 Jan | 5. Two people in a class of 40 share a birthday: 89.1% | Class groups against one friend | |
-| Sun 10 Jan | 3. The calculator exposes the limit: √(x² + x) − x → ½ (0.4999 at x = 1000) | «In seconds», with a tool they own | |
-| Tue 12 Jan | 6. 0.999… = 1 | An argument to settle | |
-| Thu 14 Jan | 7. A safe that needs two people: code 87 | Can't be finished alone | |
-| Sat 16 Jan | 8. The class group chat the night before the test: sign of 1 − ln x | Pure humour | |
-
-**Before rendering reel 2:** the counts come from the app's skill tags (functions 17, sequences 17, probability 15, induction 13, integral 13, tangent 11, complex numbers 10). Check the 17 papers by hand. The second 2018 paper isn't in the app.
-
-**Scorecard at 48 h, once a reel has reached 1,500 people:**
-- 4 or more shares per 100: make a second one the next week.
-- 2.5 to 4: keep the idea, change the first 3 s.
-- Under 2.5: drop it. That's lesson level.
+The rules for reels made to be sent, the queue of eight ideas, their math and the 48 h scorecard are in `docs/shareable-reels.md`, the only place where they are kept up to date. Log each reel's 48 h result here as well.
 
 ## Rules for the next reels
 
@@ -169,7 +143,7 @@ School reopens on Sunday 3 January (dates from search results; the calendar page
 2. **Hook:** the BAC and the topic on screen and in the voice by 3 s. Frame 0 is mid-action. No «تخيّل معايا…» or «اليوم نشوفو…» before the BAC is visible.
 3. **The 12-second rule:** the promise or the core trick is delivered by about 12 s. Everything after that is for the people who stay, and those are the ones who save.
 4. **CTA:**
-   - The pinned comment and the caption say «اكتب «رابط» ونبعثلك التطبيق مجاناً». Reel 16 tests «دالة» as the keyword: keep one keyword per reel, the same in the voice, the pill and the end card.
+   - The pinned comment and the caption say «اكتب «رابط» ونبعثلك التطبيق مجاناً». Reel 16 tested «دالة», which lost: use «رابط» in the voice, the pill and the end card.
    - A small on-screen pill shows at about 12–16 s, and the voice says it once at the end.
    - Set up comment → DM automation.
 5. **Quiz:** options use letters (أ / ب / ج), never numbers that can be confused with values. Reveal the answer after 24 h in a pinned comment.
