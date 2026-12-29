@@ -244,6 +244,21 @@ that best serves the idea. A useful default is:
 -   *(new)* **Keep notation consistent:** the same letter in the voice,
     the captions and the cards. «m» said as «a» confused viewers on
     reel 05.
+-   **Darija from the recordings, not translated** *(owner's correction,
+    reel 22)*. Before writing, read the "as recorded" voiceovers of three
+    or four reels (10, 13, 14, `mt_seq_l5`, `mt_seq_l7`) and reuse their
+    turns of phrase. Then read every line aloud: if it sounds like a
+    Fusha or English sentence with Darija words in it, rewrite it.
+    - Words the owner uses: لي، شحال، قدّاش، واش، علاه، كيفاش، بزاف،
+      برك، ڨع، درك، بصح، خطركش / على خاطر، راه، ديما، ارواح، كيما هاك،
+      السر، يروح لـ، ما نقدرو نقولو والو.
+    - Rejected in reel 22, then rewritten:
+      «أغلب اللي طاحو قالو: صفر» → «بزاف قالو صفر»;
+      «وقريب من الصفر، sin x تقريباً كيما x» → «كي x يصغار بزاف، sin x
+      يولّي تقريباً قدّو»;
+      «إذن النهاية تساوي واحد» → «وكي تقسم حاجة على قدّها، شحال تعطيك؟
+      واحد!».
+    - The caption, the pill and the replies follow the same rule.
 
 ## 7. Visual writing rules
 

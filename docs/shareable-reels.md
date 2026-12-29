@@ -73,7 +73,7 @@ School reopens on Sunday 3 January (from search results: the calendar pages coul
 
 ### `sinx-trap`: 6 out of 10 got this wrong
 - **The student writes:** "Solve it, no cheating."
-- **Line:** «ابعثها لصاحبك اللي يقول راني فاهم… قبل ما تشوف الجواب»
+- **Line:** «ابعثها لصاحبك لي يقولك راني فاهم كلش… وما تقولوش الجواب!»
 - **Hook:** ten little students, six fall through trapdoors.
 - **Payoff:** lim sin x / x when x → 0. Options أ) 0, ب) 1, ج) +∞, د) غير موجودة, the same four as in the app. The answer is **1**.
 - **The trap:** sin 0 = 0, so people answer 0. But the denominator goes to 0 too: it is 0/0, and near 0, sin x ≈ x.
