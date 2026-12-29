@@ -36,6 +36,8 @@ function sfxLib(dir) {
     // the water of lesson mt_seq_l6
     pour: "anoisesrc=d=1.6:c=pink:a=0.5,highpass=f=500,lowpass=f=3200,tremolo=f=11:d=0.35,afade=t=in:d=0.25,afade=t=out:st=1.3:d=0.3,volume=0.3",
     drop: "aevalsrc='0.4*sin(2*PI*(420*t+1500*t*t))*exp(-13*t)+0.25*gte(t,0.11)*sin(2*PI*(560*(t-0.11)+2100*(t-0.11)*(t-0.11)))*exp(-15*(t-0.11))':d=0.4",
+    // the walls of lesson mt_seq_l7
+    grind: 'anoisesrc=d=0.5:c=brown:a=0.9,highpass=f=70,lowpass=f=900,tremolo=f=24:d=0.6,afade=t=in:d=0.06,afade=t=out:st=0.3:d=0.2,volume=0.8',
   };
   for (const [k, f] of Object.entries(defs)) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f, '-ar', '44100', '-ac', '2', path.join(dir, k + '.wav')]);
