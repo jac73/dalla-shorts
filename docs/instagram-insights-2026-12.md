@@ -1,4 +1,6 @@
-# Instagram insights: what worked, what didn't (Dec 7–17, 2026)
+# Instagram insights: what worked, what didn't (Dec 7–28, 2026)
+
+> The newest numbers are in "Update, Dec 29". The tables above it are the Dec 15–17 readings, kept for comparison.
 
 Source: @dalla.rf.gd, pulled through the Windsor.ai connector on Dec 15, 2026, and again on the morning of Dec 17 (the per-reel table has the Dec 17 totals).
 - The account is connected with Instagram Login, so likes and comment counts aren't available. Saves, shares, reach, watch time and skip rate are.
@@ -107,6 +109,58 @@ How each post was matched to its reel:
    - Reel 10: a viewer in Algiers couldn't download the app on a home router but could on mobile data, even after the app was opened to all countries. Worth checking, since every failed download is a lost install.
    - Some DMs can't be delivered («لم نستطع ارساله فالخاص»), so keep the link in the bio and the story highlight.
 
+## Update, Dec 29 (31 reels, 7–28 Dec): what gets sent to a classmate
+
+Goal of the next reels: **things a student sends to classmates**. So shares / reach is the number to beat, ahead of saves.
+
+- Report with charts (private to the account owner): https://claude.ai/artifact/8bktsZuRtYPRVNq3gfr1gN
+- Raw data: `docs/data/instagram-reels-2026-12-29.csv` (one row per reel), `instagram-daily-2026-12-29.csv`, `tiktok-retention-2026-12-29.csv`. The Windsor trial reads only the last 30 days, so posts from Dec 7 drop out from about Jan 6: use these files for them.
+- Totals: 407,635 views, 12,052 shares, 3,491 followers. The reel types and hook labels in the CSV were given by hand.
+
+### Findings
+
+1. **Two reels made 64% of all shares:** 05 (pivot point, 5.87 per 100 people reached) and 10 (functions exercise, 4.72). Only 16 (sequences exercise, 4.28) also passes 4. Everything else is under 3.
+2. **By type (pooled shares / reach):** exam method 4.6%, lesson videos 2.1%, concept reels 1.6%. Medians: 3.0 / 1.9 / 1.6. Students send a trick or news about the exam. They save lessons.
+3. **Shares and saves go with reach; watch time and skips barely do.** Rank correlation with reach (26 reels at 1,000+): share rate 0.74, save rate 0.79, watch time 0.20, skip rate 0.16. It is a link, not proof of cause: a reel that spreads also reaches colder viewers.
+4. **Views fell from 47,321 (Dec 13) to 5–8k a day after Dec 24.** Two things changed at once, so the data can't separate them: the winter holiday (from the evening of Dec 17) and the switch to lesson videos (from Dec 18). The content matters at least in part: since Dec 17, reels 05 and 10 added about 2,030 shares on 23,339 new reach (an estimate, from the rounded Dec 17 rates), and all 11 lesson videos together got 2,003 shares on 95,225 reach.
+5. **On Instagram, the first lesson of a chapter spreads and the next parts don't:** `mt_func_l1` 29,105 and `mt_seq_l1` 22,874, against a median of about 3,300 for the later ones.
+6. **Picture hooks beat the exam sheet for skips:** 55% against 64%. The mousetrap (`mt_seq_l1`) has the lowest skip rate of all, 46.8%.
+7. **The same package wears out.** Reel 20 repeated the sheet, the 😰 and the «same questions» promise after 10 and 16, with six questions at once: 73% skipped, 464 people reached.
+8. **The ask comes too late, or never.** On TikTok (the only per-second data), the middle video keeps 39% of viewers at 3 s, 19% at 12 s and 4% at 60 s. Only reel 13 ever asked viewers to send it, at 64 s. It has the best share rate of the concept reels.
+9. **The keyword test is settled: «رابط».** 9.4 requests per 10,000 people reached, against 3.7 for «دالة». Reel 18, which says «رابط» in the voice, got about 22; reel 10, with only the pinned comment, about 7.
+10. **Five big reels have no comment from us about the app** (05, `mt_func_l1`, `mt_func_l3`, `mt_func_l5`, `mt_seq_l1`): 124,252 people reached.
+
+### Rules for a reel made to be sent
+
+1. Write the message first: what does the student type when sending it? («شوف هاذي», «قلتلك!», «حلّها إذا تقدر»). If there is no such message, it's a lesson: keep it for the app and YouTube.
+2. One thing in 20–40 s: one trick, one number or one trap.
+3. Deliver by second 8, ask by second 10. The pill says «ابعثها لصاحبك اللي…» and names the person.
+4. One request per reel. In these reels it's the send, and «رابط» stays in the pinned comment. Exam-method reels keep the spoken «رابط».
+5. End on the first frame so it loops, with the app footer held for a moment.
+6. On Instagram, post only the first lesson of each chapter, plus any lesson hook that works alone as a 25 s trap.
+
+### Plan: eight reels, 18:30 Algeria time, one every two days
+
+School reopens on Sunday 3 January (dates from search results; the calendar pages could not be opened). Reels 1–4 copy something the data already rewards. Reels 5–8 are experiments.
+
+| Date | Reel | What it tests | Shares / reach at 48 h |
+|---|---|---|---|
+| Sat 2 Jan | 4. «6 out of 10 got this wrong»: lim sin x / x at 0 (61% of 83 first tries wrong in the app since Dec 21) | Asking before the answer | |
+| Mon 4 Jan | 1. Every curve (Cₘ) through one point: x² + m(x − 1), point (1 ; 1). Sequel to 05 | Does the 05 trick repeat? | |
+| Wed 6 Jan | 2. The BAC league table: 17 science papers, chapters as clubs | News, without the exam sheet | |
+| Fri 8 Jan | 5. Two people in a class of 40 share a birthday: 89.1% | Class groups against one friend | |
+| Sun 10 Jan | 3. The calculator exposes the limit: √(x² + x) − x → ½ (0.4999 at x = 1000) | «In seconds», with a tool they own | |
+| Tue 12 Jan | 6. 0.999… = 1 | An argument to settle | |
+| Thu 14 Jan | 7. A safe that needs two people: code 87 | Can't be finished alone | |
+| Sat 16 Jan | 8. The class group chat the night before the test: sign of 1 − ln x | Pure humour | |
+
+**Before rendering reel 2:** the counts come from the app's skill tags (functions 17, sequences 17, probability 15, induction 13, integral 13, tangent 11, complex numbers 10). Check the 17 papers by hand. The second 2018 paper isn't in the app.
+
+**Scorecard at 48 h, once a reel has reached 1,500 people:**
+- 4 or more shares per 100: make a second one the next week.
+- 2.5 to 4: keep the idea, change the first 3 s.
+- Under 2.5: drop it. That's lesson level.
+
 ## Rules for the next reels
 
 1. **Angle:** exam payoff first. Two series:
@@ -132,3 +186,4 @@ How each post was matched to its reel:
 | Reel | Hypothesis | Result at 48 h |
 |---|---|---|
 | 16 (remake of 02) | Same content as 02, with the exam-scenario hook, one connected sequence and the pinned «دالة» keyword CTA. Expected: reach well above 02's 175, saves and shares ≥ 3.5% | **First read at about 14 h:** reach 11,249 (02: 258), saves 4.2%, shares 3.6% ✔. Avg watch 9.1 s and skip 68% miss their targets (≥ 14 s, ≤ 55%). «دالة» requests: 0 ✘. Final read at 48 h (Dec 18). |
+| 16, read on Dec 29 | Same | Reach 21,511, shares 4.28% ✔, saves 4.21% ✔, avg watch 9.3 s ✘, skip 67% ✘. The hook and the angle rescued the content of 02 (468 reached). «دالة» lost to «رابط». |

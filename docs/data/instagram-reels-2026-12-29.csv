@@ -1,0 +1,32 @@
+id,title,type,posted_utc,length_s,views,reach,shares,saves,likes,comments,shares_per_100,saves_per_100,avg_watch_s,skipped_3s_pct,hook
+05,Pivot point in seconds,Exam method,2026-12-09T18:38,96.0,59919,50013,2937,2144,1927,14,5.87,4.29,15.8,51.5,trick
+10,The functions exercise,Exam method,2026-12-12T15:41,79.0,125705,100933,4759,4560,5272,204,4.72,4.52,11.4,63.4,sheet
+16,The sequences exercise,Exam method,2026-12-16T17:57,95.5,25775,21511,921,905,1174,17,4.28,4.21,9.3,67.0,sheet
+02,3 sequence questions,Exam method,2026-12-08T18:46,103.5,777,468,14,16,28,1,2.99,3.42,12.8,63.5,sheet
+18,Tangent in 3 numbers,Exam method,2026-12-17T16:05,64.0,22176,17576,515,665,914,88,2.93,3.78,10.1,64.9,sheet
+15,Graphical discussion,Exam method,2026-12-15T09:29,117.0,23900,19381,525,900,1049,18,2.71,4.64,12.4,59.4,sheet
+13,sin and cos in real life,Concept,2026-12-12T22:39,67.7,4943,3971,107,81,183,5,2.69,2.04,20.7,65.0,story
+seq_l1,Lesson: defining sequences,Lesson video,2026-12-23T10:09,105.0,27477,22874,606,957,1052,2,2.65,4.18,16.0,46.8,picture
+func_l5,Lesson: asymptotes,Lesson video,2026-12-21T13:06,113.2,12645,10224,253,381,440,0,2.47,3.73,9.8,63.7,sheet
+seq_l5,Lesson: induction,Lesson video,2026-12-27T19:46,117.2,3915,3211,74,96,120,2,2.3,2.99,11.1,56.7,picture
+seq_l2,Lesson: monotony,Lesson video,2026-12-24T16:25,135.0,4099,3340,72,83,109,0,2.16,2.49,13.7,57.2,picture
+11,Logarithm,Concept,2026-12-08T13:36,75.0,615,441,9,8,13,1,2.04,1.81,11.0,63.2,story
+17,Sign of 1 − ln x,Exam method,2026-12-16T11:43,62.0,2438,1820,37,54,81,14,2.03,2.97,8.7,70.0,sheet
+19,App promo 2,Promo,2026-12-21T19:58,58.3,3231,2379,48,56,97,28,2.02,2.35,5.2,72.7,promo
+func_l3,Lesson: intermediate values,Lesson video,2026-12-20T10:16,96.0,14691,12036,229,342,584,0,1.9,2.84,15.2,56.0,sheet
+func_l1,Lesson: limits,Lesson video,2026-12-18T18:18,102.5,36577,29105,551,699,1194,4,1.89,2.4,17.6,56.2,sheet
+seq_l6,Lesson: helper sequence,Lesson video,2026-12-28T09:54,153.0,1893,1579,29,32,58,0,1.84,2.03,13.5,54.2,picture
+08,App promo 1,Promo,2026-12-11T19:30,39.5,1649,961,17,36,51,1,1.77,3.75,10.2,60.7,promo
+12,Arithmetic sequence,Concept,2026-12-07T18:02,93.5,2056,1599,28,21,84,1,1.75,1.31,15.5,57.1,story
+04,f(−x),Concept,2026-12-09T09:19,69.0,2158,1673,29,25,60,2,1.73,1.49,13.7,53.6,trick
+func_l2,Lesson: squeeze theorem,Lesson video,2026-12-19T17:47,91.6,4220,3269,56,95,132,3,1.71,2.91,10.2,66.3,sheet
+func_l4,Lesson: derivative,Lesson video,2026-12-20T16:30,106.0,4539,3636,58,96,169,0,1.6,2.64,11.7,62.7,sheet
+seq_l3,Lesson: sums,Lesson video,2026-12-25T18:17,130.5,4522,3696,58,112,119,10,1.57,3.03,12.2,65.0,picture
+14,Derivative and integral,Concept,2026-12-14T11:44,93.0,3529,2715,42,83,131,1,1.55,3.06,11.8,56.5,sheet
+06,|f(x)|,Concept,2026-12-10T08:44,81.5,3667,2584,32,54,113,1,1.24,2.09,14.8,59.6,trick
+seq_l4,Lesson: limit of a sequence,Lesson video,2026-12-26T19:59,119.0,2798,2255,17,63,69,1,0.75,2.79,12.5,51.9,picture
+09,Differential equations,Concept,2026-12-12T08:00,103.5,2611,2085,14,27,53,2,0.67,1.29,11.7,60.9,story
+07,Telegram promo,Promo,2026-12-10T11:09,39.0,2035,1485,9,19,41,2,0.61,1.28,9.3,55.1,promo
+03,Geometric sequence,Concept,2026-12-08T10:15,98.0,323,210,1,1,7,1,0.48,0.48,12.4,69.5,story
+20,"Sequences, fraction type",Exam method,2026-12-22T18:47,91.0,755,464,2,15,31,2,0.43,3.23,9.1,73.2,sheet
+01,Exponential,Concept,2026-12-07T12:04,34.5,1997,1543,3,5,46,1,0.19,0.32,12.4,48.8,story

@@ -1,0 +1,2825 @@
+video,second,still_watching_pct
+12 arith,0,100
+12 arith,1,88
+12 arith,2,66
+12 arith,3,52
+12 arith,4,46
+12 arith,5,42
+12 arith,6,40
+12 arith,7,39
+12 arith,8,37
+12 arith,9,36
+12 arith,10,35
+12 arith,11,33
+12 arith,12,32
+12 arith,13,31
+12 arith,14,31
+12 arith,15,30
+12 arith,16,29
+12 arith,17,29
+12 arith,18,29
+12 arith,19,28
+12 arith,20,28
+12 arith,21,28
+12 arith,22,27
+12 arith,23,27
+12 arith,24,27
+12 arith,25,26
+12 arith,26,26
+12 arith,27,26
+12 arith,28,26
+12 arith,29,25
+12 arith,30,25
+12 arith,31,25
+12 arith,32,24
+12 arith,33,24
+12 arith,34,23
+12 arith,35,23
+12 arith,36,23
+12 arith,37,22
+12 arith,38,22
+12 arith,39,21
+12 arith,40,21
+12 arith,41,20
+12 arith,42,20
+12 arith,43,20
+12 arith,44,19
+12 arith,45,19
+12 arith,46,19
+12 arith,47,18
+12 arith,48,18
+12 arith,49,18
+12 arith,50,17
+12 arith,51,17
+12 arith,52,17
+12 arith,53,16
+12 arith,54,16
+12 arith,55,16
+12 arith,56,16
+12 arith,57,16
+12 arith,58,16
+12 arith,59,15
+12 arith,60,15
+12 arith,61,15
+12 arith,62,15
+12 arith,63,14
+12 arith,64,14
+12 arith,65,13
+12 arith,66,12
+12 arith,67,12
+12 arith,68,11
+12 arith,69,10
+12 arith,70,10
+12 arith,71,10
+12 arith,72,9
+12 arith,73,9
+12 arith,74,9
+12 arith,75,9
+12 arith,76,9
+12 arith,77,9
+12 arith,78,8
+12 arith,79,8
+12 arith,80,7
+12 arith,81,7
+12 arith,82,7
+12 arith,83,7
+12 arith,84,7
+12 arith,85,6
+12 arith,86,6
+12 arith,87,6
+12 arith,88,6
+12 arith,89,6
+12 arith,90,5
+12 arith,91,5
+12 arith,92,5
+12 arith,93,5
+01 exp,0,100
+01 exp,1,69
+01 exp,2,45
+01 exp,3,37
+01 exp,4,31
+01 exp,5,27
+01 exp,6,25
+01 exp,7,24
+01 exp,8,23
+01 exp,9,22
+01 exp,10,22
+01 exp,11,21
+01 exp,12,20
+01 exp,13,19
+01 exp,14,18
+01 exp,15,17
+01 exp,16,16
+01 exp,17,16
+01 exp,18,15
+01 exp,19,14
+01 exp,20,14
+01 exp,21,13
+01 exp,22,13
+01 exp,23,13
+01 exp,24,12
+01 exp,25,12
+01 exp,26,11
+01 exp,27,11
+01 exp,28,10
+01 exp,29,9
+01 exp,30,9
+01 exp,31,9
+01 exp,32,8
+01 exp,33,7
+01 exp,34,6
+02 suites,0,100
+02 suites,1,75
+02 suites,2,44
+02 suites,3,30
+02 suites,4,25
+02 suites,5,22
+02 suites,6,20
+02 suites,7,18
+02 suites,8,16
+02 suites,9,15
+02 suites,10,14
+02 suites,11,13
+02 suites,12,12
+02 suites,13,12
+02 suites,14,11
+02 suites,15,11
+02 suites,16,10
+02 suites,17,10
+02 suites,18,9
+02 suites,19,9
+02 suites,20,9
+02 suites,21,8
+02 suites,22,8
+02 suites,23,8
+02 suites,24,8
+02 suites,25,8
+02 suites,26,8
+02 suites,27,7
+02 suites,28,7
+02 suites,29,7
+02 suites,30,7
+02 suites,31,7
+02 suites,32,7
+02 suites,33,6
+02 suites,34,6
+02 suites,35,6
+02 suites,36,6
+02 suites,37,6
+02 suites,38,5
+02 suites,39,5
+02 suites,40,5
+02 suites,41,5
+02 suites,42,5
+02 suites,43,5
+02 suites,44,5
+02 suites,45,5
+02 suites,46,4
+02 suites,47,4
+02 suites,48,4
+02 suites,49,4
+02 suites,50,4
+02 suites,51,4
+02 suites,52,4
+02 suites,53,4
+02 suites,54,3
+02 suites,55,3
+02 suites,56,3
+02 suites,57,3
+02 suites,58,3
+02 suites,59,3
+02 suites,60,3
+02 suites,61,3
+02 suites,62,3
+02 suites,63,3
+02 suites,64,3
+02 suites,65,3
+02 suites,66,2
+02 suites,67,2
+02 suites,68,2
+02 suites,69,2
+02 suites,70,2
+02 suites,71,2
+02 suites,72,2
+02 suites,73,2
+02 suites,74,2
+02 suites,75,2
+02 suites,76,2
+02 suites,77,2
+02 suites,78,2
+02 suites,79,2
+02 suites,80,2
+02 suites,81,2
+02 suites,82,2
+02 suites,83,2
+02 suites,84,2
+02 suites,85,2
+02 suites,86,2
+02 suites,87,2
+02 suites,88,2
+02 suites,89,2
+02 suites,90,1
+02 suites,91,1
+02 suites,92,1
+02 suites,93,1
+02 suites,94,1
+11 ln,0,100
+11 ln,1,68
+11 ln,2,48
+11 ln,3,33
+11 ln,4,27
+11 ln,5,23
+11 ln,6,22
+11 ln,7,20
+11 ln,8,18
+11 ln,9,17
+11 ln,10,16
+11 ln,11,15
+11 ln,12,15
+11 ln,13,14
+11 ln,14,14
+11 ln,15,14
+11 ln,16,13
+11 ln,17,13
+11 ln,18,12
+11 ln,19,12
+11 ln,20,12
+11 ln,21,11
+11 ln,22,11
+11 ln,23,11
+11 ln,24,11
+11 ln,25,11
+11 ln,26,10
+11 ln,27,10
+11 ln,28,9
+11 ln,29,9
+11 ln,30,8
+11 ln,31,8
+11 ln,32,8
+11 ln,33,8
+11 ln,34,8
+11 ln,35,8
+11 ln,36,8
+11 ln,37,7
+11 ln,38,7
+11 ln,39,7
+11 ln,40,7
+11 ln,41,7
+11 ln,42,7
+11 ln,43,6
+11 ln,44,6
+11 ln,45,6
+11 ln,46,6
+11 ln,47,6
+11 ln,48,6
+11 ln,49,5
+11 ln,50,5
+11 ln,51,5
+11 ln,52,5
+11 ln,53,5
+11 ln,54,5
+11 ln,55,5
+11 ln,56,5
+11 ln,57,5
+11 ln,58,5
+11 ln,59,4
+11 ln,60,4
+11 ln,61,4
+11 ln,62,4
+11 ln,63,4
+11 ln,64,4
+11 ln,65,4
+11 ln,66,4
+11 ln,67,4
+11 ln,68,4
+11 ln,69,4
+11 ln,70,4
+11 ln,71,4
+11 ln,72,3
+11 ln,73,3
+11 ln,74,3
+11 ln,75,3
+03 geo,0,100
+03 geo,1,76
+03 geo,2,56
+03 geo,3,39
+03 geo,4,32
+03 geo,5,29
+03 geo,6,26
+03 geo,7,24
+03 geo,8,23
+03 geo,9,22
+03 geo,10,21
+03 geo,11,20
+03 geo,12,20
+03 geo,13,20
+03 geo,14,19
+03 geo,15,19
+03 geo,16,18
+03 geo,17,18
+03 geo,18,17
+03 geo,19,17
+03 geo,20,16
+03 geo,21,16
+03 geo,22,16
+03 geo,23,15
+03 geo,24,15
+03 geo,25,14
+03 geo,26,14
+03 geo,27,14
+03 geo,28,13
+03 geo,29,13
+03 geo,30,13
+03 geo,31,13
+03 geo,32,12
+03 geo,33,12
+03 geo,34,12
+03 geo,35,12
+03 geo,36,12
+03 geo,37,11
+03 geo,38,11
+03 geo,39,11
+03 geo,40,10
+03 geo,41,10
+03 geo,42,10
+03 geo,43,10
+03 geo,44,10
+03 geo,45,10
+03 geo,46,10
+03 geo,47,10
+03 geo,48,10
+03 geo,49,10
+03 geo,50,10
+03 geo,51,9
+03 geo,52,9
+03 geo,53,9
+03 geo,54,9
+03 geo,55,9
+03 geo,56,9
+03 geo,57,9
+03 geo,58,8
+03 geo,59,8
+03 geo,60,8
+03 geo,61,8
+03 geo,62,8
+03 geo,63,8
+03 geo,64,8
+03 geo,65,8
+03 geo,66,7
+03 geo,67,7
+03 geo,68,7
+03 geo,69,7
+03 geo,70,7
+03 geo,71,7
+03 geo,72,7
+03 geo,73,7
+03 geo,74,7
+03 geo,75,7
+03 geo,76,7
+03 geo,77,7
+03 geo,78,7
+03 geo,79,7
+03 geo,80,7
+03 geo,81,6
+03 geo,82,5
+03 geo,83,5
+03 geo,84,5
+03 geo,85,5
+03 geo,86,5
+03 geo,87,5
+03 geo,88,5
+03 geo,89,4
+03 geo,90,4
+03 geo,91,4
+03 geo,92,4
+03 geo,93,3
+03 geo,94,3
+03 geo,95,3
+03 geo,96,3
+03 geo,97,3
+03 geo,98,2
+05 pivot,0,100
+05 pivot,1,81
+05 pivot,2,59
+05 pivot,3,49
+05 pivot,4,43
+05 pivot,5,38
+05 pivot,6,35
+05 pivot,7,32
+05 pivot,8,30
+05 pivot,9,28
+05 pivot,10,27
+05 pivot,11,25
+05 pivot,12,24
+05 pivot,13,23
+05 pivot,14,22
+05 pivot,15,21
+05 pivot,16,21
+05 pivot,17,20
+05 pivot,18,19
+05 pivot,19,19
+05 pivot,20,18
+05 pivot,21,18
+05 pivot,22,18
+05 pivot,23,17
+05 pivot,24,17
+05 pivot,25,16
+05 pivot,26,16
+05 pivot,27,15
+05 pivot,28,15
+05 pivot,29,14
+05 pivot,30,14
+05 pivot,31,13
+05 pivot,32,13
+05 pivot,33,12
+05 pivot,34,12
+05 pivot,35,12
+05 pivot,36,11
+05 pivot,37,11
+05 pivot,38,11
+05 pivot,39,10
+05 pivot,40,10
+05 pivot,41,10
+05 pivot,42,10
+05 pivot,43,10
+05 pivot,44,9
+05 pivot,45,9
+05 pivot,46,9
+05 pivot,47,9
+05 pivot,48,9
+05 pivot,49,9
+05 pivot,50,8
+05 pivot,51,8
+05 pivot,52,8
+05 pivot,53,8
+05 pivot,54,8
+05 pivot,55,8
+05 pivot,56,8
+05 pivot,57,8
+05 pivot,58,7
+05 pivot,59,7
+05 pivot,60,7
+05 pivot,61,7
+05 pivot,62,7
+05 pivot,63,7
+05 pivot,64,7
+05 pivot,65,6
+05 pivot,66,6
+05 pivot,67,6
+05 pivot,68,6
+05 pivot,69,5
+05 pivot,70,5
+05 pivot,71,5
+05 pivot,72,5
+05 pivot,73,5
+05 pivot,74,5
+05 pivot,75,5
+05 pivot,76,4
+05 pivot,77,4
+05 pivot,78,4
+05 pivot,79,4
+05 pivot,80,4
+05 pivot,81,4
+05 pivot,82,4
+05 pivot,83,3
+05 pivot,84,3
+05 pivot,85,3
+05 pivot,86,3
+05 pivot,87,3
+05 pivot,88,3
+05 pivot,89,3
+05 pivot,90,2
+05 pivot,91,2
+05 pivot,92,2
+05 pivot,93,2
+05 pivot,94,2
+05 pivot,95,2
+05 pivot,96,2
+04 sym,0,100
+04 sym,1,81
+04 sym,2,56
+04 sym,3,44
+04 sym,4,38
+04 sym,5,35
+04 sym,6,33
+04 sym,7,31
+04 sym,8,30
+04 sym,9,29
+04 sym,10,28
+04 sym,11,26
+04 sym,12,25
+04 sym,13,25
+04 sym,14,24
+04 sym,15,23
+04 sym,16,23
+04 sym,17,22
+04 sym,18,21
+04 sym,19,21
+04 sym,20,20
+04 sym,21,20
+04 sym,22,19
+04 sym,23,19
+04 sym,24,18
+04 sym,25,18
+04 sym,26,18
+04 sym,27,17
+04 sym,28,17
+04 sym,29,17
+04 sym,30,16
+04 sym,31,16
+04 sym,32,16
+04 sym,33,15
+04 sym,34,15
+04 sym,35,14
+04 sym,36,14
+04 sym,37,14
+04 sym,38,13
+04 sym,39,13
+04 sym,40,12
+04 sym,41,12
+04 sym,42,11
+04 sym,43,11
+04 sym,44,10
+04 sym,45,10
+04 sym,46,10
+04 sym,47,9
+04 sym,48,9
+04 sym,49,9
+04 sym,50,9
+04 sym,51,8
+04 sym,52,8
+04 sym,53,8
+04 sym,54,8
+04 sym,55,8
+04 sym,56,7
+04 sym,57,7
+04 sym,58,7
+04 sym,59,6
+04 sym,60,6
+04 sym,61,6
+04 sym,62,6
+04 sym,63,6
+04 sym,64,5
+04 sym,65,5
+04 sym,66,5
+04 sym,67,4
+04 sym,68,3
+04 sym,69,3
+07 tg,0,100
+07 tg,1,72
+07 tg,2,49
+07 tg,3,39
+07 tg,4,34
+07 tg,5,31
+07 tg,6,27
+07 tg,7,25
+07 tg,8,24
+07 tg,9,23
+07 tg,10,21
+07 tg,11,19
+07 tg,12,17
+07 tg,13,17
+07 tg,14,16
+07 tg,15,15
+07 tg,16,14
+07 tg,17,13
+07 tg,18,13
+07 tg,19,12
+07 tg,20,11
+07 tg,21,10
+07 tg,22,10
+07 tg,23,9
+07 tg,24,9
+07 tg,25,8
+07 tg,26,8
+07 tg,27,8
+07 tg,28,7
+07 tg,29,7
+07 tg,30,7
+07 tg,31,6
+07 tg,32,5
+07 tg,33,5
+07 tg,34,4
+07 tg,35,4
+07 tg,36,4
+07 tg,37,3
+07 tg,38,3
+07 tg,39,3
+06 abs,0,100
+06 abs,1,78
+06 abs,2,52
+06 abs,3,42
+06 abs,4,38
+06 abs,5,34
+06 abs,6,31
+06 abs,7,29
+06 abs,8,28
+06 abs,9,27
+06 abs,10,26
+06 abs,11,25
+06 abs,12,24
+06 abs,13,23
+06 abs,14,23
+06 abs,15,22
+06 abs,16,22
+06 abs,17,21
+06 abs,18,21
+06 abs,19,20
+06 abs,20,20
+06 abs,21,19
+06 abs,22,19
+06 abs,23,19
+06 abs,24,18
+06 abs,25,18
+06 abs,26,18
+06 abs,27,17
+06 abs,28,17
+06 abs,29,17
+06 abs,30,17
+06 abs,31,16
+06 abs,32,16
+06 abs,33,16
+06 abs,34,16
+06 abs,35,15
+06 abs,36,15
+06 abs,37,14
+06 abs,38,14
+06 abs,39,14
+06 abs,40,13
+06 abs,41,13
+06 abs,42,13
+06 abs,43,12
+06 abs,44,12
+06 abs,45,12
+06 abs,46,11
+06 abs,47,11
+06 abs,48,11
+06 abs,49,10
+06 abs,50,10
+06 abs,51,10
+06 abs,52,10
+06 abs,53,9
+06 abs,54,9
+06 abs,55,9
+06 abs,56,9
+06 abs,57,8
+06 abs,58,8
+06 abs,59,8
+06 abs,60,7
+06 abs,61,7
+06 abs,62,7
+06 abs,63,7
+06 abs,64,7
+06 abs,65,7
+06 abs,66,7
+06 abs,67,6
+06 abs,68,6
+06 abs,69,6
+06 abs,70,6
+06 abs,71,6
+06 abs,72,6
+06 abs,73,6
+06 abs,74,6
+06 abs,75,6
+06 abs,76,5
+06 abs,77,5
+06 abs,78,5
+06 abs,79,4
+06 abs,80,4
+06 abs,81,3
+08 promo,0,100
+08 promo,1,77
+08 promo,2,47
+08 promo,3,39
+08 promo,4,31
+08 promo,5,28
+08 promo,6,25
+08 promo,7,22
+08 promo,8,20
+08 promo,9,17
+08 promo,10,15
+08 promo,11,14
+08 promo,12,12
+08 promo,13,12
+08 promo,14,12
+08 promo,15,11
+08 promo,16,10
+08 promo,17,9
+08 promo,18,9
+08 promo,19,8
+08 promo,20,8
+08 promo,21,7
+08 promo,22,7
+08 promo,23,7
+08 promo,24,6
+08 promo,25,6
+08 promo,26,6
+08 promo,27,5
+08 promo,28,5
+08 promo,29,5
+08 promo,30,5
+08 promo,31,4
+08 promo,32,4
+08 promo,33,4
+08 promo,34,3
+08 promo,35,3
+08 promo,36,3
+08 promo,37,3
+08 promo,38,3
+08 promo,39,2
+13 trig,0,100
+13 trig,1,79
+13 trig,2,50
+13 trig,3,40
+13 trig,4,36
+13 trig,5,34
+13 trig,6,32
+13 trig,7,30
+13 trig,8,29
+13 trig,9,28
+13 trig,10,27
+13 trig,11,27
+13 trig,12,26
+13 trig,13,25
+13 trig,14,25
+13 trig,15,24
+13 trig,16,24
+13 trig,17,23
+13 trig,18,23
+13 trig,19,22
+13 trig,20,22
+13 trig,21,21
+13 trig,22,21
+13 trig,23,20
+13 trig,24,19
+13 trig,25,19
+13 trig,26,18
+13 trig,27,18
+13 trig,28,18
+13 trig,29,17
+13 trig,30,17
+13 trig,31,16
+13 trig,32,16
+13 trig,33,16
+13 trig,34,15
+13 trig,35,15
+13 trig,36,15
+13 trig,37,14
+13 trig,38,14
+13 trig,39,14
+13 trig,40,13
+13 trig,41,13
+13 trig,42,13
+13 trig,43,12
+13 trig,44,12
+13 trig,45,12
+13 trig,46,11
+13 trig,47,11
+13 trig,48,11
+13 trig,49,11
+13 trig,50,11
+13 trig,51,11
+13 trig,52,10
+13 trig,53,10
+13 trig,54,10
+13 trig,55,10
+13 trig,56,10
+13 trig,57,10
+13 trig,58,9
+13 trig,59,9
+13 trig,60,9
+13 trig,61,9
+13 trig,62,9
+13 trig,63,9
+13 trig,64,8
+13 trig,65,8
+13 trig,66,8
+13 trig,67,7
+10 fn,0,100
+10 fn,1,76
+10 fn,2,47
+10 fn,3,37
+10 fn,4,31
+10 fn,5,26
+10 fn,6,24
+10 fn,7,23
+10 fn,8,22
+10 fn,9,21
+10 fn,10,20
+10 fn,11,19
+10 fn,12,18
+10 fn,13,17
+10 fn,14,17
+10 fn,15,16
+10 fn,16,15
+10 fn,17,15
+10 fn,18,14
+10 fn,19,14
+10 fn,20,13
+10 fn,21,12
+10 fn,22,12
+10 fn,23,11
+10 fn,24,11
+10 fn,25,11
+10 fn,26,10
+10 fn,27,10
+10 fn,28,9
+10 fn,29,9
+10 fn,30,9
+10 fn,31,8
+10 fn,32,8
+10 fn,33,8
+10 fn,34,7
+10 fn,35,7
+10 fn,36,7
+10 fn,37,6
+10 fn,38,6
+10 fn,39,6
+10 fn,40,6
+10 fn,41,6
+10 fn,42,5
+10 fn,43,5
+10 fn,44,5
+10 fn,45,5
+10 fn,46,5
+10 fn,47,5
+10 fn,48,4
+10 fn,49,4
+10 fn,50,4
+10 fn,51,4
+10 fn,52,4
+10 fn,53,4
+10 fn,54,4
+10 fn,55,3
+10 fn,56,3
+10 fn,57,3
+10 fn,58,3
+10 fn,59,3
+10 fn,60,3
+10 fn,61,3
+10 fn,62,3
+10 fn,63,3
+10 fn,64,3
+10 fn,65,2
+10 fn,66,2
+10 fn,67,2
+10 fn,68,2
+10 fn,69,2
+10 fn,70,2
+10 fn,71,2
+10 fn,72,1
+10 fn,73,1
+10 fn,74,1
+10 fn,75,1
+10 fn,76,1
+10 fn,77,1
+10 fn,78,1
+10 fn,79,1
+09 diffeq,0,100
+09 diffeq,1,75
+09 diffeq,2,54
+09 diffeq,3,38
+09 diffeq,4,29
+09 diffeq,5,25
+09 diffeq,6,21
+09 diffeq,7,19
+09 diffeq,8,18
+09 diffeq,9,16
+09 diffeq,10,15
+09 diffeq,11,15
+09 diffeq,12,14
+09 diffeq,13,14
+09 diffeq,14,14
+09 diffeq,15,14
+09 diffeq,16,13
+09 diffeq,17,13
+09 diffeq,18,12
+09 diffeq,19,12
+09 diffeq,20,12
+09 diffeq,21,12
+09 diffeq,22,11
+09 diffeq,23,10
+09 diffeq,24,10
+09 diffeq,25,10
+09 diffeq,26,9
+09 diffeq,27,9
+09 diffeq,28,9
+09 diffeq,29,8
+09 diffeq,30,8
+09 diffeq,31,8
+09 diffeq,32,8
+09 diffeq,33,8
+09 diffeq,34,7
+09 diffeq,35,7
+09 diffeq,36,7
+09 diffeq,37,7
+09 diffeq,38,7
+09 diffeq,39,7
+09 diffeq,40,7
+09 diffeq,41,6
+09 diffeq,42,6
+09 diffeq,43,6
+09 diffeq,44,6
+09 diffeq,45,6
+09 diffeq,46,6
+09 diffeq,47,6
+09 diffeq,48,6
+09 diffeq,49,6
+09 diffeq,50,5
+09 diffeq,51,5
+09 diffeq,52,5
+09 diffeq,53,5
+09 diffeq,54,4
+09 diffeq,55,4
+09 diffeq,56,4
+09 diffeq,57,4
+09 diffeq,58,4
+09 diffeq,59,4
+09 diffeq,60,4
+09 diffeq,61,3
+09 diffeq,62,3
+09 diffeq,63,3
+09 diffeq,64,3
+09 diffeq,65,3
+09 diffeq,66,3
+09 diffeq,67,3
+09 diffeq,68,3
+09 diffeq,69,2
+09 diffeq,70,2
+09 diffeq,71,2
+09 diffeq,72,2
+09 diffeq,73,2
+09 diffeq,74,2
+09 diffeq,75,2
+09 diffeq,76,2
+09 diffeq,77,2
+09 diffeq,78,2
+09 diffeq,79,2
+09 diffeq,80,2
+09 diffeq,81,2
+09 diffeq,82,2
+09 diffeq,83,2
+09 diffeq,84,2
+09 diffeq,85,2
+09 diffeq,86,2
+09 diffeq,87,2
+09 diffeq,88,2
+09 diffeq,89,2
+09 diffeq,90,2
+09 diffeq,91,2
+09 diffeq,92,2
+09 diffeq,93,2
+09 diffeq,94,2
+09 diffeq,95,2
+09 diffeq,96,2
+09 diffeq,97,1
+09 diffeq,98,1
+09 diffeq,99,1
+09 diffeq,100,1
+09 diffeq,101,1
+09 diffeq,102,1
+09 diffeq,103,1
+14 calc,0,100
+14 calc,1,78
+14 calc,2,55
+14 calc,3,48
+14 calc,4,38
+14 calc,5,33
+14 calc,6,28
+14 calc,7,25
+14 calc,8,22
+14 calc,9,20
+14 calc,10,18
+14 calc,11,18
+14 calc,12,17
+14 calc,13,15
+14 calc,14,15
+14 calc,15,14
+14 calc,16,14
+14 calc,17,14
+14 calc,18,13
+14 calc,19,13
+14 calc,20,13
+14 calc,21,12
+14 calc,22,12
+14 calc,23,12
+14 calc,24,11
+14 calc,25,11
+14 calc,26,11
+14 calc,27,10
+14 calc,28,10
+14 calc,29,9
+14 calc,30,9
+14 calc,31,9
+14 calc,32,9
+14 calc,33,9
+14 calc,34,8
+14 calc,35,8
+14 calc,36,8
+14 calc,37,8
+14 calc,38,8
+14 calc,39,7
+14 calc,40,7
+14 calc,41,7
+14 calc,42,7
+14 calc,43,7
+14 calc,44,6
+14 calc,45,6
+14 calc,46,6
+14 calc,47,6
+14 calc,48,6
+14 calc,49,6
+14 calc,50,6
+14 calc,51,6
+14 calc,52,6
+14 calc,53,5
+14 calc,54,5
+14 calc,55,5
+14 calc,56,5
+14 calc,57,5
+14 calc,58,5
+14 calc,59,5
+14 calc,60,5
+14 calc,61,5
+14 calc,62,5
+14 calc,63,4
+14 calc,64,4
+14 calc,65,4
+14 calc,66,4
+14 calc,67,4
+14 calc,68,4
+14 calc,69,4
+14 calc,70,4
+14 calc,71,3
+14 calc,72,3
+14 calc,73,3
+14 calc,74,3
+14 calc,75,3
+14 calc,76,3
+14 calc,77,3
+14 calc,78,3
+14 calc,79,3
+14 calc,80,3
+14 calc,81,2
+14 calc,82,2
+14 calc,83,2
+14 calc,84,2
+14 calc,85,2
+14 calc,86,2
+14 calc,87,2
+14 calc,88,2
+14 calc,89,1
+14 calc,90,1
+14 calc,91,1
+14 calc,92,1
+14 calc,93,1
+15 discuss,0,100
+15 discuss,1,74
+15 discuss,2,48
+15 discuss,3,39
+15 discuss,4,32
+15 discuss,5,28
+15 discuss,6,25
+15 discuss,7,22
+15 discuss,8,19
+15 discuss,9,18
+15 discuss,10,16
+15 discuss,11,15
+15 discuss,12,14
+15 discuss,13,14
+15 discuss,14,13
+15 discuss,15,12
+15 discuss,16,12
+15 discuss,17,11
+15 discuss,18,11
+15 discuss,19,10
+15 discuss,20,10
+15 discuss,21,10
+15 discuss,22,10
+15 discuss,23,9
+15 discuss,24,9
+15 discuss,25,9
+15 discuss,26,8
+15 discuss,27,8
+15 discuss,28,8
+15 discuss,29,8
+15 discuss,30,8
+15 discuss,31,8
+15 discuss,32,7
+15 discuss,33,7
+15 discuss,34,7
+15 discuss,35,7
+15 discuss,36,7
+15 discuss,37,6
+15 discuss,38,6
+15 discuss,39,6
+15 discuss,40,6
+15 discuss,41,6
+15 discuss,42,6
+15 discuss,43,5
+15 discuss,44,5
+15 discuss,45,5
+15 discuss,46,5
+15 discuss,47,5
+15 discuss,48,5
+15 discuss,49,5
+15 discuss,50,5
+15 discuss,51,4
+15 discuss,52,4
+15 discuss,53,4
+15 discuss,54,4
+15 discuss,55,4
+15 discuss,56,4
+15 discuss,57,4
+15 discuss,58,4
+15 discuss,59,4
+15 discuss,60,4
+15 discuss,61,4
+15 discuss,62,3
+15 discuss,63,3
+15 discuss,64,3
+15 discuss,65,3
+15 discuss,66,3
+15 discuss,67,3
+15 discuss,68,3
+15 discuss,69,3
+15 discuss,70,3
+15 discuss,71,3
+15 discuss,72,3
+15 discuss,73,3
+15 discuss,74,3
+15 discuss,75,3
+15 discuss,76,3
+15 discuss,77,3
+15 discuss,78,3
+15 discuss,79,3
+15 discuss,80,2
+15 discuss,81,2
+15 discuss,82,2
+15 discuss,83,2
+15 discuss,84,2
+15 discuss,85,2
+15 discuss,86,2
+15 discuss,87,2
+15 discuss,88,2
+15 discuss,89,2
+15 discuss,90,2
+15 discuss,91,2
+15 discuss,92,2
+15 discuss,93,2
+15 discuss,94,2
+15 discuss,95,2
+15 discuss,96,2
+15 discuss,97,2
+15 discuss,98,2
+15 discuss,99,2
+15 discuss,100,2
+15 discuss,101,2
+15 discuss,102,2
+15 discuss,103,2
+15 discuss,104,2
+15 discuss,105,2
+15 discuss,106,2
+15 discuss,107,2
+15 discuss,108,2
+15 discuss,109,2
+15 discuss,110,2
+15 discuss,111,2
+15 discuss,112,2
+15 discuss,113,1
+15 discuss,114,1
+15 discuss,115,1
+15 discuss,116,1
+15 discuss,117,1
+17 ln-sign,0,100
+17 ln-sign,1,76
+17 ln-sign,2,50
+17 ln-sign,3,38
+17 ln-sign,4,33
+17 ln-sign,5,28
+17 ln-sign,6,26
+17 ln-sign,7,23
+17 ln-sign,8,21
+17 ln-sign,9,20
+17 ln-sign,10,18
+17 ln-sign,11,16
+17 ln-sign,12,15
+17 ln-sign,13,15
+17 ln-sign,14,14
+17 ln-sign,15,14
+17 ln-sign,16,14
+17 ln-sign,17,13
+17 ln-sign,18,12
+17 ln-sign,19,12
+17 ln-sign,20,11
+17 ln-sign,21,11
+17 ln-sign,22,11
+17 ln-sign,23,10
+17 ln-sign,24,10
+17 ln-sign,25,10
+17 ln-sign,26,9
+17 ln-sign,27,9
+17 ln-sign,28,9
+17 ln-sign,29,9
+17 ln-sign,30,8
+17 ln-sign,31,7
+17 ln-sign,32,7
+17 ln-sign,33,7
+17 ln-sign,34,7
+17 ln-sign,35,6
+17 ln-sign,36,6
+17 ln-sign,37,6
+17 ln-sign,38,6
+17 ln-sign,39,5
+17 ln-sign,40,5
+17 ln-sign,41,5
+17 ln-sign,42,4
+17 ln-sign,43,4
+17 ln-sign,44,4
+17 ln-sign,45,4
+17 ln-sign,46,3
+17 ln-sign,47,3
+17 ln-sign,48,3
+17 ln-sign,49,3
+17 ln-sign,50,3
+17 ln-sign,51,3
+17 ln-sign,52,3
+17 ln-sign,53,3
+17 ln-sign,54,3
+17 ln-sign,55,2
+17 ln-sign,56,2
+17 ln-sign,57,2
+17 ln-sign,58,1
+17 ln-sign,59,1
+17 ln-sign,60,1
+17 ln-sign,61,1
+17 ln-sign,62,1
+16 suites,0,100
+16 suites,1,73
+16 suites,2,45
+16 suites,3,36
+16 suites,4,31
+16 suites,5,28
+16 suites,6,26
+16 suites,7,24
+16 suites,8,23
+16 suites,9,21
+16 suites,10,20
+16 suites,11,18
+16 suites,12,17
+16 suites,13,17
+16 suites,14,15
+16 suites,15,14
+16 suites,16,14
+16 suites,17,13
+16 suites,18,13
+16 suites,19,11
+16 suites,20,11
+16 suites,21,10
+16 suites,22,10
+16 suites,23,9
+16 suites,24,9
+16 suites,25,9
+16 suites,26,8
+16 suites,27,8
+16 suites,28,7
+16 suites,29,7
+16 suites,30,7
+16 suites,31,6
+16 suites,32,6
+16 suites,33,6
+16 suites,34,6
+16 suites,35,5
+16 suites,36,5
+16 suites,37,5
+16 suites,38,5
+16 suites,39,5
+16 suites,40,5
+16 suites,41,4
+16 suites,42,4
+16 suites,43,4
+16 suites,44,4
+16 suites,45,4
+16 suites,46,4
+16 suites,47,4
+16 suites,48,3
+16 suites,49,3
+16 suites,50,3
+16 suites,51,3
+16 suites,52,3
+16 suites,53,3
+16 suites,54,3
+16 suites,55,3
+16 suites,56,3
+16 suites,57,3
+16 suites,58,3
+16 suites,59,2
+16 suites,60,2
+16 suites,61,2
+16 suites,62,2
+16 suites,63,2
+16 suites,64,2
+16 suites,65,2
+16 suites,66,2
+16 suites,67,2
+16 suites,68,2
+16 suites,69,2
+16 suites,70,2
+16 suites,71,2
+16 suites,72,2
+16 suites,73,2
+16 suites,74,2
+16 suites,75,2
+16 suites,76,2
+16 suites,77,2
+16 suites,78,2
+16 suites,79,2
+16 suites,80,2
+16 suites,81,2
+16 suites,82,2
+16 suites,83,1
+16 suites,84,1
+16 suites,85,1
+16 suites,86,1
+16 suites,87,1
+16 suites,88,1
+16 suites,89,1
+16 suites,90,1
+16 suites,91,1
+16 suites,92,1
+16 suites,93,1
+16 suites,94,1
+16 suites,95,1
+18 tangent,0,100
+18 tangent,1,80
+18 tangent,2,49
+18 tangent,3,39
+18 tangent,4,36
+18 tangent,5,31
+18 tangent,6,29
+18 tangent,7,26
+18 tangent,8,25
+18 tangent,9,23
+18 tangent,10,21
+18 tangent,11,20
+18 tangent,12,19
+18 tangent,13,18
+18 tangent,14,17
+18 tangent,15,16
+18 tangent,16,15
+18 tangent,17,14
+18 tangent,18,14
+18 tangent,19,13
+18 tangent,20,13
+18 tangent,21,12
+18 tangent,22,12
+18 tangent,23,11
+18 tangent,24,11
+18 tangent,25,10
+18 tangent,26,10
+18 tangent,27,10
+18 tangent,28,10
+18 tangent,29,10
+18 tangent,30,9
+18 tangent,31,9
+18 tangent,32,9
+18 tangent,33,8
+18 tangent,34,8
+18 tangent,35,8
+18 tangent,36,7
+18 tangent,37,7
+18 tangent,38,7
+18 tangent,39,7
+18 tangent,40,7
+18 tangent,41,7
+18 tangent,42,7
+18 tangent,43,6
+18 tangent,44,6
+18 tangent,45,6
+18 tangent,46,6
+18 tangent,47,6
+18 tangent,48,5
+18 tangent,49,5
+18 tangent,50,5
+18 tangent,51,5
+18 tangent,52,5
+18 tangent,53,4
+18 tangent,54,4
+18 tangent,55,4
+18 tangent,56,4
+18 tangent,57,3
+18 tangent,58,3
+18 tangent,59,3
+18 tangent,60,3
+18 tangent,61,3
+18 tangent,62,3
+18 tangent,63,3
+18 tangent,64,3
+func_l1,0,100
+func_l1,1,73
+func_l1,2,50
+func_l1,3,43
+func_l1,4,38
+func_l1,5,35
+func_l1,6,32
+func_l1,7,30
+func_l1,8,27
+func_l1,9,24
+func_l1,10,23
+func_l1,11,21
+func_l1,12,19
+func_l1,13,18
+func_l1,14,17
+func_l1,15,16
+func_l1,16,15
+func_l1,17,14
+func_l1,18,14
+func_l1,19,13
+func_l1,20,13
+func_l1,21,13
+func_l1,22,12
+func_l1,23,12
+func_l1,24,11
+func_l1,25,11
+func_l1,26,10
+func_l1,27,10
+func_l1,28,10
+func_l1,29,9
+func_l1,30,9
+func_l1,31,9
+func_l1,32,8
+func_l1,33,8
+func_l1,34,8
+func_l1,35,7
+func_l1,36,7
+func_l1,37,7
+func_l1,38,6
+func_l1,39,6
+func_l1,40,6
+func_l1,41,6
+func_l1,42,6
+func_l1,43,5
+func_l1,44,5
+func_l1,45,5
+func_l1,46,5
+func_l1,47,5
+func_l1,48,4
+func_l1,49,4
+func_l1,50,4
+func_l1,51,4
+func_l1,52,4
+func_l1,53,3
+func_l1,54,3
+func_l1,55,3
+func_l1,56,3
+func_l1,57,3
+func_l1,58,3
+func_l1,59,3
+func_l1,60,3
+func_l1,61,3
+func_l1,62,3
+func_l1,63,3
+func_l1,64,2
+func_l1,65,2
+func_l1,66,2
+func_l1,67,2
+func_l1,68,2
+func_l1,69,2
+func_l1,70,2
+func_l1,71,2
+func_l1,72,2
+func_l1,73,2
+func_l1,74,2
+func_l1,75,1
+func_l1,76,1
+func_l1,77,1
+func_l1,78,1
+func_l1,79,1
+func_l1,80,1
+func_l1,81,1
+func_l1,82,1
+func_l1,83,1
+func_l1,84,1
+func_l1,85,1
+func_l1,86,1
+func_l1,87,1
+func_l1,88,1
+func_l1,89,1
+func_l1,90,1
+func_l1,91,1
+func_l1,92,1
+func_l1,93,1
+func_l1,94,1
+func_l1,95,1
+func_l1,96,1
+func_l1,97,1
+func_l1,98,1
+func_l1,99,0
+func_l1,100,0
+func_l1,101,0
+func_l1,102,0
+func_l2,0,100
+func_l2,1,73
+func_l2,2,47
+func_l2,3,39
+func_l2,4,33
+func_l2,5,30
+func_l2,6,28
+func_l2,7,26
+func_l2,8,25
+func_l2,9,24
+func_l2,10,23
+func_l2,11,22
+func_l2,12,22
+func_l2,13,21
+func_l2,14,19
+func_l2,15,18
+func_l2,16,17
+func_l2,17,17
+func_l2,18,16
+func_l2,19,15
+func_l2,20,14
+func_l2,21,14
+func_l2,22,13
+func_l2,23,13
+func_l2,24,12
+func_l2,25,12
+func_l2,26,11
+func_l2,27,11
+func_l2,28,11
+func_l2,29,10
+func_l2,30,10
+func_l2,31,9
+func_l2,32,9
+func_l2,33,8
+func_l2,34,7
+func_l2,35,7
+func_l2,36,7
+func_l2,37,6
+func_l2,38,6
+func_l2,39,6
+func_l2,40,6
+func_l2,41,5
+func_l2,42,5
+func_l2,43,5
+func_l2,44,5
+func_l2,45,5
+func_l2,46,5
+func_l2,47,5
+func_l2,48,4
+func_l2,49,4
+func_l2,50,4
+func_l2,51,4
+func_l2,52,4
+func_l2,53,4
+func_l2,54,3
+func_l2,55,3
+func_l2,56,3
+func_l2,57,3
+func_l2,58,3
+func_l2,59,3
+func_l2,60,3
+func_l2,61,3
+func_l2,62,3
+func_l2,63,2
+func_l2,64,2
+func_l2,65,2
+func_l2,66,2
+func_l2,67,2
+func_l2,68,2
+func_l2,69,2
+func_l2,70,2
+func_l2,71,2
+func_l2,72,2
+func_l2,73,1
+func_l2,74,1
+func_l2,75,1
+func_l2,76,1
+func_l2,77,1
+func_l2,78,1
+func_l2,79,1
+func_l2,80,1
+func_l2,81,1
+func_l2,82,1
+func_l2,83,1
+func_l2,84,1
+func_l2,85,1
+func_l2,86,1
+func_l2,87,1
+func_l2,88,1
+func_l2,89,1
+func_l2,90,0
+func_l2,91,0
+func_l4,0,100
+func_l4,1,79
+func_l4,2,50
+func_l4,3,41
+func_l4,4,35
+func_l4,5,32
+func_l4,6,29
+func_l4,7,27
+func_l4,8,26
+func_l4,9,25
+func_l4,10,23
+func_l4,11,21
+func_l4,12,20
+func_l4,13,19
+func_l4,14,18
+func_l4,15,17
+func_l4,16,16
+func_l4,17,15
+func_l4,18,15
+func_l4,19,14
+func_l4,20,14
+func_l4,21,13
+func_l4,22,13
+func_l4,23,12
+func_l4,24,12
+func_l4,25,11
+func_l4,26,11
+func_l4,27,10
+func_l4,28,10
+func_l4,29,10
+func_l4,30,9
+func_l4,31,9
+func_l4,32,9
+func_l4,33,9
+func_l4,34,8
+func_l4,35,8
+func_l4,36,8
+func_l4,37,8
+func_l4,38,8
+func_l4,39,7
+func_l4,40,7
+func_l4,41,7
+func_l4,42,7
+func_l4,43,7
+func_l4,44,7
+func_l4,45,6
+func_l4,46,6
+func_l4,47,6
+func_l4,48,6
+func_l4,49,6
+func_l4,50,5
+func_l4,51,5
+func_l4,52,5
+func_l4,53,5
+func_l4,54,5
+func_l4,55,5
+func_l4,56,5
+func_l4,57,4
+func_l4,58,4
+func_l4,59,4
+func_l4,60,4
+func_l4,61,4
+func_l4,62,4
+func_l4,63,4
+func_l4,64,4
+func_l4,65,4
+func_l4,66,4
+func_l4,67,4
+func_l4,68,3
+func_l4,69,3
+func_l4,70,3
+func_l4,71,3
+func_l4,72,3
+func_l4,73,3
+func_l4,74,3
+func_l4,75,3
+func_l4,76,3
+func_l4,77,3
+func_l4,78,3
+func_l4,79,3
+func_l4,80,3
+func_l4,81,3
+func_l4,82,3
+func_l4,83,3
+func_l4,84,2
+func_l4,85,2
+func_l4,86,2
+func_l4,87,2
+func_l4,88,2
+func_l4,89,2
+func_l4,90,2
+func_l4,91,2
+func_l4,92,2
+func_l4,93,2
+func_l4,94,2
+func_l4,95,2
+func_l4,96,2
+func_l4,97,2
+func_l4,98,2
+func_l4,99,2
+func_l4,100,2
+func_l4,101,2
+func_l4,102,2
+func_l4,103,1
+func_l4,104,1
+func_l4,105,1
+func_l4,106,1
+func_l3,0,100
+func_l3,1,75
+func_l3,2,51
+func_l3,3,43
+func_l3,4,38
+func_l3,5,35
+func_l3,6,33
+func_l3,7,32
+func_l3,8,30
+func_l3,9,29
+func_l3,10,28
+func_l3,11,26
+func_l3,12,25
+func_l3,13,24
+func_l3,14,23
+func_l3,15,22
+func_l3,16,20
+func_l3,17,19
+func_l3,18,19
+func_l3,19,18
+func_l3,20,17
+func_l3,21,16
+func_l3,22,16
+func_l3,23,15
+func_l3,24,15
+func_l3,25,14
+func_l3,26,14
+func_l3,27,14
+func_l3,28,13
+func_l3,29,13
+func_l3,30,13
+func_l3,31,12
+func_l3,32,12
+func_l3,33,11
+func_l3,34,11
+func_l3,35,11
+func_l3,36,11
+func_l3,37,10
+func_l3,38,10
+func_l3,39,10
+func_l3,40,10
+func_l3,41,10
+func_l3,42,10
+func_l3,43,9
+func_l3,44,9
+func_l3,45,9
+func_l3,46,9
+func_l3,47,8
+func_l3,48,8
+func_l3,49,8
+func_l3,50,8
+func_l3,51,8
+func_l3,52,8
+func_l3,53,7
+func_l3,54,7
+func_l3,55,7
+func_l3,56,7
+func_l3,57,7
+func_l3,58,6
+func_l3,59,6
+func_l3,60,6
+func_l3,61,6
+func_l3,62,6
+func_l3,63,6
+func_l3,64,6
+func_l3,65,6
+func_l3,66,6
+func_l3,67,6
+func_l3,68,6
+func_l3,69,5
+func_l3,70,5
+func_l3,71,5
+func_l3,72,5
+func_l3,73,5
+func_l3,74,5
+func_l3,75,5
+func_l3,76,5
+func_l3,77,4
+func_l3,78,4
+func_l3,79,4
+func_l3,80,4
+func_l3,81,4
+func_l3,82,4
+func_l3,83,4
+func_l3,84,4
+func_l3,85,4
+func_l3,86,4
+func_l3,87,4
+func_l3,88,3
+func_l3,89,3
+func_l3,90,3
+func_l3,91,3
+func_l3,92,2
+func_l3,93,2
+func_l3,94,1
+func_l3,95,1
+func_l3,96,1
+promo21/19,0,100
+promo21/19,1,69
+promo21/19,2,40
+promo21/19,3,31
+promo21/19,4,25
+promo21/19,5,22
+promo21/19,6,19
+promo21/19,7,17
+promo21/19,8,15
+promo21/19,9,13
+promo21/19,10,12
+promo21/19,11,12
+promo21/19,12,10
+promo21/19,13,9
+promo21/19,14,9
+promo21/19,15,9
+promo21/19,16,8
+promo21/19,17,8
+promo21/19,18,8
+promo21/19,19,7
+promo21/19,20,7
+promo21/19,21,7
+promo21/19,22,7
+promo21/19,23,6
+promo21/19,24,5
+promo21/19,25,5
+promo21/19,26,5
+promo21/19,27,5
+promo21/19,28,5
+promo21/19,29,4
+promo21/19,30,4
+promo21/19,31,4
+promo21/19,32,4
+promo21/19,33,4
+promo21/19,34,4
+promo21/19,35,4
+promo21/19,36,4
+promo21/19,37,4
+promo21/19,38,4
+promo21/19,39,3
+promo21/19,40,3
+promo21/19,41,3
+promo21/19,42,3
+promo21/19,43,3
+promo21/19,44,3
+promo21/19,45,2
+promo21/19,46,2
+promo21/19,47,2
+promo21/19,48,2
+promo21/19,49,2
+promo21/19,50,2
+promo21/19,51,2
+promo21/19,52,2
+promo21/19,53,2
+promo21/19,54,2
+promo21/19,55,2
+promo21/19,56,2
+promo21/19,57,2
+promo21/19,58,2
+func_l5,0,100
+func_l5,1,72
+func_l5,2,47
+func_l5,3,40
+func_l5,4,33
+func_l5,5,29
+func_l5,6,25
+func_l5,7,22
+func_l5,8,20
+func_l5,9,18
+func_l5,10,17
+func_l5,11,16
+func_l5,12,15
+func_l5,13,15
+func_l5,14,14
+func_l5,15,13
+func_l5,16,13
+func_l5,17,12
+func_l5,18,12
+func_l5,19,11
+func_l5,20,11
+func_l5,21,10
+func_l5,22,10
+func_l5,23,10
+func_l5,24,9
+func_l5,25,9
+func_l5,26,8
+func_l5,27,8
+func_l5,28,8
+func_l5,29,7
+func_l5,30,7
+func_l5,31,7
+func_l5,32,7
+func_l5,33,6
+func_l5,34,6
+func_l5,35,6
+func_l5,36,6
+func_l5,37,5
+func_l5,38,5
+func_l5,39,5
+func_l5,40,5
+func_l5,41,5
+func_l5,42,5
+func_l5,43,5
+func_l5,44,5
+func_l5,45,5
+func_l5,46,4
+func_l5,47,4
+func_l5,48,4
+func_l5,49,4
+func_l5,50,4
+func_l5,51,4
+func_l5,52,4
+func_l5,53,4
+func_l5,54,4
+func_l5,55,4
+func_l5,56,4
+func_l5,57,4
+func_l5,58,3
+func_l5,59,3
+func_l5,60,3
+func_l5,61,3
+func_l5,62,3
+func_l5,63,3
+func_l5,64,3
+func_l5,65,3
+func_l5,66,3
+func_l5,67,3
+func_l5,68,3
+func_l5,69,3
+func_l5,70,3
+func_l5,71,3
+func_l5,72,3
+func_l5,73,3
+func_l5,74,2
+func_l5,75,2
+func_l5,76,2
+func_l5,77,2
+func_l5,78,2
+func_l5,79,2
+func_l5,80,2
+func_l5,81,2
+func_l5,82,2
+func_l5,83,2
+func_l5,84,2
+func_l5,85,2
+func_l5,86,2
+func_l5,87,2
+func_l5,88,2
+func_l5,89,2
+func_l5,90,2
+func_l5,91,2
+func_l5,92,1
+func_l5,93,1
+func_l5,94,1
+func_l5,95,1
+func_l5,96,1
+func_l5,97,1
+func_l5,98,1
+func_l5,99,1
+func_l5,100,1
+func_l5,101,1
+func_l5,102,1
+func_l5,103,1
+func_l5,104,1
+func_l5,105,1
+func_l5,106,1
+func_l5,107,1
+func_l5,108,1
+func_l5,109,1
+func_l5,110,1
+func_l5,111,1
+func_l5,112,0
+func_l5,113,0
+20 fraction,0,100
+20 fraction,1,75
+20 fraction,2,44
+20 fraction,3,34
+20 fraction,4,29
+20 fraction,5,25
+20 fraction,6,24
+20 fraction,7,23
+20 fraction,8,21
+20 fraction,9,19
+20 fraction,10,19
+20 fraction,11,18
+20 fraction,12,16
+20 fraction,13,16
+20 fraction,14,15
+20 fraction,15,12
+20 fraction,16,12
+20 fraction,17,12
+20 fraction,18,11
+20 fraction,19,10
+20 fraction,20,10
+20 fraction,21,9
+20 fraction,22,9
+20 fraction,23,9
+20 fraction,24,9
+20 fraction,25,9
+20 fraction,26,8
+20 fraction,27,7
+20 fraction,28,7
+20 fraction,29,7
+20 fraction,30,6
+20 fraction,31,6
+20 fraction,32,5
+20 fraction,33,5
+20 fraction,34,5
+20 fraction,35,4
+20 fraction,36,4
+20 fraction,37,4
+20 fraction,38,3
+20 fraction,39,3
+20 fraction,40,3
+20 fraction,41,3
+20 fraction,42,3
+20 fraction,43,2
+20 fraction,44,2
+20 fraction,45,2
+20 fraction,46,2
+20 fraction,47,2
+20 fraction,48,2
+20 fraction,49,2
+20 fraction,50,2
+20 fraction,51,2
+20 fraction,52,2
+20 fraction,53,2
+20 fraction,54,2
+20 fraction,55,2
+20 fraction,56,2
+20 fraction,57,2
+20 fraction,58,2
+20 fraction,59,1
+20 fraction,60,1
+20 fraction,61,1
+20 fraction,62,1
+20 fraction,63,1
+20 fraction,64,1
+20 fraction,65,1
+20 fraction,66,1
+20 fraction,67,1
+20 fraction,68,1
+20 fraction,69,1
+20 fraction,70,1
+20 fraction,71,1
+20 fraction,72,1
+20 fraction,73,1
+20 fraction,74,1
+20 fraction,75,1
+20 fraction,76,0
+20 fraction,77,0
+20 fraction,78,0
+20 fraction,79,0
+20 fraction,80,0
+20 fraction,81,0
+20 fraction,82,0
+20 fraction,83,0
+20 fraction,84,0
+20 fraction,85,0
+20 fraction,86,0
+20 fraction,87,0
+20 fraction,88,0
+20 fraction,89,0
+20 fraction,90,0
+20 fraction,91,0
+seq_l1,0,100
+seq_l1,1,70
+seq_l1,2,52
+seq_l1,3,46
+seq_l1,4,42
+seq_l1,5,38
+seq_l1,6,34
+seq_l1,7,32
+seq_l1,8,30
+seq_l1,9,29
+seq_l1,10,28
+seq_l1,11,27
+seq_l1,12,26
+seq_l1,13,25
+seq_l1,14,22
+seq_l1,15,19
+seq_l1,16,17
+seq_l1,17,16
+seq_l1,18,16
+seq_l1,19,15
+seq_l1,20,14
+seq_l1,21,13
+seq_l1,22,13
+seq_l1,23,12
+seq_l1,24,11
+seq_l1,25,11
+seq_l1,26,11
+seq_l1,27,10
+seq_l1,28,10
+seq_l1,29,9
+seq_l1,30,9
+seq_l1,31,9
+seq_l1,32,8
+seq_l1,33,8
+seq_l1,34,8
+seq_l1,35,7
+seq_l1,36,7
+seq_l1,37,7
+seq_l1,38,7
+seq_l1,39,6
+seq_l1,40,6
+seq_l1,41,6
+seq_l1,42,6
+seq_l1,43,6
+seq_l1,44,6
+seq_l1,45,5
+seq_l1,46,5
+seq_l1,47,5
+seq_l1,48,5
+seq_l1,49,5
+seq_l1,50,5
+seq_l1,51,5
+seq_l1,52,5
+seq_l1,53,4
+seq_l1,54,4
+seq_l1,55,4
+seq_l1,56,4
+seq_l1,57,4
+seq_l1,58,4
+seq_l1,59,4
+seq_l1,60,3
+seq_l1,61,3
+seq_l1,62,3
+seq_l1,63,3
+seq_l1,64,3
+seq_l1,65,3
+seq_l1,66,2
+seq_l1,67,2
+seq_l1,68,2
+seq_l1,69,2
+seq_l1,70,2
+seq_l1,71,2
+seq_l1,72,2
+seq_l1,73,2
+seq_l1,74,2
+seq_l1,75,2
+seq_l1,76,2
+seq_l1,77,2
+seq_l1,78,2
+seq_l1,79,1
+seq_l1,80,1
+seq_l1,81,1
+seq_l1,82,1
+seq_l1,83,1
+seq_l1,84,1
+seq_l1,85,1
+seq_l1,86,1
+seq_l1,87,1
+seq_l1,88,1
+seq_l1,89,1
+seq_l1,90,1
+seq_l1,91,1
+seq_l1,92,1
+seq_l1,93,1
+seq_l1,94,1
+seq_l1,95,1
+seq_l1,96,1
+seq_l1,97,1
+seq_l1,98,1
+seq_l1,99,1
+seq_l1,100,0
+seq_l1,101,0
+seq_l1,102,0
+seq_l1,103,0
+seq_l1,104,0
+seq_l1,105,0
+seq_l2,0,100
+seq_l2,1,76
+seq_l2,2,58
+seq_l2,3,46
+seq_l2,4,38
+seq_l2,5,33
+seq_l2,6,31
+seq_l2,7,29
+seq_l2,8,29
+seq_l2,9,28
+seq_l2,10,27
+seq_l2,11,26
+seq_l2,12,26
+seq_l2,13,25
+seq_l2,14,24
+seq_l2,15,24
+seq_l2,16,23
+seq_l2,17,22
+seq_l2,18,22
+seq_l2,19,21
+seq_l2,20,20
+seq_l2,21,20
+seq_l2,22,20
+seq_l2,23,19
+seq_l2,24,19
+seq_l2,25,18
+seq_l2,26,18
+seq_l2,27,17
+seq_l2,28,16
+seq_l2,29,16
+seq_l2,30,15
+seq_l2,31,15
+seq_l2,32,15
+seq_l2,33,14
+seq_l2,34,14
+seq_l2,35,14
+seq_l2,36,13
+seq_l2,37,13
+seq_l2,38,12
+seq_l2,39,12
+seq_l2,40,11
+seq_l2,41,11
+seq_l2,42,11
+seq_l2,43,10
+seq_l2,44,10
+seq_l2,45,10
+seq_l2,46,10
+seq_l2,47,9
+seq_l2,48,9
+seq_l2,49,9
+seq_l2,50,9
+seq_l2,51,9
+seq_l2,52,9
+seq_l2,53,8
+seq_l2,54,8
+seq_l2,55,8
+seq_l2,56,8
+seq_l2,57,8
+seq_l2,58,7
+seq_l2,59,7
+seq_l2,60,6
+seq_l2,61,6
+seq_l2,62,6
+seq_l2,63,5
+seq_l2,64,5
+seq_l2,65,4
+seq_l2,66,4
+seq_l2,67,4
+seq_l2,68,4
+seq_l2,69,4
+seq_l2,70,4
+seq_l2,71,4
+seq_l2,72,4
+seq_l2,73,3
+seq_l2,74,3
+seq_l2,75,3
+seq_l2,76,3
+seq_l2,77,3
+seq_l2,78,3
+seq_l2,79,3
+seq_l2,80,3
+seq_l2,81,3
+seq_l2,82,3
+seq_l2,83,3
+seq_l2,84,3
+seq_l2,85,3
+seq_l2,86,2
+seq_l2,87,2
+seq_l2,88,2
+seq_l2,89,2
+seq_l2,90,2
+seq_l2,91,2
+seq_l2,92,2
+seq_l2,93,2
+seq_l2,94,2
+seq_l2,95,2
+seq_l2,96,2
+seq_l2,97,2
+seq_l2,98,2
+seq_l2,99,2
+seq_l2,100,2
+seq_l2,101,2
+seq_l2,102,2
+seq_l2,103,2
+seq_l2,104,2
+seq_l2,105,1
+seq_l2,106,1
+seq_l2,107,1
+seq_l2,108,1
+seq_l2,109,1
+seq_l2,110,1
+seq_l2,111,1
+seq_l2,112,1
+seq_l2,113,1
+seq_l2,114,1
+seq_l2,115,1
+seq_l2,116,1
+seq_l2,117,1
+seq_l2,118,1
+seq_l2,119,1
+seq_l2,120,0
+seq_l2,121,0
+seq_l2,122,0
+seq_l2,123,0
+seq_l2,124,0
+seq_l2,125,0
+seq_l2,126,0
+seq_l2,127,0
+seq_l2,128,0
+seq_l2,129,0
+seq_l2,130,0
+seq_l2,131,0
+seq_l2,132,0
+seq_l2,133,0
+seq_l2,134,0
+seq_l2,135,0
+seq_l3,0,100
+seq_l3,1,72
+seq_l3,2,49
+seq_l3,3,38
+seq_l3,4,32
+seq_l3,5,30
+seq_l3,6,28
+seq_l3,7,27
+seq_l3,8,25
+seq_l3,9,24
+seq_l3,10,22
+seq_l3,11,21
+seq_l3,12,20
+seq_l3,13,20
+seq_l3,14,19
+seq_l3,15,18
+seq_l3,16,17
+seq_l3,17,17
+seq_l3,18,16
+seq_l3,19,16
+seq_l3,20,16
+seq_l3,21,16
+seq_l3,22,15
+seq_l3,23,15
+seq_l3,24,14
+seq_l3,25,14
+seq_l3,26,13
+seq_l3,27,13
+seq_l3,28,13
+seq_l3,29,13
+seq_l3,30,12
+seq_l3,31,12
+seq_l3,32,12
+seq_l3,33,12
+seq_l3,34,11
+seq_l3,35,11
+seq_l3,36,10
+seq_l3,37,10
+seq_l3,38,10
+seq_l3,39,10
+seq_l3,40,10
+seq_l3,41,9
+seq_l3,42,9
+seq_l3,43,9
+seq_l3,44,9
+seq_l3,45,9
+seq_l3,46,8
+seq_l3,47,8
+seq_l3,48,8
+seq_l3,49,8
+seq_l3,50,8
+seq_l3,51,8
+seq_l3,52,8
+seq_l3,53,8
+seq_l3,54,8
+seq_l3,55,7
+seq_l3,56,7
+seq_l3,57,7
+seq_l3,58,7
+seq_l3,59,7
+seq_l3,60,6
+seq_l3,61,6
+seq_l3,62,6
+seq_l3,63,6
+seq_l3,64,6
+seq_l3,65,6
+seq_l3,66,5
+seq_l3,67,5
+seq_l3,68,5
+seq_l3,69,5
+seq_l3,70,5
+seq_l3,71,5
+seq_l3,72,4
+seq_l3,73,4
+seq_l3,74,4
+seq_l3,75,4
+seq_l3,76,4
+seq_l3,77,4
+seq_l3,78,4
+seq_l3,79,4
+seq_l3,80,3
+seq_l3,81,3
+seq_l3,82,3
+seq_l3,83,3
+seq_l3,84,3
+seq_l3,85,3
+seq_l3,86,3
+seq_l3,87,3
+seq_l3,88,3
+seq_l3,89,3
+seq_l3,90,3
+seq_l3,91,3
+seq_l3,92,3
+seq_l3,93,2
+seq_l3,94,2
+seq_l3,95,2
+seq_l3,96,2
+seq_l3,97,2
+seq_l3,98,2
+seq_l3,99,2
+seq_l3,100,2
+seq_l3,101,2
+seq_l3,102,2
+seq_l3,103,2
+seq_l3,104,2
+seq_l3,105,2
+seq_l3,106,2
+seq_l3,107,2
+seq_l3,108,2
+seq_l3,109,2
+seq_l3,110,2
+seq_l3,111,2
+seq_l3,112,2
+seq_l3,113,2
+seq_l3,114,1
+seq_l3,115,1
+seq_l3,116,1
+seq_l3,117,1
+seq_l3,118,1
+seq_l3,119,1
+seq_l3,120,1
+seq_l3,121,1
+seq_l3,122,1
+seq_l3,123,1
+seq_l3,124,1
+seq_l3,125,1
+seq_l3,126,1
+seq_l3,127,1
+seq_l3,128,1
+seq_l3,129,1
+seq_l3,130,1
+seq_l4,0,100
+seq_l4,1,72
+seq_l4,2,51
+seq_l4,3,43
+seq_l4,4,36
+seq_l4,5,32
+seq_l4,6,29
+seq_l4,7,26
+seq_l4,8,24
+seq_l4,9,24
+seq_l4,10,22
+seq_l4,11,21
+seq_l4,12,21
+seq_l4,13,20
+seq_l4,14,19
+seq_l4,15,17
+seq_l4,16,16
+seq_l4,17,14
+seq_l4,18,13
+seq_l4,19,12
+seq_l4,20,12
+seq_l4,21,12
+seq_l4,22,12
+seq_l4,23,11
+seq_l4,24,11
+seq_l4,25,10
+seq_l4,26,10
+seq_l4,27,10
+seq_l4,28,10
+seq_l4,29,9
+seq_l4,30,9
+seq_l4,31,9
+seq_l4,32,9
+seq_l4,33,9
+seq_l4,34,8
+seq_l4,35,8
+seq_l4,36,8
+seq_l4,37,7
+seq_l4,38,6
+seq_l4,39,6
+seq_l4,40,6
+seq_l4,41,6
+seq_l4,42,6
+seq_l4,43,6
+seq_l4,44,6
+seq_l4,45,5
+seq_l4,46,5
+seq_l4,47,5
+seq_l4,48,5
+seq_l4,49,4
+seq_l4,50,4
+seq_l4,51,4
+seq_l4,52,4
+seq_l4,53,4
+seq_l4,54,4
+seq_l4,55,4
+seq_l4,56,4
+seq_l4,57,4
+seq_l4,58,3
+seq_l4,59,3
+seq_l4,60,3
+seq_l4,61,2
+seq_l4,62,2
+seq_l4,63,2
+seq_l4,64,2
+seq_l4,65,2
+seq_l4,66,2
+seq_l4,67,2
+seq_l4,68,2
+seq_l4,69,2
+seq_l4,70,2
+seq_l4,71,2
+seq_l4,72,2
+seq_l4,73,2
+seq_l4,74,2
+seq_l4,75,2
+seq_l4,76,2
+seq_l4,77,2
+seq_l4,78,2
+seq_l4,79,2
+seq_l4,80,2
+seq_l4,81,2
+seq_l4,82,2
+seq_l4,83,2
+seq_l4,84,2
+seq_l4,85,2
+seq_l4,86,2
+seq_l4,87,1
+seq_l4,88,1
+seq_l4,89,1
+seq_l4,90,1
+seq_l4,91,1
+seq_l4,92,1
+seq_l4,93,1
+seq_l4,94,1
+seq_l4,95,1
+seq_l4,96,1
+seq_l4,97,1
+seq_l4,98,1
+seq_l4,99,1
+seq_l4,100,1
+seq_l4,101,1
+seq_l4,102,1
+seq_l4,103,1
+seq_l4,104,1
+seq_l4,105,1
+seq_l4,106,1
+seq_l4,107,1
+seq_l4,108,1
+seq_l4,109,1
+seq_l4,110,1
+seq_l4,111,1
+seq_l4,112,1
+seq_l4,113,0
+seq_l4,114,0
+seq_l4,115,0
+seq_l4,116,0
+seq_l4,117,0
+seq_l4,118,0
+seq_l4,119,0
+seq_l5,0,100
+seq_l5,1,70
+seq_l5,2,47
+seq_l5,3,37
+seq_l5,4,27
+seq_l5,5,23
+seq_l5,6,20
+seq_l5,7,19
+seq_l5,8,18
+seq_l5,9,16
+seq_l5,10,14
+seq_l5,11,13
+seq_l5,12,12
+seq_l5,13,11
+seq_l5,14,11
+seq_l5,15,10
+seq_l5,16,8
+seq_l5,17,8
+seq_l5,18,7
+seq_l5,19,7
+seq_l5,20,7
+seq_l5,21,7
+seq_l5,22,6
+seq_l5,23,6
+seq_l5,24,6
+seq_l5,25,6
+seq_l5,26,5
+seq_l5,27,5
+seq_l5,28,5
+seq_l5,29,5
+seq_l5,30,5
+seq_l5,31,5
+seq_l5,32,5
+seq_l5,33,5
+seq_l5,34,5
+seq_l5,35,5
+seq_l5,36,5
+seq_l5,37,4
+seq_l5,38,4
+seq_l5,39,4
+seq_l5,40,4
+seq_l5,41,4
+seq_l5,42,4
+seq_l5,43,4
+seq_l5,44,3
+seq_l5,45,3
+seq_l5,46,3
+seq_l5,47,3
+seq_l5,48,3
+seq_l5,49,3
+seq_l5,50,3
+seq_l5,51,2
+seq_l5,52,2
+seq_l5,53,2
+seq_l5,54,2
+seq_l5,55,2
+seq_l5,56,2
+seq_l5,57,2
+seq_l5,58,2
+seq_l5,59,2
+seq_l5,60,2
+seq_l5,61,2
+seq_l5,62,2
+seq_l5,63,2
+seq_l5,64,2
+seq_l5,65,2
+seq_l5,66,2
+seq_l5,67,2
+seq_l5,68,2
+seq_l5,69,2
+seq_l5,70,2
+seq_l5,71,2
+seq_l5,72,1
+seq_l5,73,1
+seq_l5,74,1
+seq_l5,75,1
+seq_l5,76,1
+seq_l5,77,1
+seq_l5,78,1
+seq_l5,79,1
+seq_l5,80,1
+seq_l5,81,1
+seq_l5,82,1
+seq_l5,83,1
+seq_l5,84,1
+seq_l5,85,1
+seq_l5,86,1
+seq_l5,87,1
+seq_l5,88,1
+seq_l5,89,1
+seq_l5,90,1
+seq_l5,91,1
+seq_l5,92,1
+seq_l5,93,1
+seq_l5,94,1
+seq_l5,95,1
+seq_l5,96,1
+seq_l5,97,1
+seq_l5,98,1
+seq_l5,99,1
+seq_l5,100,1
+seq_l5,101,1
+seq_l5,102,1
+seq_l5,103,1
+seq_l5,104,1
+seq_l5,105,1
+seq_l5,106,1
+seq_l5,107,1
+seq_l5,108,1
+seq_l5,109,0
+seq_l5,110,0
+seq_l5,111,0
+seq_l5,112,0
+seq_l5,113,0
+seq_l5,114,0
+seq_l5,115,0
+seq_l5,116,0
+seq_l5,117,0
+seq_l7,0,100
+seq_l7,1,91
+seq_l7,2,47
+seq_l7,3,44
+seq_l7,4,44
+seq_l7,5,38
+seq_l7,6,25
+seq_l7,7,19
+seq_l7,8,16
+seq_l7,9,16
+seq_l7,10,16
+seq_l7,11,16
+seq_l7,12,16
+seq_l7,13,16
+seq_l7,14,16
+seq_l7,15,16
+seq_l7,16,16
+seq_l7,17,16
+seq_l7,18,16
+seq_l7,19,16
+seq_l7,20,13
+seq_l7,21,9
+seq_l7,22,9
+seq_l7,23,6
+seq_l7,24,6
+seq_l7,25,6
+seq_l7,26,6
+seq_l7,27,6
+seq_l7,28,6
+seq_l7,29,6
+seq_l7,30,6
+seq_l7,31,6
+seq_l7,32,6
+seq_l7,33,6
+seq_l7,34,6
+seq_l7,35,6
+seq_l7,36,6
+seq_l7,37,6
+seq_l7,38,6
+seq_l7,39,3
+seq_l7,40,3
+seq_l7,41,3
+seq_l7,42,3
+seq_l7,43,0
+seq_l7,44,0
+seq_l7,45,0
+seq_l7,46,0
+seq_l7,47,0
+seq_l7,48,0
+seq_l7,49,0
+seq_l7,50,0
+seq_l7,51,0
+seq_l7,52,0
+seq_l7,53,0
+seq_l7,54,0
+seq_l7,55,0
+seq_l7,56,0
+seq_l7,57,0
+seq_l7,58,0
+seq_l7,59,0
+seq_l7,60,0
+seq_l7,61,0
+seq_l7,62,0
+seq_l7,63,0
+seq_l7,64,0
+seq_l7,65,0
+seq_l7,66,0
+seq_l7,67,0
+seq_l7,68,0
+seq_l7,69,0
+seq_l7,70,0
+seq_l7,71,0
+seq_l7,72,0
+seq_l7,73,0
+seq_l7,74,0
+seq_l7,75,0
+seq_l7,76,0
+seq_l7,77,0
+seq_l7,78,0
+seq_l7,79,0
+seq_l7,80,0
+seq_l7,81,0
+seq_l7,82,0
+seq_l7,83,0
+seq_l7,84,0
+seq_l7,85,0
+seq_l7,86,0
+seq_l7,87,0
+seq_l7,88,0
+seq_l7,89,0
+seq_l7,90,0
+seq_l7,91,0
+seq_l7,92,0
+seq_l7,93,0
+seq_l7,94,0
+seq_l7,95,0
+seq_l7,96,0
+seq_l7,97,0
+seq_l7,98,0
+seq_l7,99,0
+seq_l7,100,0
+seq_l7,101,0
+seq_l7,102,0
+seq_l7,103,0
+seq_l7,104,0
+seq_l7,105,0
+seq_l7,106,0
+seq_l7,107,0
+seq_l7,108,0
+seq_l7,109,0
+seq_l7,110,0
+seq_l7,111,0
+seq_l7,112,0
+seq_l7,113,0
+seq_l7,114,0
+seq_l7,115,0
+seq_l7,116,0
+seq_l7,117,0
+seq_l7,118,0
+seq_l7,119,0
+seq_l7,120,0
+seq_l7,121,0
+seq_l7,122,0
+seq_l7,123,0
+seq_l7,124,0
+seq_l7,125,0
+seq_l7,126,0
+seq_l7,127,0
+seq_l7,128,0
+seq_l7,129,0
+seq_l7,130,0
+seq_l7,131,0
+seq_l7,132,0
