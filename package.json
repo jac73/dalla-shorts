@@ -44,6 +44,8 @@
     "preview:suites-fraction": "node render.js reels/20-suites-fraction/index.html renders/preview --preview 0,3.9,7.8,15.5,23.6,37.9,42.9,52.2,60.3,65.9,73.3,80.4,83.1,90",
     "render:sinx": "node render.js reels/22-sinx-trap/index.html renders/22-sinx-trap_27s.mp4 30",
     "preview:sinx": "node render.js reels/22-sinx-trap/index.html renders/preview --preview 0,2.3,5.6,9,10.1,11.8,13.9,15.9,16.95,18.05,19.3,21.15,23.4,24.9,25.4,26.6,27.36",
+    "render:nail": "node render.js reels/23-curve-nail/index.html renders/23-curve-nail_32s.mp4 30",
+    "preview:nail": "node render.js reels/23-curve-nail/index.html renders/preview --preview 0,1.6,3,5.4,6.3,8.8,13.6,15.05,18.2,20.7,21.95,22.6,24.7,26.6,27.15,28.6,30.4,31.2,32.45",
     "render:l2": "node render.js lessons/mt_func_l2/index.html renders/lessons/mt_func_l2_91s.mp4 30",
     "preview:l2": "node render.js lessons/mt_func_l2/index.html renders/preview --preview 4.6,9.2,12.5,22.6,26.4,32.5,35.6,42.6,48.6,56.5,62.6,68.9,77.8,81.8,86.2,90",
     "render:l3": "node render.js lessons/mt_func_l3/index.html renders/lessons/mt_func_l3_96s.mp4 30",

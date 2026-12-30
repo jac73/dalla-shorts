@@ -54,7 +54,7 @@ def model_files(size):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('audio')
-    ap.add_argument('--model', default='small', choices=['tiny', 'base', 'small', 'medium'])
+    ap.add_argument('--model', default='small', choices=['tiny', 'base', 'small', 'medium', 'turbo'])
     ap.add_argument('--lang', default='ar')
     ap.add_argument('--noise', default=-35, type=float, help='silence threshold in dB (default -35)')
     ap.add_argument('--pause', default=0.2, type=float, help='shortest pause that splits segments, in seconds')

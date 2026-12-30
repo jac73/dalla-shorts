@@ -51,7 +51,7 @@ Take the first `todo` row. **Status:** `todo` → `waiting for voice` → `rende
 | Order | Idea | Reel | Not before | Status | Reach at 48 h | Shares / reach | Verdict |
 |---|---|---|---|---|---|---|---|
 | 1 | `sinx-trap`: 6 out of 10 got this wrong | 22 | Sat 2 Jan | posted Tue 29 Dec, 22:40 | | | |
-| 2 | `curve-nail`: every curve through one nail | 23 | Mon 4 Jan | waiting for voice | | | |
+| 2 | `curve-nail`: every curve through one nail | 23 | Mon 4 Jan | rendered | | | |
 | 3 | `bac-league`: the BAC league table | | Wed 6 Jan | todo | | | |
 | 4 | `birthday`: two people in your class share a birthday | | Fri 8 Jan | todo | | | |
 | 5 | `calc-limit`: the calculator exposes the limit | | Sun 10 Jan | todo | | | |
@@ -87,7 +87,7 @@ School reopens on Sunday 3 January (from search results: the calendar pages coul
 - **Hook:** parabolas swing wildly around one glowing nail from frame 0. It echoes 05 on purpose, so it must look different: a real nail, curves and not a line.
 - **Payoff:** fₘ(x) = x² + mx − m = x² + m(x − 1). Put x = 1 and m disappears: the point is **(1 ; 1)**. It is the only one, since m(x − 1) stays the same for every m only at x = 1.
 - **Don't say it comes in the BAC (checked Dec 30):** none of the app's 37 papers asks for the fixed point of a family (Cₘ). The nearest is the line y = mx − 1 in رياضيات 2022. It is a practice-exercise question.
-- **Comments on 05 to avoid:** «خلطتني m تقوليها a». Say «m» everywhere, and don't promise «بلا ما ترسم».
+- **Comments on 05 to avoid:** «خلطتني m تقوليها a». The letter on screen must be the one the voice says: the recording of reel 23 says «a», so the parameter is a on screen and in the post. Don't promise «بلا ما ترسم».
 - **Tests:** does the 05 trick repeat?
 
 ### `bac-league`: the BAC league table

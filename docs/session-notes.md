@@ -256,3 +256,10 @@ SFX cue list               ─┘                │
 - **The recording wasn't the last draft:** the owner recorded the first draft with their own changes. Always transcribe before building. `tools/align.py --model medium` on a whole file is too slow for the cloud session (over 9 minutes): run small on everything, then medium only on the unclear phrases.
 - **One world:** a stage drawn on the canvas. `student()` draws one student (face, arms, glasses, scale); `studentState()` says what each of the ten does at a given time; `ANS` holds their answers, in the real proportions.
 - **The loop:** after `T.loop` the stage runs at `t − DUR`, behind the end card, so the last frame is the frame before frame 0.
+
+## Reel 23 at a glance (every curve through one nail, the second shareable reel)
+- **The voice says «a» where the script said «m».** Check the letters of every recording: Whisper writes "A", and a real «èm» ends with a nasal murmur (more energy under 400 Hz than between 500 and 2,500 Hz). The letter on screen follows the voice. In the scene, `P` is the letter and every `§` becomes it.
+- **Whisper turbo** (`tools/align.py --model turbo`) is close to medium and quick enough for the cloud session: about 4 s per clip. The slow part is unpacking the archive: with `lbzip2` the download and the unpacking take 15 s, `curl -sL <url> | lbzip2 -dc | tar x --wildcards '*int8*' '*tokens*'` in `~/.cache/dalla-shorts`.
+- **One world:** a wooden wall drawn once on its own canvas (`WALL`). The nail is the point (1 ; 1) of the plane, so nothing moves between the hook and the example: the axes just light up. `wire(a, …)` draws the real parabola, `wireA()` its a at a given time.
+- **The loop:** the drift of the wires has a whole number of periods in `DUR`, and the whip starts from 0 at the strike, so the last frame runs into frame 0.
+- New sounds in `render.js`: `clang` (hammer on the nail) and `twang` (the wires).

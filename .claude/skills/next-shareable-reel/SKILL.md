@@ -41,7 +41,7 @@ For each `posted` row that is at least 48 h old and has no verdict, read Instagr
 5. Reply briefly with the hook in one line, the voiceover to record (ready to copy, math in words), and a request to send the recording back. Nothing else is needed from the owner.
 
 ## 5. When the recording arrives
-1. Keep it as `voice.flac` and run `tools/align.py`, then fill `V`. If the owner changed words, follow the recording, and check the math again.
+1. Keep it as `voice.flac` and run `tools/align.py`, then fill `V`. If the owner changed words, follow the recording, and check the math again. Check the letters too: if the voice says «a» for m (reels 05 and 23), the screen says a. Never caption a word you aren't sure of.
 2. Build `index.html`, from the last frame back to the first so it loops, with the app footer from `templates/quiz-footer.html` held 1–1.5 s. The send pill is on screen with the spoken ask.
 3. Preview the frames, look at them, fix, then render (`CLAUDE.md`, "Render") and make `cover.png`. Run the two greps from `CLAUDE.md` (old footer, header strip).
 4. Add the reel to the table in `README.md` and to the scripts in `package.json`, and update the next free number in `CLAUDE.md`. Set the row to `rendered`. Commit, push, and bring it into `main` as `CLAUDE.md` says ("Numbering").
