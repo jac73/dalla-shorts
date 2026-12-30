@@ -38,9 +38,9 @@ function sfxLib(dir) {
     drop: "aevalsrc='0.4*sin(2*PI*(420*t+1500*t*t))*exp(-13*t)+0.25*gte(t,0.11)*sin(2*PI*(560*(t-0.11)+2100*(t-0.11)*(t-0.11)))*exp(-15*(t-0.11))':d=0.4",
     // the walls of lesson mt_seq_l7
     grind: 'anoisesrc=d=0.5:c=brown:a=0.9,highpass=f=70,lowpass=f=900,tremolo=f=24:d=0.6,afade=t=in:d=0.06,afade=t=out:st=0.3:d=0.2,volume=0.8',
-    // the nail and the wires of reel 23
-    clang: "aevalsrc='(0.2*sin(2*PI*1720*t)+0.16*sin(2*PI*2590*t)+0.1*sin(2*PI*4110*t))*exp(-9*t)+0.12*sin(2*PI*860*t)*exp(-6*t)':d=0.7",
-    twang: "aevalsrc='(0.3*sin(2*PI*(150*t+0.9*sin(2*PI*9*t)/9))+0.16*sin(2*PI*(301*t+1.6*sin(2*PI*9*t)/9))+0.08*sin(2*PI*452*t))*exp(-5*t)':d=0.8",
+    // the cars of reel 23
+    horn: "aevalsrc='0.1*(sin(2*PI*415*t)+sin(2*PI*523*t)+0.4*sin(2*PI*830*t)+0.4*sin(2*PI*1046*t))*min(1,t*60)*min(1,(0.28-t)*25)':d=0.28",
+    pass: 'anoisesrc=d=0.34:c=pink:a=0.6,highpass=f=220,lowpass=f=1700,afade=t=in:d=0.15,afade=t=out:st=0.16:d=0.18,volume=0.7',
   };
   for (const [k, f] of Object.entries(defs)) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f, '-ar', '44100', '-ac', '2', path.join(dir, k + '.wav')]);

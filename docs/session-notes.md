@@ -257,9 +257,11 @@ SFX cue list               ─┘                │
 - **One world:** a stage drawn on the canvas. `student()` draws one student (face, arms, glasses, scale); `studentState()` says what each of the ten does at a given time; `ANS` holds their answers, in the real proportions.
 - **The loop:** after `T.loop` the stage runs at `t − DUR`, behind the end card, so the last frame is the frame before frame 0.
 
-## Reel 23 at a glance (every curve through one nail, the second shareable reel)
+## Reel 23 at a glance (every curve through one crossroads, the second shareable reel)
 - **The voice says «a» where the script said «m».** Check the letters of every recording: Whisper writes "A", and a real «èm» ends with a nasal murmur (more energy under 400 Hz than between 500 and 2,500 Hz). The letter on screen follows the voice. In the scene, `P` is the letter and every `§` becomes it.
 - **Whisper turbo** (`tools/align.py --model turbo`) is close to medium and quick enough for the cloud session: about 4 s per clip. The slow part is unpacking the archive: with `lbzip2` the download and the unpacking take 15 s, `curl -sL <url> | lbzip2 -dc | tar x --wildcards '*int8*' '*tokens*'` in `~/.cache/dalla-shorts`.
-- **One world:** a wooden wall drawn once on its own canvas (`WALL`). The nail is the point (1 ; 1) of the plane, so nothing moves between the hook and the example: the axes just light up. `wire(a, …)` draws the real parabola, `wireA()` its a at a given time.
-- **The loop:** the drift of the wires has a whole number of periods in `DUR`, and the whip starts from 0 at the strike, so the last frame runs into frame 0.
-- New sounds in `render.js`: `clang` (hammer on the nail) and `twang` (the wires).
+- **One world:** a city drawn once on its own canvas (`CITY`), whose streets are the grid of the plane. The crossroads is the point (1 ; 1), so nothing moves between the hook and the example: two streets light up as the axes. `roads(list)` draws the real parabolas in passes (borders, asphalt, dashes), so the crossroads is one surface; `along(a, s, dir)` puts a car s px from the point on road a.
+- **The loop:** the cars of the hook (`RUN`) are placed by the time `tt`, which is negative after `T.loop`, so they are already on their way behind the end card. The order and directions of the cars were searched so that two are never closer than 155 px.
+- New sounds in `render.js`: `horn` and `pass` (a car going by).
+- **Faster than 1.2× (the owner's request on the second cut):** shorten the pauses first, then raise the tempo. Pauses over 0.34 s were cut to 0.34 s + 35% of the rest and the tempo raised from 1.2 to 1.38: the reel is 1.25× faster, the words only 1.15×. Cut with a time map (old time → new time) and run every time of the scene through it.
+- **The hook can change without a new recording:** the words stayed, only the picture did.

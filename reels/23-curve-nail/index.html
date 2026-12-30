@@ -30,12 +30,10 @@ canvas{position:absolute;inset:0}
 #cap>span.m{direction:ltr;unicode-bidi:isolate;font-size:1.02em}
 .cy{color:var(--cyan)}.ye{color:var(--yellow)}.rd{color:var(--red)}.gr{color:var(--green)}
 .mid{left:540px;transform-origin:50% 50%}
-/* the plates on the wall: the sign, the trick, the example, the recap */
+/* the plates over the city: the road sign, the trick, the example, the recap */
 .plate{background:linear-gradient(180deg,#17304f,#0d1d33);border:5px solid rgba(56,214,255,.55);border-radius:32px;box-shadow:0 22px 50px rgba(0,0,0,.55);z-index:6;text-align:center;white-space:nowrap}
-#sign{top:300px;left:540px;width:900px;padding:14px 20px 22px;transform-origin:50% -90px}
-#sign::before,#sign::after{content:'';position:absolute;top:-76px;width:7px;height:76px;background:#8fa3bd}
-#sign::before{left:130px}#sign::after{right:130px}
-#sign .b{display:inline-block;background:#0945a5;border:4px solid #fff;border-radius:16px;font-weight:900;font-size:42px;line-height:1.45;padding:0 30px}
+#sign{top:262px;left:540px;width:900px;padding:14px 20px 22px;transform-origin:50% 0;background:linear-gradient(180deg,#0f58c4,#0945a5);border:6px solid #fff;outline:6px solid #0945a5;border-radius:26px}
+#sign .b{display:inline-block;background:#ffd23f;color:#0b1626;border-radius:12px;font-weight:900;font-size:42px;line-height:1.45;padding:0 30px}
 #sign .q{font-weight:900;font-size:45px;line-height:1.5;margin-top:10px}
 #rule{top:262px;width:940px;padding:20px 10px 24px}
 #rule .f{font-size:82px;direction:ltr;display:flex;align-items:center;justify-content:center;gap:18px}
@@ -51,7 +49,7 @@ canvas{position:absolute;inset:0}
 #recap{top:262px;width:940px;padding:22px 10px 26px;border-color:var(--green)}
 #recap .a{font-weight:900;font-size:58px;line-height:1.5}
 #recap .t{font-size:76px;margin-top:6px}
-/* the point's tag, next to the nail */
+/* the point's tag, next to the crossroads */
 #tag{left:286px;top:694px;width:270px;height:104px;border:5px solid var(--yellow);border-radius:24px;background:rgba(8,16,30,.97);z-index:7;font-weight:900;font-size:66px;line-height:94px;text-align:center;direction:ltr;white-space:nowrap}
 #tag span{display:inline-block}
 .pill{font-weight:900;font-size:43px;background:rgba(8,16,30,.97);border:4px solid var(--yellow);border-radius:26px;padding:0 28px;height:92px;line-height:82px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.5)}
@@ -72,8 +70,8 @@ canvas{position:absolute;inset:0}
 <div id="stage">
   <canvas id="cv" width="1080" height="1920"></canvas>
 
-  <!-- the hook's sign, hanging on the wall -->
-  <div class="layer plate" id="sign"><div class="b">تحضير الباك · الدوال العددية</div><div class="q">كل المنحنيات <span class="cy" data-tex="(C_§)"></span> تمرّ من <span class="ye">نقطة ثابتة</span></div></div>
+  <!-- the hook's road sign -->
+  <div class="layer plate" id="sign"><div class="b">تحضير الباك · الدوال العددية</div><div class="q">كل المنحنيات <span class="ye" data-tex="(C_§)"></span> تمرّ من <span class="ye">نقطة ثابتة</span></div></div>
   <div class="layer" id="tag"><span>(</span><span id="tx">؟</span><span>&nbsp;;&nbsp;</span><span id="ty">؟</span><span>)</span></div>
 
   <!-- the trick -->
@@ -106,7 +104,7 @@ canvas{position:absolute;inset:0}
 </div>
 
 <script>
-const DUR = 32.5;
+const DUR = 26.4;
 const W = 1080, H = 1920;
 // The parameter's letter. The recording says «a» (not «m»), so the screen says a too: on reel 05 the voice and the
 // screen didn't match and viewers got lost. Every § in this file becomes this letter.
@@ -114,7 +112,8 @@ const P = 'a';
 const ctx = document.getElementById('cv').getContext('2d'), ftx = document.getElementById('fg').getContext('2d');
 const $ = id => document.getElementById(id);
 
-// voice.flac is voice-raw.flac (the owner's recording) played 1.2 times faster, same pitch (ffmpeg atempo), like reel 22.
+// voice.flac is voice-raw.flac (the owner's recording) played 1.38 times faster, same pitch
+// (ffmpeg atempo), with the pauses over 0.34 s shortened.
 // Every time below is a time in voice.flac.
 window.VOICE = { src: 'voice.flac', t: 0 };
 window.SFX_GAIN = -4;
@@ -141,21 +140,21 @@ document.querySelectorAll('[data-tex]').forEach(el => katex.render(el.dataset.te
 // ---------- script: voice segments -> captions ----------
 // [voice start, voice end, text]; [k] yellow, [c] cyan, $tex$ math, '|' splits a caption chunk, word@12.3 pins a word to a time.
 const V = [
-  [0.00, 0.43, '[c]فالباك،'],
-  [0.86, 3.39, 'كيفاش تلقى@1.25 [k]النقطة@1.45 | لي@1.91 يفوتو@2.02 منها@2.35 [c]ڨع@2.62 [c]المنحنيات؟@2.80'],
-  [3.92, 4.19, '[k]ساهلة:'],
-  [4.80, 6.43, 'لي مضروب@4.92 في@5.24 [c]$§$@5.38 | ساويه@5.83 [k]بالصفر@6.10'],
-  [7.26, 9.29, '[k]ابعثها [k]لصاحبك@7.55 | لي@7.84 راها@7.92 [c]تالفة@8.14 [c]لو@8.32 فالرياضيات@8.50'],
-  [10.19, 10.50, 'مثال:'],
-  [11.06, 13.65, '$x$ مربع،@11.27 | زائد@11.96 [c]$§$@12.39 $x$،@12.75 | ناقص@13.14 [c]$§$@13.39'],
-  [14.44, 15.55, 'خرّج [c]$§$@14.76 | عامل@15.00 مشترك:@15.20'],
-  [16.16, 18.21, '[c]$§$ ضرب@16.84 | $x$@17.38 ناقص@17.53 واحد@17.85'],
-  [18.95, 19.50, 'ساويه [k]بالصفر:@19.22'],
-  [19.95, 20.79, '[k]$x$ يساوي@20.15 [k]واحد@20.50'],
-  [21.52, 22.54, 'و [c]$§$@21.62 ؟@21.70 | [k]راحت!@22.28'],
-  [23.12, 24.82, 'يبقى $x$@23.42 مربع،@23.58 | يعني@24.32 [k]واحد@24.55'],
-  [25.30, 27.39, 'النقطة هي:@25.80 | [k]واحد،@26.39 [k]واحد@27.13'],
-  [28.03, 30.64, 'بدّل [c]$§$@28.32 كيما@28.49 تحب@28.70 | [c]ڨع@29.31 [c]المنحنيات@29.50 يفوتو@30.00 [k]منها!@30.32'],
+  [0.00, 0.37, '[c]فالباك،'],
+  [0.73, 2.93, 'كيفاش تلقى@1.07 [k]النقطة@1.24 | لي@1.64 يفوتو@1.73 منها@2.02 [c]ڨع@2.26 [c]المنحنيات؟@2.41'],
+  [3.31, 3.55, '[k]ساهلة:'],
+  [3.95, 5.37, 'لي مضروب@4.06 في@4.34 [c]$§$@4.46 | ساويه@4.85 [k]بالصفر@5.08'],
+  [5.84, 7.61, '[k]ابعثها [k]لصاحبك@6.09 | لي@6.35 راها@6.42 [c]تالفة@6.61 [c]لو@6.76 فالرياضيات@6.92'],
+  [8.10, 8.37, 'مثال:'],
+  [8.76, 11.01, '$x$ مربع،@8.94 | زائد@9.54 [c]$§$@9.91 $x$،@10.23 | ناقص@10.57 [c]$§$@10.78'],
+  [11.46, 12.43, 'خرّج [c]$§$@11.74 | عامل@11.95 مشترك:@12.12'],
+  [12.84, 14.56, '[c]$§$ ضرب@13.37 | $x$@13.84 ناقص@13.97 واحد@14.25'],
+  [15.01, 15.49, 'ساويه [k]بالصفر:@15.25'],
+  [15.85, 16.58, '[k]$x$ يساوي@16.02 [k]واحد@16.33'],
+  [17.02, 17.84, 'و [c]$§$@17.11 ؟@17.18 | [k]راحت!@17.61'],
+  [18.24, 19.71, 'يبقى $x$@18.50 مربع،@18.64 | يعني@19.28 [k]واحد@19.48'],
+  [20.09, 21.91, 'النقطة هي:@20.52 | [k]واحد،@21.04 [k]واحد@21.68'],
+  [22.31, 24.58, 'بدّل [c]$§$@22.56 كيما@22.71 تحب@22.89 | [c]ڨع@23.43 [c]المنحنيات@23.59 يفوتو@24.03 [k]منها!@24.30'],
 ];
 const CHUNKS = [];
 V.forEach(([a, e, text]) => {
@@ -200,115 +199,117 @@ function renderCaption(t) {
 
 // ---------- timeline (voice times) ----------
 const T = {
-  pt: 1.45, all: 2.62, signOut: 3.85,
-  rule: 3.88, mul: 4.92, zero: 5.95, ruleOut: 7.2,
-  ask: 7.26, askOut: 9.98,
-  ex: 10.15, r1: [10.3, 11.06, 11.96, 13.14], look: 14.76,
-  r2: [15.15, 15.15, 15.4, 16.16, 16.84, 17.38], box0: 18.95, x1: 19.95, xl: 20.45,
-  sub: 21.52, gone: 22.28, y: 23.12, y1: 24.32, yl: 24.55, exOut: 27.98,
-  tagx: 26.39, tagy: 27.13,
-  slide: 28.03, every: 29.31, foot: 30.72, footOut: 32.12, loop: 31.3,
+  pt: 1.24, all: 2.26, signOut: 3.25,
+  rule: 3.28, mul: 4.06, zero: 4.95, ruleOut: 5.79,
+  ask: 5.84, askOut: 7.92,
+  ex: 8.06, r1: [8.20, 8.76, 9.54, 10.57], look: 11.74,
+  r2: [12.08, 12.08, 12.30, 12.84, 13.37, 13.84], box0: 15.01, x1: 15.85, xl: 16.28,
+  sub: 17.02, gone: 17.61, y: 18.24, y1: 19.28, yl: 19.48, exOut: 22.27,
+  tagx: 21.04, tagy: 21.68,
+  slide: 22.31, every: 23.43, foot: 24.64, footOut: 26.02, loop: 25.2,
 };
 
 // ---------- the family: f(x) = x² + ax − a, every curve goes through (1 ; 1) ----------
 const f = (a, x) => x * x + a * x - a;
-const N = { x: 540, y: 860 }, K = 180;            // the nail is the point (1 ; 1); K px per unit on both axes
+const N = { x: 540, y: 860 }, K = 180;            // the crossroads is the point (1 ; 1); K px per unit on both axes
 const PX = x => N.x + (x - 1) * K, PY = y => N.y - (y - 1) * K;
-const WIRES = [[-5, '#ff8f5c'], [-4, YE], [-3, '#c79bff'], [-2, INK], [-1, GR], [0, CY], [1, '#ff7eb6']];
-const OM = 2 * Math.PI * 9 / DUR;                 // the drift repeats over the video, so the loop has no jump
-function wireA(i, t, tt) {
-  const d = tt, e = t - T.every, s = i % 2 ? 1 : -1;
-  let a = WIRES[i][0] + .3 * Math.sin(OM * t + i * 1.7);
-  if (d > 0) a += s * 2.1 * Math.exp(-.75 * d) * Math.sin(9 * d);
-  if (e > 0 && t < T.loop) a += s * 1.5 * Math.exp(-.7 * e) * Math.sin(9 * e) * (1 - seg(t, T.loop - .6, T.loop));
-  return a;
-}
+const ROADS = [[-5, '#ff8f5c'], [-4, YE], [-3, '#c79bff'], [-2, INK], [-1, GR], [0, CY], [1, '#ff7eb6']];
 // the one curve of the example, moved by the slider
 function mainA(t) {
-  const slow = -2 + 2.5 * Math.sin(1.05 * (t - T.ex)), d = t - T.slide;
+  const slow = -2 + 2.5 * Math.sin(1.3 * (t - T.ex)), d = t - T.slide;
   return d <= 0 ? slow : lerp(slow, -2 + 4 * Math.sin(5.2 * d + .4), eIO(seg(d, 0, .3)));
 }
-function wire(a, col, w, al, glow = 0) {
-  if (al <= .01) return;
-  const path = (dx, dy) => { ctx.beginPath(); for (let x = -2.4; x <= 4.4; x += .05) { const y = PY(f(a, x)); ctx.lineTo(PX(x) + dx, clamp(y, -200, 2200) + dy); } };
-  ctx.save(); ctx.lineCap = ctx.lineJoin = 'round'; ctx.globalAlpha = al;
-  ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = w + 3; path(9, 13); ctx.stroke();
-  if (glow > 0) { ctx.save(); ctx.globalAlpha = al * .4 * glow; ctx.strokeStyle = col; ctx.lineWidth = w + 18; path(0, 0); ctx.stroke(); ctx.restore(); }
-  ctx.strokeStyle = col; ctx.lineWidth = w; path(0, 0); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = w * .24; path(-w * .16, -w * .16); ctx.stroke();
+// a road is the real curve; list = [{ a, col, al, hot }]. Borders first, then the asphalt, then the dashes, so the crossroads is one surface
+function roads(list, w = 30) {
+  const path = (a, dx = 0, dy = 0) => { ctx.beginPath(); for (let x = -2.5; x <= 4.5; x += .05) ctx.lineTo(PX(x) + dx, clamp(PY(f(a, x)), -260, 2200) + dy); };
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'butt';
+  const pass = fn => list.forEach(o => { if (o.al > .01) { ctx.globalAlpha = o.al; fn(o); } });
+  pass(o => { ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = w + 22; path(o.a, 7, 11); ctx.stroke(); });
+  pass(o => { if (o.hot > 0) { ctx.globalAlpha = o.al * .5 * o.hot; ctx.strokeStyle = o.col; ctx.lineWidth = w + 40; path(o.a); ctx.stroke(); ctx.globalAlpha = o.al; } ctx.strokeStyle = o.col; ctx.lineWidth = w + 12 + 6 * (o.hot || 0); path(o.a); ctx.stroke(); });
+  pass(o => { ctx.strokeStyle = '#1a2638'; ctx.lineWidth = w; path(o.a); ctx.stroke(); });
+  pass(o => { ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 4; ctx.setLineDash([20, 18]); path(o.a); ctx.stroke(); ctx.setLineDash([]); });
   ctx.restore();
 }
+// where a car is after s px along road a, counted from the crossroads; dir +1 drives to the right
+function along(a, s, dir) {
+  let x = 1; const sg = Math.sign(s) * dir, n = Math.min(400, Math.ceil(Math.abs(s) / 6));
+  for (let i = 0; i < n; i++) x += sg * (Math.abs(s) / n) / (K * Math.hypot(1, 2 * x + a));
+  const d = 2 * x + a; return { x: PX(x), y: PY(f(a, x)), rot: Math.atan2(-d * dir, dir) };
+}
+function car(g, q, col, brake = 0) {
+  g.save(); g.translate(q.x, q.y); g.rotate(q.rot);                                 // +x is forward
+  const b = g.createLinearGradient(40, 0, 230, 0); b.addColorStop(0, 'rgba(255,240,190,.6)'); b.addColorStop(1, 'rgba(255,240,190,0)');
+  g.fillStyle = b; g.beginPath(); g.moveTo(38, -14); g.lineTo(230, -62); g.lineTo(230, 62); g.lineTo(38, 14); g.fill();
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.roundRect(-44, -20, 92, 52, 16); g.fill();
+  g.fillStyle = '#0a0f18'; [[-30, -29], [18, -29], [-30, 21], [18, 21]].forEach(([x, y]) => { g.beginPath(); g.roundRect(x, y, 20, 9, 4); g.fill(); });
+  g.fillStyle = col; g.beginPath(); g.roundRect(-48, -26, 96, 52, [15, 21, 21, 15]); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.roundRect(-44, -23, 88, 11, 8); g.fill();
+  g.fillStyle = '#13233a'; g.beginPath(); g.roundRect(8, -20, 18, 40, [5, 11, 11, 5]); g.fill(); g.beginPath(); g.roundRect(-34, -18, 13, 36, 5); g.fill();
+  g.fillStyle = col; g.fillRect(-20, -20, 27, 40); g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(-20, -20, 27, 40);
+  g.fillStyle = '#fff6d0'; [-20, 11].forEach(y => { g.beginPath(); g.roundRect(41, y, 8, 9, 3); g.fill(); });
+  g.fillStyle = '#ff4d5e'; [-20, 11].forEach(y => { g.beginPath(); g.roundRect(-49, y, 6, 9, 2); g.fill(); });
+  g.restore();
+}
+// the cars: [road, when it passes the crossroads, direction, px / s]. They come in from everywhere and miss each other every time
+// (order and directions searched so that two cars are never closer than 150 px, centre to centre)
+const RUN = [[0, 0, -1], [2, .24, -1], [3, .48, -1], [4, .72, -1], [1, .96, -1], [5, 1.2, 1], [6, 1.44, 1], [0, 1.68, -1], [2, 1.92, -1]];
+const RUN2 = [[0, 1], [4, -1], [5, -1], [3, -1], [1, -1], [2, -1], [6, 1]].map(([i, d], k) => [i, T.every + .05 + k * .17, d]);
+function cars(t, tt) {
+  RUN.forEach(([i, at, dir]) => { const s = (tt - at) * 900; if (Math.abs(s) < 2300) car(ctx, along(ROADS[i][0], s, dir), ROADS[i][1]); });
+  if (t > T.every - 1.2 && t < T.loop + .4) RUN2.forEach(([i, at, dir]) => { const s = (t - at) * 1150; if (Math.abs(s) < 1500 && t > T.slide + .5) car(ctx, along(ROADS[i][0], s, dir), ROADS[i][1]); });
+}
 
-// ---------- the wooden wall, drawn once ----------
-const WALL = document.createElement('canvas'); WALL.width = W; WALL.height = H;
+// ---------- the city at night, seen from above, drawn once. Its streets are the grid of the plane ----------
+const CITY = document.createElement('canvas'); CITY.width = W; CITY.height = H;
 {
-  const g = WALL.getContext('2d'), rnd = n => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); };
-  const PH = 192, cols = ['#0e1c31', '#10213a', '#0c1a2d', '#11233d'];
-  for (let i = 0; i < 10; i++) {
-    const y = i * PH; g.fillStyle = cols[i % 4]; g.fillRect(0, y, W, PH);
-    g.save(); g.beginPath(); g.rect(0, y, W, PH); g.clip();
-    for (let k = 0; k < 9; k++) {
-      const yy = y + 14 + k * 20 + 8 * rnd(i * 9 + k), am = 3 + 7 * rnd(i + k * 3), ph = 6 * rnd(i * 5 + k);
-      g.strokeStyle = `rgba(120,165,215,${.035 + .05 * rnd(i * 7 + k * 2)})`; g.lineWidth = 2 + 2 * rnd(k + i * 2);
-      g.beginPath(); for (let x = 0; x <= W; x += 20) g.lineTo(x, yy + am * Math.sin(x / 170 + ph) + 2 * Math.sin(x / 47 + ph * 2)); g.stroke();
+  const g = CITY.getContext('2d'), rnd = n => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); };
+  g.fillStyle = '#0a1321'; g.fillRect(0, 0, W, H);
+  for (let i = -3; i <= 4; i++) for (let j = -7; j <= 6; j++) {
+    const x = PX(i) + 15, y = PY(j) + 15, z = K - 30, q = i * 31 + j * 17;
+    if (rnd(q) < .16) {                                                              // a park
+      g.fillStyle = '#0c2329'; g.beginPath(); g.roundRect(x, y, z, z, 20); g.fill();
+      for (let k = 0; k < 7; k++) { g.fillStyle = `rgba(62,224,143,${.08 + .07 * rnd(q + k)})`; g.beginPath(); g.arc(x + 24 + (z - 48) * rnd(q * 3 + k), y + 24 + (z - 48) * rnd(q * 5 + k * 2), 13 + 9 * rnd(k + q), 0, 7); g.fill(); }
+      continue;
     }
-    g.restore();
-    g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, y + PH - 6, W, 6); g.fillStyle = 'rgba(140,185,235,.08)'; g.fillRect(0, y, W, 3);
-    const sx = 170 + 740 * rnd(i + 3.3); g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(sx, y, 5, PH);
+    g.fillStyle = '#0d1a2d'; g.beginPath(); g.roundRect(x, y, z, z, 14); g.fill();
+    const sx = z * (.36 + .28 * rnd(q + 1)), sy = z * (.36 + .28 * rnd(q + 2));
+    [[0, 0, sx, sy], [sx, 0, z - sx, sy], [0, sy, sx, z - sy], [sx, sy, z - sx, z - sy]].forEach(([a, b, c, d], k) => {
+      g.fillStyle = ['#12233c', '#152944', '#101f36', '#183050'][Math.floor(4 * rnd(q * 2 + k))]; g.beginPath(); g.roundRect(x + a + 5, y + b + 5, c - 10, d - 10, 7); g.fill();
+      g.strokeStyle = 'rgba(140,185,235,.12)'; g.lineWidth = 2; g.stroke();
+      for (let u = 0; u < 4; u++) if (rnd(q * 7 + k * 5 + u) < .42) { g.fillStyle = `rgba(255,214,110,${.16 + .3 * rnd(q + u * 9 + k)})`; g.fillRect(x + a + 14 + (c - 38) * rnd(q + k * 3 + u), y + b + 14 + (d - 38) * rnd(q * 2 + k + u * 4), 9, 9); }
+    });
   }
-  const v = g.createRadialGradient(N.x, N.y, 180, N.x, N.y, 1150); v.addColorStop(0, 'rgba(56,130,200,.16)'); v.addColorStop(.5, 'rgba(11,22,38,.12)'); v.addColorStop(1, 'rgba(5,10,18,.72)');
+  const v = g.createRadialGradient(N.x, N.y, 160, N.x, N.y, 1150); v.addColorStop(0, 'rgba(70,140,215,.13)'); v.addColorStop(.45, 'rgba(8,16,29,.25)'); v.addColorStop(1, 'rgba(5,10,18,.82)');
   g.fillStyle = v; g.fillRect(0, 0, W, H);
 }
 
-// ---------- the nail: it goes into the wall exactly at N ----------
-const DIR = { x: .574, y: -.819 }, NL = 158;      // from N up to its head
-function nail(g, t, tt) {
-  const last = Math.min(...[tt, t - T.tagy].filter(d => d >= 0), 9), wob = .05 * Math.exp(-7 * last) * Math.sin(60 * last);
-  const y1 = seg(tt, T.pt, T.pt + .25) * (t < T.tagy || t >= T.loop ? 1 : 0), gr = t >= T.tagy && t < T.loop ? seg(t, T.tagy, T.tagy + .15) * (1 - seg(t, T.loop - .35, T.loop)) : 0;
-  const gl = Math.max(y1 * (tt < T.signOut || t > T.ex ? 1 : .5) * (.55 + .25 * Math.sin(t * 6)), gr), col = gr > 0 ? GR : YE;
+// ---------- the crossroads: exactly at N, with a map pin on it ----------
+function cross(g, t, tt) {
+  const won = t >= T.tagy && t < T.loop, hook = tt < T.signOut, q = won ? GR : hook ? (Math.sin(tt * 15) > 0 ? '#3f8bff' : RD) : YE;
   g.save();
-  if (gl > 0) { const q = g.createRadialGradient(N.x, N.y, 6, N.x, N.y, 130); q.addColorStop(0, col); q.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .55 * gl; g.fillStyle = q; g.fillRect(N.x - 140, N.y - 140, 280, 280); g.globalAlpha = 1; }
-  g.lineCap = 'butt'; g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 26; g.beginPath(); g.moveTo(N.x + 4, N.y + 6); g.lineTo(N.x + 150, N.y - 62); g.stroke();   // its shadow on the wall
-  g.fillStyle = 'rgba(0,0,0,.65)'; g.beginPath(); g.ellipse(N.x, N.y, 30, 19, 0, 0, 7); g.fill();
-  g.translate(N.x, N.y); g.rotate(Math.atan2(DIR.y, DIR.x) + Math.PI / 2 + wob);   // now the shaft runs along −y
-  const st = g.createLinearGradient(-15, 0, 15, 0); st.addColorStop(0, '#5d6d83'); st.addColorStop(.35, '#f2f7ff'); st.addColorStop(.6, '#a9b8cb'); st.addColorStop(1, '#46546a');
-  g.fillStyle = st; g.beginPath(); g.moveTo(-9, 2); g.lineTo(-15, -30); g.lineTo(-15, -NL); g.lineTo(15, -NL); g.lineTo(15, -30); g.lineTo(9, 2); g.closePath(); g.fill();
-  const hd = g.createLinearGradient(-50, 0, 50, 0); hd.addColorStop(0, '#6b7c93'); hd.addColorStop(.4, '#ffffff'); hd.addColorStop(1, '#56657c');
-  g.fillStyle = '#3b485c'; g.beginPath(); g.ellipse(0, -NL + 12, 50, 17, 0, 0, 7); g.fill(); g.fillStyle = hd; g.beginPath(); g.ellipse(0, -NL, 50, 17, 0, 0, 7); g.fill();
-  g.restore();
-  g.save(); g.fillStyle = gr > 0 ? GR : y1 > 0 ? YE : '#fff'; g.beginPath(); g.arc(N.x, N.y, 13, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = '#0b1626'; g.stroke(); g.restore();
-}
-// ---------- the hammer: strikes at frame 0 and on the last «واحد» ----------
-const HD = { x: N.x + DIR.x * (NL + 14), y: N.y + DIR.y * (NL + 14) };
-function hammer(g, d) {
-  if (d < -.34 || d > .5) return;
-  const th = d < 0 ? 1.15 * (1 - ((d + .34) / .34) ** 2) : 1.15 * eOut(d / .5), HL = 780;
-  g.save(); g.globalAlpha = 1 - seg(d, .3, .5);
-  g.translate(HD.x, HD.y); g.rotate(Math.atan2(DIR.y, DIR.x) + Math.PI / 2);        // −y points away from the nail, +x along the handle
-  g.translate(HL, -58); g.rotate(th); g.translate(-HL, 58);
-  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 30; g.shadowOffsetX = 14; g.shadowOffsetY = 24;
-  const wd = g.createLinearGradient(0, -80, 0, -36); wd.addColorStop(0, '#e8ad6b'); wd.addColorStop(.5, '#c98845'); wd.addColorStop(1, '#8b5726');
-  g.fillStyle = wd; g.beginPath(); g.roundRect(20, -82, HL, 48, 20); g.fill();
-  const s = g.createLinearGradient(-56, 0, 56, 0); s.addColorStop(0, '#5f6f86'); s.addColorStop(.4, '#e9f0fa'); s.addColorStop(1, '#55647a');
-  g.fillStyle = s; g.beginPath(); g.roundRect(-60, -34, 120, 34, 8); g.fill(); g.shadowColor = 'transparent';
-  g.beginPath(); g.roundRect(-44, -128, 88, 98, 10); g.fill();
-  g.beginPath(); g.moveTo(-44, -124); g.quadraticCurveTo(-46, -190, -96, -226); g.quadraticCurveTo(-30, -222, 0, -168); g.quadraticCurveTo(30, -222, 96, -226); g.quadraticCurveTo(46, -190, 44, -124); g.closePath(); g.fill();
+  const R = hook ? 190 : 130, h = g.createRadialGradient(N.x, N.y, 6, N.x, N.y, R); h.addColorStop(0, q); h.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = hook ? .55 : .5; g.fillStyle = h; g.fillRect(N.x - R, N.y - R, 2 * R, 2 * R); g.globalAlpha = 1;
+  if (won) for (let k = 0; k < 3; k++) { const p = ((t - T.tagy) * .9 + k / 3) % 1; if (t - T.tagy > k / 3 / .9) { g.globalAlpha = .7 * (1 - p); g.strokeStyle = GR; g.lineWidth = 8; g.beginPath(); g.arc(N.x, N.y, 30 + 130 * p, 0, 7); g.stroke(); } } g.globalAlpha = 1;
+  g.translate(N.x, N.y); g.rotate(tt * 1.2); g.lineWidth = 9; g.strokeStyle = '#0b1626'; g.beginPath(); g.arc(0, 0, 40, 0, 7); g.stroke(); g.strokeStyle = won ? GR : YE; g.setLineDash([20.9, 20.9]); g.beginPath(); g.arc(0, 0, 40, 0, 7); g.stroke(); g.setLineDash([]);
+  g.fillStyle = won ? GR : YE; g.beginPath(); g.arc(0, 0, 13, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = '#0b1626'; g.stroke();
   g.restore();
 }
-function sparks(g, d, col) {
-  if (d < -.02 || d > .42) return;
-  const p = clamp((d + .02) / .44), e = eOut(p);
-  g.save(); g.lineCap = 'round'; g.globalAlpha = 1 - p * p;
-  for (let i = 0; i < 18; i++) {
-    const an = i * .349 + .3 * Math.sin(i * 7), l = 90 + 150 * Math.abs(Math.sin(i * 3.7)), r0 = 46 + l * e, r1 = r0 + 52 * (1 - p);
-    g.strokeStyle = i % 3 ? col : '#fff'; g.lineWidth = 9 * (1 - p) + 2;
-    g.beginPath(); g.moveTo(HD.x + r0 * Math.cos(an), HD.y + r0 * Math.sin(an)); g.lineTo(HD.x + r1 * Math.cos(an), HD.y + r1 * Math.sin(an)); g.stroke();
-  }
-  g.globalAlpha = (1 - p) * .9; const q = g.createRadialGradient(HD.x, HD.y, 4, HD.x, HD.y, 130); q.addColorStop(0, '#fff'); q.addColorStop(.35, col); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(HD.x - 140, HD.y - 140, 280, 280);
+function pin(g, y, sc, col, txt, al = 1) {
+  if (al <= 0 || sc <= 0) return;
+  g.save(); g.globalAlpha = al; g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(N.x + 14, N.y + 6, 32 * sc, 10 * sc, 0, 0, 7); g.fill();
+  g.translate(N.x, y); g.scale(sc, sc);
+  g.fillStyle = col; g.strokeStyle = '#0b1626'; g.lineWidth = 7; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-16, -46, -62, -66, -62, -116); g.arc(0, -116, 62, Math.PI, 0); g.bezierCurveTo(62, -66, 16, -46, 0, 0); g.closePath(); g.stroke(); g.fill();
+  g.fillStyle = '#0b1626'; g.beginPath(); g.arc(0, -116, 43, 0, 7); g.fill();
+  g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (txt === '✓') { g.strokeStyle = col; g.lineWidth = 12; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(-19, -115); g.lineTo(-5, -99); g.lineTo(21, -132); g.stroke(); } else { g.font = '900 64px Cairo, sans-serif'; g.fillText(txt, 0, -116); }
   g.restore();
+}
+function pins(g, t, tt) {
+  const y0 = tt >= T.pt ? seg(tt, T.pt, T.pt + .28) : 0;
+  if (t < T.tagy - .02 && y0 > 0) pin(g, N.y - 26 * Math.abs(Math.sin(t * 4.2)) * (tt < T.signOut ? 1 : .35), lerp(.4, 1, eBack(y0)), YE, '؟', 1 - seg(t, T.tagy - .16, T.tagy - .02));
+  const d = t - T.tagy; if (d > -.2 && t < T.loop) { const p = clamp((d + .2) / .2); pin(g, N.y - 620 * (1 - p * p) - (d > 0 ? 46 * Math.abs(Math.sin(d * 9)) * Math.exp(-5 * d) : 0), 1.12, GR, '✓', Math.min(1, p * 3) * (1 - seg(t, T.loop - .25, T.loop))); }
 }
 
-// ---------- axes, on the wall ----------
+// ---------- axes: two avenues of the city light up ----------
 function axes(t) {
   const a = win(t, T.ex, T.loop - .1, .4); if (a <= 0) return;
   const p = eOut(seg(t, T.ex, T.ex + .6)), ox = PX(0), oy = PY(0);
@@ -410,31 +411,51 @@ function student(g, x, y, L, o = {}) {
 }
 
 const FRIEND = { skin: '#e8b48a', hair: '#1a1310', style: 1, coat: '#cfe0fb' };
-const HX = 540;
-// the friend who is lost in maths: hanging from the nail, tangled in its wires
-function friend(t, tt) {
-  const g = ftx, a = win(t, T.ask - .1, T.askOut, .25); if (a <= 0) return;
-  const inn = seg(t, T.ask - .05, T.ask + .45), drop = lerp(-420, 0, eBack(inn)) + 900 * eIO(seg(t, T.askOut - .3, T.askOut)) ** 2;
-  g.save(); g.globalAlpha = .8 * a; g.fillStyle = '#060c16'; g.fillRect(0, 0, W, H); g.restore();
-  g.save(); g.globalAlpha = a;
-  const s = 2.5, sw = .075 * Math.sin(t * 3.4), Y = 1560 + drop, cx = HX + 760 * Math.sin(sw);
-  const cols = ['#ff8f5c', YE, CY, '#ff7eb6', GR];
-  const bodyY = Y - 88 * s;
-  const line = (c, w, fn) => { g.lineCap = 'round'; g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = w + 5; fn(5, 7); g.stroke(); g.strokeStyle = c; g.lineWidth = w; fn(0, 0); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = w * .24; fn(-2, -2); g.stroke(); };
-  // loops: the back halves behind him, the front halves over him
-  const loops = [[-84, 122, 28, .10], [-46, 146, 34, -.12], [-8, 134, 31, .14], [30, 154, 36, -.08], [68, 138, 31, .1]];
-  const half = front => loops.forEach(([dy, rx, ry, r], i) => line(cols[i], 13, (ox, oy) => { g.beginPath(); g.ellipse(cx + ox, bodyY + dy + oy + 5 * Math.sin(t * 5 + i), rx, ry, r + sw, front ? 0 : Math.PI, front ? Math.PI : 2 * Math.PI); }));
-  [-1, 0, 1].forEach((d, i) => line(cols[i * 2], 13, (ox, oy) => { g.beginPath(); g.moveTo(N.x + ox, N.y + oy); g.bezierCurveTo(N.x + d * 170 + ox, N.y + 120 + oy, cx + d * 210 + ox, bodyY - 330 + oy, cx + d * 140 + ox, bodyY - 60 + oy + d * 40); }));
-  half(false);
-  g.save(); g.translate(cx, Y); g.rotate(-sw * .8); student(g, 0, 0, FRIEND, { s, face: 'dizzy', spin: t * 6, arms: .82 + .1 * Math.sin(t * 9), kick: .5 + .5 * Math.sin(t * 8) }); g.restore();
-  half(true);
+// the friend who is lost in maths: at the crossroads, with a map he can't read and a signpost that points everywhere
+function friend(t) {
+  const g = ftx, a = win(t, T.ask - .1, T.askOut, .22); if (a <= 0) return;
+  g.save(); g.globalAlpha = .82 * a; g.fillStyle = '#060c16'; g.fillRect(0, 0, W, H); g.restore();
+  const inn = eBack(seg(t, T.ask - .05, T.ask + .3)), s = 2.5, Y = 1560, cx = 470 + 10 * Math.sin(t * 5);
+  g.save(); g.globalAlpha = a; g.translate(540, Y); g.scale(inn, inn); g.translate(-540, -Y);
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(500, Y + 4, 330, 26, 0, 0, 7); g.fill();
+  // the signpost
+  const px = 838; g.fillStyle = '#6d7d94'; g.beginPath(); g.roundRect(px - 13, 790, 26, Y - 790, 10); g.fill(); g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(px - 8, 800, 6, Y - 810);
+  [[840, 1, CY], [958, -1, YE], [1076, 1, '#ff7eb6'], [1194, -1, GR]].forEach(([y, d, col], i) => {
+    const sx = Math.cos(t * 7 + i * 1.5), w = 200;                                   // the boards spin round the post
+    g.save(); g.translate(px, y); g.scale(d * (Math.abs(sx) < .12 ? .12 * (Math.sign(sx) || 1) : sx), 1);
+    g.fillStyle = col; g.strokeStyle = '#0b1626'; g.lineWidth = 6; g.beginPath(); g.moveTo(-60, -42); g.lineTo(w - 50, -42); g.lineTo(w, 0); g.lineTo(w - 50, 42); g.lineTo(-60, 42); g.closePath(); g.fill(); g.stroke(); g.restore();
+    g.fillStyle = '#0b1626'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 66px Cairo, sans-serif'; g.fillText('؟', px + 58 * sx * d, y + 2);
+  });
+  student(g, cx, Y, FRIEND, { s, face: 'dizzy', spin: t * 7, arms: .3, rot: .03 * Math.sin(t * 6) });
+  // the unfolded map, in his hands
+  g.save(); g.translate(cx, Y - 218); g.rotate(.035 * Math.sin(t * 9)); const w = 420, h = 236;
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.roundRect(-w / 2 + 8, -h / 2 + 14, w, h, 8); g.fill();
+  for (let k = 0; k < 4; k++) { g.fillStyle = k % 2 ? '#dfe8f4' : '#f7fafe'; g.beginPath(); const x0 = -w / 2 + k * w / 4, o = k % 2 ? 9 : 0, o2 = k % 2 ? 0 : 9; g.moveTo(x0, -h / 2 + o); g.lineTo(x0 + w / 4 + .8, -h / 2 + o2); g.lineTo(x0 + w / 4 + .8, h / 2 + o2); g.lineTo(x0, h / 2 + o); g.closePath(); g.fill(); }
+  g.save(); g.beginPath(); g.rect(-w / 2 + 6, -h / 2 + 12, w - 12, h - 18); g.clip(); g.lineCap = 'round'; g.lineWidth = 9;
+  [[-1.5, '#ff8f5c'], [-.7, '#e0a800'], [.1, '#1aa86a'], [.9, '#1b9fd0'], [1.7, '#e0559a']].forEach(([b, c]) => { g.strokeStyle = c; g.beginPath(); for (let x = -3; x <= 3; x += .1) g.lineTo(x * 72, 26 - (x * x * .55 + b * x) * 40); g.stroke(); });
+  g.restore();
+  g.fillStyle = RD; g.beginPath(); g.arc(0, 24, 40, 0, 7); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 60px Cairo, sans-serif'; g.fillText('؟', 0, 26);
+  g.fillStyle = FRIEND.skin; [-1, 1].forEach(d => { g.beginPath(); g.ellipse(d * (w / 2 - 2), -30, 20, 28, 0, 0, 7); g.fill(); });
+  g.restore();
   // question marks turning around his head
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 92px Cairo, sans-serif';
-  [0, 1, 2].forEach(i => { const an = t * 2.6 + i * 2.094, z = Math.sin(an); g.globalAlpha = a * (.55 + .45 * z); g.fillStyle = i === 1 ? CY : YE; g.fillText('؟', cx + 235 * Math.cos(an), Y - 205 * s + 34 * z); });
-  g.globalAlpha = a; nail(g, t, tt);
+  [0, 1, 2].forEach(i => { const an = t * 3.2 + i * 2.094, z = Math.sin(an); g.globalAlpha = a * (.55 + .45 * z); g.fillStyle = i === 1 ? CY : YE; g.fillText('؟', cx + 205 * Math.cos(an), Y - 214 * s + 30 * z); });
   g.restore();
 }
-// the same student at the end, out of the wires
+// the traffic officer below the crossroads, in the hook
+const GUARD = { skin: '#d9a077', hair: '#17120f', style: 1, coat: '#c8f542' };
+function guard(t, tt) {
+  const back = t >= T.loop, a = back ? seg(t, T.loop, T.loop + .25) : 1 - seg(t, T.signOut - .1, T.signOut + .15); if (a <= 0) return;
+  const s = 1.45, x = 540, y = 1440, wave = .55 + .45 * Math.sin(tt * 13);
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.beginPath(); ctx.ellipse(x, y, 74, 14, 0, 0, 7); ctx.fill();
+  student(ctx, x, y, GUARD, { s, face: 'fall', arms: wave, look: .8 * Math.sin(tt * 6) });
+  ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = '#eef4ff'; ctx.fillRect(-35, -88, 70, 8); ctx.fillRect(-37, -68, 74, 8);                                       // stripes of the vest
+  ctx.fillStyle = '#153a78'; ctx.beginPath(); ctx.moveTo(-40, -178); ctx.quadraticCurveTo(-46, -214, 0, -216); ctx.quadraticCurveTo(46, -214, 40, -178); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#0a1c3d'; ctx.beginPath(); ctx.ellipse(0, -178, 43, 9, 0, 0, 7); ctx.fill(); ctx.fillStyle = YE; ctx.beginPath(); ctx.arc(0, -197, 7, 0, 7); ctx.fill();
+  ctx.restore();
+}
+// the same student at the end, no longer lost
 function happy(t) {
   const a = win(t, T.slide, T.foot + .15, .25); if (a <= 0) return;
   const d = t - T.every, j = d > 0 ? Math.abs(Math.sin(d * 7.5)) : 0, x = lerp(1240, 935, eOut(seg(t, T.slide, T.slide + .45)));
@@ -445,48 +466,45 @@ function happy(t) {
 // ---------- sound cues ----------
 window.SFX = [];
 const sfx = (t, s) => window.SFX.push({ t: Math.max(0, t), s });
-sfx(0, 'clang'); sfx(0, 'thud'); sfx(.05, 'twang'); sfx(T.pt, 'pop');
+RUN.forEach(([, at], k) => sfx(at + (k ? -.14 : 0), 'pass')); sfx(.42, 'horn'); sfx(T.pt, 'pop');
 sfx(T.rule, 'whoosh'); sfx(T.mul, 'pop'); sfx(T.zero, 'ding');
-sfx(T.ask - .05, 'twang'); sfx(T.ask + .15, 'pop');
-sfx(T.ex, 'whoosh'); T.r1.slice(1).forEach(o => sfx(o, 'tick')); sfx(T.look, 'pop'); T.r2.slice(3).forEach(o => sfx(o, 'pop'));
+sfx(T.ask - .05, 'whoosh'); sfx(T.ask + .12, 'pop');
+sfx(T.ex, 'whoosh'); T.r1.slice(1).forEach(o => sfx(o, 'tick')); sfx(T.look, 'pop'); T.r2.slice(3).forEach(o => sfx(o, 'tick'));
 sfx(T.box0, 'tick'); sfx(T.x1, 'pop'); sfx(T.xl, 'ding'); sfx(T.sub, 'tick'); sfx(T.gone, 'whoosh'); sfx(T.gone + .05, 'pop');
-sfx(T.y, 'tick'); sfx(T.y1, 'pop'); sfx(T.yl, 'ding'); sfx(T.tagx, 'pop'); sfx(T.tagy, 'clang'); sfx(T.tagy, 'thud'); sfx(T.tagy + .1, 'chime');
-sfx(T.slide, 'whoosh'); sfx(T.every, 'twang'); sfx(T.foot, 'pop'); sfx(DUR - .34, 'whoosh');
+sfx(T.y, 'tick'); sfx(T.y1, 'pop'); sfx(T.yl, 'ding'); sfx(T.tagx, 'tick'); sfx(T.tagy, 'thud'); sfx(T.tagy + .24, 'chime');   // nothing loud on the answer
+sfx(T.slide, 'whoosh'); RUN2.filter((_, k) => k % 2 === 0).forEach(([, at]) => sfx(at - .14, 'pass')); sfx(T.foot, 'pop');
 
 const mid = 'translateX(-50%)';
 function items(row, times, t, f = .24) { [...$(row).children].forEach((e, i) => { const p = seg(t, times[i], times[i] + f); e.style.opacity = p > 0 ? 1 : 0; e.style.transform = `scale(${p > 0 ? lerp(1.5, 1, eOut(p)) : 1})`; }); }
 function renderAt(t) {
-  // after T.loop the wall is already back in its first seconds, behind the end card: the last frame runs into frame 0
+  // after T.loop the city is already back in its first seconds, behind the end card: the last frame runs into frame 0
   const tt = t >= T.loop ? t - DUR : t, back = t >= T.loop;
-  ctx.clearRect(0, 0, W, H); ctx.drawImage(WALL, 0, 0); ftx.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, W, H); ctx.drawImage(CITY, 0, 0); ftx.clearRect(0, 0, W, H);
   axes(t);
-  // ---- the wires ----
-  const calm = seg(tt, T.signOut - .1, T.signOut + .3), exA = win(t, T.ex, T.loop, .4), evA = i => seg(t, T.every + i * .06, T.every + i * .06 + .12);
-  WIRES.forEach(([, col], i) => {
-    const fl = tt < T.signOut ? bump(tt, T.all + i * .1, .32) : 0, ev = back ? 1 : evA(i);
-    const al = Math.max(lerp(1, .5, calm) * (1 - seg(t, T.ex, T.ex + .4) * (back ? 0 : 1)), t > T.ex && !back ? Math.max(.0, ev) : 0, back ? 1 : 0);
-    wire(wireA(i, t, tt), col, 13 + 7 * fl, al, Math.max(fl, .35 * (t > T.every && !back ? 1 - seg(t, T.every + .5, T.every + 1.2) : 0)));
-  });
-  if (exA > 0) wire(mainA(t), INK, 15, exA, .35);
-  // the wires fade out under the caption
+  // ---- the roads ----
+  const calm = seg(tt, T.signOut - .1, T.signOut + .3), exA = win(t, T.ex, T.loop, .3);
+  roads(ROADS.map(([a, col], i) => {
+    const ev = seg(t, T.every + i * .05, T.every + i * .05 + .12);
+    return { a, col, hot: tt < T.signOut ? bump(tt, T.all + i * .08, .3) : t > T.every && !back ? bump(t, T.every + i * .05, .4) : 0, al: back ? 1 : Math.max(lerp(1, .55, calm) * (1 - seg(t, T.ex, T.ex + .3)), ev) };
+  }));
+  if (exA > 0) roads([{ a: mainA(t), col: '#fff', al: exA, hot: .4 }], 34);
+  cross(ctx, t, tt); cars(t, tt);
+  // everything fades out under the caption
   const sh = ctx.createLinearGradient(0, 40, 0, 330); sh.addColorStop(0, 'rgba(11,22,38,.96)'); sh.addColorStop(.6, 'rgba(11,22,38,.9)'); sh.addColorStop(1, 'rgba(11,22,38,0)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, W, 330);
-  guides(t); nail(ctx, t, tt); slider(t); happy(t);
-  // ---- the hammer, over everything on the wall ----
-  const d0 = t > DUR / 2 ? t - DUR : t;
-  sparks(ftx, d0, YE); hammer(ftx, d0); sparks(ftx, t - T.tagy, GR); hammer(ftx, t - T.tagy);
-  friend(t, tt);
+  guides(t); guard(t, tt); pins(ctx, t, tt); slider(t); happy(t);
+  friend(t);
   if (t > T.foot) { const a = .8 * win(t, T.foot, T.footOut + .25, .25), q = ftx.createLinearGradient(0, 980, 0, 1150); q.addColorStop(0, 'rgba(6,12,22,0)'); q.addColorStop(1, `rgba(6,12,22,${a})`); ftx.fillStyle = q; ftx.fillRect(0, 980, W, H - 980); }
   $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
   renderCaption(t);
 
-  // ---- the hook's sign ----
+  // ---- the hook's road sign ----
   const sg = $('sign'), so = back ? 1 : 1 - seg(t, T.signOut - .2, T.signOut);
   sg.style.display = so > 0 ? '' : 'none'; sg.style.opacity = so * (back ? seg(t, T.loop, T.loop + .25) : 1);
-  sg.style.transform = `translateX(-50%) rotate(${tt > 0 ? 2.6 * Math.sin(tt * 5) * Math.exp(-.8 * tt) : 0}deg) translateY(${-60 * (1 - so)}px)`;
+  sg.style.transform = `translateX(-50%) translateY(${-60 * (1 - so)}px)`;
   // ---- the tag of the point ----
   const tg = $('tag'), won = t >= T.tagy && !back, hid = win(t, T.ask - .1, T.ex + .2, .2), ta = (tt >= T.pt ? seg(tt, T.pt, T.pt + .25) : 0) * (1 - hid) * (back ? 0 : 1 - seg(t, T.loop - .3, T.loop));
   tg.style.display = ta > 0 ? '' : 'none'; tg.style.opacity = ta;
-  tg.style.transform = `translateX(-50%) scale(${lerp(.6, 1, eBack(seg(tt, T.pt, T.pt + .28))) * (1 + .1 * bump(t, 25.3, .5) + .16 * bump(t, T.tagy, .5))})`;
+  tg.style.transform = `translateX(-50%) scale(${lerp(.6, 1, eBack(seg(tt, T.pt, T.pt + .28))) * (1 + .1 * bump(t, 20.09, .5) + .16 * bump(t, T.tagy, .5))})`;
   tg.style.borderColor = won ? GR : YE; tg.style.boxShadow = won ? `0 0 50px ${GR}` : '0 14px 40px rgba(0,0,0,.5)';
   [['tx', T.tagx, YE], ['ty', T.tagy, GR]].forEach(([id, a, c]) => { const e = $(id), on = t >= a && !back; e.textContent = on ? '1' : '؟'; e.style.color = on ? c : YE; e.style.transform = `scale(${on ? lerp(1.9, 1, eOut(seg(t, a, a + .3))) : 1})`; });
 

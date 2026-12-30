@@ -84,7 +84,7 @@ School reopens on Sunday 3 January (from search results: the calendar pages coul
 ### `curve-nail`: every curve through one nail (sequel to 05)
 - **The student writes:** "The pivot point trick works on curves too."
 - **Line:** «قاع المنحنيات (Cₘ) يفوتو من نقطة وحدة. تلقاها فسطر!»
-- **Hook:** parabolas swing wildly around one glowing nail from frame 0. It echoes 05 on purpose, so it must look different: a real nail, curves and not a line.
+- **Hook:** the curves are roads of a city at night, and cars rush through one crossroads. (The first cut had wires around a nail; the owner asked for another hook.)
 - **Payoff:** fₘ(x) = x² + mx − m = x² + m(x − 1). Put x = 1 and m disappears: the point is **(1 ; 1)**. It is the only one, since m(x − 1) stays the same for every m only at x = 1.
 - **Don't say it comes in the BAC (checked Dec 30):** none of the app's 37 papers asks for the fixed point of a family (Cₘ). The nearest is the line y = mx − 1 in رياضيات 2022. It is a practice-exercise question.
 - **Comments on 05 to avoid:** «خلطتني m تقوليها a». The letter on screen must be the one the voice says: the recording of reel 23 says «a», so the parameter is a on screen and in the post. Don't promise «بلا ما ترسم».
