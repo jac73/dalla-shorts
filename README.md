@@ -100,7 +100,7 @@ You need Node 18+, ffmpeg on your PATH, and a Chromium for Playwright: run `npx 
 
 ## Syncing to a voiceover
 
-1. Record or generate the voice, then put it in the reel folder (`voice.flac` or `voice.wav`).
+1. Record or generate the voice, then put it in the reel folder (`voice.flac` or `voice.wav`). For a shareable reel, make it livelier first: `node tools/tighten.mjs voice-raw.flac voice.flac` (long pauses shortened, 1.18× at the same pitch).
 2. Find out when each phrase is spoken:
 
 ```bash
@@ -121,6 +121,18 @@ CHROMIUM_PATH=/opt/pw-browsers/chromium node tools/cover.js reels/16-suites-scen
 ```
 
 This saves one frame of the scene with a big title (line 1 yellow, line 2 white) inside the 3:4 crop that the Instagram profile grid shows, with the caption hidden. Upload it as the reel's cover.
+
+## Reels ordered from Telegram
+
+The owner's bot orders a reel step by step: a Claude session writes the script, the bot makes the voice, another session makes the video, the bot posts it. A session gets «job=… token=…», follows [`.claude/skills/reel-studio`](.claude/skills/reel-studio/SKILL.md) and hands its work in with `tools/studio.mjs`, which refuses what isn't ready:
+
+```bash
+node tools/studio.mjs open job=<code> token=<token>
+node tools/studio.mjs start
+node tools/studio.mjs script /tmp/reel.json
+```
+
+No key is kept here: this repository is public. The tests use a pretend studio: `node --test tools/studio.test.mjs`.
 
 ## Docs
 

@@ -273,3 +273,8 @@ SFX cue list               ─┘                │
 - **The loop:** paper 6 is played at t = 0, so papers 1 to 5 are played behind the end card.
 - **The voice, faster on request:** pauses over 0.30 s cut to 0.30 s + 35% of the rest, then `atempo=1.18`: 27.3 s → 21.7 s. The owner said «شعبة علوم» and «من عشرين», and left out the last line; the captions follow the recording.
 - New sounds in `render.js`: `ref` (the referee's whistle), `crowd`, `kick`.
+
+## The reel studio (31 Dec 2026)
+- **The owner's request:** the same routine every day (script, voice, video, posting, answering «رابط») should run from the Telegram bot. The bot and the worker are in `jac73/dalla` (`docs/reel_studio.md`); this repository got the part a Claude session does: the skills `reel-studio` and `next-lesson-video`, `tools/studio.mjs` and `tools/tighten.mjs`.
+- **Why a tool and not only instructions:** the same git steps and checks run every day with nobody watching. `studio.mjs` hands nothing in that isn't pushed, that breaks a rule of `CLAUDE.md`, or that the voice or the phone can't play.
+- **`tighten.mjs` is the method of reel 24, written down:** on its raw voice it gives 21.8 s, against the 21.7 s the owner approved.

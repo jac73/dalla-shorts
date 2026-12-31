@@ -40,7 +40,7 @@ These rules win over the general ones in `CLAUDE.md` and in the script skill whe
 
 ### The post, for a shareable reel
 
-- **Caption:** the hook sentence with correctly spelled search words, then the ask («ابعثها لـ…»), then 3–5 hashtags.
+- **Caption, short:** one sentence with correctly spelled search words, the ask («ابعثها لـ…») if it fits, then 3–5 hashtags. The owner posts one line and three hashtags (reels 23 and 24): never a paragraph.
 - **Pinned comment:** «اكتب «رابط» 👇 ونبعثلك تطبيق دالة مجاناً 📲», plus one line about the reel's question if it has one. Every reel gets this comment.
 - **Slot:** 18:30 Algeria time, one shareable reel every two days, at least 6 h from any other post. The hour is fixed so that it doesn't blur the test.
 - **Lesson videos:** on Instagram post only the first lesson of a chapter, or a lesson hook cut to a 25 s trap. The others stay in the app and on YouTube.
@@ -52,8 +52,8 @@ Take the first `todo` row. **Status:** `todo` → `waiting for voice` → `rende
 | Order | Idea | Reel | Not before | Status | Reach at 48 h | Shares / reach | Verdict |
 |---|---|---|---|---|---|---|---|
 | 1 | `sinx-trap`: 6 out of 10 got this wrong | 22 | Sat 2 Jan | posted Tue 29 Dec, 22:40 | | | |
-| 2 | `curve-nail`: every curve through one nail | 23 | Mon 4 Jan | rendered | | | |
-| 3 | `bac-league`: the BAC league table | 24 | Sat 2 Jan | rendered | | | |
+| 2 | `curve-nail`: every curve through one nail | 23 | Mon 4 Jan | posted Wed 30 Dec, 17:32 | | | |
+| 3 | `bac-league`: the BAC league table | 24 | Sat 2 Jan | posted Thu 31 Dec, 14:35 | | | |
 | 4 | `birthday`: two people in your class share a birthday | | Fri 8 Jan | todo | | | |
 | 5 | `calc-limit`: the calculator exposes the limit | | Sun 10 Jan | todo | | | |
 | 6 | `point-999`: 0,999… = 1 | | Tue 12 Jan | todo | | | |

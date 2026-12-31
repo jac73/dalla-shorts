@@ -7,6 +7,8 @@ description: Make the next reel of the shareable series (reels students send to 
 
 The owner only sends a short message such as «make the next shareable reel». Everything needed is in the repo, so don't ask for a topic or for approval of the idea. There is **one stop**: the voice, which the owner records.
 
+A reel ordered from the Telegram bot (a message with «job=… token=…») follows `.claude/skills/reel-studio/SKILL.md`, which uses the steps below and hands the work back to the bot. There the voice is made by the bot, and so are the posting, the first comment and the replies.
+
 ## 1. Read first
 1. `docs/shareable-reels.md`: the recipe, the queue and the idea's details. **Its recipe wins** over `CLAUDE.md` and over the script skill where they differ (length, the ask, the pill, the caption).
 2. `CLAUDE.md` (look, footer, hook rule, render) and `.claude/skills/bac-math-reels-script/SKILL.md` (Darija, how to read the math out, math check, post package).
@@ -41,7 +43,7 @@ For each `posted` row that is at least 48 h old and has no verdict, read Instagr
 5. Reply briefly with the hook in one line, the voiceover to record (ready to copy, math in words), and a request to send the recording back. Nothing else is needed from the owner.
 
 ## 5. When the recording arrives
-1. Keep it as `voice.flac` and run `tools/align.py`, then fill `V`. If the owner changed words, follow the recording, and check the math again. Check the letters too: if the voice says «a» for m (reels 05 and 23), the screen says a. Never caption a word you aren't sure of.
+1. Keep it as `voice-raw.flac`, make it livelier with `node tools/tighten.mjs voice-raw.flac voice.flac` (the owner asked for it on reels 22, 23 and 24: pauses shortened, 1.18×), run `tools/align.py --model turbo` on `voice.flac`, then fill `V`. If the owner changed words, follow the recording, and check the math again. Check the letters too: if the voice says «a» for m (reels 05 and 23), the screen says a. Never caption a word you aren't sure of.
 2. Build `index.html`, from the last frame back to the first so it loops, with the app footer from `templates/quiz-footer.html` held 1–1.5 s. The send pill is on screen with the spoken ask.
 3. Preview the frames, look at them, fix, then render (`CLAUDE.md`, "Render") and make `cover.png`. Run the two greps from `CLAUDE.md` (old footer, header strip).
 4. Add the reel to the table in `README.md` and to the scripts in `package.json`, and update the next free number in `CLAUDE.md`. Set the row to `rendered`. Commit, push, and bring it into `main` as `CLAUDE.md` says ("Numbering").

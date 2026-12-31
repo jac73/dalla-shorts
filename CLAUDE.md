@@ -7,6 +7,13 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 - **«make the next shareable reel»** (any spelling), or "make the next reel" with no topic: use the skill `next-shareable-reel`. It takes the next idea from the queue and writes the script without asking for a topic. The only stop is the owner's voice recording.
 - For these reels the playbook's recipe replaces the general rules on length (20–40 s), the CTA (the send, asked by 10 s; «رابط» only in the pinned comment), the pill and the caption.
 
+## Reels ordered from Telegram: the reel studio (31 Dec 2026)
+- The owner's Dalla bot runs the daily reel: it asks Claude for the script, makes the voice, asks Claude for the video, posts it on Instagram and TikTok and answers the comments. The whole path is in `jac73/dalla`, `docs/reel_studio.md`.
+- Claude's part is one step per session, started by the message «job=… token=…»: skill `reel-studio`, hand-in with `tools/studio.mjs`. Nobody reads those sessions, so they never ask a question.
+- Each of those reels has its branch, `claude/studio-<code>`. When it is out, the next studio reel brings it into `main` (`studio.mjs start`). A lesson goes into `main` only when the owner taps «ضعه في التطبيق», because that publishes it in the app.
+- Before giving a new reel its number, look at the other branches too: `node tools/studio.mjs start` prints the next free one in a studio run; otherwise `git ls-remote --heads origin` and look.
+- Tests of the tools: `node --test tools/*.test.mjs`.
+
 ## Footer (last frame / quiz or CTA card): ALWAYS the app footer
 - Use `templates/quiz-footer.html`: the logo, «هبط تطبيق **دالة** باش تتهنى من الرياضيات فالباك» («دالة» in cyan), and the «GET IT ON Google Play» badge (`assets/google-play-icon.svg`).
 - **Never** write the old line «تابع دالة باش تفهم الباك», nor «تابع دالة باش تطلع الرياضيات فالباك». Only the reels made before this rule keep the old footer: 01 (`reels/01-exp`), 11 (`reels/11-ln`) and 12 (`reels/12-arith`).
@@ -20,6 +27,7 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 
 ## Lesson videos (a second series, for the app and YouTube)
 - One 9:16 video per app lesson, 1–3 min (aim for about 2), made **in the app's lesson order**, starting with شعبة رياضيات (`math_tech`, the stream with every unit): `mt_func_l1`, `mt_func_l2`, … Read the lesson's live order and content (hook text, worked example, questions) from Supabase, not from the seed migrations.
+- The skill `next-lesson-video` has the steps, for the script and for the film.
 - They live in `lessons/<lesson_id>/` (`script.md`, then `index.html`), video in `renders/lessons/<lesson_id>_<len>s.mp4`. They don't use the reel numbers.
 - Same look and voice as the reels. Differences: no comment-keyword CTA, no pill and **no closing question**: end on the summary (the takeaway), because the lesson's own questions follow the video in the app. Use new examples, never the lesson's own questions or worked example. The app footer is only on a 4 s end card after the voice, and the app's copy stops before it (`APP_END`). See `lessons/mt_func_l1`.
   - **Outro with the app (the owner's request, `mt_seq_l2`):** when the recorded voice ends with a CTA, show the app like reel 10: the phone with the real screens, one per promise, then «رابط» typed as a comment and the app footer. This part is for YouTube only: put `APP_END` right after the summary. Reuse the screens in `reels/08-promo/shots/` and `assets/app-screens/`; don't ask the owner for new screenshots.
@@ -51,6 +59,8 @@ Write scripts with the skill in `.claude/skills/bac-math-reels-script/SKILL.md`.
 - **Judge a reel at 48 h** on saves / reach and shares / reach; the target is ≥ 3.5% each. Log the result in the insights doc.
 
 ## Voiceover
+- **Shareable reels: the livelier voice is the default** (the owner asked for it on 22, 23 and 24): `node tools/tighten.mjs voice-raw.flac voice.flac` shortens the pauses over 0.30 s and plays it 1.18× at the same pitch. Keep the untouched recording as `voice-raw.flac`. Lesson videos keep the voice as it is.
+- A script made for the machine voice is written the way it is said, maths included (`أُو آن زائد واحد`, `سبعطاش`); captions and cards keep the written maths (uₙ₊₁, 17).
 - Hugging Face doesn't work for this project: don't use it.
 - Use `tools/align.py` (ffmpeg pauses + Whisper via sherpa-onnx, model from the GitHub releases) to get the speech segments, then fill the scene's `V` list. See `reels/02-suites`.
 
