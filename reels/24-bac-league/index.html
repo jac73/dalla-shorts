@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ترتيب دروس الباك: شكون الأول؟</title>
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
+:root{--navy:#0b1626;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Cairo,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;will-change:transform,opacity}
+[data-tex]{direction:ltr;unicode-bidi:isolate}
+/* progress bar only (no header strip) */
+#prog{top:28px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;z-index:30}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
+/* caption */
+#cap{top:56px;left:40px;right:40px;min-height:180px;text-align:center;font-weight:900;font-size:64px;line-height:1.36;z-index:25;
+  text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.5)}
+#cap>span{display:inline-block;margin:0 8px;transform-origin:50% 70%}
+#cap>span.k{color:var(--yellow)}
+#cap>span.c{color:var(--cyan)}
+#cap>span.m{direction:ltr;unicode-bidi:isolate;font-size:.92em}
+.cy{color:var(--cyan)}.ye{color:var(--yellow)}.rd{color:var(--red)}.gr{color:var(--green)}
+.mid{left:540px;transform-origin:50% 50%}
+/* the stadium's big screen */
+#board{top:246px;left:56px;width:968px;height:280px;background:#081120;border:6px solid var(--cyan);border-radius:34px;box-shadow:0 0 34px rgba(56,214,255,.45),0 26px 60px rgba(0,0,0,.5);z-index:6;overflow:hidden}
+#board>div{position:absolute;left:0;right:0}
+.hd{top:10px;text-align:center;font-weight:900;font-size:50px;line-height:70px;white-space:nowrap}
+#rc{top:84px;height:180px;display:flex;align-items:center;justify-content:center;gap:44px}
+#yr{font-weight:900;font-size:136px;line-height:150px;color:var(--yellow);width:330px;text-align:center;direction:ltr}
+#rc .p{width:470px;text-align:center}
+#rc .p .n{font-weight:900;font-size:54px;line-height:72px;white-space:nowrap}
+#rc .p .n b{color:var(--cyan);display:inline-block;min-width:66px}
+#dots{display:flex;gap:7px;justify-content:center;margin-top:10px}
+#dots i{width:20px;height:30px;border-radius:6px;background:rgba(255,255,255,.14)}
+/* the table */
+#tb{top:80px;padding:0 24px}
+#tb .sub{display:flex;align-items:center;height:44px;font-weight:700;font-size:30px;color:rgba(234,242,255,.75);margin-bottom:4px}
+#tb .sub .yy{width:438px;margin-right:348px;display:flex;justify-content:space-between;direction:rtl}
+.row{display:flex;align-items:center;height:110px;border-radius:22px;margin-bottom:10px;background:rgba(255,255,255,.06);padding:0 14px}
+.row .rk{width:58px;font-weight:900;font-size:46px;text-align:center;color:rgba(234,242,255,.65)}
+.row .nm{width:262px;font-weight:900;font-size:44px;line-height:1.1;padding-right:10px;white-space:nowrap}
+.row .nm.s{font-size:33px}
+.row .cells{width:438px;display:flex;gap:5px}
+.row .cells i{flex:1;height:52px;border-radius:6px}
+.row .nb{flex:1;font-weight:900;font-size:76px;line-height:1;text-align:center;padding-bottom:8px}
+#tb .ft2{text-align:center;font-weight:700;font-size:32px;line-height:46px;color:rgba(234,242,255,.8);white-space:nowrap}
+/* the points: the 20 lamps are on the front canvas */
+#pt{top:300px;height:400px;text-align:center}
+#tot{position:absolute;left:0;right:0;top:-8px;font-weight:900;font-size:190px;line-height:230px;direction:ltr;white-space:nowrap;display:flex;justify-content:center;align-items:baseline;gap:26px}
+#tot span{unicode-bidi:isolate}
+#tot small{unicode-bidi:isolate;direction:ltr;font-size:104px;color:rgba(234,242,255,.8)}
+#stamp{position:absolute;top:214px;left:50%;font-weight:900;font-size:58px;line-height:84px;height:100px;padding:0 34px;border:6px solid var(--green);color:var(--green);border-radius:22px;white-space:nowrap;background:#081120}
+.pill{font-weight:900;font-size:43px;background:rgba(8,16,30,.97);border:4px solid var(--yellow);border-radius:26px;padding:0 28px;height:88px;line-height:80px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#ask{top:606px;z-index:15}
+#bub{top:596px;z-index:14;font-weight:900;font-size:56px;line-height:1.5;background:#fff;color:#0b1626;border-radius:34px;padding:2px 34px 10px;white-space:nowrap}
+/* end card with the app footer: templates/quiz-footer.html */
+#quiz{top:930px;left:40px;right:40px;padding:30px 24px 40px;background:linear-gradient(180deg,#14284a,#0b1626);border:4px solid rgba(56,214,255,.5);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.7);z-index:18}
+#quiz .q{font-weight:900;font-size:46px;line-height:1.5;white-space:nowrap}
+#quiz .ft{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:26px;padding-top:28px;border-top:2px solid rgba(255,255,255,.12);font-weight:900;font-size:36px}
+#quiz .ft .r{display:flex;align-items:center;justify-content:center;gap:16px;white-space:nowrap;font-size:34px}
+#quiz .ft img.lg{width:72px;height:72px;border-radius:18px;border:3px solid #fff;flex:none}
+#quiz .ft .gp{display:inline-flex;align-items:center;gap:14px;direction:ltr;background:#000;border:2px solid #a6a6a6;border-radius:14px;padding:8px 24px 8px 18px;text-align:left}
+#quiz .ft .gp img{width:44px;height:48px}
+#quiz .ft .gp span{display:block;color:#fff;font-weight:700;font-size:18px;line-height:1;letter-spacing:.06em}
+#quiz .ft .gp b{display:block;color:#fff;font-weight:700;font-size:34px;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+
+  <div class="layer" id="board">
+    <div class="hd" id="h1">ترتيب دروس <span class="ye">الرياضيات</span> · <span class="cy">باك علوم</span></div>
+    <div class="hd" id="h2">شحال <span class="ye">فيهم</span> من نقطة؟</div>
+    <div id="rc"><div id="yr">2020</div><div class="p"><div class="n">الموضوع <b id="pn">5</b> من 17</div><div id="dots"></div></div></div>
+    <div id="tb"><div class="sub"><div class="yy"><span>2018</span><span>17 موضوع</span><span>2026</span></div></div><div id="rows"></div><div class="ft2">هذا واش جا، <span class="ye">ماشي توقع</span> · موضوع 2018 الثاني ماشي محسوب</div></div>
+    <div id="pt"><div id="tot"><span id="tn">؟</span> <small>/ 20</small></div><div id="stamp">على الأقل · فـ 17 موضوع من 17</div></div>
+  </div>
+
+  <canvas id="fg" width="1080" height="1920" style="z-index:12"></canvas>
+  <div class="layer mid pill" id="ask">📤 ابعثها لصاحبك لي <span class="ye">مازال ما بداش</span> يراجع</div>
+  <div class="layer" id="bub" style="left:600px;transform-origin:20% 100%">درك نبدا! 😳</div>
+
+  <div class="layer" id="quiz">
+    <div class="q">📤 ابعثها لصاحبك لي <span class="ye">مازال ما بداش</span> يراجع</div>
+    <div class="ft"><div class="r"><img class="lg" src="../../assets/logo.jpg" alt=""><div style="text-align:right">هبط تطبيق <span style="color:var(--cyan)">دالة</span> باش تتهنى من الرياضيات فالباك</div></div><div class="gp"><img src="../../assets/google-play-icon.svg" alt=""><div><span>GET IT ON</span><b>Google Play</b></div></div></div>
+  </div>
+
+  <div class="layer" id="prog"><i></i></div>
+  <div class="layer" id="cap"></div>
+</div>
+
+<script>
+const DUR = 23.6;
+const W = 1080, H = 1920;
+const ctx = document.getElementById('cv').getContext('2d'), ftx = document.getElementById('fg').getContext('2d');
+const $ = id => document.getElementById(id);
+
+// voice.flac is voice-raw.flac (the owner's recording) with the pauses over 0.30 s shortened, then played
+// 1.18 times faster at the same pitch (ffmpeg atempo). Every time below is a time in voice.flac.
+window.VOICE = { src: 'voice.flac', t: 0 };
+window.SFX_GAIN = -4;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const win = (t, a, b, f = .25) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+const bump = (t, a, d = .4) => Math.sin(Math.PI * seg(t, a, a + d));
+function pop(el, t, a, b, base = '', f = .28) {
+  const i = seg(t, a, a + f), u = seg(t, b - .2, b), o = Math.min(i, 1 - u);
+  el.style.opacity = o; el.style.display = o > 0 ? '' : 'none';
+  el.style.transform = `${base} scale(${o <= 0 ? .6 : lerp(.6, 1, eBack(i)) * lerp(1, .9, u)})`;
+  return o;
+}
+const CY = '#38d6ff', YE = '#ffd23f', RD = '#ff4d5e', GR = '#3ee08f', INK = '#eaf2ff';
+const KX = { throwOnError: false, trust: true, strict: false };
+document.querySelectorAll('[data-tex]').forEach(el => katex.render(el.dataset.tex, el, KX));
+
+// ---------- script: voice segments -> captions ----------
+// [voice start, voice end, text]; [k] yellow, [c] cyan, $tex$ math, '|' splits a caption chunk, word@12.3 pins a word to a time.
+const V = [
+  [0.00, 1.81, 'حسبنا [k]سبعطاش@0.36 [k]موضوع@0.78 | رياضيات@1.06 تاع@1.44 [c]باك@1.56'],
+  [1.98, 2.46, '[c]شعبة [c]علوم@2.20'],
+  [2.77, 3.46, '[k]شكون [k]الأول@3.00 فالترتيب؟@3.17'],
+  [3.81, 4.95, '[c]الدوال [k]والمتتاليات@4.28'],
+  [5.27, 6.32, 'سبعطاش على@5.70 سبعطاش@5.86'],
+  [6.55, 7.10, 'ولا مرة@6.68 [k]غابو!@6.84'],
+  [7.44, 8.87, '[k]ابعثها [k]لصاحبك@7.80 | لي@8.06 مازال@8.12 ما@8.36 [c]بداش@8.42 [c]يراجع!@8.58'],
+  [9.19, 10.56, 'موراهم الاحتمالات:@9.55 [k]خمسطاش@10.10'],
+  [10.86, 11.84, 'التكامل: [k]ثلطاش@11.36'],
+  [12.13, 13.43, 'والأعداد المركبة:@12.60 [k]عشرة@13.10'],
+  [13.66, 14.33, 'بصح شوف@13.88 [k]النقاط:@14.04'],
+  [14.70, 15.88, 'تمرين [c]الدوال@14.97 | ديما@15.42 [c]سبعة@15.62'],
+  [16.18, 16.87, '[k]والمتتاليات'],
+  [17.15, 18.15, '[k]ربعة ولا@17.69 [k]خمسة@17.86'],
+  [18.51, 19.53, 'يعني [c]زوج@18.80 [c]تمارين@18.98 برك@19.32'],
+  [19.76, 20.85, 'فيهم [k]حداش@20.00 [k]نقطة@20.25 من@20.50 عشرين@20.58'],
+  [21.15, 21.70, '[k]على [k]الأقل!@21.34'],
+];
+const CHUNKS = [];
+V.forEach(([a, e, text]) => {
+  const words = []; let brk = false;
+  text.split(/\s+/).forEach(tok => {
+    if (tok === '|') { brk = true; return; }
+    let cls = '', at = null, m;
+    if ((m = tok.match(/^\[(k|c)\](.*)$/))) { cls = m[1]; tok = m[2]; }
+    if ((m = tok.match(/^(.*)@(\d+(?:\.\d+)?)$/))) { tok = m[1]; at = +m[2]; }
+    const math = /^\$.*\$$/.test(tok);
+    words.push({ txt: math ? tok.slice(1, -1) : tok, cls, math, at, w: math ? 3 : tok.length + 1, brk }); brk = false;
+  });
+  const marks = [{ i: 0, t: a }]; words.forEach((w, i) => { if (w.at != null && i > 0) marks.push({ i, t: w.at }); });
+  marks.push({ i: words.length, t: e });
+  for (let k = 0; k < marks.length - 1; k++) {
+    const ws = words.slice(marks[k].i, marks[k + 1].i), tot = ws.reduce((s, w) => s + w.w, 0);
+    let acc = 0; ws.forEach(w => { w.t = marks[k].t - .05 + (marks[k + 1].t - marks[k].t) * acc / tot; acc += w.w; });
+  }
+  let cur = null;
+  words.forEach((w, i) => { if (i === 0 || w.brk) { cur = { words: [], e }; CHUNKS.push(cur); } cur.words.push(w); });
+});
+CHUNKS.forEach(C => { C.a = Math.max(0, C.words[0].t); });
+CHUNKS.forEach((C, i) => {
+  const next = CHUNKS[i + 1];
+  C.b = next && next.a - C.e < 1.1 ? next.a : C.e + .5;
+  C.html = C.words.map(w => w.math ? `<span class="m ${w.cls}">${katex.renderToString(w.txt, KX)}</span>` : `<span class="${w.cls}">${w.txt}</span>`).join(' ');
+});
+let capIdx = -2;
+function renderCaption(t) {
+  const ci = CHUNKS.findIndex(C => t >= C.a && t < C.b), cap = $('cap');
+  if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; }
+  if (ci < 0) return;
+  const C = CHUNKS[ci];
+  [...cap.children].forEach((sp, i) => {
+    const p = seg(t, C.words[i].t, C.words[i].t + .16);
+    sp.style.opacity = p > 0 || t < .05 && i === 0 ? 1 : 0;
+    sp.style.transform = `scale(${p > 0 ? lerp(1.3, 1, eOut(p)) : 1})`;
+  });
+  cap.style.opacity = 1 - seg(t, C.b - .1, C.b);
+}
+
+// ---------- timeline (voice times) ----------
+const T = {
+  step: .235, zin: 3.46, fn: 3.86, sq: 4.30, n17: [5.27, 5.86], tick: 6.52, zout: [6.40, 6.70],
+  ask: 7.40, askOut: 9.12, tb: 9.02,
+  rows: [9.10, 9.18, 9.55, 10.86, 12.13], nums: [9.20, 9.28, 10.10, 11.36, 13.10],
+  pts: 14.36, seven: 15.62, four: 17.15, five: 17.86,
+  two: 18.80, el: 20.00, at: 21.15, foot: 21.96, footOut: 23.38, loop: 22.32,
+};
+
+// ---------- the 17 papers of علوم تجريبية, in order; which chapter is in which paper (read question by question, 31 Dec 2026) ----------
+const YEARS = [2018, 2019, 2019, 2020, 2020, 2021, 2021, 2022, 2022, 2023, 2023, 2024, 2024, 2025, 2025, 2026, 2026];
+const CH = [
+  { id: 'F', name: ['الدوال'], col: CY, x: 330, miss: [] },
+  { id: 'S', name: ['المتتاليات'], col: YE, x: 750, miss: [] },
+  { id: 'P', name: ['الاحتمالات'], col: '#ff9a5c', x: 540, miss: [8, 9] },
+  { id: 'I', name: ['التكامل'], col: '#c79bff', x: 938, miss: [4, 5, 6, 7] },
+  { id: 'C', name: ['الأعداد', 'المركبة'], col: '#ff7eb6', x: 142, miss: [4, 5, 6, 7, 8, 9, 10] },
+];
+CH.forEach(c => { c.n = 17 - c.miss.length; });
+const LOOKS = [{ skin: '#d9a279', hair: '#17110e', cut: 0, beard: 1 }, { skin: '#e5b48d', hair: '#4a2a16', cut: 2, beard: 0 }, { skin: '#b97f55', hair: '#120d0b', cut: 1, beard: 2 }, { skin: '#dcab84', hair: '#2f1c12', cut: 2, beard: 1 }, { skin: '#e8bd97', hair: '#241812', cut: 0, beard: 0 }];
+// paper k is played at whist(k); paper 6 at t = 0, so papers 1 to 5 are played behind the end card and the last frame runs into frame 0
+const whist = k => .02 + (k - 6) * T.step;
+const count = (c, tt) => { let n = 0; for (let k = 1; k <= 17; k++) if (!c.miss.includes(k)) n += eIO(seg(tt, whist(k), whist(k) + .22)) * .5 + .5 * seg(tt, whist(k), whist(k) + .22); return n; };
+const away = (c, tt) => c.miss.find(k => tt >= whist(k) - .02 && tt < whist(k + 1) - .02);
+
+// ---------- the pitch, seen from above, drawn once: 17 stripes, one per paper ----------
+const Y0 = 1846, SH = 58, YP = n => Y0 - n * SH;      // YP(17) = 860 is the finish line
+const PITCH = document.createElement('canvas'); PITCH.width = W; PITCH.height = 2200;
+let pitchReady = false;
+function buildPitch() {      // on the first frame, when Cairo is loaded
+  pitchReady = true;
+  const g = PITCH.getContext('2d'), rnd = n => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); };
+  g.fillStyle = '#0a1424'; g.fillRect(0, 0, W, 2200);
+  // the stands, full of people
+  for (let r = 0; r < 19; r++) for (let i = 0; i < 38; i++) {
+    const q = r * 41 + i, x = 14 + i * 29 + (r % 2) * 14, y = 236 + r * 29;
+    g.fillStyle = ['#1d3a5f', '#24507a', '#17304f', '#2b5f86', '#34486a', '#5a4a2a', '#1f4f63'][Math.floor(7 * rnd(q))]; g.beginPath(); g.arc(x, y + 9, 12, Math.PI, 0); g.fill();
+    g.fillStyle = `rgba(214,178,148,${.35 + .3 * rnd(q + 5)})`; g.beginPath(); g.arc(x, y - 6, 7, 0, 7); g.fill();
+  }
+  const v = g.createLinearGradient(0, 230, 0, 800); v.addColorStop(0, 'rgba(8,16,29,.85)'); v.addColorStop(1, 'rgba(8,16,29,.12)'); g.fillStyle = v; g.fillRect(0, 230, W, 570);
+  // the hoardings
+  g.fillStyle = '#0945a5'; g.fillRect(0, 768, W, 50); g.fillStyle = 'rgba(255,255,255,.9)'; g.font = '900 32px Cairo'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+  [120, 330, 540, 750, 960].forEach((x, i) => g.fillText(i % 2 ? 'الرياضيات' : 'باك علوم', x, 792));
+  // the grass
+  g.fillStyle = '#0f4a3a'; g.fillRect(0, 818, W, 1400);
+  for (let n = -5; n < 17; n++) { g.fillStyle = (n + 6) % 2 ? '#125644' : '#0e4537'; g.fillRect(0, YP(n + 1), W, SH); }
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(26, 2200); g.lineTo(26, YP(17)); g.moveTo(1054, 2200); g.lineTo(1054, YP(17)); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 4; [236, 435, 645, 844].forEach(x => { g.beginPath(); g.moveTo(x, 2200); g.lineTo(x, YP(17)); g.stroke(); });
+  // the finish line
+  for (let i = 0; i < 54; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#fff' : '#0b1626'; g.fillRect(i * 20, YP(17) - 22 + j * 15, 20, 15); }
+  const sh = g.createRadialGradient(540, 1150, 260, 540, 1250, 1050); sh.addColorStop(0, 'rgba(180,235,255,.10)'); sh.addColorStop(1, 'rgba(4,10,18,.62)'); g.fillStyle = sh; g.fillRect(0, 818, W, 1400);
+}
+
+const BEAM = document.createElement('canvas'); BEAM.width = 1000; BEAM.height = 1760;
+{
+  const g = BEAM.getContext('2d'), l = g.createLinearGradient(0, 60, 0, 1640); l.addColorStop(0, 'rgba(190,225,255,.2)'); l.addColorStop(1, 'rgba(190,225,255,0)');
+  g.filter = 'blur(34px)'; g.fillStyle = l; g.beginPath(); g.moveTo(480, 60); g.lineTo(520, 60); g.lineTo(790, 1640); g.lineTo(210, 1640); g.fill();
+}
+
+// ---------- drawing people: young adults (17+), never kids: about 6.5 heads tall, a jaw, brows, stubble or a beard ----------
+// a head centred on (0, 0), 86 px tall; cut: 0 fade, 1 curls, 2 side part; beard: 0 stubble, 1 full short beard, 2 goatee
+function head(g, L, o = {}) {
+  const face = () => { g.beginPath(); g.moveTo(-31, -10); g.bezierCurveTo(-32, -52, 32, -52, 31, -10); g.lineTo(29, 14); g.quadraticCurveTo(26, 32, 12, 41); g.quadraticCurveTo(0, 46, -12, 41); g.quadraticCurveTo(-26, 32, -29, 14); g.closePath(); };
+  g.lineCap = g.lineJoin = 'round';
+  g.fillStyle = L.skin; [-1, 1].forEach(d => { g.beginPath(); g.ellipse(d * 32, 1, 5.5, 9.5, 0, 0, 7); g.fill(); });
+  face(); g.fill();
+  const top = () => {
+    g.fillStyle = L.hair;
+    if (L.cut === 1) { [[-26, -26, 11], [-16, -38, 12], [0, -43, 13], [16, -38, 12], [26, -26, 11], [-8, -30, 13], [9, -30, 13]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); }
+    else if (L.cut === 2) { g.beginPath(); g.moveTo(-32, -14); g.bezierCurveTo(-38, -58, 28, -62, 33, -16); g.quadraticCurveTo(26, -28, 14, -28); g.quadraticCurveTo(-8, -26, -20, -32); g.quadraticCurveTo(-28, -26, -32, -14); g.fill(); }
+    else { g.beginPath(); g.moveTo(-29, -20); g.bezierCurveTo(-33, -58, 33, -58, 29, -20); g.quadraticCurveTo(0, -32, -29, -20); g.fill(); }
+  };
+  if (o.back) {
+    g.save(); face(); g.clip(); g.globalAlpha *= .72; g.fillStyle = L.hair; g.fillRect(-40, -60, 80, 84); g.restore();
+    g.fillStyle = L.hair; g.beginPath(); g.moveTo(-31, -4); g.bezierCurveTo(-35, -56, 35, -56, 31, -4); g.quadraticCurveTo(0, 12, -31, -4); g.fill(); if (L.cut) top(); return;
+  }
+  // faded sides, then the beard
+  g.save(); face(); g.clip(); g.fillStyle = L.hair; const ga = g.globalAlpha; g.globalAlpha = ga * .6; g.fillRect(-34, -30, 7, 34); g.fillRect(27, -30, 7, 34);
+  g.globalAlpha = ga * [.26, .9, .85][L.beard];
+  if (L.beard === 2) { g.beginPath(); g.ellipse(0, 35, 13, 13, 0, 0, 7); g.fill(); }
+  else { g.beginPath(); g.moveTo(-34, 0); g.quadraticCurveTo(-24, 18, -15, 16); g.quadraticCurveTo(0, 10, 15, 16); g.quadraticCurveTo(24, 18, 34, 0); g.lineTo(34, 50); g.lineTo(-34, 50); g.fill(); }
+  g.restore(); top();
+  const f = o.face || 'ok', up = f === 'shock' ? 8 : f === 'happy' ? 2 : 0;
+  if (L.beard === 2) { g.strokeStyle = L.hair; g.lineWidth = 4.5; g.beginPath(); g.moveTo(-11, 19); g.quadraticCurveTo(0, 14, 11, 19); g.stroke(); }
+  g.strokeStyle = L.hair; g.lineWidth = 4.6; [-1, 1].forEach(d => { g.beginPath(); g.moveTo(d * 6, -10 - up); g.quadraticCurveTo(d * 13, -15 - up, d * 21, -10 - up); g.stroke(); });
+  g.strokeStyle = 'rgba(90,45,25,.55)'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(1, -3); g.lineTo(4, 9); g.quadraticCurveTo(1, 12, -4, 10); g.stroke();
+  g.strokeStyle = g.fillStyle = '#1b1613';
+  if (f === 'sleep' || o.blink) { g.lineWidth = 3; [-13, 13].forEach(e => { g.beginPath(); g.arc(e, -5, 6, .3, Math.PI - .3); g.stroke(); }); }
+  else [-13, 13].forEach(e => { const big = f === 'shock' ? 1.45 : 1; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(e, -2, 6.4 * big, 4.4 * big, 0, 0, 7); g.fill(); g.fillStyle = '#1b1613'; g.beginPath(); g.arc(e, -2, 3.3, 0, 7); g.fill(); });
+  if (f === 'happy') { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-12, 20); g.quadraticCurveTo(0, 23, 12, 20); g.quadraticCurveTo(8, 33, 0, 33); g.quadraticCurveTo(-8, 33, -12, 20); g.fill(); g.strokeStyle = '#7b3528'; g.lineWidth = 2.4; g.stroke(); }
+  else if (f === 'shock') { g.fillStyle = '#5a1f1a'; g.beginPath(); g.ellipse(0, 27, 6.5, 9, 0, 0, 7); g.fill(); }
+  else if (f === 'sleep') { g.fillStyle = '#5a1f1a'; g.beginPath(); g.ellipse(1, 25, 5, 2.5 + 2.5 * (o.breath || 0), 0, 0, 7); g.fill(); }
+  else { g.strokeStyle = '#7b3528'; g.lineWidth = 3; g.beginPath(); g.moveTo(-9, 23); g.quadraticCurveTo(0, 28, 10, 22); g.stroke(); }
+}
+// a footballer, feet at (x, y), about 272 px tall at s = 1
+function player(g, x, y, c, L, o = {}) {
+  const s = o.s || 1, ph = o.ph, run = ph != null, sw = run ? Math.sin(ph) : 0, arms = o.arms || 0, kick = o.kick || 0;
+  g.save(); g.globalAlpha = o.al == null ? 1 : o.al;
+  g.fillStyle = 'rgba(0,0,0,.38)'; g.beginPath(); g.ellipse(x, y - 2 * s, 44 * s * (1 - .3 * Math.min(1, (o.jump || 0) / 60)), 10 * s, 0, 0, 7); g.fill();
+  g.translate(x, y - (o.jump || 0) - (run ? 9 * Math.abs(sw) * s : 0)); g.rotate(o.rot || 0); g.scale(s * (o.sx == null ? 1 : o.sx), s);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const line = (col, w, ...p) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); p.forEach(([a, b]) => g.lineTo(a, b)); g.stroke(); };
+  // legs: thigh, knee, calf in its sock; from behind, the lifted foot shows its sole
+  [-1, 1].forEach(d => {
+    const up = run ? Math.max(0, d * sw) : 0, k = d > 0 ? kick : 0, kx = d * 16 + 14 * k, ky = -68 - 10 * up - 8 * k, fx = d * 16 + 46 * k, fy = -8 - 52 * up - 30 * k;
+    line(L.skin, 21, [d * 14, -118], [kx, ky]); line(L.skin, 17, [kx, ky], [lerp(kx, fx, .4), lerp(ky, fy, .4)]);
+    line(c.col, 17, [lerp(kx, fx, .26), lerp(ky, fy, .26)], [lerp(kx, fx, .55), lerp(ky, fy, .55)]); line(c.col, 13, [lerp(kx, fx, .5), lerp(ky, fy, .5)], [fx, fy - 5]);
+    g.fillStyle = up > .3 && o.back ? '#cfd8e6' : '#f4f8ff'; g.beginPath(); g.ellipse(fx + (o.back ? 0 : 3 * d), fy, 12.5, up > .3 && o.back ? 15 : 8, 0, 0, 7); g.fill();
+  });
+  // shorts
+  g.fillStyle = '#f4f8ff'; g.beginPath(); g.moveTo(-27, -142); g.lineTo(27, -142); g.lineTo(32, -86); g.lineTo(5, -84); g.lineTo(0, -108); g.lineTo(-5, -84); g.lineTo(-32, -86); g.closePath(); g.fill();
+  // arms
+  [-1, 1].forEach(d => {
+    const a = run ? -d * sw : 0, ex = d * lerp(51, 58, arms), ey = lerp(run ? -164 - 7 * a : -164, -240, arms), hx = d * lerp(run ? 46 - 12 * Math.abs(a) : 50, 50, arms), hy = lerp(run ? -142 - 34 * a : -122, -284, arms);
+    line(L.skin, 14, [d * 36, -201], [ex, ey]); line(L.skin, 11.5, [ex, ey], [hx, hy]); g.fillStyle = L.skin; g.beginPath(); g.arc(hx, hy, 8, 0, 7); g.fill();
+    line(c.col, 23, [d * 32, -203], [lerp(d * 32, ex, .62), lerp(-203, ey, .62)]);
+  });
+  // neck, then the shirt: wide shoulders, narrower waist
+  g.fillStyle = L.skin; g.beginPath(); g.moveTo(-10, -232); g.lineTo(10, -232); g.lineTo(13, -210); g.lineTo(-13, -210); g.fill(); g.fillStyle = 'rgba(60,25,10,.22)'; g.fillRect(-10, -226, 20, 6);
+  g.fillStyle = c.col; g.beginPath(); g.moveTo(-13, -218); g.quadraticCurveTo(-34, -215, -43, -202); g.lineTo(-37, -178); g.lineTo(-29, -134); g.quadraticCurveTo(0, -129, 29, -134); g.lineTo(37, -178); g.lineTo(43, -202); g.quadraticCurveTo(34, -215, 13, -218); g.quadraticCurveTo(0, o.back ? -214 : -206, -13, -218); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(11,22,38,.25)'; g.lineWidth = 2.5; g.stroke();
+  if (o.txt != null) {
+    g.save(); g.translate(0, -173); g.scale(o.ts || 1, o.ts || 1); g.fillStyle = '#0b1626'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr'; g.font = '900 52px Cairo'; g.fillText(o.txt, 0, 4); g.restore();
+  }
+  g.translate(0, -245); g.rotate(run ? .05 * sw : 0); g.scale(.53, .53); head(g, L, o);
+  g.restore();
+}
+function label(g, x, y, lines, col, s = 1, al = 1, fs = 44) {
+  if (al <= 0) return;
+  g.save(); g.globalAlpha = al; g.translate(x, y); g.scale(s, s); g.font = `900 ${fs}px Cairo`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+  const w = Math.max(...lines.map(l => g.measureText(l).width)) + 36, h = lines.length * fs * 1.12 + 22;
+  g.fillStyle = 'rgba(8,16,30,.95)'; g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 18); g.fill(); g.stroke();
+  g.fillStyle = col; lines.forEach((l, i) => g.fillText(l, 0, (i - (lines.length - 1) / 2) * fs * 1.12 + 3)); g.restore();
+}
+function ball(g, x, y, r, col, rot = 0, al = 1) {
+  g.save(); g.globalAlpha = al; g.translate(x, y); g.rotate(rot); g.fillStyle = col; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+  g.fillStyle = '#0b1626'; g.beginPath(); for (let i = 0; i < 5; i++) g.lineTo(.42 * r * Math.sin(i * 1.2566), -.42 * r * Math.cos(i * 1.2566)); g.fill();
+  g.strokeStyle = '#0b1626'; g.lineWidth = Math.max(2, r * .09); for (let i = 0; i < 5; i++) { const a = i * 1.2566; g.beginPath(); g.moveTo(.42 * r * Math.sin(a), -.42 * r * Math.cos(a)); g.lineTo(.96 * r * Math.sin(a), -.96 * r * Math.cos(a)); g.stroke(); }
+  g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); g.restore();
+}
+
+// ---------- the pitch in motion ----------
+// line-up under the table, ranked from the right (the page is right-to-left); then the two leaders alone for the points
+const LINE = { F: 944, S: 742, P: 540, I: 338, C: 136 }, DUO = { F: 770, S: 310 };
+function drawPitch(t, tt) {
+  const race = t < T.tb || t >= T.loop, zp = eIO(seg(t, T.zin, T.zin + .4)) * (1 - eIO(seg(t, ...T.zout))), z = lerp(1, 1.42, zp), oy = zp * (1190 - YP(17)) + 78 * eIO(seg(t, ...T.zout)) * (race && t < T.loop ? 1 : 0);
+  ctx.save();
+  ctx.translate(540, YP(17) + oy); ctx.scale(z, z); ctx.translate(-540, -YP(17));
+  if (!pitchReady) buildPitch();
+  ctx.drawImage(PITCH, 0, 0);
+  if (race) {
+    // stripe numbers on the right edge
+    ctx.save(); ctx.font = '900 30px Cairo'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(255,255,255,.6)'; for (let n = 1; n <= 17; n++) ctx.fillText(n, 1024, YP(n) + SH / 2 + 3); ctx.restore();
+    // «ولا مرة غابو»: 17 ticks up both lanes
+    [0, 1].forEach(j => { for (let n = 1; n <= 17; n++) {
+      const p = seg(t, T.tick + n * .03, T.tick + n * .03 + .14) * (1 - seg(t, T.loop - .4, T.loop)); if (p <= 0 || t >= T.loop) continue;
+      ctx.save(); ctx.translate(CH[j].x, YP(n) + SH / 2 + (n > 15 ? 4 : 0)); ctx.scale(lerp(2.2, 1, eOut(p)), lerp(2.2, 1, eOut(p))); ctx.globalAlpha = p; ctx.strokeStyle = CH[j].col; ctx.lineWidth = 11; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(-5, 14); ctx.lineTo(20, -15); ctx.stroke(); ctx.restore();
+    } });
+    [2, 3, 4, 0, 1].map(i => [CH[i], i]).sort((a, b) => count(b[0], tt) - count(a[0], tt)).forEach(([c, i]) => {
+      const n = count(c, tt), y = YP(n) + (n >= 16.99 ? -4 : 30), miss = away(c, tt), won = i < 2, at = i ? T.sq : T.fn;
+      const moving = miss == null && tt < whist(17) + .22, tu = won && t < T.loop ? seg(t, at - .12, at + .2) : 0, front = tu > .5, live = won && t > at && t < T.loop;
+      const jump = live ? 34 * Math.abs(Math.sin((t - at) * 8)) * (t < at + .8 ? 1 : 0) + 26 * bump(t, T.n17[i], .34) + 30 * Math.abs(Math.sin((t - T.tick) * 9)) * win(t, T.tick, T.tick + .8, .05) : 0;
+      const num = front && t < T.loop ? '17' : '؟';
+      player(ctx, c.x, y, c, LOOKS[i], { s: 1.14, back: !front, sx: won ? Math.max(.06, Math.abs(Math.cos(tu * Math.PI))) : 1, ph: moving ? tt * 21 + i * 1.9 : null, txt: num, ts: 1 + .35 * bump(t, T.n17[i] || 99, .4), face: 'happy', arms: live ? clamp((t - at) / .15) * (t < at + 1 || t > T.tick ? 1 : .0) : 0, jump, rot: !moving && !live && !won ? .05 * Math.sin(t * 7 + i) : 0 });
+      if (miss != null) label(ctx, c.x, y - 336, ['غايب'], RD, 1 + .08 * Math.sin(tt * 30), 1, 34);
+      if (live) label(ctx, c.x, y - 352, c.name, c.col, lerp(.4, 1, eBack(seg(t, at, at + .28))), 1 - seg(t, T.ask, T.ask + .2), 48);
+    });
+    // confetti as they cross the line
+    const d = tt - whist(17) - .16; if (d > 0 && d < 1.5) confetti(ctx, d, 540, YP(17) - 60, 44, 420);
+  } else {
+    const q = eIO(seg(t, T.pts - .3, T.pts + .2));
+    [4, 3, 2, 1, 0].forEach(i => {
+      const c = CH[i], two = i < 2, Y = 1566;
+      if (two) {
+        const x = lerp(LINE[c.id], DUO[c.id], q), s = lerp(1.42, 1.66, q), k = i ? KS : KF, hi = seg(t, T.two, T.two + .15);
+        const kick = Math.max(0, ...k.map(a => bump(t, a - .06, .13))), jp = 26 * Math.abs(Math.sin((t - T.two) * 7.4)) * (t > T.two && t < T.two + .85 ? 1 : 0) + 70 * Math.abs(Math.sin((t - T.el) * 6.4)) * (t > T.el ? 1 : 0);
+        const val = i ? (t > T.four ? '4' : t > T.pts ? '؟' : '17') : (t > T.seven ? '7' : t > T.pts ? '؟' : '17'), vt = i ? T.four : T.seven;
+        const sx = Math.max(.08, Math.abs(Math.cos(Math.PI * seg(t, T.pts - .18, T.pts + .18))));
+        player(ctx, x, Y, c, LOOKS[i], { s, sx, txt: val, ts: 1 + .4 * bump(t, vt, .4), kick, face: t > T.two || t < T.pts ? 'happy' : 'ok', blink: (t + i) % 2.3 < .1, arms: Math.max(hi, .0), jump: jp });
+        label(ctx, x, Y + 62, t < T.pts ? c.name : [i ? 'تمرين المتتاليات' : 'تمرين الدوال'], c.col, 1, 1, t < T.pts ? 31 : 42);
+        const pv = seg(t, vt, vt + .25); if (pv > 0) label(ctx, x, Y - 506, [i ? (t > T.five ? '4 ولا 5 نقاط' : '4 نقاط') : 'ديما 7 نقاط'], c.col, lerp(.5, 1, eBack(pv)) * (1 + .14 * bump(t, i ? T.five : 99, .35)), pv * (1 - seg(t, T.el - .16, T.el)), 48);
+      } else {
+        const al = 1 - q; if (al <= 0) return;
+        const at = T.nums[i], nm = T.rows[i], tu = seg(t, nm - .05, nm + .25), front = tu > .5, live = t > at;
+        player(ctx, LINE[c.id], Y + 60 * q, c, LOOKS[i], { s: 1.42, al, back: !front, sx: Math.max(.06, Math.abs(Math.cos(tu * Math.PI))), txt: live ? String(c.n) : '؟', ts: 1 + .4 * bump(t, at, .4), face: live ? 'happy' : 'ok', arms: live && t < at + .9 ? clamp((t - at) / .12) : 0, jump: live ? 40 * Math.abs(Math.sin((t - at) * 7)) * (t < at + .9 ? 1 : 0) : 0 });
+        if (front) label(ctx, LINE[c.id], Y + (c.name.length > 1 ? 77 : 60) + 60 * q, c.name, c.col, 1, al * seg(t, nm, nm + .2), 31);
+      }
+    });
+  }
+  ctx.restore();
+  // floodlights
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  [[-30, 1], [1110, -1]].forEach(([x, d], i) => { ctx.save(); ctx.translate(x, 210); ctx.scale(d, 1); ctx.rotate(-.2 + .035 * Math.sin(t * 6 * Math.PI / DUR + i * 2)); ctx.drawImage(BEAM, -500, -60); ctx.restore(); });
+  ctx.restore();
+  const top = ctx.createLinearGradient(0, 0, 0, 330); top.addColorStop(0, '#0b1626'); top.addColorStop(.7, '#0b1626'); top.addColorStop(1, 'rgba(11,22,38,0)'); ctx.fillStyle = top; ctx.fillRect(0, 0, W, 330);
+}
+function confetti(g, d, cx, cy, n, spread) {
+  for (let i = 0; i < n; i++) {
+    const r = m => { const v = Math.sin(i * 91.7 + m * 47.3) * 43758.5; return v - Math.floor(v); };
+    const x = cx + (r(1) - .5) * 2 * spread * eOut(clamp(d / .7)), y = cy - 300 * r(2) * Math.sin(Math.PI * clamp(d / 1.1)) + 520 * d * d * (.4 + r(3) * .5);
+    g.save(); g.globalAlpha = 1 - seg(d, 1, 1.5); g.translate(x, y); g.rotate(d * 9 * (r(4) - .5) + i); g.fillStyle = [CY, YE, GR, '#ff7eb6', '#fff'][i % 5]; g.fillRect(-10, -6, 20, 12); g.restore();
+  }
+}
+
+// ---------- the 20 points: 20 lamps on the big screen, filled from the right ----------
+const KF = [0, 1, 2, 3, 4, 5, 6].map(i => 15.10 + i * .085), KS = [0, 1, 2, 3].map(i => 16.72 + i * .11), FLY = .42;
+const LX = i => 540 + (4.5 - i % 10) * 90, LY = i => 402 + Math.floor(i / 10) * 92;
+function drawLamps(t) {
+  const a = win(t, T.pts + .1, T.foot + .14, .14); if (a <= 0) return;
+  const el = t >= T.el;
+  ftx.save(); ftx.globalAlpha = a;
+  for (let i = 0; i < 20; i++) {
+    const p = seg(t, T.pts + .12 + i * .012, T.pts + .3 + i * .012);
+    ftx.strokeStyle = 'rgba(234,242,255,.34)'; ftx.lineWidth = 4; ftx.fillStyle = 'rgba(255,255,255,.05)'; ftx.beginPath(); ftx.arc(LX(i), LY(i), 34 * eOut(p), 0, 7); ftx.fill(); ftx.stroke();
+    if (i === 9) { ftx.fillStyle = 'rgba(234,242,255,.5)'; ftx.font = '900 30px Cairo'; ftx.textAlign = 'center'; ftx.textBaseline = 'middle'; ftx.fillText('10', LX(i), LY(i) + 3); }
+    if (i === 19) { ftx.fillStyle = 'rgba(234,242,255,.5)'; ftx.font = '900 30px Cairo'; ftx.textAlign = 'center'; ftx.textBaseline = 'middle'; ftx.fillText('20', LX(i), LY(i) + 3); }
+  }
+  const shot = (i, at, c, sx, dash) => {
+    const p = seg(t, at, at + FLY); if (p <= 0) return;
+    const x0 = sx, y0 = 1532, x = lerp(x0, LX(i), eIO(p) * .5 + p * .5), y = lerp(y0, LY(i), p) - 190 * Math.sin(Math.PI * p), land = t - at - FLY, r = lerp(34, 33, p) * (1 + .35 * bump(t, at + FLY, .2)) * (el && !dash ? 1 + .1 * Math.sin((t - T.el) * 12 - i * .5) : 1);
+    ftx.save(); if (land > 0) { ftx.shadowColor = el && !dash ? GR : c.col; ftx.shadowBlur = 26; }
+    ball(ftx, x, y, r, c.col, (1 - p) * 9, dash && land > 0 ? .3 + .3 * Math.abs(Math.sin(land * 7)) : 1); ftx.restore();
+  };
+  KF.forEach((at, i) => shot(i, at, CH[0], DUO.F + 84)); KS.forEach((at, i) => shot(7 + i, at, CH[1], DUO.S + 84)); shot(11, T.five - FLY + .06, CH[1], DUO.S + 84, true);
+  ftx.restore();
+  const d = t - T.el; if (d > 0 && d < 1.5) confetti(ftx, d, 540, 880, 70, 560);
+}
+
+// ---------- the friend who hasn't started, asleep on the substitutes' bench ----------
+const FRIEND = { skin: '#dfad86', hair: '#1d1410', cut: 1, beard: 0 };
+function drawFriend(t) {
+  const a = win(t, T.ask, T.askOut, .25), b = win(t, T.foot, T.footOut + .2, .22), al = Math.max(.86 * a, .8 * b);
+  if (al > 0) { const g = ftx.createLinearGradient(0, 526, 0, 640); g.addColorStop(0, 'rgba(6,12,22,0)'); g.addColorStop(1, `rgba(6,12,22,${al})`); ftx.fillStyle = g; ftx.fillRect(0, 526, W, H - 526); }
+  if (a > 0) {
+    ftx.save(); ftx.globalAlpha = a; ftx.translate(540, 1600 + 120 * (1 - eOut(seg(t, T.ask, T.ask + .35)))); ftx.lineCap = 'round'; ftx.lineJoin = 'round';
+    // the dugout
+    ftx.fillStyle = '#12304f'; ftx.beginPath(); ftx.moveTo(-440, 40); ftx.lineTo(-440, -520); ftx.quadraticCurveTo(-430, -690, -250, -690); ftx.lineTo(250, -690); ftx.quadraticCurveTo(430, -690, 440, -520); ftx.lineTo(440, 40); ftx.closePath(); ftx.fill();
+    ftx.fillStyle = '#0b1f36'; ftx.beginPath(); ftx.roundRect(-396, -600, 792, 640, 40); ftx.fill();
+    ftx.strokeStyle = CY; ftx.lineWidth = 8; ftx.beginPath(); ftx.moveTo(-440, 40); ftx.lineTo(-440, -520); ftx.quadraticCurveTo(-430, -690, -250, -690); ftx.lineTo(250, -690); ftx.quadraticCurveTo(430, -690, 440, -520); ftx.lineTo(440, 40); ftx.stroke();
+    ftx.fillStyle = '#eaf2ff'; ftx.font = '900 44px Cairo'; ftx.textAlign = 'center'; ftx.textBaseline = 'middle'; ftx.direction = 'rtl'; ftx.fillText('دكة الاحتياط', 0, -642);
+    // the bench
+    ftx.fillStyle = '#0a1626'; [-330, 290].forEach(x => ftx.fillRect(x, -120, 40, 160)); ftx.fillStyle = '#2b5f86'; ftx.beginPath(); ftx.roundRect(-380, -152, 760, 46, 14); ftx.fill(); ftx.fillStyle = 'rgba(255,255,255,.18)'; ftx.fillRect(-370, -148, 740, 8);
+    ftx.fillStyle = 'rgba(0,0,0,.4)'; ftx.beginPath(); ftx.ellipse(-20, 46, 330, 22, 0, 0, 7); ftx.fill();
+    // the maths copybook, never opened: still in its plastic, a cobweb on it
+    ftx.save(); ftx.translate(232, -152); ftx.rotate(.05); ftx.fillStyle = '#d8405a'; ftx.beginPath(); ftx.roundRect(-92, -232, 184, 232, 10); ftx.fill(); ftx.fillStyle = '#fff'; ftx.beginPath(); ftx.roundRect(-70, -200, 140, 74, 8); ftx.fill(); ftx.fillStyle = '#0b1626'; ftx.font = '900 34px Cairo'; ftx.fillText('رياضيات', 0, -161);
+    ftx.fillStyle = 'rgba(255,255,255,.2)'; ftx.beginPath(); ftx.moveTo(-60, 0); ftx.lineTo(20, -232); ftx.lineTo(62, -232); ftx.lineTo(-18, 0); ftx.fill(); ftx.strokeStyle = 'rgba(255,255,255,.75)'; ftx.lineWidth = 4; ftx.strokeRect(-100, -240, 200, 240);
+    ftx.strokeStyle = 'rgba(255,255,255,.7)'; ftx.lineWidth = 3; [[0, 78], [.4, 84], [.8, 86], [1.2, 84], [1.57, 78]].forEach(([an, r]) => { ftx.beginPath(); ftx.moveTo(-98, -2); ftx.lineTo(-98 + r * Math.cos(an), -2 - r * Math.sin(an)); ftx.stroke(); }); [34, 58].forEach(r => { ftx.beginPath(); ftx.arc(-98, -2, r, -1.57, 0); ftx.stroke(); }); ftx.restore();
+    // the friend: head on his shoulder, arms crossed
+    const br = .5 + .5 * Math.sin(t * 5.5), ln = (col, w, ...p) => { ftx.strokeStyle = col; ftx.lineWidth = w; ftx.beginPath(); p.forEach(([x, y]) => ftx.lineTo(x, y)); ftx.stroke(); };
+    ftx.save(); ftx.translate(-90, 34); ftx.scale(2.35, 2.35);
+    [-1, 1].forEach(d => { ln('#27364f', 25, [d * 15, -78], [d * 27, -68]); ln('#27364f', 20, [d * 27, -68], [d * 29, -14]); ftx.fillStyle = '#fff'; ftx.beginPath(); ftx.ellipse(d * 32, -5, 16, 8, 0, 0, 7); ftx.fill(); });
+    ftx.save(); ftx.translate(0, -74); ftx.rotate(.02 * Math.sin(t * 2.7)); ftx.scale(1, 1 + .018 * br);
+    ftx.fillStyle = FRIEND.skin; ftx.fillRect(-10, -104, 20, 24);
+    ftx.fillStyle = '#cfe0fb'; ftx.beginPath(); ftx.moveTo(-14, -90); ftx.quadraticCurveTo(-38, -86, -46, -72); ftx.lineTo(-36, -40); ftx.lineTo(-33, 4); ftx.quadraticCurveTo(0, 10, 33, 4); ftx.lineTo(36, -40); ftx.lineTo(46, -72); ftx.quadraticCurveTo(38, -86, 14, -90); ftx.quadraticCurveTo(0, -78, -14, -90); ftx.fill();
+    ln('#b9cdf0', 19, [38, -70], [50, -36], [-8, -30]); ln('#cfe0fb', 19, [-38, -70], [-50, -34], [10, -40]); ln('rgba(11,22,38,.18)', 2, [-44, -24], [6, -30]); ftx.fillStyle = FRIEND.skin; ftx.beginPath(); ftx.arc(20, -41, 8.5, 0, 7); ftx.fill();
+    ftx.translate(-7, -116); ftx.rotate(-.34 + .03 * Math.sin(t * 2.7)); ftx.scale(.56, .56); head(ftx, FRIEND, { face: 'sleep', breath: br });
+    ftx.restore(); ftx.restore();
+    // z z z
+    for (let i = 0; i < 3; i++) { const p = ((t * .75 + i / 3) % 1); ftx.save(); ftx.globalAlpha = a * Math.sin(Math.PI * p); ftx.fillStyle = YE; ftx.font = `900 ${44 + 52 * p}px Cairo`; ftx.translate(-210 - 100 * p, -430 - 130 * p); ftx.rotate(-.2); ftx.fillText('Z', 0, 0); ftx.restore(); }
+    ftx.restore();
+  }
+  // behind the end card he is awake at last
+  if (b > 0) {
+    const p = eBack(seg(t, T.foot + .27, T.foot + .56)) * (1 - seg(t, T.footOut, T.footOut + .15)); if (p > 0) {
+      ftx.save(); ftx.beginPath(); ftx.rect(0, 0, W, 960); ftx.clip();      // never under the card
+      ftx.translate(440, 950 + 330 * (1 - p)); ftx.scale(2.1, 2.1);
+      ftx.fillStyle = FRIEND.skin; ftx.fillRect(-17, -64, 34, 34);
+      ftx.fillStyle = '#cfe0fb'; ftx.beginPath(); ftx.moveTo(-24, -42); ftx.quadraticCurveTo(-66, -34, -78, -6); ftx.lineTo(-84, 40); ftx.lineTo(84, 40); ftx.lineTo(78, -6); ftx.quadraticCurveTo(66, -34, 24, -42); ftx.quadraticCurveTo(0, -20, -24, -42); ftx.fill();
+      ftx.save(); ftx.translate(0, -96); ftx.rotate(.04 * Math.sin(t * 14)); head(ftx, FRIEND, { face: 'shock' }); ftx.restore();
+      ftx.restore();
+    }
+  }
+}
+
+// ---------- the big screen's content ----------
+$('dots').innerHTML = '<i></i>'.repeat(17);
+$('rows').innerHTML = CH.map((c, i) => `<div class="row"><div class="rk">${[1, 1, 3, 4, 5][i]}</div><div class="nm ${c.name.length > 1 ? 's' : ''}" style="color:${c.col}">${c.name.join(' ')}</div><div class="cells">${'<i></i>'.repeat(17)}</div><div class="nb" style="color:${c.col}">${c.n}</div></div>`).join('');
+
+// ---------- sound cues ----------
+window.SFX = [];
+const sfx = (t, s) => window.SFX.push({ t: Math.max(0, t), s });
+sfx(0, 'ref'); for (let k = 7; k <= 17; k++) sfx(whist(k), k % 2 ? 'kick' : 'tick');
+sfx(whist(17) + .16, 'ref'); sfx(whist(17) + .2, 'crowd'); sfx(T.zin, 'whoosh'); sfx(T.fn, 'pop'); sfx(T.sq, 'pop'); T.n17.forEach(a => sfx(a, 'tick')); for (let n = 1; n <= 17; n += 3) sfx(T.tick + n * .03, 'tick'); sfx(T.tick + .5, 'ding');
+sfx(T.ask, 'whoosh'); sfx(T.ask + .15, 'pop');
+sfx(T.tb, 'whoosh'); [2, 3, 4].forEach(i => { sfx(T.rows[i], 'tick'); sfx(T.nums[i], 'pop'); });
+sfx(T.pts - .05, 'whoosh'); KF.concat(KS).forEach(a => { sfx(a, 'kick'); sfx(a + FLY, 'tick'); }); sfx(T.seven, 'pop'); sfx(T.four, 'pop'); sfx(T.five, 'pop');
+sfx(T.two, 'whoosh'); sfx(T.el, 'boom'); sfx(T.el, 'chime'); sfx(T.el + .05, 'crowd'); sfx(T.at, 'thud'); sfx(T.foot, 'pop'); sfx(T.foot + .2, 'pop');
+
+const mid = 'translateX(-50%)';
+function renderAt(t) {
+  // after T.loop the pitch is already back in the race, behind the end card: the last frame runs into frame 0
+  const tt = t >= T.loop ? t - DUR : t;
+  ctx.clearRect(0, 0, W, H); ftx.clearRect(0, 0, W, H);
+  drawPitch(t, tt); drawFriend(t); drawLamps(t);
+  $('prog').firstElementChild.style.width = (100 * t / DUR) + '%';
+  renderCaption(t);
+
+  // ---- the big screen ----
+  const open = eIO(seg(t, T.tb, T.tb + .3)), pt = eIO(seg(t, T.pts - .1, T.pts + .2)), shut = eIO(seg(t, T.foot, T.foot + .22));
+  $('board').style.height = lerp(lerp(lerp(280, 806, open), 684, pt), 280, shut) + 'px';
+  // one title leaves before the other comes in
+  const h1 = 1 - seg(t, T.pts - .14, T.pts) + seg(t, T.foot + .14, T.foot + .26), h2 = win(t, T.pts, T.foot + .12, .12);
+  $('h1').style.opacity = clamp(h1); $('h2').style.opacity = h2;
+  const rc = 1 - seg(t, T.tb, T.tb + .15) * (1 - seg(t, T.foot + .15, T.foot + .28)); $('rc').style.opacity = rc; $('rc').style.display = rc > 0 ? '' : 'none';
+  let k = 0; for (let i = 1; i <= 17; i++) if (tt >= whist(i)) k = i; if (tt >= T.fn) k = 17; if (t < T.loop && t > T.foot) k = 1;
+  $('yr').textContent = YEARS[Math.max(0, k - 1)]; $('pn').textContent = Math.max(1, k);
+  $('yr').style.transform = `scale(${1 + .07 * bump(tt, whist(Math.max(1, k)), .16)})`;
+  [...$('dots').children].forEach((d, i) => { d.style.background = i < k ? YE : ''; });
+  // ---- the table ----
+  const tb = win(t, T.tb + .05, T.pts, .16); $('tb').style.opacity = tb; $('tb').style.display = tb > 0 ? '' : 'none';
+  if (tb > 0) [...$('rows').children].forEach((r, i) => {
+    const p = seg(t, T.rows[i], T.rows[i] + .22), q = seg(t, T.nums[i], T.nums[i] + .28), c = CH[i];
+    r.style.background = p > 0 ? '' : 'rgba(255,255,255,.03)';
+    r.children[0].style.opacity = r.children[1].style.opacity = p; r.children[1].style.transform = `translateX(${lerp(40, 0, eOut(p))}px)`;
+    [...r.children[2].children].forEach((e, j) => { const s = seg(t, T.rows[i] + .1 + j * .024, T.rows[i] + .16 + j * .024), out = c.miss.includes(j + 1); e.style.background = s <= 0 ? 'rgba(255,255,255,.07)' : out ? 'rgba(255,77,94,.28)' : c.col; e.style.transform = `scaleY(${s > 0 ? lerp(1.5, out ? .45 : 1, eOut(s)) : 1})`; });
+    r.children[3].style.opacity = q; r.children[3].style.transform = `scale(${lerp(1.9, 1, eOut(q))})`;
+    r.style.boxShadow = `0 0 0 ${4 * bump(t, T.nums[i], .5)}px ${c.col}`;
+  });
+  // ---- the points ----
+  const pa = win(t, T.pts + .15, T.foot + .16, .16); $('pt').style.opacity = pa; $('pt').style.display = pa > 0 ? '' : 'none';
+  if (pa > 0) {
+    const el = seg(t, T.el, T.el + .25); $('tn').textContent = el > 0 ? '11' : '؟'; $('tot').style.color = el > 0 ? GR : INK;
+    $('tot').style.transform = `translateY(${el > 0 ? 0 : 40}px) scale(${el > 0 ? lerp(1.7, 1, eOut(el)) + .06 * bump(t, 20.6, .4) : 1 + .04 * Math.sin(t * 8) * (t > T.two ? 1 : .4)})`; $('tot').style.textShadow = el > 0 ? '0 0 50px rgba(62,224,143,.7)' : 'none';
+    const st = seg(t, T.at, T.at + .2); $('stamp').style.opacity = st; $('stamp').style.transform = `${mid} rotate(-2deg) scale(${lerp(1.8, 1, eOut(st))})`;
+  }
+
+  // ---- the ask ----
+  pop($('ask'), t, T.ask + .1, T.askOut, mid);
+  if (t > T.ask + .4 && t < T.askOut - .2) $('ask').style.transform = `${mid} scale(${1 + .025 * Math.sin((t - T.ask) * 9)})`;
+  pop($('bub'), t, T.foot + .5, T.footOut, '');
+  // ---- the end card ----
+  const q = $('quiz'), qi = seg(t, T.foot, T.foot + .28), qo = seg(t, T.footOut, T.footOut + .18);
+  q.style.display = qi > 0 && qo < 1 ? '' : 'none'; q.style.opacity = Math.min(qi, 1 - qo);
+  q.style.transform = `translateY(${lerp(60, 0, eOut(qi)) + 120 * qo}px)`;
+}
+window.renderAt = renderAt;
+window.DUR = DUR;
+window.SFX.sort((a, b) => a.t - b.t);
+
+// live preview: click to play with the voice
+if (!window.__RENDER__) {
+  const au = new Audio('voice.flac'); let t0 = performance.now();
+  document.addEventListener('click', () => { if (au.paused) { au.currentTime = 0; au.play(); } else au.pause(); });
+  const loop = () => { renderAt(au.paused ? ((performance.now() - t0) / 1000) % DUR : au.currentTime); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>

@@ -134,6 +134,8 @@ that best serves the idea. A useful default is:
     every reel.
 -   **Frame 0 is mid-action:** a line already spinning, a character in
     mid-air. It is never an empty background that builds up.
+-   **People on screen are 17 or older** *(owner's rule, 31 Dec 2026)*:
+    young adults, never kids. See the Look section of CLAUDE.md.
 -   **A new hook every time** *(owner's rule, 23 Dec 2026)*: don't open
     with the BAC sheet sliding up any more, and don't reuse an earlier
     hook. Take a picture from the voice line itself («كاين فخ» → a real

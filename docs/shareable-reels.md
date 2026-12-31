@@ -26,6 +26,7 @@ These rules win over the general ones in `CLAUDE.md` and in the script skill whe
 6. **One request per reel: the send.** No app keyword in the voice, the pill or the caption. «رابط» goes in the pinned comment only. The app footer still closes the reel, held for about 1–1.5 s.
 7. **End on the first frame,** so the reel loops.
 8. **Never claim more than the data says.** «6 من 10» needs the count behind it, and "it comes every year" needs a count of papers. (Reel 18 says the tangent is in nearly every functions exercise; it is asked in 29 papers out of 37. The app's skill tags say 20: they miss questions, so count in the text of the questions, not with the tags.)
+9. **People on screen are 17 or older,** never kids (the owner's rule, `CLAUDE.md`, "Look"). Start from `head()` and `player()` in reel 24.
 
 ### The timing to write to
 
@@ -52,7 +53,7 @@ Take the first `todo` row. **Status:** `todo` → `waiting for voice` → `rende
 |---|---|---|---|---|---|---|---|
 | 1 | `sinx-trap`: 6 out of 10 got this wrong | 22 | Sat 2 Jan | posted Tue 29 Dec, 22:40 | | | |
 | 2 | `curve-nail`: every curve through one nail | 23 | Mon 4 Jan | rendered | | | |
-| 3 | `bac-league`: the BAC league table | 24 | Sat 2 Jan | waiting for voice | | | |
+| 3 | `bac-league`: the BAC league table | 24 | Sat 2 Jan | rendered | | | |
 | 4 | `birthday`: two people in your class share a birthday | | Fri 8 Jan | todo | | | |
 | 5 | `calc-limit`: the calculator exposes the limit | | Sun 10 Jan | todo | | | |
 | 6 | `point-999`: 0,999… = 1 | | Tue 12 Jan | todo | | | |

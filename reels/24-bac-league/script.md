@@ -1,8 +1,8 @@
-# Reel 24: ترتيب دروس الباك، شكون الأول؟ (about 27 s)
+# Reel 24: ترتيب دروس الباك، شكون الأول؟ (24 s)
 
 **The message the student sends:** «ابدا بهاذو 👀»
 
-**Status:** waiting for the voice. The times below are estimates (about 2.4 words a second, after the usual speed-up); they are replaced by the real ones when the recording arrives.
+**Status:** rendered, ready to post: `renders/24-bac-league_24s.mp4`, cover in `cover.png`. The voice is the owner's recording (`voice-raw.flac`, 27.3 s) made faster on request: pauses over 0.30 s shortened, then 1.18× at the same pitch (`voice.flac`, 21.7 s).
 
 **Series:** shareable reels (`docs/shareable-reels.md`), idea `bac-league`. News about the exam, the kind that made reel 10 (4.72 shares per 100 reached). One thing: two exercises are in all 17 papers and hold at least 11 points out of 20. No method, no example to solve.
 
@@ -54,34 +54,33 @@ Counted on 31 Dec 2026 in Supabase, by reading the questions of the app's **17 �
 | التكامل | 1 | 3 | 3 | 3 | 5 | 7 | 9 | 11 | **13** |
 | الأعداد المركبة | 1 | 3 | 3 | 3 | 3 | 4 | 6 | 8 | **10** |
 
-## Timed plan (estimated)
+## Timed plan (real times, `voice.flac`)
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0.0 – 3.6 | Frame 0: the pitch, five players in full sprint, shirts «؟», paper 5 of 17. The big screen: **«ترتيب دروس الرياضيات · باك علوم»** and a year counter that runs 2020 → 2026, one whistle per paper. Two players stay level, one stops for 2022, one sits down until 2023. «17 موضوع» stamps on the screen when it's said | حسبنا سبعطاش موضوع رياضيات تاع باك علوم. شكون الأول فالترتيب؟ |
-| 3.9 – 7.0 | The two leaders cross the line together and turn around: shirts **«الدوال 17»** (cyan) and **«المتتاليات 17»** (yellow). On «ولا مرة غابو» 17 ✓ run along both lanes | الدوال والمتتاليات: سبعطاش على سبعطاش. ولا مرة غابو! |
-| 7.3 – 9.6 | The floodlights turn to the bench: the friend sleeps under a towel, a new copybook still in its plastic, 💤. **Pill «📤 ابعثها لصاحبك لي مازال ما بداش يراجع»** (7.3–10.4) | ابعثها لصاحبك لي مازال ما بداش يراجع! |
-| 10.0 – 14.2 | The three others turn around one by one: **15**, **13**, **10**. The big screen becomes the full table, ranked 1 to 5, with «هذا واش جا، ماشي توقع». It is held still long enough for a screenshot | موراهم الاحتمالات: خمسطاش. التكامل: ثلطاش. والأعداد المركبة: عشرة. |
-| 14.6 – 19.0 | The screen turns into 20 lamps «/20». «الدوال» kicks **7** balls into it: 7 cyan lamps. «المتتاليات» kicks **4**: 4 yellow lamps, and a fifth one blinks on «ولا خمسة» | بصح شوف النقاط: تمرين الدوال، ديما سبعة. والمتتاليات، ربعة ولا خمسة. |
-| 19.4 – 23.4 | The 11 lamps flash, the line of 10 is passed, and **11 / 20** lands big, with «على الأقل · فكل موضوع من 17». The crowd jumps | يعني زوج تمارين برك، فيهم حداش نقطة على عشرين. على الأقل! |
-| 23.8 – 25.0 | The friend jumps off the bench, puts on a shirt and runs to the line | قولّو يبدا بيهم! |
-| 25.0 – 26.5 | *(end of voice)* The end card: the ask again and the app footer. Behind it the players are back in the race; the last frame runs into frame 0 | |
+| 0.0 – 2.5 | Frame 0: the pitch, five players in full sprint, shirts «؟», paper 5 of 17 (2020). The big screen: **«ترتيب دروس الرياضيات · باك علوم»**, the year, «الموضوع n من 17». A chapter that isn't in the paper stops under a red «غايب» | حسبنا سبعطاش موضوع رياضيات تاع باك، شعبة علوم |
+| 2.8 – 3.5 | The last whistle, confetti; two players are level on the line | شكون الأول فالترتيب؟ |
+| 3.8 – 7.1 | The camera goes in; the two leaders turn around: **«الدوال» 17** (cyan) and **«المتتاليات» 17** (yellow). On «ولا مرة غابو» 17 ✓ run up both lanes | الدوال والمتتاليات، سبعطاش على سبعطاش. ولا مرة غابو! |
+| 7.4 – 9.1 | The substitutes' bench: the friend asleep, arms crossed, the maths copybook still in its plastic. **Pill «📤 ابعثها لصاحبك لي مازال ما بداش يراجع»** | ابعثها لصاحبك لي مازال ما بداش يراجع! |
+| 9.1 – 14.2 | The big screen becomes the table, one cell per paper; the players line up and turn around one by one: **15**, **13**, **10**. Under it: «هذا واش جا، ماشي توقع · موضوع 2018 الثاني ماشي محسوب» | موراهم الاحتمالات: خمسطاش. التكامل: ثلطاش. والأعداد المركبة: عشرة. بصح شوف النقاط: |
+| 14.4 – 18.3 | 20 lamps «؟ / 20». Functions kicks **7** cyan balls into them, sequences **4** yellow ones; a 12th lamp blinks on «ولا خمسة» | تمرين الدوال ديما سبعة. والمتتاليات، ربعة ولا خمسة. |
+| 18.5 – 21.7 | Both players celebrate; **11 / 20** lands on «حداش», then the stamp «على الأقل · فـ 17 موضوع من 17» | يعني زوج تمارين برك، فيهم حداش نقطة من عشرين. على الأقل! |
+| 22.0 – 23.6 | *(end of voice)* The end card: the ask and the app footer; the friend pops up behind it, wide awake: «درك نبدا! 😳». Behind the card the race runs papers 1 to 5; the last frame runs into frame 0 | |
 
-Colour code: cyan = functions, yellow = sequences, white = the three others, green = 11/20.
+Colour code: cyan = functions, yellow = sequences, orange, violet and pink = the three others, green = 11/20.
 
-## Voiceover (to record)
+**The people** are young adults (17+), the owner's rule from this reel on.
 
-58 words. Numbers are written the way they are said.
+## Voiceover (as recorded)
 
-حسبنا سبعطاش موضوع رياضيات تاع باك علوم. شكون الأول فالترتيب؟
+حسبنا سبعطاش موضوع رياضيات تاع باك، شعبة علوم. شكون الأول فالترتيب؟
 الدوال والمتتاليات: سبعطاش على سبعطاش. ولا مرة غابو!
 ابعثها لصاحبك لي مازال ما بداش يراجع!
 موراهم الاحتمالات: خمسطاش. التكامل: ثلطاش. والأعداد المركبة: عشرة.
 بصح شوف النقاط: تمرين الدوال، ديما سبعة. والمتتاليات، ربعة ولا خمسة.
-يعني زوج تمارين برك، فيهم حداش نقطة على عشرين. على الأقل!
-قولّو يبدا بيهم!
+يعني زوج تمارين برك، فيهم حداش نقطة من عشرين. على الأقل!
 
-If you change words, keep these as they are, because the count depends on them: «سبعطاش موضوع» (not «كل المواضيع»), «تمرين» before «الدوال» when you say 7, and «على الأقل».
+Changed from the script: «شعبة علوم», «من عشرين» instead of «على عشرين», and the last line «قولّو يبدا بيهم!» wasn't recorded. The friend's bubble «درك نبدا!» takes its place on screen.
 
 ## Post package
 
@@ -94,7 +93,7 @@ If you change words, keep these as they are, because the count depends on them: 
 #الدوال_العددية #المتتاليات #الباك #bac2027 #دالة
 
 ### Cover
-The race at about 2.5 s (two players level at the front, shirts «؟»), with the title «شكون الأول؟ / ترتيب دروس باك علوم». Made with `tools/cover.js` once the scene exists.
+`cover.png`: the race near the end (two players level at the front, shirts «؟»), with the title «شكون الأول؟ / ترتيب دروس باك علوم».
 
 ### Pinned comment
 اكتب «رابط» 👇 ونبعثلك تطبيق دالة مجاناً 📲 وسؤال ليك: المماس، فشحال من موضوع جا من هاذ 17؟ أ) 5 · ب) 9 · ج) 13 🔥

@@ -265,3 +265,11 @@ SFX cue list               ─┘                │
 - New sounds in `render.js`: `horn` and `pass` (a car going by).
 - **Faster than 1.2× (the owner's request on the second cut):** shorten the pauses first, then raise the tempo. Pauses over 0.34 s were cut to 0.34 s + 35% of the rest and the tempo raised from 1.2 to 1.38: the reel is 1.25× faster, the words only 1.15×. Cut with a time map (old time → new time) and run every time of the scene through it.
 - **The hook can change without a new recording:** the words stayed, only the picture did.
+
+## Reel 24 at a glance (the BAC league table, the third shareable reel)
+- **People are young adults from now on (the owner's rule):** the first draft had round-headed little players. `head()` (jaw, brows, stubble or beard, three haircuts, front or back) and `player()` (about 6.5 heads tall, run cycle, kick, arms up, number on the shirt) are the ones to reuse; `LOOKS` holds the five men.
+- **The counts are data in the scene:** `CH[i].miss` lists the papers a chapter isn't in, `YEARS` the 17 papers. The race, the «غايب» signs, the table cells and the numbers all come from them, so a new count changes everything at once. Count in the text of the questions: the app's skill tags miss some.
+- **One world:** the pitch is drawn once on its own canvas (`PITCH`, on the first frame, when Cairo is loaded), 17 stripes, `YP(n)` is the line after paper n. The big screen is one HTML box (`#board`) that grows into the table, then into the 20 lamps (drawn on the front canvas, `drawLamps`).
+- **The loop:** paper 6 is played at t = 0, so papers 1 to 5 are played behind the end card.
+- **The voice, faster on request:** pauses over 0.30 s cut to 0.30 s + 35% of the rest, then `atempo=1.18`: 27.3 s → 21.7 s. The owner said «شعبة علوم» and «من عشرين», and left out the last line; the captions follow the recording.
+- New sounds in `render.js`: `ref` (the referee's whistle), `crowd`, `kick`.

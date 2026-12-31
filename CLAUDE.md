@@ -13,7 +13,7 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 - Before rendering, run `grep -rnE "تابع|id=\"hdr\"" reels/<new-reel>/`. It must find nothing.
 
 ## Numbering
-- Every reel lives in `main` as `reels/NN-x` with its video in `renders/NN-x_<len>s.mp4`. A new reel takes the next free number (the next one is 24). Merge it into `main` when it's done, so reels don't stay scattered on session branches.
+- Every reel lives in `main` as `reels/NN-x` with its video in `renders/NN-x_<len>s.mp4`. A new reel takes the next free number (the next one is 25). Merge it into `main` when it's done, so reels don't stay scattered on session branches.
   - Reel 19 (`reels/19-promo-wide`) is the 16:9 app promo (1920×1080, sound effects only, the app's colours instead of the reels' navy); merge it into `main` with this session's branch.
   - Reel 21 (`reels/21-promo-wide`) is reel 19 re-cut for app 1.7.0 and replaces it: real 1.7.0 screens in an Android phone, the new exam tab, no daily challenge. Use its `shots/` for app screens, not `reels/08-promo/shots/` (screens from before the redesign). The matching Google Play screenshots are in `store/google-play-1.7.0/`.
   - Reels 01–18 are all in `main` (17 and 18 were merged on Dec 20, with the lesson videos `mt_func_l1` and `mt_func_l2`). Reel 16 (`reels/16-suites-scenario`, a remake of 02) is rendered with its `cover.png` and ready to post.
@@ -35,6 +35,7 @@ Read `docs/session-notes.md` (brand, look, story beats) and `README.md` (how a s
 ## Look
 - **No header strip** (no top banner with logo, دالة, dalla.rf.gd, topic or BAC 3AS). Keep only the thin progress bar at the very top, and start the captions near the top of the frame. Reels 01, 02, 03, 11 and 12 were made before this rule: leave them as they are. 11 and 12 were first numbered 02 (`02-ln`, `02-arith`) on their own branches and were renumbered when all the reels were brought into `main`.
   - Before rendering, also check that the new reel has no `id="hdr"`.
+- **People are young adults, 17 or older, never kids** (the owner's rule, 31 Dec 2026): the audience is mostly over 17. About 6.5 heads tall, wide shoulders, a small head with a jaw, brows, and stubble or a beard. No big round heads, no toddler proportions, no baby details (snot bubble, bib). This goes for students, friends, players and crowds. Start from `head()` and `player()` in `reels/24-bac-league/index.html`; don't reuse `student()` from reel 22 or the characters of older reels.
 - 1080×1920, 30 fps. Navy `#0b1626`, with cyan `#38d6ff` and yellow `#ffd23f` accents. Cairo 700/900 for text, KaTeX for math.
 - Template A, "one world that grows". Darija captions word by word, keywords `[k]` yellow / `[c]` cyan.
 - Check every number and every mathematical claim. Ship `script.md` (timed voiceover, pinned comment, caption + hashtags) with the full **post package**: when to post, caption, hashtags, cover (`tools/cover.js`), pinned keyword comment, reply templates, the 24 h answer reveal, the story, and the 48 h scorecard. See `reels/16-suites-scenario/script.md`.

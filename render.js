@@ -41,6 +41,10 @@ function sfxLib(dir) {
     // the cars of reel 23
     horn: "aevalsrc='0.1*(sin(2*PI*415*t)+sin(2*PI*523*t)+0.4*sin(2*PI*830*t)+0.4*sin(2*PI*1046*t))*min(1,t*60)*min(1,(0.28-t)*25)':d=0.28",
     pass: 'anoisesrc=d=0.34:c=pink:a=0.6,highpass=f=220,lowpass=f=1700,afade=t=in:d=0.15,afade=t=out:st=0.16:d=0.18,volume=0.7',
+    // the football pitch of reel 24: a referee's whistle, the crowd, a kick
+    ref: "aevalsrc='0.16*(sin(2*PI*2350*t+5*sin(2*PI*42*t))+0.5*sin(2*PI*2840*t+5*sin(2*PI*42*t)))*min(1,t*60)*min(1,(0.32-t)*16)':d=0.32",
+    crowd: 'anoisesrc=d=1.8:c=pink:a=0.6,highpass=f=350,lowpass=f=2100,tremolo=f=7:d=0.25,afade=t=in:d=0.25,afade=t=out:st=0.7:d=1.1,volume=0.5',
+    kick: "aevalsrc='0.5*sin(2*PI*t*(90+240*exp(-45*t)))*exp(-26*t)':d=0.16",
   };
   for (const [k, f] of Object.entries(defs)) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f, '-ar', '44100', '-ac', '2', path.join(dir, k + '.wav')]);

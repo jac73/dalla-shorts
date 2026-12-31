@@ -45,6 +45,8 @@
     "render:sinx": "node render.js reels/22-sinx-trap/index.html renders/22-sinx-trap_27s.mp4 30",
     "preview:sinx": "node render.js reels/22-sinx-trap/index.html renders/preview --preview 0,2.3,5.6,9,10.1,11.8,13.9,15.9,16.95,18.05,19.3,21.15,23.4,24.9,25.4,26.6,27.36",
     "render:nail": "node render.js reels/23-curve-nail/index.html renders/23-curve-nail_26s.mp4 30",
+    "render:league": "node render.js reels/24-bac-league/index.html renders/24-bac-league_24s.mp4 30",
+    "preview:league": "node render.js reels/24-bac-league/index.html renders/preview --preview 0,1,2.9,4.7,6.85,8.4,10.3,13.4,14.55,15.75,18.05,20.3,21.6,22.15,22.9,23.57",
     "preview:nail": "node render.js reels/23-curve-nail/index.html renders/preview --preview 0,0.24,0.7,1.62,2.5,4.3,5.1,6.9,11,13,14.5,16.5,17.75,19.6,21.75,22.8,23.7,24.4,25.6,26.37",
     "render:l2": "node render.js lessons/mt_func_l2/index.html renders/lessons/mt_func_l2_91s.mp4 30",
     "preview:l2": "node render.js lessons/mt_func_l2/index.html renders/preview --preview 4.6,9.2,12.5,22.6,26.4,32.5,35.6,42.6,48.6,56.5,62.6,68.9,77.8,81.8,86.2,90",
