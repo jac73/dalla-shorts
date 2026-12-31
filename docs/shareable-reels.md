@@ -25,7 +25,7 @@ These rules win over the general ones in `CLAUDE.md` and in the script skill whe
 5. **By 10 s: the ask,** in the voice and as the on-screen pill: «ابعثها لصاحبك اللي…». Name the person («اللي يقول راني فاهم», «اللي ديما ينسى الناقص») or the place («كروب القسم»). Never just "share".
 6. **One request per reel: the send.** No app keyword in the voice, the pill or the caption. «رابط» goes in the pinned comment only. The app footer still closes the reel, held for about 1–1.5 s.
 7. **End on the first frame,** so the reel loops.
-8. **Never claim more than the data says.** «6 من 10» needs the count behind it, and "it comes every year" needs a count of papers. (Reel 18 says the tangent is in nearly every functions exercise; by the app's tags it is in 20 papers out of 37.)
+8. **Never claim more than the data says.** «6 من 10» needs the count behind it, and "it comes every year" needs a count of papers. (Reel 18 says the tangent is in nearly every functions exercise; it is asked in 29 papers out of 37. The app's skill tags say 20: they miss questions, so count in the text of the questions, not with the tags.)
 
 ### The timing to write to
 
@@ -52,7 +52,7 @@ Take the first `todo` row. **Status:** `todo` → `waiting for voice` → `rende
 |---|---|---|---|---|---|---|---|
 | 1 | `sinx-trap`: 6 out of 10 got this wrong | 22 | Sat 2 Jan | posted Tue 29 Dec, 22:40 | | | |
 | 2 | `curve-nail`: every curve through one nail | 23 | Mon 4 Jan | rendered | | | |
-| 3 | `bac-league`: the BAC league table | | Wed 6 Jan | todo | | | |
+| 3 | `bac-league`: the BAC league table | 24 | Sat 2 Jan | waiting for voice | | | |
 | 4 | `birthday`: two people in your class share a birthday | | Fri 8 Jan | todo | | | |
 | 5 | `calc-limit`: the calculator exposes the limit | | Sun 10 Jan | todo | | | |
 | 6 | `point-999`: 0,999… = 1 | | Tue 12 Jan | todo | | | |
@@ -91,12 +91,14 @@ School reopens on Sunday 3 January (from search results: the calendar pages coul
 - **Tests:** does the 05 trick repeat?
 
 ### `bac-league`: the BAC league table
-- **The student writes:** "Look what comes every year."
-- **Line:** «17 موضوع باك علوم. شكون الأول فالترتيب؟»
-- **Hook:** a football league table where the chapters are the clubs, climbing and falling.
-- **Payoff:** the final table, held long enough to screenshot. From the app's 17 science papers (2018–2026), by skill tag: functions 17, sequences 17, probability 15, induction 13, integral 13, tangent 11, complex numbers 10.
-- **Before writing:** these are tags, not a hand check. Open the 17 papers and confirm each count. The second 2018 paper isn't in the app, so the voice says «17 موضوع», not «كل المواضيع». No prediction for 2027.
+- **The student writes:** "Start with these two."
+- **Line:** «حسبنا 17 موضوع رياضيات تاع باك علوم. شكون الأول فالترتيب؟»
+- **Hook:** a football pitch at night with 17 stripes, one per paper. Five players with «؟» on their shirts run up it, one stripe for each paper that has their chapter.
+- **Payoff:** the table, held long enough to screenshot, then the points: the functions exercise (always 7) and the sequences exercise (4 or 5) are **at least 11 out of 20 in every paper**.
+- **Data (read question by question, Dec 31), 17 علوم papers, 2018–2026:** functions 17, sequences 17, probability 15 (none in 2022), integral 13 (none in 2020 and 2021), complex numbers 10 (none from 2020 to 2022). Question types, not in the video: tangent 13 (the tags say 11), induction 13. The second 2018 paper isn't in the app, so the voice says «17 موضوع», not «كل المواضيع». No prediction for 2027.
+- **Space geometry is in none of the 17.** Kept out of the video: it is still in the programme. The reply is in the script.
 - **Tests:** is it the news that worked in 10, or the exam sheet?
+- **If it hits:** the same table for رياضيات. Its 7 papers in the app all have functions and arithmetic; count the rest by hand.
 
 ### `birthday`: two people in your class share a birthday
 - **The student writes:** nothing, they send it to the class group to check.
