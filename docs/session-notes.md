@@ -250,3 +250,11 @@ SFX cue list               ─┘                │
 - **One world that grows:** one plane, uₙ against n. `view(t)` rescales it: [0,78 ; 2,2] for questions 1–5, then a zoom-out where the terms stack into Sₙ above y = 2n.
 - **Voice:** 2.45 s cut around a repeated word; the original stays as `voice-raw.flac`.
 - **The owner dropped the quiz** from the recording, so the reel ends on the map of the six questions and the «رابط» end card. The quiz idea moved to the 24 h comment and the story.
+
+## Reel 22 at a glance (الضرب بالخطوط)
+- **From the owner's recording, outside the queue:** the text of a standard-Arabic TikTok on the same method, put into Darija, then recorded by the owner with two lines of their own. The pictures are new.
+- **Faster voice:** the owner asked for about 1.15×. `voice.flac` is `voice-raw.flac` through ffmpeg's `rubberband` (tempo 1.15, same pitch). The scene is written in the recording's seconds and `renderAt()` multiplies by `SPEED`, so the speed can change without retiming anything.
+- **Whisper turbo** (sherpa-onnx, GitHub releases) reads Darija well at about 1–5 s per segment on 4 cores. Long windows make it loop on one word: feed it one spoken segment at a time. Slowing a clip to 0.88× recovered the unclear words. Large-v3 took over a minute for 12 s.
+- **One world that grows:** two sticks slam into a ✗ over a hanging multiplication table. The ✗ is the method's first crossing. Then the lines, three columns (مئات, عشرات, وحدات) and three boxes that slide together into the answer. `EX` describes each multiplication by its digits; the crossings, the counts and the check come from it.
+- **Reusable:** to make another multiplication, add an entry to `EX` (digits, times).
+- The next reel is 23.

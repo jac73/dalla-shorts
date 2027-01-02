@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الضرب بالخطوط: 412 × 3، 21 × 13، 31 × 14</title>
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:Cairo;font-weight:700;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:900;src:url(../../node_modules/@fontsource/cairo/files/cairo-latin-900-normal.woff2) format('woff2')}
+:root{--brand:#0945a5;--navy:#0b1626;--navy2:#12233a;--cyan:#38d6ff;--yellow:#ffd23f;--red:#ff4d5e;--green:#3ee08f;--ink:#eaf2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Cairo,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;will-change:transform,opacity}
+/* progress bar only (no header strip) */
+#prog{top:28px;left:40px;right:40px;height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;z-index:20}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow))}
+/* caption */
+#cap{top:58px;left:40px;right:40px;min-height:180px;text-align:center;font-weight:900;font-size:68px;line-height:1.36;z-index:20;
+  text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.6)}
+#cap>span{display:inline-block;margin:0 8px;transform-origin:50% 70%}
+#cap>span.k{color:var(--yellow)}
+#cap>span.c{color:var(--cyan)}
+.pill{font-weight:900;font-size:42px;background:rgba(8,16,30,.96);border:3px solid var(--cyan);border-radius:22px;padding:8px 26px;white-space:nowrap}
+.ctr{left:50%}
+.cy{color:var(--cyan)}
+.ye{color:var(--yellow)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* end card */
+#quiz{top:330px;left:40px;right:40px;padding:38px 24px 42px;background:linear-gradient(180deg,#14284a,#0b1626);border:3px solid rgba(56,214,255,.4);border-radius:40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6);z-index:18}
+#quiz .h{display:inline-block;font-weight:900;font-size:52px;background:var(--red);color:#fff;border-radius:18px;padding:4px 32px}
+#quiz .q{font-weight:900;font-size:136px;line-height:1.25;margin:26px 0 0}
+#quiz .s{font-weight:700;font-size:44px;color:#b9c8de;margin-bottom:30px}
+#quiz .opts{display:flex;justify-content:center;gap:22px}
+#quiz .op{font-weight:900;font-size:58px;background:rgba(8,16,30,.94);border:3px solid rgba(255,255,255,.22);border-radius:22px;padding:8px 30px;white-space:nowrap}
+#quiz .op b{color:var(--yellow);margin-left:12px}
+#quiz .go{display:inline-block;margin:38px 0 10px;font-weight:900;font-size:46px;border:3px solid var(--yellow);background:rgba(255,210,63,.1);color:var(--yellow);border-radius:20px;padding:8px 32px}
+#full{z-index:19;left:76px;top:290px;font-weight:900;font-size:74px;line-height:1.3;color:#ff4d5e;border:8px solid #ff4d5e;border-radius:24px;padding:0 24px;background:rgba(11,22,38,.96);direction:ltr}
+/* app footer: templates/quiz-footer.html */
+#quiz .ft{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:30px;padding-top:26px;border-top:2px solid rgba(255,255,255,.12);font-weight:900;font-size:36px}
+#quiz .ft .r{display:flex;align-items:center;justify-content:center;gap:16px;white-space:nowrap;font-size:34px}
+#quiz .ft img.lg{width:72px;height:72px;border-radius:18px;border:3px solid #fff;flex:none}
+#quiz .ft .gp{display:inline-flex;align-items:center;gap:14px;direction:ltr;background:#000;border:2px solid #a6a6a6;border-radius:14px;padding:8px 24px 8px 18px;text-align:left}
+#quiz .ft .gp img{width:44px;height:48px}
+#quiz .ft .gp span{display:block;color:#fff;font-weight:700;font-size:18px;line-height:1;letter-spacing:.06em}
+#quiz .ft .gp b{display:block;color:#fff;font-weight:700;font-size:34px;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+
+  <div class="layer pill ctr" id="send" style="top:1620px;font-size:40px;border-color:var(--yellow)">📤 ابعثها لصاحبك اللي <span class="ye">ما يحفظش جدول الضرب</span> 😅</div>
+  <div class="layer pill ctr" id="sum" style="top:1180px;font-size:60px;border-color:var(--green)"><span class="ltr" id="sumT"></span></div>
+
+  <div class="layer" id="quiz">
+    <div class="h">تحدّى صاحبك 🔥</div>
+    <div class="q"><span class="ltr"><span class="ye">32</span> × <span class="cy">14</span> = ?</span></div>
+    <div class="s">بالخطوط برك، بلا كالكولاتريس</div>
+    <div class="opts">
+      <div class="op"><b>أ)</b>348</div>
+      <div class="op"><b>ب)</b>448</div>
+      <div class="op"><b>ج)</b>3148</div>
+    </div>
+    <div class="go">ابعثهالو وشوف واش يجاوب 📤</div>
+    <div class="ft"><div class="r"><img class="lg" src="../../assets/logo.jpg" alt=""><div style="text-align:right">هبط تطبيق <span style="color:var(--cyan)">دالة</span> باش تتهنى من الرياضيات فالباك</div></div><div class="gp"><img src="../../assets/google-play-icon.svg" alt=""><div><span>GET IT ON</span><b>Google Play</b></div></div></div>
+  </div>
+  <div class="layer" id="full">20/20</div>
+
+  <div class="layer" id="prog"><i></i></div>
+  <div class="layer" id="cap"></div>
+</div>
+
+<script>
+// The whole scene is written in the RECORDING's seconds (voice-raw.flac). The voice plays SPEED times
+// faster (voice.flac) and renderAt() converts: recording time = video time x SPEED.
+const SPEED = 1.15;
+const END = 88.0;                       // recording seconds; the voice stops at 85.8
+const DUR = Math.round(END / SPEED * 30) / 30;
+const W = 1080, H = 1920;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+
+window.VOICE = { src: 'voice.flac', t: 0, db: 3 };
+window.SFX_GAIN = -4;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIn = p => p * p * p;
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const win = (t, a, b, f = .35) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+const bump = (t, a, d = .4) => Math.sin(Math.PI * seg(t, a, a + d));
+const rnd = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function pop(el, t, a, b, base = '') {
+  const i = seg(t, a, a + .35), u = seg(t, b - .3, b), o = Math.min(i, 1 - u);
+  el.style.opacity = o;
+  el.style.transform = `${base} scale(${o <= 0 ? .6 : lerp(.6, 1, eBack(i)) * lerp(1, .9, u)})`;
+  el.style.display = o > 0 ? '' : 'none';
+  return o;
+}
+const CY = '#38d6ff', YE = '#ffd23f', RD = '#ff4d5e', GR = '#3ee08f', INK = '#eaf2ff';
+const KX = { throwOnError: false, trust: true, strict: false };
+
+// ---------- script: voice segments -> captions (recording seconds) ----------
+// [k] yellow, [c] cyan, '|' splits a caption chunk, word@12.3 pins a word to a time.
+// Times: tools/align.py segments plus a silencedetect pass at -30 dB / 0.06 s.
+// The last line is spoken with one more word at its start, left out of the caption: see script.md.
+const V = [
+  [0.00, 3.59, 'شحال كان فعمرك@0.53 كي@0.93 عرفت@1.02 | بلي@1.27 [c]التلاميذ@1.42 [k]فاليابان@2.02 | [k]ما@2.55 [k]يحفظوش@2.68 جدول@3.05 الضرب؟@3.28'],
+  [4.18, 4.68, '[k]أرواح [k]تبّع!@4.42'],
+  [4.99, 6.58, 'ستعاونك [k]بزاف@5.45 فالرياضيات@5.82 [c]والباك@6.27'],
+  [7.54, 8.85, 'باش يضربو [k]الأعداد@8.1 [k]الكبار@8.45'],
+  [9.06, 11.48, '[c]يرسمو [c]خطوط@9.6 | ويحسبو@10.1 [k]النقاط@10.65 برك@11.2'],
+  [12.43, 12.86, 'شوف [k]هادي'],
+  [13.48, 14.63, '[k]412 في@14.2 [c]3@14.33'],
+  [15.24, 16.66, 'نرسمو [k]ربع@15.6 [k]خطوط@15.8 للربعة@16.1'],
+  [17.20, 18.22, '[k]خط [k]واحد@17.44 للواحد@17.75'],
+  [18.78, 19.73, '[k]وزوج [k]خطوط@19.05 للزوج@19.35'],
+  [20.60, 22.49, 'ودرك نرسمو@20.95 [c]ثلث@21.34 [c]خطوط@21.6 | يقطعوهم@21.95'],
+  [22.89, 24.20, 'باش نمثلو@23.1 الضرب@23.45 [c]في@23.75 [c]ثلاثة@23.85'],
+  [25.01, 26.16, 'نحسبو [k]نقاط@25.45 [k]التقاطع@25.75'],
+  [26.69, 27.54, 'على اليمين@26.85 [k]ستة@27.3'],
+  [28.03, 28.79, 'فالوسط [k]ثلاثة@28.4'],
+  [29.20, 30.01, 'وعلى اليسار@29.35 [k]طناش@29.7'],
+  [30.43, 33.44, 'ونحطوهم مع@30.98 بعض@31.08 | يخرج@31.25 الناتج@31.53 [k]1236@31.94'],
+  [34.09, 35.97, 'ودرك شوف@34.35 كيفاش@34.61 نضربو@34.9 | [k]زوج@35.3 [k]أعداد@35.5'],
+  [36.37, 37.62, 'كل واحد@36.5 فيه@36.75 [k]زوج@36.94 [k]أرقام@37.2'],
+  [38.21, 39.49, '[k]21 في@38.98 [c]13@39.1'],
+  [40.26, 41.86, 'نرسمو [k]زوج@40.6 [k]خطوط@40.8 وخط@41.28 [k]واحد@41.54'],
+  [42.23, 42.97, 'مايلين [k]لليمين@42.55'],
+  [43.57, 45.73, 'ونقطعوهم [c]بخط@44.22 [c]واحد@44.5 | [c]وثلث@44.9 [c]خطوط@45.25'],
+  [46.03, 46.78, 'مايلين [c]لليسار@46.35'],
+  [47.74, 48.88, 'نقسموها على@48.2 [k]ثلث@48.35 [k]مناطق@48.57'],
+  [49.27, 50.01, 'ونحسبو [k]النقاط@49.6'],
+  [50.43, 51.28, '[k]زوج على@50.65 اليسار@50.8'],
+  [51.65, 52.31, '[k]سبعة فالوسط@52.0'],
+  [52.60, 53.48, '[k]وثلاثة على@52.95 اليمين@53.1'],
+  [54.01, 55.75, 'النتيجة: [k]273@54.83'],
+  [56.56, 57.06, '[k]اصبر شوية!'],
+  [57.80, 60.17, 'وإذا كانت@58.0 وحدة@58.25 من@58.5 المناطق@58.6 | فيها@58.95 كثر@59.13 من@59.34 [k]تسع@59.46 [k]نقاط؟@59.75'],
+  [60.75, 61.22, 'ما [k]تقلقش!@60.85'],
+  [61.70, 63.42, 'نجربو [k]31@62.05 في@62.89 [c]14@63.0'],
+  [64.21, 65.45, '[k]ثلث [k]خطوط@64.45 وخط@64.8 [k]واحد@65.04'],
+  [65.67, 67.45, 'يقطعوهم [c]خط@66.1 [c]واحد@66.32 | [c]وربع@66.62 [c]خطوط@67.0'],
+  [67.94, 69.23, 'نحسبو النقاط@68.3 فكل@68.7 [k]منطقة@68.9'],
+  [69.78, 70.55, '[k]ثلاثة على@70.05 اليسار@70.15'],
+  [70.98, 71.75, '[k]ثلطاش فالوسط@71.4'],
+  [72.14, 72.81, '[k]وربعة على@72.4 اليمين@72.5'],
+  [73.59, 75.17, 'بما أنو@73.8 [k]13@74.22 | فيه@74.5 زوج@74.68 [k]أرقام@74.86'],
+  [75.64, 77.11, 'نحولو [k]الواحد@76.0 [k]لليسار@76.4 وخلاص@76.8'],
+  [77.88, 79.36, 'ثلاثة زايد@78.25 واحد@78.5 | تساوي@78.76 [k]ربعة@79.1'],
+  [79.77, 81.66, 'النتيجة: [k]434@80.64'],
+  [82.42, 83.34, 'كنت تعرف@82.6 هاد@82.8 [k]الطريقة؟@82.95'],
+  [84.19, 85.79, '[c]دالة للعلامة@84.39 [k]الكاملة@84.93 | فالرياضيات@85.32'],
+];
+
+const CHUNKS = [];
+V.forEach(([a, e, text]) => {
+  const words = []; let brk = false;
+  text.split(/\s+/).forEach(tok => {
+    if (tok === '|') { brk = true; return; }
+    let cls = '', at = null, m;
+    if ((m = tok.match(/^\[(k|c)\](.*)$/))) { cls = m[1]; tok = m[2]; }
+    if ((m = tok.match(/^(.*)@(\d+(?:\.\d+)?)$/))) { tok = m[1]; at = +m[2]; }
+    let suf = ''; if ((m = tok.match(/^(\$.*\$)([؟?!.,،:]+)$/))) { tok = m[1]; suf = m[2]; }
+    const math = /^\$.*\$$/.test(tok);
+    const w = math ? 3 : tok.replace(/[^؀-ۿ\w]/g, '').length + 1;
+    words.push({ txt: math ? tok.slice(1, -1) : tok, cls, math, suf, at, w, brk }); brk = false;
+  });
+  const marks = [{ i: 0, t: a }]; words.forEach((w, i) => { if (w.at != null && i > 0) marks.push({ i, t: w.at }); });
+  marks.push({ i: words.length, t: e });
+  for (let k = 0; k < marks.length - 1; k++) {
+    const ws = words.slice(marks[k].i, marks[k + 1].i), tot = ws.reduce((s, w) => s + w.w, 0);
+    let acc = 0; ws.forEach(w => { w.t = marks[k].t - .05 + (marks[k + 1].t - marks[k].t) * acc / tot; acc += w.w; });
+  }
+  let cur = null;
+  words.forEach((w, i) => { if (i === 0 || w.brk) { cur = { words: [], e }; CHUNKS.push(cur); } cur.words.push(w); });
+});
+CHUNKS.forEach(C => { C.a = Math.max(0, C.words[0].t); C.ltr = C.words.every(w => !/[؀-ۿ]/.test(w.txt)); });
+CHUNKS.forEach((C, i) => {
+  const next = CHUNKS[i + 1];
+  C.b = next && next.a - C.e < 1.4 ? next.a : C.e + .7;
+  C.html = C.words.map(w => w.math
+    ? (w.suf ? `<span class="${w.cls}"><span class="mi">${katex.renderToString(w.txt, KX)}</span>${w.suf}</span>` : `<span class="m ${w.cls}">${katex.renderToString(w.txt, KX)}</span>`)
+    : `<span class="${w.cls}"${/[؀-ۿ]/.test(w.txt) ? '' : ' dir="ltr"'}>${w.txt}</span>`).join(' ');
+});
+let capIdx = -2;
+function renderCaption(t) {
+  const ci = CHUNKS.findIndex(C => t >= C.a && t < C.b), cap = $('cap');
+  if (ci !== capIdx) { capIdx = ci; cap.innerHTML = ci < 0 ? '' : CHUNKS[ci].html; cap.style.direction = ci >= 0 && CHUNKS[ci].ltr ? 'ltr' : 'rtl'; }
+  if (ci < 0) return;
+  const C = CHUNKS[ci];
+  [...cap.children].forEach((sp, i) => {
+    const p = seg(t, C.words[i].t, C.words[i].t + .2);
+    sp.style.opacity = p > 0 || t < .05 && i === 0 ? 1 : 0;
+    sp.style.transform = `scale(${p > 0 ? lerp(1.35, 1, eOut(p)) : 1})`;
+  });
+  cap.style.opacity = 1 - seg(t, C.b - .12, C.b);
+}
+
+
+// ---------- the three multiplications ----------
+// Group i of a number is one of its digits; region = (group of a) + (group of b): 0 left, 1 middle, 2 right.
+const MX = 540, MY = 870;                              // centre of the crossing
+const BX = [210, 540, 870], BW = 316, BT = 402, BB = 1346, SY = 1462;   // the three columns and their boxes
+const PLACE = ['مئات', 'عشرات', 'وحدات'];
+const D2R = Math.PI / 180;
+const EX = [
+  { a: [4, 1, 2], b: [3], res: '1236', sum: '1200 + 30 + 6', pitch: 330, sa: 54, sb: 76, extA: 190, extB: 78,
+    thA: () => 0, thB: () => -90 * D2R,
+    hdr: 13.48, hb: 14.33, up: [14.7, 15.2],
+    inA: [[15.45, 15.68, 15.91, 16.14], [17.35], [18.9, 19.2]], inB: [[21.2, 21.5, 21.8]],
+    dots: [25.1, 26.15], bands: [26.35, 26.45, 26.55], count: [[29.25, 29.98], [28.1, 28.75], [26.75, 27.5]],
+    merge: 30.6, done: 31.94, out: 33.75 },
+  { a: [2, 1], b: [1, 3], res: '273', sum: '200 + 70 + 3', pitch: 466, sa: 48, sb: 48, extA: 96, extB: 96,
+    thA: t => lerp(0, 45, eBack(seg(t, 42.3, 42.95))) * D2R, thB: t => lerp(-24, -45, eBack(seg(t, 46.05, 46.7))) * D2R,
+    hdr: 34.1, ask: true, ha: 38.21, hb: 39.1, up: [39.6, 40.15],
+    inA: [[40.55, 40.85], [41.45]], inB: [[44.3], [44.85, 45.1, 45.35]],
+    dots: [49.3, 50.0], bands: [48.1, 48.35, 48.6], count: [[50.43, 50.9], [51.65, 52.3], [52.65, 53.2]],
+    merge: 53.75, done: 54.83, out: 56.2 },
+  { a: [3, 1], b: [1, 4], res: '434', sum: '300 + 130 + 4', pitch: 466, sa: 48, sb: 46, extA: 96, extB: 96,
+    thA: () => 45 * D2R, thB: () => -45 * D2R,
+    hdr: 61.9, hb: 63.0, up: [63.45, 64.0],
+    inA: [[64.25, 64.43, 64.61], [65.0]], inB: [[66.15], [66.65, 66.83, 67.01, 67.19]],
+    dots: [68.1, 69.15], bands: [67.95, 68.05, 68.15], count: [[69.8, 70.3], [70.98, 71.75], [72.15, 72.75]],
+    split: 74.68, hop: [76.0, 76.75], plus: 79.1, merge: 79.75, done: 80.64, out: 82.3 },
+];
+// the crossings of one example: region, group pair, offsets along the two normals, and the order they are counted in
+EX.forEach(E => {
+  const off = (n, i, pitch) => (i - (n - 1) / 2) * pitch;
+  E.A = []; E.B = [];
+  E.a.forEach((n, g) => { for (let k = 0; k < n; k++) E.A.push({ g, k, o: off(E.a.length, g, E.pitch) + off(n, k, E.sa), t: E.inA[g][k] }); });
+  E.b.forEach((n, g) => { for (let k = 0; k < n; k++) E.B.push({ g, k, o: off(E.b.length, g, E.pitch) + off(n, k, E.sb), t: E.inB[g][k] }); });
+  E.uMax = Math.max(...E.A.map(s => s.o)); E.vMax = Math.max(...E.B.map(s => s.o));
+  E.reg = [[], [], []];
+  E.A.forEach(p => E.B.forEach(q => E.reg[p.g + q.g].push({ u: p.o, v: q.o, top: q.g })));
+  E.reg.forEach((R, i) => {
+    R.sort((p, q) => (q.top - p.top) || (q.v - p.v) || (p.u - q.u));
+    R.forEach((d, k) => { d.c = R.length > 1 ? lerp(E.count[i][0], E.count[i][1], k / (R.length - 1)) : E.count[i][0]; });
+    const all = d => (d.u + d.v) / 1200; R.forEach(d => { d.in = lerp(E.dots[0], E.dots[1], clamp(.5 + all(d))); });
+  });
+  E.n = E.reg.map(R => R.length);
+});
+// self-check, read by the preview step: the crossings must give the product
+window.CHECK = EX.map(E => { const a = +E.a.join(''), b = +E.b.join(''), v = E.n[0] * 100 + E.n[1] * 10 + E.n[2]; return { a, b, n: E.n, v, ok: v === a * b && String(v) === E.res }; });
+
+// ---------- drawing tools ----------
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function txt(s, x, y, size, col, o = {}) {
+  ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); if (o.sc) ctx.scale(o.sc, o.sc);
+  ctx.font = `900 ${size}px Cairo, "Noto Color Emoji", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.direction = o.rtl ? 'rtl' : 'ltr';
+  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = o.blur ?? 26; }
+  ctx.fillStyle = col; ctx.fillText(s, 0, size * .36); ctx.restore();
+}
+const tw = (s, size) => { ctx.save(); ctx.font = `900 ${size}px Cairo, sans-serif`; const w = ctx.measureText(s).width; ctx.restore(); return w; };
+function card(x, y, w, h, col, o = {}) {
+  ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.translate(x, y); if (o.sc) ctx.scale(o.sc, o.sc); if (o.rot) ctx.rotate(o.rot);
+  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = 34; }
+  rr(-w / 2, -h / 2, w, h, o.r ?? 26); ctx.fillStyle = o.fill ?? 'rgba(8,16,30,.96)'; ctx.fill(); ctx.shadowBlur = 0;
+  ctx.lineWidth = o.lw ?? 4; ctx.strokeStyle = col; if (o.dash) ctx.setLineDash(o.dash); ctx.stroke(); ctx.restore();
+}
+// a glowing bamboo stick
+function stick(x1, y1, x2, y2, w, col, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round';
+  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.shadowColor = col; ctx.shadowBlur = w * 1.1;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.shadowBlur = 0;
+  const L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L, q = w * .2;
+  ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = w * .18;
+  ctx.beginPath(); ctx.moveTo(x1 + nx * q, y1 + ny * q); ctx.lineTo(x2 + nx * q, y2 + ny * q); ctx.stroke();
+  ctx.strokeStyle = 'rgba(11,22,38,.45)'; ctx.lineWidth = w * .2; ctx.lineCap = 'butt';
+  [.16, .5, .84].forEach(f => { const x = lerp(x1, x2, f), y = lerp(y1, y2, f); ctx.beginPath(); ctx.moveTo(x - nx * w / 2, y - ny * w / 2); ctx.lineTo(x + nx * w / 2, y + ny * w / 2); ctx.stroke(); });
+  ctx.restore();
+}
+function dot(x, y, r, col, a = 1) {
+  if (a <= 0 || r <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 22;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(11,22,38,.85)'; ctx.stroke(); ctx.restore();
+}
+function ring(x, y, t, a, d, r, col) {
+  const p = seg(t, a, a + d); if (p <= 0 || p >= 1) return;
+  ctx.save(); ctx.globalAlpha *= 1 - p; ctx.strokeStyle = col; ctx.lineWidth = 12 * (1 - p) + 2;
+  ctx.beginPath(); ctx.arc(x, y, r * eOut(p), 0, 7); ctx.stroke(); ctx.restore();
+}
+function confetti(x, y, t, a, n, seed) {
+  const s = t - a; if (s <= 0 || s > 1.9) return;
+  for (let i = 0; i < n; i++) {
+    const an = rnd(seed + i) * Math.PI * 2, v = 350 + 850 * rnd(seed + i + 99), px = x + Math.cos(an) * v * s * (1 - .2 * s), py = y + Math.sin(an) * v * s * .8 + 620 * s * s;
+    ctx.save(); ctx.globalAlpha *= 1 - seg(s, 1.1, 1.9); ctx.translate(px, py); ctx.rotate(s * 9 * (rnd(seed + i + 7) - .5) + i);
+    ctx.fillStyle = [YE, CY, GR, INK][i % 4]; ctx.fillRect(-9, -5, 18, 10); ctx.restore();
+  }
+}
+function drawBg() {
+  ctx.fillStyle = '#0b1626'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(56,214,255,.05)'; ctx.lineWidth = 2;
+  for (let x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+
+// ---------- the hook: two sticks slam into a ✗ over the multiplication table ----------
+const HK = { s1: 2.55, s2: 2.82, drop: 4.1, badge: [5.82, 6.27], big: [7.75, 8.1, 8.45], split: 9.08, dots: 10.2, eq: 11.2, out: 12.45 };
+const HD = Array.from({ length: 6 }, (_, i) => HK.dots + i * .17);
+const X0 = { x: 540, y: 770 };
+function drawHook(t) {
+  const sceneA = 1 - seg(t, HK.drop, HK.drop + .8);
+  const shake = [HK.s1, HK.s2].reduce((s, a) => s + (t > a ? 16 * Math.exp(-9 * (t - a)) * Math.sin((t - a) * 75) : 0), 0);
+  ctx.save(); ctx.translate(shake, shake * .6);
+  if (sceneA > 0) {
+    ctx.save(); ctx.globalAlpha *= sceneA;
+    // the red sun and the mountain
+    const g = ctx.createRadialGradient(X0.x, X0.y - 120, 60, X0.x, X0.y, 520); g.addColorStop(0, '#ff6b6b'); g.addColorStop(1, '#b3152f');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X0.x, X0.y, 505, 0, 7); ctx.fill();
+    ctx.fillStyle = '#13263f'; ctx.beginPath(); ctx.moveTo(-40, 1920); ctx.lineTo(330, 1490); ctx.quadraticCurveTo(400, 1420, 470, 1418); ctx.lineTo(610, 1418); ctx.quadraticCurveTo(680, 1420, 750, 1490); ctx.lineTo(1120, 1920); ctx.fill();
+    ctx.fillStyle = '#dfe9f7'; ctx.beginPath(); ctx.moveTo(330, 1490); ctx.quadraticCurveTo(400, 1420, 470, 1418); ctx.lineTo(610, 1418); ctx.quadraticCurveTo(680, 1420, 750, 1490);
+    ctx.lineTo(690, 1540); ctx.lineTo(640, 1500); ctx.lineTo(580, 1560); ctx.lineTo(530, 1505); ctx.lineTo(470, 1555); ctx.lineTo(420, 1500); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // the multiplication table, a hanging paper scroll
+    const fall = eIn(seg(t, HK.drop, HK.drop + .75));
+    ctx.save(); ctx.translate(540, 285 + 1750 * fall); ctx.rotate((1.3 * Math.sin(t * 2.3 + .6) + 16 * fall) * D2R);
+    ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-170, 0); ctx.lineTo(0, -60); ctx.lineTo(170, 0); ctx.stroke();
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 50; ctx.fillStyle = '#f6f1e4'; ctx.fillRect(-372, 0, 744, 880); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#7a3b1d'; rr(-412, -18, 824, 38, 19); ctx.fill(); rr(-412, 862, 824, 38, 19); ctx.fill();
+    txt('جدول الضرب', 0, 72, 78, '#1b2433', { rtl: true });
+    const c = 78, x0 = -c * 4, y0 = 168, row = Math.floor(t * 4) % 9;
+    if (t < HK.s1) { ctx.fillStyle = 'rgba(255,210,63,.55)'; ctx.fillRect(x0 - c / 2, y0 + row * c - c / 2, c * 9, c); }
+    ctx.strokeStyle = 'rgba(27,36,51,.16)'; ctx.lineWidth = 2;
+    for (let i = 0; i <= 9; i++) { ctx.beginPath(); ctx.moveTo(x0 - c / 2 + i * c, y0 - c / 2); ctx.lineTo(x0 - c / 2 + i * c, y0 + c * 8.5); ctx.moveTo(x0 - c / 2, y0 - c / 2 + i * c); ctx.lineTo(x0 + c * 8.5, y0 - c / 2 + i * c); ctx.stroke(); }
+    for (let r = 0; r < 9; r++) for (let k = 0; k < 9; k++) {
+      const i = r * 9 + k, d = Math.max(0, t - (HK.s2 + .02 + rnd(i) * .7)), y = y0 + r * c + 1500 * d * d;
+      if (y > 1750) continue;
+      txt(String((r + 1) * (k + 1)), x0 + k * c + (rnd(i + 50) - .5) * 260 * d, y, 40, r === 0 || k === 0 ? '#0945a5' : '#3a4658', { rot: (rnd(i + 9) - .5) * 7 * d });
+    }
+    // the sign under it: the exam and the topic, from frame 0
+    ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-230, 895); ctx.lineTo(-230, 960); ctx.moveTo(230, 895); ctx.lineTo(230, 960); ctx.stroke();
+    card(0, 1014, 640, 112, YE, { r: 22, lw: 5 }); txt('باك 3AS · الضرب بالخطوط', 0, 1012, 50, YE, { rtl: true });
+    ctx.restore();
+    // the students
+    const jp = seg(t, 2.02, 2.35);
+    ctx.save(); ctx.globalAlpha *= sceneA;
+    [300, 780].forEach((x, i) => txt(t > HK.s2 + .1 ? '😎' : '🧑‍🎓', x, 1600 - 26 * Math.abs(Math.sin(t * 5 + i)), 150, '#fff'));
+    if (jp > 0) txt('🇯🇵', 540, 1600, 170, '#fff', { sc: eBack(jp) });
+    ctx.restore();
+  }
+  // petals
+  const pa = .9 * (1 - seg(t, 8.5, 11));
+  if (pa > 0) for (let i = 0; i < 26; i++) {
+    const x = (rnd(i) * 1300 + t * (40 + 60 * rnd(i + 3)) + 30 * Math.sin(t * 1.7 + i)) % 1300 - 110, y = (rnd(i + 20) * 2000 + t * (90 + 90 * rnd(i + 5))) % 2000 - 40;
+    ctx.save(); ctx.globalAlpha *= pa * .8; ctx.translate(x, y); ctx.rotate(t * 1.6 + i); ctx.fillStyle = i % 3 ? '#ffb7cb' : '#ff8fae';
+    ctx.beginPath(); ctx.ellipse(0, 0, 13, 7, 0, 0, 7); ctx.fill(); ctx.restore();
+  }
+  // the two sticks: flying, slammed into a ✗, then split into 3 and 2 lines
+  const sh = eIO(seg(t, HK.drop, HK.drop + .8)), out = eIn(seg(t, HK.out, HK.out + .45));
+  const cx = X0.x, cy = lerp(X0.y, 830, sh), len = lerp(1120, 760, sh), w = lerp(32, 20, sh), sp = eOut(seg(t, HK.split, HK.split + .55));
+  const fly = (p0, a1, at, spin) => { const p = seg(t, 0, at), q = Math.pow(p, 2.6); return { x: lerp(p0[0], cx, q), y: lerp(p0[1], cy, q), a: a1 + spin * (1 - p), s: lerp(1.15, 1, q) }; };
+  const P = [fly([150, 1260], -45, HK.s1, -330), fly([950, 560], 45, HK.s2, 300)];
+  const offs = [[-78, 0, 78], [-42, 42]];
+  P.forEach((q, i) => {
+    const an = q.a * D2R, dx = Math.cos(an), dy = Math.sin(an);
+    offs[i].forEach((o, k) => {
+      if (sp <= 0 && k) return;
+      const f = sp <= 0 ? 0 : o * sp, ox = -dy * f + dx * 1700 * out, oy = dx * f + dy * 1700 * out, h = len * q.s / 2;
+      stick(q.x + ox - dx * h, q.y + oy - dy * h, q.x + ox + dx * h, q.y + oy + dy * h, w, i ? CY : YE);
+    });
+  });
+  ring(cx, cy, t, HK.s1, .5, 300, YE); ring(cx, cy, t, HK.s2, .7, 620, '#fff');
+  // the crossing point, then the six points and their count
+  const c1 = seg(t, HK.s2, HK.s2 + .2) * (1 - seg(t, HK.split, HK.split + .2));
+  if (c1 > 0) dot(cx, cy, 22 * c1 * (1 + .18 * Math.sin(t * 7)), '#fff');
+  if (out < .3) {
+    const pts = []; offs[0].forEach(a => offs[1].forEach(b => { const n1 = [Math.SQRT1_2, Math.SQRT1_2], n2 = [-Math.SQRT1_2, Math.SQRT1_2]; pts.push([cx + a * n1[0] + b * n2[0], cy + a * n1[1] + b * n2[1]]); }));
+    pts.sort((p, q) => p[1] - q[1]);
+    pts.forEach((p, i) => { const q = seg(t, HD[i], HD[i] + .22); if (q > 0) { dot(p[0], p[1], 17 * eBack(q), GR, 1 - out * 3); txt(String(i + 1), p[0] + (p[0] >= cx - 2 ? 54 : -54), p[1], 48, INK, { a: q * (1 - out * 3) }); } });
+    const e = win(t, HK.eq, HK.out + .2, .25);
+    if (e > 0) { card(540, 1290, 470, 130, GR, { a: e, sc: lerp(.7, 1, eBack(seg(t, HK.eq, HK.eq + .35))), glow: GR }); eqn(540, 1290, 84, e); }
+  }
+  // «الرياضيات» and «الباك»
+  [['📐 الرياضيات', 300], ['🎓 الباك', 790]].forEach(([s, x], i) => {
+    const p = win(t, HK.badge[i], 7.5, .3); if (p <= 0) return;
+    const k = lerp(.6, 1, eBack(seg(t, HK.badge[i], HK.badge[i] + .35)));
+    card(x, 1330, i ? 350 : 440, 120, i ? CY : YE, { a: p, sc: k }); txt(s, x, 1328, 58, i ? CY : YE, { rtl: true, a: p, sc: k });
+  });
+  // the big numbers
+  [['412', '3', 540, 395, 86], ['21', '13', 180, 830, 66], ['31', '14', 900, 830, 66]].forEach(([a, b, x, y, fs], i) => {
+    const p = win(t, HK.big[i], HK.split + .15, .22); if (p <= 0) return;
+    const k = lerp(1.7, 1, eOut(seg(t, HK.big[i], HK.big[i] + .3)));
+    pair(a, b, x, y, fs, p, k);
+  });
+  ctx.restore();
+}
+function pair(a, b, x, y, fs, alpha, sc) {
+  const w1 = tw(a, fs), wx = tw(' × ', fs), w2 = tw(b, fs), w = w1 + wx + w2;
+  card(x, y, w + 50, fs * 1.5, 'rgba(255,255,255,.2)', { a: alpha, sc });
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.scale(sc, sc);
+  txt(a, -w / 2 + w1 / 2, 0, fs, YE); txt('×', -w / 2 + w1 + wx / 2, 0, fs, INK); txt(b, w / 2 - w2 / 2, 0, fs, CY); ctx.restore();
+}
+function eqn(x, y, fs, a) {
+  const P = [['3', YE], [' × ', INK], ['2', CY], [' = ', INK], ['6', GR]], ws = P.map(p => tw(p[0], fs)); let c = x - ws.reduce((s, v) => s + v, 0) / 2;
+  P.forEach(([s, col], i) => { txt(s.trim(), c + ws[i] / 2, y, fs, col, { a }); c += ws[i]; });
+}
+
+// ---------- one multiplication ----------
+const HF = 100, HC = 70;    // header digits
+function headerPos(E, t) { const p = eIO(seg(t, ...E.up)); return { y: lerp(840, 306, p), s: lerp(2.1, 1, p) }; }
+function digitPos(E, t, num, i) {   // where digit i of a (num 0) or b (num 1) sits in the header
+  const h = headerPos(E, t), na = E.a.length, nb = E.b.length, w = (na + nb) * HC + 110;
+  const x = num ? -w / 2 + na * HC + 110 + (i + .5) * HC : -w / 2 + (i + .5) * HC;
+  return { x: 540 + x * h.s, y: h.y, s: h.s };
+}
+function drawHeader(E, t) {
+  const a = win(t, E.hdr, E.out + .4, .3); if (a <= 0) return;
+  const h = headerPos(E, t), w = (E.a.length + E.b.length) * HC + 110 + 60, k = h.s * lerp(.7, 1, eBack(seg(t, E.hdr, E.hdr + .35)));
+  card(540, h.y, w * k, 122 * k, 'rgba(255,255,255,.2)', { a, r: 28 * k });
+  txt('×', 540 + (-(w - 60) / 2 + E.a.length * HC + 55) * h.s, h.y, HF * .8 * k, INK, { a });
+  [[E.a, E.ask ? E.ha : E.hdr, YE, E.inA], [E.b, E.hb, CY, E.inB]].forEach(([ds, at, col, ins], n) => ds.forEach((d, i) => {
+    const p = digitPos(E, t, n, i), on = seg(t, at + i * .12, at + i * .12 + .3);
+    if (E.ask && on < 1) {   // «كل واحد فيه زوج أرقام»: two empty boxes in each number
+      const q = bump(t, 35.3 + n * .22, .4) + bump(t, 36.94 + n * .15 + i * .08, .5), v = seg(t, 34.65 + n * .16 + i * .08, 34.9 + n * .16 + i * .08) * (1 - on);
+      card(p.x, p.y, 60 * p.s, 92 * p.s, col, { a: a * v, r: 14, dash: [14, 10], sc: 1 + .18 * q }); txt('?', p.x, p.y, 66 * p.s, col, { a: a * v * .7, sc: 1 + .18 * q });
+    }
+    if (on > 0) { const gl = win(t, ins[i][0] - .3, ins[i][ds[i] - 1] + .5, .2); txt(String(d), p.x, p.y, HF * p.s, col, { a: a * on, sc: lerp(1.6, 1, eOut(on)) * (1 + .22 * gl), glow: gl > 0 ? col : null }); }
+  }));
+}
+const dirs = (E, t) => { const A = E.thA(t), B = E.thB(t); return { nA: [Math.cos(A), Math.sin(A)], dA: [-Math.sin(A), Math.cos(A)], nB: [Math.cos(B), Math.sin(B)], dB: [-Math.sin(B), Math.cos(B)] }; };
+function drawSticks(E, t, dim) {
+  const D = dirs(E, t), o2 = eIn(seg(t, E.out, E.out + .4));
+  const go = (S, n, d, half, ext, col, lw) => S.forEach((s, i) => {
+    const p = seg(t, s.t, s.t + .34); if (p <= 0) return;
+    const sl = -1500 * (1 - eOut(p)) + 1700 * o2, x = MX + n[0] * s.o + d[0] * sl, y = MY + n[1] * s.o + d[1] * sl, h = half + ext;
+    stick(x - d[0] * h, y - d[1] * h, x + d[0] * h, y + d[1] * h, lw * (1 + .5 * bump(t, s.t + .28, .3)), col, dim * (1 - o2));
+  });
+  go(E.A, D.nA, D.dA, E.vMax, E.extA, YE, 16); go(E.B, D.nB, D.dB, E.uMax, E.extB, CY, 16);
+  // each digit flies from the header to the foot of its lines
+  const lab = (G, n, d, half, ext, pitch, ins, col, num) => G.forEach((v, g) => {
+    const t0 = ins[g][0] - .25, p = eIO(seg(t, t0, t0 + .5)); if (p <= 0) return;
+    const o = (g - (G.length - 1) / 2) * pitch, e = half + ext + 44, hx = digitPos(E, t, num, g);
+    const x = lerp(hx.x, MX + n[0] * o + d[0] * e, p), y = lerp(hx.y, MY + n[1] * o + d[1] * e, p), a = dim * (1 - o2);
+    ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = 'rgba(8,16,30,.96)'; ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 34, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+    txt(String(v), x, y, 50, col, { a });
+  });
+  lab(E.a, D.nA, D.dA, E.vMax, E.extA, E.pitch, E.inA, YE, 0); lab(E.b, D.nB, D.dB, E.uMax, E.extB, E.pitch, E.inB, CY, 1);
+  return D;
+}
+const lit = (E, i, t) => E.reg[i].filter(d => t >= d.c).length;
+function drawEx(E, t) {
+  if (t < E.hdr || t > E.out + .5) return;
+  const mg = eIO(seg(t, E.merge, E.merge + .55)), dn = seg(t, E.done - .25, E.done + .15);
+  const dim = lerp(1, .13, mg);
+  // the three columns
+  const ba = 1 - mg;
+  BX.forEach((x, i) => {
+    const p = seg(t, E.bands[i], E.bands[i] + .35) * ba; if (p <= 0) return;
+    const act = win(t, E.count[i][0] - .15, E.count[i][1] + .45, .2), over = i === 1 && E.n[1] > 9 && t > E.reg[1][9].c && t < E.hop[1];
+    const col = over ? RD : act > 0 ? GR : 'rgba(234,242,255,.32)';
+    card(x, (BT + BB) / 2, BW, (BB - BT) * lerp(.6, 1, eOut(p)), col, { a: p, r: 34, lw: act > 0 ? 6 : 3, dash: act > 0 ? null : [16, 14], fill: over ? 'rgba(255,77,94,.08)' : `rgba(62,224,143,${.10 * act})` });
+  });
+  const D = drawSticks(E, t, dim);
+  // the crossings
+  const o2 = seg(t, E.out, E.out + .3);
+  E.reg.forEach((R, i) => R.forEach(d => {
+    const q = seg(t, d.in, d.in + .25); if (q <= 0) return;
+    const c = t >= d.c, x = MX + D.nA[0] * d.u + D.nB[0] * d.v, y = MY + D.nA[1] * d.u + D.nB[1] * d.v;
+    dot(x, y, (c ? 15 : 12) * eBack(q) * (1 + .9 * bump(t, d.c, .3)), c ? GR : '#fff', dim * (1 - o2));
+  }));
+  // the two halves of the middle column, added in the empty centre
+  if (E.b.length > 1) {
+    const top = E.reg[1].filter(d => d.top === 1).length, bot = E.n[1] - top, p = win(t, E.count[1][1] + .05, E.merge + .1, .25);
+    if (p > 0) txt(`${top} + ${bot}`, MX, MY, 74, GR, { a: p, sc: lerp(.6, 1, eBack(seg(t, E.count[1][1] + .05, E.count[1][1] + .4))) });
+  }
+  drawTiles(E, t, mg, dn, o2);
+  confetti(540, 870, t, E.done, E === EX[2] ? 110 : 60, E.hdr);
+  drawHeader(E, t);
+}
+// the three boxes under the columns; they slide together into the answer
+function drawTiles(E, t, mg, dn, o2) {
+  const fsz = 104, big = 270;
+  const last = E.split ? [E.n[0] + 1, E.n[1] - 10, E.n[2]] : E.n;
+  const ws = last.map(v => tw(String(v), big)), tot = ws.reduce((s, v) => s + v, 0); let acc = 540 - tot / 2;
+  const tx = ws.map(w => { const x = acc + w / 2; acc += w; return x; });
+  const fin = eIO(seg(t, E.merge, E.merge + .6)), a = (1 - o2);
+  BX.forEach((bx, i) => {
+    const p = seg(t, E.bands[i], E.bands[i] + .35); if (p <= 0) return;
+    const n = lit(E, i, t), full = n === E.n[i], two = i === 1 && E.split && n > 9;
+    let s = n ? String(n) : '', col = full ? GR : INK, w = Math.max(150, s.length * 74 + 50);
+    const x = lerp(bx, tx[i], fin), y = lerp(SY, MY, fin), fs = lerp(fsz, big, fin);
+    let dx = two && t < E.split ? 7 * Math.sin(t * 60) * win(t, E.reg[1][9].c, E.count[1][1] + .5, .1) : 0;
+    if (two) col = RD;
+    let bump1 = 1 + .16 * bump(t, E.count[i][1], .4);
+    if (E.split) {
+      if (i === 1 && t >= E.split) { s = ''; w = 224; }
+      if (i === 0 && t >= E.hop[1] && t < E.plus) { s = '3 + 1'; w = 270; }
+      if (i === 0 && t >= E.plus) { s = '4'; bump1 = 1 + .3 * bump(t, E.plus, .45); }
+      if (i === 1 && t >= E.hop[1]) { s = '3'; col = GR; w = 150; }
+      if (i === 0 && t >= E.hop[1]) col = t >= E.plus ? GR : YE;
+    }
+    card(x + dx, y, w, 140, two && t < E.hop[1] ? RD : full ? GR : 'rgba(234,242,255,.35)', { a: p * (1 - mg) * a, r: 26, sc: bump1, glow: full ? (two && t < E.hop[1] ? RD : GR) : null });
+    if (s) txt(s, x + dx, y, s.length > 3 ? 84 : fs, fin > .6 ? GR : col, { a: p * a, sc: bump1 * (fin >= 1 ? 1 + .12 * bump(t, E.done, .5) : 1), glow: dn > 0 ? GR : null, blur: 50 * dn });
+    txt(PLACE[i], bx, SY + 104, 36, 'rgba(234,242,255,.75)', { rtl: true, a: p * (1 - mg) * a });
+    // 13 = «1» and «3»: the 1 hops to the box on its left
+    if (E.split && i === 1 && t >= E.split && t < E.hop[1]) {
+      const g = eOut(seg(t, E.split, E.split + .3)), h = eIO(seg(t, ...E.hop));
+      txt('3', bx + lerp(30, 54, g), SY, fsz, GR);
+      const x1 = lerp(bx - lerp(30, 54, g), BX[0] + 40, h), y1 = SY - 210 * Math.sin(Math.PI * h);
+      card(x1, y1, 92, 122, YE, { r: 18, glow: YE, sc: 1 + .12 * bump(t, E.split, .5) }); txt('1', x1, y1, fsz, YE);
+    }
+  });
+}
+
+// ---------- «كثر من تسع نقاط؟»: a box that holds one digit only ----------
+const OV = { stop: 56.56, box: 57.8, dots: [58.2, 60.1], ok: 60.75, out: 61.55 };
+const OD = Array.from({ length: 13 }, (_, i) => i < 9 ? lerp(58.1, 59.46, i / 8) : 59.7 + (i - 9) * .13);
+function drawOver(t) {
+  if (t < OV.stop || t > OV.out + .4) return;
+  const s = win(t, OV.stop, OV.box + .05, .2);
+  if (s > 0) txt('✋', 540 + 10 * Math.sin(t * 26) * (1 - seg(t, OV.stop + .2, OV.stop + .7)), 850, 380, '#fff', { a: s, sc: lerp(1.5, 1, eOut(seg(t, OV.stop, OV.stop + .3))) });
+  const a = win(t, OV.box, OV.out + .3, .3); if (a <= 0) return;
+  const n = OD.filter(x => t >= x).length, over = n > 9 && t < OV.ok, ok = t >= OV.ok, col = ok ? GR : over ? RD : 'rgba(234,242,255,.45)';
+  const jx = over ? 9 * Math.sin(t * 65) : 0;
+  card(540, 790, 440, 760, col, { a, r: 40, lw: 6, dash: over || ok ? null : [18, 14], fill: over ? 'rgba(255,77,94,.10)' : 'rgba(8,16,30,.5)' });
+  OD.forEach((d, i) => { const q = seg(t, d, d + .2); if (q > 0) dot(540 + (i % 3 - 1) * 120, 510 + Math.floor(i / 3) * 140, 26 * eBack(q), i > 8 && !ok ? RD : ok ? GR : '#fff', a * (ok ? lerp(1, .22, seg(t, OV.ok, OV.ok + .25)) : 1)); });
+  card(540 + jx, 1330, lerp(150, 250, eBack(seg(t, OV.ok, OV.ok + .3))), 170, col, { a, r: 26, lw: 6, glow: over ? RD : null });
+  if (n) txt(String(n), 540 + jx, 1330, n > 9 ? 150 : 124, over ? RD : ok ? GR : INK, { a, sc: 1 + .2 * bump(t, OD[n - 1], .18) });
+  const k = win(t, 58.9, OV.out + .3, .25);
+  card(540, 1490, 560, 84, 'rgba(234,242,255,.3)', { a: k * a, r: 20, lw: 3 }); txt('خانة وحدة = رقم واحد', 540, 1488, 46, INK, { rtl: true, a: k * a });
+  const o = seg(t, OV.ok, OV.ok + .3); if (o > 0) txt('😎', 540, 790, 330, '#fff', { a: a, sc: eBack(o) });
+}
+
+// ---------- the end card ----------
+const Q = { in: 82.42, opts: [82.95, 83.12, 83.29], go: 83.6, ft: 84.15, full: 84.93 };
+const BACK = END - .34;      // the last frames bring frame 0 back, so the reel loops
+
+// ---------- sound cues (recording seconds) ----------
+window.SFX = [];
+const sfx = (t, s) => window.SFX.push({ t: t / SPEED, s });
+sfx(.02, 'whoosh'); [.5, 1, 1.5, 2].forEach(x => sfx(x, 'tick')); sfx(2.02, 'pop'); sfx(HK.s1 - .2, 'whoosh'); sfx(HK.s1, 'thud'); sfx(HK.s2, 'thud'); sfx(HK.drop + .05, 'whoosh');
+HK.badge.forEach(x => sfx(x, 'pop')); HK.big.forEach(x => sfx(x, 'pop')); sfx(HK.split, 'whoosh'); HD.forEach(x => sfx(x, 'tick')); sfx(HK.eq, 'ding'); sfx(HK.out, 'whoosh');
+EX.forEach(E => {
+  sfx(E.hdr, 'pop'); sfx(E.hb, 'pop'); if (E.ask) { sfx(35.3, 'tick'); sfx(35.5, 'tick'); sfx(36.94, 'tick'); sfx(37.1, 'tick'); sfx(E.ha, 'pop'); } sfx(E.up[0], 'whoosh');
+  [...E.A, ...E.B].forEach(s => sfx(s.t + .18, 'click'));
+  sfx(E.dots[0], 'shimmer'); E.bands.forEach(x => sfx(x, 'tick'));
+  E.reg.forEach((R, i) => { R.forEach((d, k) => { if (k < R.length - 1) sfx(d.c, 'tick'); }); sfx(E.count[i][1], i === 1 && E.split ? 'wrong' : 'pop'); });
+  sfx(E.merge, 'whoosh'); sfx(E.done, 'chime'); sfx(E.out, 'whoosh');
+});
+sfx(42.35, 'whoosh'); sfx(46.1, 'whoosh');
+sfx(OV.stop, 'thud'); sfx(OV.box, 'whoosh'); OD.forEach((x, i) => sfx(x, 'tick')); sfx(59.75, 'wrong'); sfx(OV.ok, 'ding'); sfx(OV.out, 'whoosh');
+sfx(EX[2].split, 'pop'); sfx(EX[2].hop[0], 'whoosh'); sfx(EX[2].hop[1], 'coin'); sfx(EX[2].plus, 'ding');
+sfx(11.3, 'pop'); sfx(Q.in, 'whoosh'); Q.opts.forEach(x => sfx(x, 'tick')); sfx(Q.go, 'pop'); sfx(Q.ft, 'ding'); sfx(Q.full, 'thud'); sfx(BACK, 'whoosh');
+window.SFX.sort((a, b) => a.t - b.t);
+
+function renderAt(tv) {
+  const t = tv * SPEED;
+  ctx.clearRect(0, 0, W, H);
+  drawBg();
+  if (t < HK.out + .5) drawHook(t);
+  EX.forEach(E => drawEx(E, t));
+  drawOver(t);
+  const bk = seg(t, BACK, END - .04);
+  if (bk > 0) { ctx.save(); ctx.globalAlpha = bk; drawHook(0); ctx.restore(); }
+  $('prog').firstElementChild.style.width = (100 * tv / DUR) + '%';
+  renderCaption(t);
+
+  pop($('send'), t, 11.3, 20.3, 'translateX(-50%)');
+  const E = EX.find(e => t >= e.merge && t < e.out + .1), sm = $('sum');
+  if (E) { if ($('sumT').textContent !== E.sum) $('sumT').textContent = E.sum; pop(sm, t, E.merge + .5, E.out + .1, 'translateX(-50%)'); } else sm.style.display = 'none';
+
+  // ---- the end card: a challenge to send, then the app footer ----
+  const qz = $('quiz'); pop(qz, t, Q.in, END - .05);
+  qz.querySelectorAll('.op').forEach((o, i) => { const p = seg(t, Q.opts[i], Q.opts[i] + .3); o.style.opacity = p; o.style.transform = `translateY(${30 * (1 - eOut(p))}px)`; });
+  const go = qz.querySelector('.go'), gp = seg(t, Q.go, Q.go + .3); go.style.opacity = gp; go.style.transform = `scale(${gp ? 1 + .03 * Math.sin(t * 7) : 1})`;
+  const ft = qz.querySelector('.ft'), fq = seg(t, Q.ft, Q.ft + .4); ft.style.opacity = fq; ft.style.transform = `translateY(${20 * (1 - eOut(fq))}px)`;
+  const fl = $('full'), fp = seg(t, Q.full, Q.full + .25);
+  fl.style.display = fp > 0 ? '' : 'none'; fl.style.opacity = fp * (1 - seg(t, END - .35, END - .05)); fl.style.transform = `rotate(-11deg) scale(${lerp(2.2, 1, eOut(fp))})`;
+}
+window.renderAt = renderAt;
+window.DUR = DUR;
+
+// live preview: click to play with the voice
+if (!window.__RENDER__) {
+  const au = new Audio('voice.flac'); let t0 = performance.now();
+  document.addEventListener('click', () => { if (au.paused) { au.currentTime = 0; au.play(); } else au.pause(); });
+  const loop = () => { renderAt(au.paused ? ((performance.now() - t0) / 1000) % DUR : au.currentTime); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>

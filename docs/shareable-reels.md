@@ -50,6 +50,7 @@ Take the first `todo` row. **Status:** `todo` → `waiting for voice` → `rende
 
 | Order | Idea | Reel | Not before | Status | Reach at 48 h | Shares / reach | Verdict |
 |---|---|---|---|---|---|---|---|
+| – | `line-mult`: multiply with lines (the owner's own voice, outside the queue) | 22 | Sat 2 Jan | rendered | | | |
 | 1 | `sinx-trap`: 6 out of 10 got this wrong | | Sat 2 Jan | todo | | | |
 | 2 | `curve-nail`: every curve through one nail | | Mon 4 Jan | todo | | | |
 | 3 | `bac-league`: the BAC league table | | Wed 6 Jan | todo | | | |
